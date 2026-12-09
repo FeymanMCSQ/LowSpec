@@ -1,11 +1,10 @@
-# LowSpec local development and Cloudflare staging
+# LowSpec development and deployment
 
 ## Open the site locally
 
 Use Node.js 24 LTS, then run `npm run dev` and open
-http://127.0.0.1:3000/. The app includes 13 fictional games with example
-requirements. Try the example hardware and switch from **Recommended** to
-**Potentially playable** to see how borderline matches are presented.
+http://127.0.0.1:3000/. The app opens the approved Steam release in read-only
+mode. Use `npm run dev -- --demo` to test with thirteen fictional games.
 
 To test an empty catalogue in PowerShell, use a second terminal:
 
@@ -41,10 +40,10 @@ third-party dependencies. The resulting `LowSpecHardware.exe` is served from
 
 The first run asks to install for the signed-in Windows account. It copies
 the executable to `%LOCALAPPDATA%\LowSpec`, registers the
-`lowspec-hardware:` protocol under that user's registry, and opens the demo
+`lowspec-hardware:` protocol under that user's registry, and opens LowSpec
 with the detected specs. Installation requires no administrator access or
 background process. Use **Detect and find games** on subsequent visits.
-The demo hostname and the two loopback development URLs on port 3000 are
+The public hostname and the two loopback development URLs on port 3000 are
 explicitly allowed. To support a different hostname, update both the native
 protocol mapping and the website link and rebuild the helper.
 
@@ -124,26 +123,33 @@ search returns fictional titles, and feedback can be submitted. Leave
 [D1 CLI](https://developers.cloudflare.com/workers/wrangler/commands/d1/) ·
 [Cloudflare Access setup](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)
 
-### Vercel demo
+### Public Vercel site
 
 `vercel.json` serves the homepage from `prototype/public`. The functions in
-`api/` run the fictional catalogue in read-only, in-memory SQLite on Node.js
-24. A Vercel project connected to this repository can use this demo without
-Cloudflare credentials. Feedback and visit analytics are available in the
-Cloudflare deployment with D1. Vercel builds only the fictional fixture into
-the functions and does not need the bundled Steam files.
+`api/` open the approved serving export `web/releases/catalogue.sqlite` as
+read-only SQLite on Node.js 24. Vercel bundles it into the functions outside
+the static site directory. Feedback and visit analytics use the Cloudflare
+D1 deployment.
+
+To reproduce this release from the original local snapshot and discovery
+index, export to a new file, verify it, then replace the serving catalogue
+and commit it. The existing Git integration deploys new commits.
+
+```sh
+python -m web.export_catalogue .dist/lowspec-release.sqlite --approval web/releases/921589ebd591759d3b42c295.json
+```
 
 ## Traffic and data handling
 
 - Static assets are served directly. Only API requests run the Worker.
 - Each search checks the catalogue marker with a primary-key lookup. A cold
-  search reads three indexed lists of up to 24 titles each. The lists cover
-  the selected genre and budget, exact CPU requirements, and exact GPU
-  requirements. The export balances broadly popular and lightweight picks in
-  the browse list. Titles and matching measurements use indexed lookups.
+  search reads indexed lists of up to 24 titles each for the selected genre
+  and budget, exact CPU requirements, exact GPU requirements, and benchmark
+  runs on the exact hardware profile. The export balances broadly popular
+  and lightweight picks in the browse list.
 - Hardware choices come from the bundled hardware reference and explicit
   specification records. The site currently supports Windows discovery.
-- Search scores at most 72 unique games, then paginates in groups of eight.
+- Search scores at most 96 unique games, then paginates in groups of eight.
   The result count is scoped to the shortlist. Long-tail titles and qualifying
   titles beyond the shortlist may be absent. The application performs zero
   catalogue-wide counts or scans at request time.
@@ -175,22 +181,18 @@ Free-tier capacity depends on request mix, edge cache hit rates, and traffic.
 
 ## Data rights and promotion
 
-**Import only the fictional fixture into staging with the current repository.**
-The bundled Steam catalogue, derived requirements, prices, reviews, and related
-snapshot material are for private local evaluation. Third-party dataset
-licenses leave the underlying Valve and publisher distribution rights
-unresolved. The exporter refuses to produce a D1 import from a snapshot
-with unresolved redistribution clearance. The Cloudflare Worker also refuses
-to serve catalogue rows marked private. The Node development server supports
-private snapshots on loopback.
+The project owner approved public use of snapshot
+`921589ebd591759d3b42c295`. The release record pins hashes of the corresponding
+Steam database and discovery index. Other snapshots retain their recorded
+clearance status. The Cloudflare Worker serves cleared and fixture datasets.
+The Node development server also supports private snapshots on loopback.
 
-Once the relevant fields and benchmark evidence have documented distribution
-rights, rebuild from those sources and verify the snapshot's clearance marker.
-Use a fresh D1 database and import the reduced serving export, then check data
-and change the binding. Keep the previous database for rollback.
+For Cloudflare deployment with the approved data, use a fresh D1 database
+and import the serving export, then check the data and switch the binding.
+Keep the previous database for rollback.
 
 ```sh
-python -m web.export_catalogue .dist/lowspec-cleared.sqlite --snapshot dist/VERIFIED_SNAPSHOT_ID --d1-sql .dist/lowspec-cleared.sql
+python -m web.export_catalogue .dist/lowspec-cleared.sqlite --approval web/releases/921589ebd591759d3b42c295.json --d1-sql .dist/lowspec-cleared.sql
 npx wrangler d1 execute DB --remote --file=web/schema.sql
 npx wrangler d1 execute DB --remote --file=.dist/lowspec-cleared.sql
 npx wrangler d1 execute DB --remote --command="SELECT revision, mode FROM catalogue WHERE id = 1"

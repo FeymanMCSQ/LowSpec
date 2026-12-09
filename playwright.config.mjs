@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   webServer: [
     ...(process.env.LOWSPEC_TEST_URL ? [] : [{
-      command: "npm run dev", url: baseURL, reuseExistingServer: true,
+      command: "npm run dev -- --demo", url: baseURL, reuseExistingServer: true,
     }]),
     ...(process.env.LOWSPEC_EMPTY_TEST_URL ? [] : [{
       command: "npm run dev", url: emptyURL, reuseExistingServer: true,

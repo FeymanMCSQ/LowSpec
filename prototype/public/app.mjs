@@ -340,7 +340,7 @@ function details(game) {
   if (game.requirementsSource) {
     panel.append(create("p", sourceLabels[game.requirementsSource] || "Publisher requirements snapshot"));
   }
-  if (!options.readOnlyDemo) panel.append(feedbackForm(game));
+  if (!options.readOnly) panel.append(feedbackForm(game));
   return panel;
 }
 
@@ -599,7 +599,7 @@ async function initialize() {
     $("result-caption").textContent = "Choose your hardware above or try an example.";
     $("catalogue-status").hidden = !options.demo;
     $("catalogue-status").textContent = "Demo catalogue with fictional games and example requirements. No real benchmarks are included.";
-    $("open-privacy").hidden = options.readOnlyDemo;
+    $("open-privacy").hidden = options.readOnly;
     const local = ["http://127.0.0.1:3000", "http://localhost:3000"].includes(location.origin);
     const windows = /^Win/.test(navigator.userAgentData?.platform || navigator.platform);
     if (windows && (local || location.origin === "https://lowspec-azure.vercel.app")) {
@@ -611,7 +611,7 @@ async function initialize() {
       applyHardwareReport(hardwareReport);
       hardwareReport = null;
     }
-    if (!options.readOnlyDemo && !$("opt-out").checked && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1") {
+    if (!options.readOnly && !$("opt-out").checked && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1") {
       post("/api/analytics", { event: "page_view" }).catch(() => {});
     }
   } catch (error) {

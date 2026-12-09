@@ -7,17 +7,19 @@ and RAM, then browse recommendations and the evidence behind them.
 npm run dev
 ```
 
-Open http://127.0.0.1:3000/. Use Node.js 24 LTS. The local app starts with
-a clearly labelled fictional demo and needs no npm dependencies, Python, or
-data download. Use **Try an example** to see results immediately. If data is
-missing, the homepage still loads and game search offers a retry.
+Open http://127.0.0.1:3000/. Use Node.js 24 LTS. The local app uses the
+included Steam release and needs no npm dependencies, Python or extra data
+download. Use **Try an example** to search for real games with sample hardware.
+Use `npm run dev -- --demo` to launch the fictional test catalogue.
+
+The public site is at https://lowspec-azure.vercel.app/.
 
 - [Local and Cloudflare staging setup](docs/deployment.md)
 - [Catalogue pipeline](#steam-data-pipeline)
 
 ## Steam data pipeline
 
-The pipeline builds an AppID-keyed SQLite snapshot, a Cloudflare D1 SQL import, and a coverage report. The local CLI checks one game's requirements or ranks catalogue games by hardware evidence and gaming preferences. The snapshot is for local evaluation while upstream Steam redistribution rights are unresolved.
+The pipeline builds an AppID-keyed SQLite snapshot, a Cloudflare D1 SQL import, and a coverage report. The local CLI checks one game's requirements or ranks catalogue games by hardware evidence and gaming preferences. Public releases follow the approval recorded for each snapshot.
 
 - [LowSpec MVP and private deployment](docs/mvp.md)
 - [Hardware performance model, coverage and validation](docs/hardware-performance.md)

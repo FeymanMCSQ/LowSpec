@@ -8,6 +8,8 @@ from itertools import groupby
 from pathlib import Path
 from uuid import uuid4
 
+from steam_pipeline.inputs import sha256
+
 SCHEMA = Path(__file__).with_name("schema.sql")
 POOL_SIZE = 24
 BUDGETS = {"any": None, "free": 0, "5": 500, "10": 1000, "20": 2000, "unknown": None}
@@ -83,8 +85,6 @@ def build(source, dest, revision, mode):
             for position, appid in enumerate(ids, 1)
         ))
 
-    dest.execute("DELETE FROM titles WHERE appid NOT IN (SELECT appid FROM pools)")
-
     observations = source.execute("""
         SELECT appid, cpu_model, gpu_model, ram_mib, scenario, average_fps, settings, proof_url
         FROM gaming_observations
@@ -102,10 +102,16 @@ def build(source, dest, revision, mode):
             SELECT appid, ?, ?, ?, ? FROM titles WHERE appid = ?
         """, (*key[1:], observation, key[0]))
 
+    dest.execute("""
+        DELETE FROM titles
+        WHERE appid NOT IN (SELECT appid FROM pools)
+          AND appid NOT IN (SELECT appid FROM measurements)
+    """)
     dest.execute("INSERT INTO catalogue VALUES (1, ?, ?, ?)", (
         revision, mode, json.dumps(sorted(genre_set, key=str.casefold)),
     ))
     dest.commit()
+    dest.execute("VACUUM")
     if tuple(dest.execute("PRAGMA quick_check").fetchone()) != ("ok",) or dest.execute("PRAGMA foreign_key_check").fetchone():
         raise ValueError("Serving database failed its integrity checks")
 
@@ -115,7 +121,8 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--snapshot", type=Path, help="Snapshot directory. Defaults to dist/current.json.")
     parser.add_argument("--metadata", type=Path, help="Discovery database. Defaults to data/discovery/<snapshot>.sqlite.")
-    parser.add_argument("--d1-sql", type=Path, help="Also emit import SQL when redistribution clearance is verified.")
+    parser.add_argument("--d1-sql", type=Path, help="Also emit import SQL for a cleared catalogue.")
+    parser.add_argument("--approval", type=Path, help="Release record for the exact approved snapshot and discovery index.")
     args = parser.parse_args()
     snapshot = args.snapshot or Path("dist") / json.loads(Path("dist/current.json").read_text())["snapshot_id"]
     if args.output.exists() or (args.d1_sql and args.d1_sql.exists()):
@@ -124,11 +131,22 @@ def main():
         parser.error("SQLite and D1 SQL need different output paths.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_name(f".{args.output.name}.{uuid4().hex}")
-    with closing(sqlite3.connect((snapshot / "steam.sqlite").resolve().as_uri() + "?mode=ro", uri=True)) as source:
+    steam = snapshot / "steam.sqlite"
+    with closing(sqlite3.connect(steam.resolve().as_uri() + "?mode=ro", uri=True)) as source:
         revision, verified = source.execute("SELECT id, steam_redistribution_verified FROM snapshot").fetchone()
+        metadata = args.metadata or Path("data/discovery") / f"{revision}.sqlite"
+        if args.approval:
+            approval = json.loads(args.approval.read_text(encoding="utf-8"))
+            if (
+                approval.get("redistribution") != "approved"
+                or approval.get("snapshot_id") != revision
+                or approval.get("steam_sha256") != sha256(steam)
+                or approval.get("discovery_sha256") != sha256(metadata)
+            ):
+                parser.error("The release record does not match this catalogue and discovery index.")
+            verified = True
         if args.d1_sql and not verified:
             parser.error("Redistribution clearance is unresolved. This snapshot can only be packaged for local use.")
-        metadata = args.metadata or Path("data/discovery") / f"{revision}.sqlite"
         source.execute("ATTACH DATABASE ? AS discovery", (metadata.resolve().as_uri() + "?mode=ro",))
         if source.execute("SELECT snapshot_id FROM discovery.discovery_snapshot").fetchone() != (revision,):
             parser.error("Discovery metadata and catalogue revisions do not match.")

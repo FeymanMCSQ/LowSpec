@@ -92,14 +92,41 @@ test("feedback and privacy preferences update aggregate counters only", async (t
   assert.deepEqual({ ...row }, { appid: 1, outcome: "played", count: 2 });
 });
 
-test("Vercel serves the fictional catalogue with read-only search", async () => {
+test("an exact benchmark can surface a title outside the usual shortlist", async (t) => {
+  const { sqlite, request } = setup(t);
+  sqlite.exec(`INSERT INTO titles (appid, name, genres) VALUES (14, 'Benchmark fixture', '["Puzzle"]');
+    INSERT INTO measurements VALUES (14, 'intel core i5-8250u', 'intel uhd graphics 620', 8192, '{"average_fps":42}');`);
+  const query = new URLSearchParams({
+    cpu: "intel core i5-8250u", gpu: "intel uhd graphics 620", ram: "8", modernDirectX: "1", view: "tested",
+  });
+  const response = await request(`/api/games?${query}`);
+  assert.equal(response.status, 200);
+  const { items } = await response.json();
+  assert.equal(items[0].appid, 14);
+  assert.equal(items[0].observation.average_fps, 42);
+});
+
+test("Vercel serves the cleared Steam release with read-only search", async () => {
   const response = await vercelOptions.fetch(new Request("https://lowspec.test/api/options"));
   assert.equal(response.status, 200);
-  const { demo, readOnlyDemo, defaults } = await response.json();
-  assert.equal(demo, true);
-  assert.equal(readOnlyDemo, true);
+  const { demo, readOnly, defaults, snapshot, cpus, gpus } = await response.json();
+  assert.equal(demo, false);
+  assert.equal(readOnly, true);
+  assert.equal(snapshot, "921589ebd591759d3b42c295");
   const query = new URLSearchParams({ ...defaults, modernDirectX: "1" });
   const games = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${query}`));
   assert.equal(games.status, 200);
-  assert.equal((await games.json()).items[0].name, "Paper Harbor");
+  const { items } = await games.json();
+  assert.ok(items.length > 0);
+  assert.ok(items.every(({ storeUrl, appid }) => storeUrl === `https://store.steampowered.com/app/${appid}/`));
+
+  const cpu = "amd ryzen 7 9800x3d";
+  const gpu = "nvidia rtx 2080 ti";
+  assert.ok(cpus.some(({ id }) => id === cpu));
+  assert.ok(gpus.some(({ id }) => id === gpu));
+  const measured = new URLSearchParams({ cpu, gpu, ram: "64", modernDirectX: "1", view: "tested" });
+  const evidence = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${measured}`));
+  assert.equal(evidence.status, 200);
+  const tested = (await evidence.json()).items;
+  assert.ok(tested.some(({ name, observation }) => name === "Cyberpunk 2077" && observation.average_fps > 0));
 });

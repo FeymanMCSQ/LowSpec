@@ -6,7 +6,7 @@
   "outputDirectory": "prototype/public",
   "functions": {
     "api/*.mjs": {
-      "includeFiles": "web/{schema,demo}.sql"
+      "includeFiles": "web/releases/catalogue.sqlite"
     }
   },
   "headers": [

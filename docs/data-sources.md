@@ -1,5 +1,10 @@
 # Data sources and rights
 
+The project owner confirmed permission for public use of snapshot
+`921589ebd591759d3b42c295` on December 9, 2026. The
+[release record](../web/releases/921589ebd591759d3b42c295.json) pins the inputs
+used for that release. The notes below retain the ingestion-time records.
+
 Review date is December 8, 2026. `sources.lock.json` records the acquired files, revisions, byte counts, hashes, and upstream rights status. Snapshot data is kept in the workspace. The source licenses and the upstream permissions each apply to their own material.
 
 The follow-up audit covers FPSHQ, Calculate Bottleneck, Open GPU Benchmarks, and a direct publisher route for commercial display. [Benchmark and Steam rights](benchmark-and-steam-rights.md)

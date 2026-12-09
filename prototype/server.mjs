@@ -1,6 +1,8 @@
 ﻿import { createServer } from "node:http";
 import { Readable } from "node:stream";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { LOCAL_CATALOGUE } from "../web/catalogue.mjs";
 import { sqliteBinding } from "../web/sqlite-binding.mjs";
 import worker from "../web/worker.mjs";
@@ -24,8 +26,12 @@ const headers = {
 };
 const host = process.env.LOWSPEC_HOST || "127.0.0.1";
 const port = Number(process.env.LOWSPEC_PORT || 3000);
+const releaseFile = new URL("web/releases/catalogue.sqlite", root);
+const useRelease = !process.env.LOWSPEC_DB && process.env.LOWSPEC_EMPTY !== "1" &&
+  !process.argv.includes("--demo") && existsSync(releaseFile);
 async function openDatabase() {
   const { DatabaseSync } = await import("node:sqlite");
+  if (useRelease) return new DatabaseSync(fileURLToPath(releaseFile), { readOnly: true });
   const path = process.env.LOWSPEC_DB;
   const db = new DatabaseSync(path || ":memory:");
   try {
@@ -42,6 +48,7 @@ async function openDatabase() {
 
 const env = {
   [LOCAL_CATALOGUE]: ["127.0.0.1", "localhost", "::1"].includes(host),
+  READ_ONLY: useRelease,
   ANALYTICS_SAMPLE_RATE: process.env.ANALYTICS_SAMPLE_RATE,
   DB: sqliteBinding(openDatabase),
   ASSETS: {

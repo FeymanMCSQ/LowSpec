@@ -5,7 +5,7 @@ import { HARDWARE_REFERENCE, MODEL_VERSION, modelComparator } from "../prototype
 export const LOCAL_CATALOGUE = Symbol("local-only catalogue access");
 
 const PAGE_SIZE = 8;
-const MAX_PAGE = 9;
+const MAX_PAGE = 12;
 const RAM = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128];
 const BUDGET = new Map([["any", null], ["free", 0], ["5", 500], ["10", 1000], ["20", 2000], ["unknown", null]]);
 const EVIDENCE = ["tested", "minimum", "likely", "borderline", "below", "unknown"];
@@ -14,21 +14,27 @@ const hardware = {};
 for (const [kind, specs] of [["cpu", CPU_SPECS], ["gpu", GPU_SPECS]]) {
   hardware[kind] = new Set([...specs.keys(), ...Object.keys(HARDWARE_REFERENCE[kind])]);
 }
-const optionList = (kind) => [...hardware[kind]].map((id) => {
+const optionList = (kind, extra = []) => [...new Set([...hardware[kind], ...extra])].map((id) => {
   const part = HARDWARE_REFERENCE[kind][id];
   const requiresVariant = kind === "gpu" && (part?.variantsOf?.length > 0 || part?.variants?.length > 1);
   return { id, label: hardwareLabel(id, kind), ...(requiresVariant ? { requiresVariant: true } : {}) };
 })
   .sort((a, b) => a.label.localeCompare(b.label, "en", { numeric: true }));
 const OPTIONS = {
-  cpus: optionList("cpu"), gpus: optionList("gpu"), ram: RAM,
+  ram: RAM,
   defaults: { ...LOW_END_CONFIGS[1], modernDirectX: true }, performanceModel: MODEL_VERSION,
 };
 
 const CANDIDATES = `
-WITH candidates AS (
-  SELECT appid, min(position) AS position
-  FROM pools WHERE scope IN (?, ?, ?)
+WITH measured AS (
+  SELECT appid FROM measurements WHERE cpu = ? AND gpu = ? AND ram_mib = ?
+  ORDER BY appid LIMIT 24
+), candidates AS (
+  SELECT appid, min(position) AS position FROM (
+    SELECT appid, position FROM pools WHERE scope IN (?, ?, ?)
+    UNION ALL
+    SELECT appid, 0 AS position FROM measured
+  )
   GROUP BY appid
 )
 SELECT t.*, c.position, m.observation
@@ -43,11 +49,40 @@ export async function catalogueInfo(db, allowPrivate = false) {
   return { ...row, genres: JSON.parse(row.genres) };
 }
 
-export function options(info) {
-  return { ...OPTIONS, demo: info.mode === "demo", genres: info.genres, snapshot: info.revision };
+const BASE_MODELS = { cpu: optionList("cpu"), gpu: optionList("gpu") };
+const measuredOptions = new WeakMap();
+
+export async function measuredHardware(db, revision) {
+  const cached = measuredOptions.get(db);
+  if (cached?.revision === revision) return cached.value;
+  const value = db.prepare(`
+    SELECT DISTINCT cpu, gpu FROM measurements ORDER BY cpu, gpu LIMIT 256
+  `).all().then(({ results }) => ({
+    cpu: new Set(results.map((row) => row.cpu)),
+    gpu: new Set(results.map((row) => row.gpu)),
+  }));
+  measuredOptions.set(db, { revision, value });
+  try {
+    return await value;
+  } catch (error) {
+    if (measuredOptions.get(db)?.value === value) measuredOptions.delete(db);
+    throw error;
+  }
 }
 
-export function searchParams(query, info) {
+export function options(info, measured) {
+  return {
+    ...OPTIONS, demo: info.mode === "demo", genres: info.genres, snapshot: info.revision,
+    cpus: measured?.cpu.size ? optionList("cpu", measured.cpu) : BASE_MODELS.cpu,
+    gpus: measured?.gpu.size ? optionList("gpu", measured.gpu) : BASE_MODELS.gpu,
+  };
+}
+
+export function needsMeasuredHardware(query) {
+  return !hardware.cpu.has(query.get("cpu")) || !hardware.gpu.has(query.get("gpu"));
+}
+
+export function searchParams(query, info, measured) {
   const cpu = query.get("cpu");
   const gpu = query.get("gpu");
   const ram = Number(query.get("ram"));
@@ -56,7 +91,8 @@ export function searchParams(query, info) {
   const view = query.get("view") || "actionable";
   const page = Number(query.get("page") || 1);
   const dx = query.get("modernDirectX") ?? "0";
-  if (!hardware.cpu.has(cpu) || !hardware.gpu.has(gpu) || !Number.isInteger(ram) || ram < 1 || ram > 1024) {
+  if ((!hardware.cpu.has(cpu) && !measured?.cpu.has(cpu)) ||
+      (!hardware.gpu.has(gpu) && !measured?.gpu.has(gpu)) || !Number.isInteger(ram) || ram < 1 || ram > 1024) {
     throw new RangeError("Choose a processor, graphics card, and memory amount from the lists.");
   }
   if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) || !["0", "1"].includes(dx) ||
@@ -83,6 +119,7 @@ export function evidenceFor(row, profile, compareModels) {
 export async function rankGames(db, info, config) {
   const { cpu, gpu, ram, genre, budget } = config;
   const { results } = await db.prepare(CANDIDATES).bind(
+    cpu, gpu, ram * 1024,
     JSON.stringify(["browse", genre, budget]), JSON.stringify(["cpu", cpu]), JSON.stringify(["gpu", gpu]),
     cpu, gpu, ram * 1024,
   ).all();

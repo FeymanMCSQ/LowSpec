@@ -6,13 +6,12 @@
 4. Open Terminal → New Terminal. Run `npm run dev`.
 5. Visit http://127.0.0.1:3000/ in your browser. Press Ctrl+C in the terminal to stop it.
 
-Select **Try an example** for a quick tour with fictional games. The demo needs
-no npm dependencies or Python. See [deployment.md](docs/deployment.md) for
-local Steam catalogue browsing and Cloudflare staging.
+Select **Try an example** to browse real Steam games using sample hardware.
+The included release needs no npm dependencies or Python. See
+[deployment.md](docs/deployment.md) for local development and deployment.
 
 Use `npm test` for the Node tests. For browser tests, run `npm ci`,
 `npx playwright install chromium`, and `npm run test:e2e`.
 
-Use the bundled catalogue and validation data for private local evaluation.
-The source and licence details are in docs/data-sources.md and
-docs/hardware-performance.md. The ZIP contains the current built snapshot.
+The tracked serving catalogue is the approved public release. Project data
+provenance is in [data-sources.md](docs/data-sources.md).

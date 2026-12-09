@@ -1,4 +1,6 @@
-import { LOCAL_CATALOGUE, catalogueInfo, options, pageOf, rankGames, searchParams } from "./catalogue.mjs";
+import {
+  LOCAL_CATALOGUE, catalogueInfo, measuredHardware, needsMeasuredHardware, options, pageOf, rankGames, searchParams,
+} from "./catalogue.mjs";
 
 const UNAVAILABLE = "Game recommendations are temporarily unavailable. Please try again shortly.";
 const OUTCOMES = new Set(["played", "performance_issues", "would_not_launch"]);
@@ -105,7 +107,7 @@ export default {
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const isWrite = pathname === "/api/analytics" || pathname === "/api/feedback";
     const isRead = pathname === "/api/options" || pathname === "/api/games";
-    if (!isRead && (!isWrite || env.DEMO_READ_ONLY)) return json(request, 404, { error: "Page not found." });
+    if (!isRead && (!isWrite || env.READ_ONLY)) return json(request, 404, { error: "Page not found." });
     const allowed = isWrite ? ["POST"] : ["GET", "HEAD"];
     if (!allowed.includes(request.method)) {
       return json(request, 405, { error: "Method not allowed." }, { Allow: allowed.join(", ") });
@@ -115,9 +117,11 @@ export default {
       const info = await catalogueInfo(env.DB, env[LOCAL_CATALOGUE]);
       if (!info) return json(request, 503, { error: UNAVAILABLE });
       if (pathname === "/api/options") {
-        return json(request, 200, { ...options(info), readOnlyDemo: env.DEMO_READ_ONLY === true });
+        const measured = await measuredHardware(env.DB, info.revision);
+        return json(request, 200, { ...options(info, measured), readOnly: env.READ_ONLY === true });
       }
-      const config = searchParams(url.searchParams, info);
+      const measured = needsMeasuredHardware(url.searchParams) ? await measuredHardware(env.DB, info.revision) : undefined;
+      const config = searchParams(url.searchParams, info, measured);
       const cacheURL = new URL("/api/games", url);
       cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,
         version: env.CACHE_VERSION ?? "1", ...config });

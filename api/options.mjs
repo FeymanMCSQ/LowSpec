@@ -1,1 +1,1 @@
-export { default } from "../web/vercel-demo.mjs";
+export { default } from "../web/vercel-catalogue.mjs";
