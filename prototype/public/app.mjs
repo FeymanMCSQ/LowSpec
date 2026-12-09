@@ -310,9 +310,12 @@ function render(data) {
     : `${number.format(data.shown)} games in this view.`;
   $("borderline-note").hidden = $("view").value !== "borderline";
   const context = $("result-context");
+  const editHardware = create("a", "Edit hardware", "edit-hardware");
+  editHardware.href = "#hardware";
   context.replaceChildren(
     create("span", isSample ? "Sample setup" : "Selected setup", "context-label"),
     create("span", data.profile.cpu), create("span", data.profile.gpu), create("span", `${data.profile.ram} GiB RAM`),
+    editHardware,
   );
   context.hidden = false;
   $("game-list").replaceChildren(...data.items.map(card));
@@ -383,7 +386,7 @@ function useSample() {
   active = { ...options.defaults };
   activeFilters = { genre: "", budget: "any" };
   isSample = true;
-  search(1, true);
+  search();
 }
 
 $("profile-form").addEventListener("submit", (event) => {

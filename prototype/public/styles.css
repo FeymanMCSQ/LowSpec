@@ -87,6 +87,8 @@ select:hover, .combobox > input:hover { border-color: var(--brand); }
 #borderline-note { padding: 8px 12px; margin: 0 0 10px; background: #fff2d9; color: #633b12; border-left: 3px solid #b47124; }
 .result-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 18px; padding: 9px 14px; margin-bottom: 8px; background: #e1e6f7; color: var(--muted); font-size: 13px; }
 .result-context .context-label { color: var(--brand-dark); font-weight: 700; }
+.result-context .edit-hardware { margin-inline-start: auto; font-weight: 650; }
+#hardware { scroll-margin-top: 12px; }
 .cards:not(:empty) { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
 .game-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .6fr) auto;
   grid-template-areas: "title facts actions" "genres facts actions" "details details details"; align-items: center;
