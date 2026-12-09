@@ -3,6 +3,7 @@
 import argparse
 import json
 import sqlite3
+import subprocess
 from contextlib import closing
 from itertools import groupby
 from pathlib import Path
@@ -13,7 +14,7 @@ from steam_pipeline.inputs import sha256
 SCHEMA = Path(__file__).with_name("schema.sql")
 POOL_SIZE = 24
 BUDGETS = {"any": None, "free": 0, "5": 500, "10": 1000, "20": 2000, "unknown": None}
-TABLES = ("titles", "pools", "measurements", "catalogue")
+TABLES = ("titles", "pools", "measurements", "profile_matches", "catalogue")
 
 
 def models(raw):
@@ -38,8 +39,14 @@ def write_d1(db, output):
             output.write(f"INSERT INTO {table} VALUES ({values});\n")
 
 
-def build(source, dest, revision, mode):
+def build(source, dest, revision, mode, expanded_file=None):
     dest.executescript(SCHEMA.read_text(encoding="utf-8"))
+    if expanded_file:
+        dest.execute("""
+            CREATE TABLE release_popularity (
+                appid INTEGER PRIMARY KEY, review_rank REAL, review_count INTEGER
+            )
+        """)
     dest.row_factory = sqlite3.Row
     pools = {}
     light_pools = {}
@@ -52,7 +59,7 @@ def build(source, dest, revision, mode):
 
     records = source.execute("""
         SELECT g.appid, g.name, d.price_cents, d.genres, r.source_id, r.cpu, r.gpu,
-               r.ram_mib, r.gpu_vram_condition, r.extra_hardware_conditions
+               r.ram_mib, r.gpu_vram_condition, r.extra_hardware_conditions, d.review_rank, d.review_count
         FROM games AS g
         JOIN discovery.discovery_details AS d USING (appid)
         LEFT JOIN requirements AS r ON r.appid = g.appid AND r.platform = 'windows' AND r.tier = 'minimum'
@@ -60,8 +67,10 @@ def build(source, dest, revision, mode):
         ORDER BY d.review_rank DESC, d.review_count DESC, g.appid
     """)
     for row in records:
-        appid, _, price, genre_json, _, cpu, gpu, ram, _, _ = row
-        dest.execute("INSERT INTO titles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", row)
+        appid, _, price, genre_json, _, cpu, gpu, ram, _, _, review_rank, review_count = row
+        dest.execute("INSERT INTO titles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", row[:10])
+        if expanded_file and cpu and gpu and ram is not None:
+            dest.execute("INSERT INTO release_popularity VALUES (?, ?, ?)", (appid, review_rank, review_count))
         genres = json.loads(genre_json)
         genre_set.update(genres)
         for genre in ["", *genres]:
@@ -102,10 +111,18 @@ def build(source, dest, revision, mode):
             SELECT appid, ?, ?, ?, ? FROM titles WHERE appid = ?
         """, (*key[1:], observation, key[0]))
 
+    if expanded_file:
+        dest.commit()
+        subprocess.run([
+            "node", "--experimental-sqlite", str(SCHEMA.with_name("build-profile-matches.mjs")),
+            str(expanded_file),
+        ], check=True)
+        dest.execute("DROP TABLE release_popularity")
     dest.execute("""
         DELETE FROM titles
         WHERE appid NOT IN (SELECT appid FROM pools)
           AND appid NOT IN (SELECT appid FROM measurements)
+          AND appid NOT IN (SELECT appid FROM profile_matches)
     """)
     dest.execute("INSERT INTO catalogue VALUES (1, ?, ?, ?)", (
         revision, mode, json.dumps(sorted(genre_set, key=str.casefold)),
@@ -123,6 +140,7 @@ def main():
     parser.add_argument("--metadata", type=Path, help="Discovery database. Defaults to data/discovery/<snapshot>.sqlite.")
     parser.add_argument("--d1-sql", type=Path, help="Also emit import SQL for a cleared catalogue.")
     parser.add_argument("--approval", type=Path, help="Release record for the exact approved snapshot and discovery index.")
+    parser.add_argument("--expand-profiles", action="store_true", help="Evaluate the catalogue for supported integrated profiles using Node.js.")
     args = parser.parse_args()
     snapshot = args.snapshot or Path("dist") / json.loads(Path("dist/current.json").read_text())["snapshot_id"]
     if args.output.exists() or (args.d1_sql and args.d1_sql.exists()):
@@ -152,7 +170,8 @@ def main():
             parser.error("Discovery metadata and catalogue revisions do not match.")
         try:
             with closing(sqlite3.connect(temporary)) as dest:
-                build(source, dest, revision, "cleared" if verified else "private")
+                build(source, dest, revision, "cleared" if verified else "private",
+                      temporary if args.expand_profiles else None)
                 if args.d1_sql:
                     with args.d1_sql.open("x", encoding="utf-8") as output:
                         write_d1(dest, output)

@@ -36,6 +36,15 @@ CREATE TABLE IF NOT EXISTS measurements (
 
 CREATE INDEX IF NOT EXISTS measurements_by_profile ON measurements(cpu, gpu, ram_mib, appid);
 
+CREATE TABLE IF NOT EXISTS profile_matches (
+    cpu TEXT NOT NULL,
+    gpu TEXT NOT NULL,
+    grade INTEGER NOT NULL CHECK (grade BETWEEN 0 AND 2),
+    position INTEGER NOT NULL,
+    appid INTEGER NOT NULL REFERENCES titles(appid),
+    PRIMARY KEY (cpu, gpu, grade, position)
+) WITHOUT ROWID;
+
 CREATE TABLE IF NOT EXISTS daily_events (
     day TEXT NOT NULL,
     event TEXT NOT NULL CHECK (event IN ('page_view')),

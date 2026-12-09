@@ -32,14 +32,25 @@ const OPTIONS = {
 };
 
 const CANDIDATES = `
-WITH measured AS (
+WITH expanded AS (
+  SELECT p.appid, p.position
+  FROM profile_matches p
+  JOIN titles t ON t.appid = p.appid
+  WHERE p.cpu = ? AND p.gpu = ? AND ? = 1 AND t.ram_mib <= ?
+    AND (? = '' OR EXISTS (SELECT 1 FROM json_each(t.genres) WHERE value = ?))
+    AND CASE ? WHEN 'any' THEN 1 WHEN 'unknown' THEN t.price_cents IS NULL ELSE t.price_cents <= ? END
+  ORDER BY p.grade, p.position LIMIT 96
+), measured AS (
   SELECT appid FROM measurements WHERE cpu = ? AND gpu = ? AND ram_mib = ?
   ORDER BY appid LIMIT 24
 ), candidates AS (
   SELECT appid, min(position) AS position FROM (
-    SELECT appid, position FROM pools WHERE scope IN (?, ?, ?)
+    SELECT appid, position FROM expanded
     UNION ALL
-    SELECT appid, position + 24 FROM pools WHERE scope IN (?, ?) AND position <= 12
+    SELECT appid, position FROM pools WHERE scope IN (?, ?, ?) AND NOT EXISTS (SELECT 1 FROM expanded)
+    UNION ALL
+    SELECT appid, position + 24 FROM pools
+    WHERE scope IN (?, ?) AND position <= 12 AND NOT EXISTS (SELECT 1 FROM expanded)
     UNION ALL
     SELECT appid, 0 AS position FROM measured
   )
@@ -104,7 +115,7 @@ export function searchParams(query, info, measured) {
     throw new RangeError("Choose a processor, graphics card, and memory amount from the lists.");
   }
   if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) || !["0", "1"].includes(dx) ||
-      !["actionable", "all", ...EVIDENCE].includes(view) || !Number.isInteger(page) || page < 1 || page > MAX_PAGE) {
+      !["best", "actionable", "all", ...EVIDENCE].includes(view) || !Number.isInteger(page) || page < 1 || page > MAX_PAGE) {
     throw new RangeError("Check the genre, budget, evidence, or page selection.");
   }
   return { cpu, gpu, ram, genre, budget, view, page, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
@@ -131,6 +142,7 @@ export async function rankGames(db, info, config) {
   const irisBrowse = /^intel iris xe (?:80|96) eu$/.test(gpu)
     ? IRIS_XE_BROWSE_MODELS.map((model) => JSON.stringify(["gpu", model])) : [null, null];
   const { results } = await db.prepare(CANDIDATES).bind(
+    cpu, gpu, Number(config.modernDirectX), ram * 1024, genre, genre, budget, BUDGET.get(budget),
     cpu, gpu, ram * 1024,
     JSON.stringify(["browse", genre, budget]), JSON.stringify(["cpu", cpu]), JSON.stringify(["gpu", gpu]),
     ...irisBrowse,
@@ -163,6 +175,7 @@ export function pageOf(items, config) {
     if (item.actionable) actionable++;
   }
   const matches = items.filter((item) => config.view === "all" ||
+    (config.view === "best" && (item.actionable || item.type === "borderline")) ||
     (config.view === "actionable" ? item.actionable : item.type === config.view));
   const useFallback = config.browseFallback && matches.length === 0 && items.length > 0;
   const shown = useFallback ? items : matches;

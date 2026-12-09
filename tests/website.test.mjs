@@ -147,8 +147,19 @@ test("Vercel serves the cleared Steam release with read-only search", async () =
   const iris = new URLSearchParams({ cpu: "intel core i5-1240p", gpu: "intel iris xe 80 eu", ram: "16", modernDirectX: "1" });
   const irisResponse = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`));
   assert.equal(irisResponse.status, 200);
-  const irisGames = (await irisResponse.json()).items;
+  const { items: irisGames, actionable } = await irisResponse.json();
   assert.ok(irisGames.some(({ name, type }) => name === "Worms Clan Wars" && type === "likely"));
+  assert.ok(actionable >= 3);
+  iris.set("view", "best");
+  const best = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
+  assert.ok(best.counts.borderline >= 20);
+  assert.ok(best.items.some(({ type }) => type === "borderline"));
+  assert.ok(best.items.every(({ actionable, type }) => actionable || type === "borderline"));
+  iris.set("genre", "Strategy");
+  iris.set("budget", "10");
+  const filtered = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
+  assert.ok(filtered.items.length > 0);
+  assert.ok(filtered.items.every(({ genres, priceCents }) => genres.includes("Strategy") && priceCents <= 1000 && priceCents != null));
 
   const cpu = "amd ryzen 7 9800x3d";
   const gpu = "nvidia rtx 2080 ti";

@@ -19,6 +19,7 @@ const sourceLabels = {
 };
 const viewLabels = new Map([...$("view").options].map(({ value, textContent }) => [value, textContent]));
 const noEvidence = {
+  best: "No strong or borderline matches for this setup and filters.",
   actionable: "No strong matches for this setup and filters.",
   tested: "No benchmark runs match this setup and filters.",
   minimum: "No games with fully confirmed minimum requirements fit this setup and filters.",
@@ -440,6 +441,7 @@ function render(data) {
   view.disabled = false;
   for (const item of view.options) {
     const count = item.value === "all" ? data.total
+      : item.value === "best" ? data.actionable + data.counts.borderline
       : item.value === "actionable" ? data.actionable : data.counts[item.value];
     item.textContent = `${viewLabels.get(item.value)} (${number.format(count)})`;
     item.disabled = data.total > 0 && count === 0;
@@ -449,10 +451,16 @@ function render(data) {
   const notice = $("evidence-notice");
   notice.hidden = !switched;
   notice.textContent = switched ? `${noEvidence[data.requestedView]} Showing all evidence for these games instead.` : "";
-  $("result-caption").textContent = data.view === "actionable"
-    ? `${number.format(data.actionable)} recommended ${data.actionable === 1 ? "game" : "games"} in this shortlist.`
-    : `${number.format(data.shown)} games in this view.`;
-  $("borderline-note").hidden = data.view !== "borderline" || data.shown === 0;
+  $("result-caption").textContent = data.view === "best"
+    ? `${number.format(data.actionable)} recommended · ${number.format(data.counts.borderline)} potentially playable`
+    : data.view === "actionable"
+      ? `${number.format(data.actionable)} recommended ${data.actionable === 1 ? "game" : "games"} in this shortlist.`
+      : `${number.format(data.shown)} games in this view.`;
+  const borderlineNote = $("borderline-note");
+  borderlineNote.hidden = !["best", "borderline"].includes(data.view) || data.counts.borderline === 0;
+  borderlineNote.textContent = data.view === "best"
+    ? "Potentially playable games may need lower settings. Performance is uncertain."
+    : "These borderline matches may need lower settings. Performance is uncertain.";
   const context = $("result-context");
   const editHardware = create("a", "Edit hardware", "edit-hardware");
   editHardware.href = "#hardware";
@@ -523,7 +531,7 @@ function useSample() {
   $("directx").checked = options.defaults.modernDirectX;
   $("genre").value = "";
   $("budget").value = "any";
-  $("view").value = "actionable";
+  $("view").value = options.demo ? "actionable" : "best";
   $("field-error").hidden = true;
   active = { ...options.defaults };
   activeFilters = { genre: "", budget: "any" };
@@ -548,7 +556,7 @@ $("profile-form").addEventListener("submit", (event) => {
   active = { cpu, gpu, ram: Number($("ram").value), modernDirectX: $("directx").checked };
   activeFilters = { genre: $("genre").value, budget: $("budget").value };
   isSample = false;
-  $("view").value = "actionable";
+  $("view").value = options.demo ? "actionable" : "best";
   search(1, true);
 });
 $("view").addEventListener("change", () => search());

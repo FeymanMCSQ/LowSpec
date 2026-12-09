@@ -146,7 +146,7 @@ index, export to a new file, verify it, then replace the serving catalogue
 and commit it. The existing Git integration deploys new commits.
 
 ```sh
-python -m web.export_catalogue .dist/lowspec-release.sqlite --approval web/releases/921589ebd591759d3b42c295.json
+python -m web.export_catalogue .dist/lowspec-release.sqlite --approval web/releases/921589ebd591759d3b42c295.json --expand-profiles
 ```
 
 ## Traffic and data handling
@@ -159,9 +159,14 @@ python -m web.export_catalogue .dist/lowspec-release.sqlite --approval web/relea
   and lightweight picks in the browse list.
 - Hardware choices come from the bundled hardware reference and explicit
   specification records. The site currently supports Windows discovery.
-- Iris Xe searches also consider up to 24 games from two older graphics
-  requirement lists. These titles go through the same compatibility checks.
-- Search scores at most 96 unique games, or 120 for Iris Xe, then paginates in groups of eight.
+- The release build evaluates the complete Windows catalogue for common
+  integrated graphics setups, using the same compatibility scorer. It indexes
+  games with documented, likely or borderline evidence. Search applies genre,
+  budget and RAM filters before choosing up to 96 of these games. Exact
+  benchmark matches are considered separately.
+- Search uses the regular lists when the expanded index has no matches for
+  the setup or the DirectX runtime option is off. It scores at most 120
+  unique games, then paginates in groups of eight.
   The result count is scoped to the shortlist. Long-tail titles and qualifying
   titles beyond the shortlist may be absent. The application performs zero
   catalogue-wide counts or scans at request time.
@@ -204,7 +209,7 @@ and import the serving export, then check the data and switch the binding.
 Keep the previous database for rollback.
 
 ```sh
-python -m web.export_catalogue .dist/lowspec-cleared.sqlite --approval web/releases/921589ebd591759d3b42c295.json --d1-sql .dist/lowspec-cleared.sql
+python -m web.export_catalogue .dist/lowspec-cleared.sqlite --approval web/releases/921589ebd591759d3b42c295.json --expand-profiles --d1-sql .dist/lowspec-cleared.sql
 npx wrangler d1 execute DB --remote --file=web/schema.sql
 npx wrangler d1 execute DB --remote --file=.dist/lowspec-cleared.sql
 npx wrangler d1 execute DB --remote --command="SELECT revision, mode FROM catalogue WHERE id = 1"
