@@ -1,6 +1,7 @@
-"""Prepare the bounded SQLite serving catalogue, or export cleared rows for D1."""
+"""Prepare a SQLite serving catalogue, or export cleared rows for D1."""
 
 import argparse
+import hashlib
 import json
 import re
 import sqlite3
@@ -20,6 +21,12 @@ TABLES = ("titles", "pools", "measurements", "profile_matches", "catalogue")
 GAME_SCHEMA = SCHEMA.parents[1] / "prototype" / "game-metadata.sql"
 DISCOVERY_SCHEMA = SCHEMA.with_name("full-discovery.sql")
 FULL_TABLES = ("requirement_groups", "discovery_titles")
+COMPATIBILITY_INPUTS = """
+    SELECT d.appid, g.source_id, g.cpu, g.gpu, g.ram_mib,
+           g.gpu_vram_condition, g.extra_hardware_conditions, g.era
+    FROM compatibility.discovery_titles d
+    JOIN compatibility.requirement_groups g USING (group_id)
+"""
 
 
 def models(raw):
@@ -47,7 +54,14 @@ def write_d1(db, output):
             output.write(f"INSERT INTO {table} VALUES ({values});\n")
 
 
-def build(source, dest, revision, mode, expanded_file=None, complete=False):
+def compatibility_sha256(source):
+    digest = hashlib.sha256()
+    for row in source.execute(COMPATIBILITY_INPUTS + " ORDER BY d.appid"):
+        digest.update((json.dumps(tuple(row), separators=(",", ":")) + "\n").encode("utf-8"))
+    return digest.hexdigest()
+
+
+def build(source, dest, revision, mode, expanded_file=None, complete=False, compatibility=False):
     dest.executescript(SCHEMA.read_text(encoding="utf-8"))
     if expanded_file:
         dest.execute("""
@@ -71,21 +85,29 @@ def build(source, dest, revision, mode, expanded_file=None, complete=False):
         if len(members) < POOL_SIZE:
             members.append(appid)
 
-    records = source.execute("""
+    minimums = COMPATIBILITY_INPUTS if compatibility else """
+        SELECT appid, source_id, cpu, gpu, ram_mib, gpu_vram_condition,
+               extra_hardware_conditions, NULL AS era
+        FROM requirements WHERE platform = 'windows' AND tier = 'minimum'
+    """
+    records = source.execute(f"""
         SELECT g.appid, g.name, d.price_cents, d.genres, r.source_id, r.cpu, r.gpu,
-               r.ram_mib, r.gpu_vram_condition, r.extra_hardware_conditions, d.review_rank, d.review_count
+               r.ram_mib, r.gpu_vram_condition, r.extra_hardware_conditions, d.review_rank, d.review_count, r.era
         FROM games AS g
         JOIN discovery.discovery_details AS d USING (appid)
-        LEFT JOIN requirements AS r ON r.appid = g.appid AND r.platform = 'windows' AND r.tier = 'minimum'
+        LEFT JOIN ({minimums}) AS r ON r.appid = g.appid
         WHERE g.windows = 1 AND g.name <> ''
         ORDER BY d.review_rank DESC, d.review_count DESC, g.appid
     """)
     for position, row in enumerate(records, 1):
-        appid, name, price, genre_json, _, cpu, gpu, ram, _, _, review_rank, review_count = row
+        appid, name, price, genre_json, _, cpu, gpu, ram, _, _, review_rank, review_count, era = row
+        if compatibility and era is None:
+            raise ValueError(f"Approved compatibility inputs are missing AppID {appid}")
         dest.execute("INSERT INTO titles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", row[:10])
         if complete:
-            year = re.search(r"\b(19\d{2}|20\d{2})\b", dates.get(appid, ""))
-            era = (1 if int(year[1]) <= 2011 else 2 if int(year[1]) <= 2019 else 0) if year else 0
+            if era is None:
+                year = re.search(r"\b(19\d{2}|20\d{2})\b", dates.get(appid, ""))
+                era = (1 if int(year[1]) <= 2011 else 2 if int(year[1]) <= 2019 else 0) if year else 0
             components = (*row[4:10], era if cpu and "clock_mhz" in cpu else 0)
             identifier = groups.get(components)
             if identifier is None:
@@ -197,13 +219,17 @@ def main():
     parser.add_argument("--snapshot", type=Path, help="Snapshot directory. Defaults to dist/current.json.")
     parser.add_argument("--metadata", type=Path, help="Discovery database. Defaults to data/discovery/<snapshot>.sqlite.")
     parser.add_argument("--d1-sql", type=Path, help="Also emit import SQL for a cleared catalogue.")
-    parser.add_argument("--approval", type=Path, help="Release record for the exact approved snapshot and discovery index.")
+    parser.add_argument("--approval", type=Path, help="Release record for the exact approved inputs.")
     parser.add_argument("--expand-profiles", action="store_true", help="Evaluate the catalogue for supported integrated profiles using Node.js.")
     parser.add_argument("--complete", action="store_true", help="Group all Windows titles for complete catalogue search.")
     parser.add_argument("--requirements-db", type=Path, help="Use a privately rebuilt requirements snapshot.")
+    parser.add_argument("--compatibility-catalogue", type=Path,
+                        help="Use approved normalized Windows requirements and CPU release-era buckets from a serving catalogue.")
     args = parser.parse_args()
     if args.requirements_db and (args.approval or args.d1_sql):
         parser.error("Rebuilt requirements can only be exported for private evaluation.")
+    if args.compatibility_catalogue and not args.approval:
+        parser.error("Public compatibility inputs require a matching release record.")
     snapshot = args.snapshot or Path("dist") / json.loads(Path("dist/current.json").read_text())["snapshot_id"]
     if args.output.exists() or (args.d1_sql and args.d1_sql.exists()):
         parser.error("Output paths must be new files.")
@@ -226,6 +252,15 @@ def main():
                 or approval.get("discovery_sha256") != sha256(metadata)
             ):
                 parser.error("The release record does not match this catalogue and discovery index.")
+            compatibility_hash = None
+            if args.compatibility_catalogue:
+                source.execute("ATTACH DATABASE ? AS compatibility",
+                               (args.compatibility_catalogue.resolve().as_uri() + "?mode=ro",))
+                if source.execute("SELECT revision FROM compatibility.catalogue").fetchone() != (revision,):
+                    parser.error("Compatibility catalogue and snapshot revisions do not match.")
+                compatibility_hash = compatibility_sha256(source)
+            if approval.get("compatibility_sha256") != compatibility_hash:
+                parser.error("The release record does not match the normalized compatibility inputs.")
             verified = True
         if args.d1_sql and not verified:
             parser.error("Redistribution clearance is unresolved. This snapshot can only be packaged for local use.")
@@ -237,8 +272,9 @@ def main():
         try:
             with closing(sqlite3.connect(temporary)) as dest:
                 mode = "cleared" if verified and not args.requirements_db and not has_game_metadata(source) else "private"
-                complete = args.complete or bool(args.requirements_db)
-                build(source, dest, revision, mode, temporary if args.expand_profiles and not complete else None, complete)
+                complete = args.complete or bool(args.requirements_db or args.compatibility_catalogue)
+                build(source, dest, revision, mode, temporary if args.expand_profiles and not complete else None,
+                      complete, compatibility=bool(args.compatibility_catalogue))
                 if args.d1_sql:
                     with args.d1_sql.open("x", encoding="utf-8") as output:
                         write_d1(dest, output)

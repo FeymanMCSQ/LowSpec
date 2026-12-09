@@ -179,15 +179,18 @@ read-only SQLite on Node.js 24. Vercel bundles it into the functions outside
 the static site directory. Feedback and visit analytics use the Cloudflare
 D1 deployment.
 
-To reproduce the bundled public export, use the original approved snapshot
-and discovery index. Build to a new file and verify its mode and row counts
-before updating the serving file. The complete export groups the approved
-records for title search, ranking and pagination. Promotion through the Git
-integration requires clearance and verification.
+To reproduce the bundled public export, build the repaired private catalogue
+as described above, then run the public export with the original approved
+snapshot and discovery index. The release record also pins the approved
+normalized compatibility fields and CPU release-era buckets by AppID.
 
-```sh
-python -m web.export_catalogue .dist/lowspec-release.sqlite --snapshot dist/921589ebd591759d3b42c295 --metadata data/discovery/921589ebd591759d3b42c295.sqlite --approval web/releases/921589ebd591759d3b42c295.json --complete
+```powershell
+$snapshot = '921589ebd591759d3b42c295'
+python -m web.export_catalogue .dist/lowspec-release.sqlite --snapshot "dist/$snapshot" --metadata "data/discovery/$snapshot.sqlite" --approval "web/releases/$snapshot-compatibility.json" --compatibility-catalogue .dist/private-recommendations.sqlite
 ```
+
+Build to a new file. Verify cleared mode, catalogue size, and matching
+compatibility inputs before replacing `web/releases/catalogue.sqlite`.
 
 ## Traffic and data handling
 
@@ -197,10 +200,9 @@ python -m web.export_catalogue .dist/lowspec-release.sqlite --snapshot dist/9215
   caching and SQLite pagination. Both cover the complete applicable Windows
   catalogue for title search and **All evidence**. Older serving files and the
   demo use the legacy shortlist path.
-- The approved export uses the pinned requirement interpretations. The
-  private catalogue adds rebuilt requirements, publisher text, artwork and
-  review fields. Shortlisting scope is the same in both complete exports,
-  while individual verdicts can differ with available evidence.
+- The current public release and private evaluation use the same normalized
+  requirements and CPU release-era buckets. The private catalogue also includes
+  publisher text, artwork and reviews.
 - Cards show the verdict. Game details show underlying checks, available ranges
   and assumptions. Measured gameplay and modeled estimates are reported separately.
 - Legacy ranking caches and eligible Cloudflare edge responses expire.
@@ -231,19 +233,19 @@ scope explicit. Additional infrastructure expenditure requires authorisation.
 ## Data rights and promotion
 
 The project owner approved public use of snapshot
-`921589ebd591759d3b42c295`. The release record pins hashes of the corresponding
-Steam database and discovery index. Other snapshots retain their recorded
-clearance status. The Cloudflare Worker serves cleared and fixture datasets.
-The Node development server also supports private snapshots on loopback.
-Private artwork, reviews, raw publisher text and rebuilt private requirements
-are outside the scope of the recorded public release.
+`921589ebd591759d3b42c295` and requested promotion of the normalized
+compatibility inputs. The release record pins the Steam database, discovery
+index and the per-AppID compatibility projection. Artwork, review details,
+exact release dates and raw publisher text are scoped to private evaluation.
+Other snapshots retain their recorded clearance status.
 
 To reproduce the complete serving format on Cloudflare with the approved data, use a fresh D1 database
 and import the serving export, then check the data and switch the binding.
 Keep the previous database for rollback.
 
-```sh
-python -m web.export_catalogue .dist/lowspec-cleared.sqlite --snapshot dist/921589ebd591759d3b42c295 --metadata data/discovery/921589ebd591759d3b42c295.sqlite --approval web/releases/921589ebd591759d3b42c295.json --complete --d1-sql .dist/lowspec-cleared.sql
+```powershell
+$snapshot = '921589ebd591759d3b42c295'
+python -m web.export_catalogue .dist/lowspec-cleared.sqlite --snapshot "dist/$snapshot" --metadata "data/discovery/$snapshot.sqlite" --approval "web/releases/$snapshot-compatibility.json" --compatibility-catalogue .dist/private-recommendations.sqlite --d1-sql .dist/lowspec-cleared.sql
 npx wrangler d1 execute DB --remote --file=web/schema.sql
 npx wrangler d1 execute DB --remote --file=.dist/lowspec-cleared.sql
 npx wrangler d1 execute DB --remote --command="SELECT revision, mode FROM catalogue WHERE id = 1"

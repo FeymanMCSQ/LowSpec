@@ -1,0 +1,9 @@
+{
+  "snapshot_id": "921589ebd591759d3b42c295",
+  "redistribution": "approved",
+  "approval_source": "The LowSpec project owner requested that the public catalogue use the repaired compatibility inputs after reviewing the difference between the public and private results.",
+  "compatibility_scope": "Normalized Windows minimum hardware requirements and CPU release-era buckets keyed by Steam AppID.",
+  "steam_sha256": "becc45f0dd47e8515c6180815d7241b7f6632e940f7b78b93ccc6a436e9a9665",
+  "discovery_sha256": "f81087bc543331be1d554739b8cd1c54229af835208d20b9ed60df8b7fa25bc6",
+  "compatibility_sha256": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e"
+}

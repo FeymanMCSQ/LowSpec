@@ -95,7 +95,7 @@ index and shared assessment cache reduced those observed requests to about
 4.5 seconds and 1.0 second respectively. Chrome desktop and mobile verified
 full Windows hardware names, title lookup, game detail and original requirements.
 
-## Public and private follow-up
+## Gameplay comparison of the original public and repaired private inputs
 
 The tiered recommendation and full title search paths now work with the
 approved public export and the rebuilt private catalogue. Independent
@@ -106,9 +106,9 @@ game when the stated minimum RAM was satisfied.
 
 | Decision policy | Correct positive | Incorrect positive | Missed playable through abstention | Missed playable through below verdict |
 | --- | ---: | ---: | ---: | ---: |
-| Approved catalogue, likely or strong only | 0 | 0 | 5 | 2 |
+| Original public inputs, likely or strong only | 0 | 0 | 5 | 2 |
 | Private catalogue, likely or strong only | 0 | 0 | 5 | 2 |
-| Approved catalogue, including Worth trying | 1 | 0 | 4 | 2 |
+| Original public inputs, including Worth trying | 1 | 0 | 4 | 2 |
 | Private catalogue, including Worth trying | 3 | 2 | 2 | 2 |
 | RAM-only baseline, either catalogue | 6 | 5 | 1 | 0 |
 
@@ -117,6 +117,15 @@ with the same reported hardware. It measures agreement at the reported
 settings. The private preview passes catalogue and browsing checks, with
 substantial remaining uncertainty in real gameplay prediction.
 [Reproduce with the existing gameplay fixture](../validation/serving-holdout.mjs)
+
+## Compatibility data promoted to the public release
+
+The public release now uses the repaired requirements and CPU release-era
+buckets. All 154,152 Windows AppIDs match the private preview on those inputs.
+For the i5-1240P test profile, the public counts rose from 1,389 to 2,331
+likely matches and from 8,227 to 13,067 Worth trying. The private gameplay
+holdout above now applies to both builds.
+[Public export procedure](deployment.md#public-vercel-site)
 
 See [private build commands](deployment.md#build-the-repaired-recommendation-catalogue).
 Run `validation/recommendation-audit.mjs` with the previous serving database

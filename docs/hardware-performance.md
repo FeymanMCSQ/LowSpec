@@ -6,7 +6,7 @@ This page maps the implementations and explains which observations belong to eac
 | Path | Behaviour |
 | --- | --- |
 | Rebuilt private catalogue | [The approximate assessor](../prototype/performance/assessment.mjs) separates suitability from confidence. It uses central values and scenario bounds, can use partial evidence, and distinguishes estimated shortfalls, known failures and unassessed games. [The full-catalogue query](../web/full-discovery.mjs) scores shared requirement groups and pages all applicable titles. |
-| Bundled public serving export | Uses the same approximate assessor and full-catalogue query with the pinned approved requirements. Private enrichment and raw text stay in the separate preview. [Release and preview details](deployment.md) |
+| Bundled public serving export | Uses the same approximate assessor, repaired normalized requirements, and CPU release-era buckets as the private preview. [Release and preview details](deployment.md) |
 | Legacy offline scorer and demo | The offline [explicit requirements scorer](../runtime/compatibility.mjs) and [early prototype](../prototype/discovery.mjs) provide baselines. Some baseline rules require exact or fully resolved evidence for a positive verdict. The demo and earlier serving files use the shortlist path. |
 | Earlier numerical model study | The archived report contains the original range construction, lower-bound verdict policy, calibration and before-and-after results. These are the recorded experimental decisions for that study. [Historical hardware performance report](archive/hardware-performance.md) |
 

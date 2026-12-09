@@ -129,7 +129,7 @@ test("an exact benchmark can surface a title outside the usual shortlist", async
   assert.equal(items[0].observation.average_fps, 42);
 });
 
-test("Vercel searches the complete cleared catalogue and excludes private game metadata", async () => {
+test("Vercel uses repaired compatibility for the complete cleared catalogue without private game metadata", async () => {
   const response = await vercelOptions.fetch(new Request("https://lowspec.test/api/options"));
   assert.equal(response.status, 200);
   const { demo, readOnly, completeCatalogue, gameMetadata, defaults, snapshot, cpus, gpus } = await response.json();
@@ -152,12 +152,12 @@ test("Vercel searches the complete cleared catalogue and excludes private game m
   assert.equal(irisResponse.status, 200);
   const { items: irisGames, actionable } = await irisResponse.json();
   assert.ok(irisGames.length > 0);
-  assert.ok(actionable > 3);
+  assert.equal(actionable, 2_331);
   iris.set("view", "best");
   const best = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
   assert.equal(best.scope, "catalogue");
   assert.equal(best.shown, best.actionable + best.counts.borderline);
-  assert.ok(best.shown > 236);
+  assert.equal(best.counts.borderline, 13_067);
   assert.ok(best.items.every(({ actionable, type }) => actionable || type === "borderline"));
   iris.set("page", "13");
   const next = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
@@ -176,8 +176,11 @@ test("Vercel searches the complete cleared catalogue and excludes private game m
   iris.set("title", "Stardew Valley");
   const search = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
   assert.equal(search.items[0].appid, 413150);
+  assert.equal(search.items[0].type, "likely");
   const detail = await (await vercelGame.fetch(new Request(`https://lowspec.test/api/game?appid=413150&${iris}`))).json();
   assert.equal(detail.type, search.items[0].type);
+  assert.equal(detail.tier.components.cpu.evidence, "legacy_cpu_clock_estimate");
+  assert.equal(detail.tier.components.gpu.evidence, "shared_graphics_memory_estimate");
   for (const key of ["headerImage", "reviews", "description", "screenshots", "publisherMinimum"]) {
     assert.equal(Object.hasOwn(detail, key), false);
   }
