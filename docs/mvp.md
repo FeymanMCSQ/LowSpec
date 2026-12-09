@@ -1,5 +1,8 @@
 # LowSpec private MVP
 
+The current website and Cloudflare Worker instructions are in the
+[deployment guide](deployment.md). This page records the original prototype.
+
 LowSpec serves a Windows-focused recommendation interface from the existing SQLite snapshot. It uses a small read-only discovery index for genre, price and ordering. It runs on Node and a local database with zero additional infrastructure cost. [Desktop screenshot](../artifacts/lowspec-desktop.png) · [Mobile screenshot](../artifacts/lowspec-mobile.png)
 
 ## Run and verify

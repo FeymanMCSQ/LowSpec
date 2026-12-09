@@ -4,4 +4,7 @@
 /playwright-report/
 /test-results/
 /generated_images/
+/.dist/
+/.wrangler/
+/.dev.vars*
 __pycache__/

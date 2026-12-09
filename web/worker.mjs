@@ -1,0 +1,138 @@
+import { LOCAL_CATALOGUE, catalogueInfo, options, pageOf, rankGames, searchParams } from "./catalogue.mjs";
+
+const UNAVAILABLE = "Game recommendations are temporarily unavailable. Please try again shortly.";
+const OUTCOMES = new Set(["played", "performance_issues", "would_not_launch"]);
+const SECURITY = {
+  "Cache-Control": "private, no-store",
+  "Content-Security-Policy": "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+const STATS_CACHE_MS = 120_000;
+const ranksByDatabase = new WeakMap();
+
+function json(request, status, value, headers = {}) {
+  return new Response(request.method === "HEAD" ? null : JSON.stringify(value), {
+    status, headers: { ...SECURITY, "Content-Type": "application/json; charset=utf-8", ...headers },
+  });
+}
+
+async function cachedRanks(db, info, config) {
+  const { page, view, ...hardwareAndFilters } = config;
+  const key = JSON.stringify([info.revision, info.mode, hardwareAndFilters]);
+  let cache = ranksByDatabase.get(db);
+  if (!cache) {
+    cache = new Map();
+    ranksByDatabase.set(db, cache);
+  }
+  const hit = cache.get(key);
+  if (hit?.expiry > Date.now()) return hit.value;
+  cache.delete(key);
+  const value = rankGames(db, info, config);
+  cache.set(key, { value, expiry: Date.now() + STATS_CACHE_MS });
+  if (cache.size > 16) cache.delete(cache.keys().next().value);
+  try {
+    return await value;
+  } catch (error) {
+    if (cache.get(key)?.value === value) cache.delete(key);
+    throw error;
+  }
+}
+
+async function readSmallJson(request) {
+  if (request.headers.get("content-type")?.split(";")[0] !== "application/json" || !request.body) return null;
+  const reader = request.body.getReader();
+  const buffer = new Uint8Array(256);
+  let size = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (size + value.length > buffer.length) {
+        await reader.cancel();
+        return null;
+      }
+      buffer.set(value, size);
+      size += value.length;
+    }
+    return JSON.parse(new TextDecoder().decode(buffer.subarray(0, size)));
+  } catch {
+    return null;
+  }
+}
+
+async function record(request, env, url) {
+  const analytics = url.pathname === "/api/analytics";
+  if (request.headers.get("Origin") !== url.origin) return json(request, 403, { error: "Same-origin requests only." });
+  if (analytics && (request.headers.get("DNT") === "1" || request.headers.get("Sec-GPC") === "1")) {
+    return new Response(null, { status: 204, headers: SECURITY });
+  }
+  const body = await readSmallJson(request);
+  if (!body || (analytics ? body.event !== "page_view" :
+    !Number.isSafeInteger(body.appid) || body.appid < 1 || !OUTCOMES.has(body.outcome))) {
+    return json(request, 400, { error: "Invalid submission." });
+  }
+  if (analytics && Math.random() >= Number(env.ANALYTICS_SAMPLE_RATE ?? 0.05)) {
+    return new Response(null, { status: 204, headers: SECURITY });
+  }
+  if (env.WRITE_LIMITER) {
+    // Cloudflare uses this key for rate limiting. It is never written to D1.
+    const key = request.headers.get("CF-Connecting-IP") || "unidentified";
+    const { success } = await env.WRITE_LIMITER.limit({ key });
+    if (!success) return json(request, 429, { error: "Please wait before submitting again." });
+  }
+  if (!await catalogueInfo(env.DB, env[LOCAL_CATALOGUE])) return json(request, 503, { error: UNAVAILABLE });
+  if (analytics) {
+    await env.DB.prepare(`
+      INSERT INTO daily_events (day, event, count) VALUES (date('now'), 'page_view', 1)
+      ON CONFLICT (day, event) DO UPDATE SET count = count + 1
+    `).run();
+    return new Response(null, { status: 204, headers: SECURITY });
+  }
+  const result = await env.DB.prepare(`
+    INSERT INTO feedback (appid, outcome, count)
+    SELECT appid, ?, 1 FROM titles WHERE appid = ?
+    ON CONFLICT (appid, outcome) DO UPDATE SET count = count + 1
+  `).bind(body.outcome, body.appid).run();
+  return result.meta.changes ? json(request, 201, { saved: true }) : json(request, 404, { error: "Game not found." });
+}
+
+export default {
+  async fetch(request, env, context) {
+    const url = new URL(request.url);
+    const { pathname } = url;
+    if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    const isWrite = pathname === "/api/analytics" || pathname === "/api/feedback";
+    const isRead = pathname === "/api/options" || pathname === "/api/games";
+    if (!isRead && !isWrite) return json(request, 404, { error: "Page not found." });
+    const allowed = isWrite ? ["POST"] : ["GET", "HEAD"];
+    if (!allowed.includes(request.method)) {
+      return json(request, 405, { error: "Method not allowed." }, { Allow: allowed.join(", ") });
+    }
+    try {
+      if (isWrite) return await record(request, env, url);
+      const info = await catalogueInfo(env.DB, env[LOCAL_CATALOGUE]);
+      if (!info) return json(request, 503, { error: UNAVAILABLE });
+      if (pathname === "/api/options") return json(request, 200, options(info));
+      const config = searchParams(url.searchParams, info);
+      const cacheURL = new URL("/api/games", url);
+      cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,
+        version: env.CACHE_VERSION ?? "1", ...config });
+      const edgeKey = new Request(cacheURL);
+      const cache = globalThis.caches?.default;
+      const hit = await cache?.match(edgeKey).catch(() => null);
+      const data = hit ? await hit.json() : pageOf(await cachedRanks(env.DB, info, config), config);
+      if (cache && !hit) {
+        context.waitUntil(cache.put(edgeKey, new Response(JSON.stringify(data), {
+          headers: { "Cache-Control": "public, max-age=300" },
+        })).catch(() => {}));
+      }
+      return json(request, 200, data);
+    } catch (error) {
+      if (error instanceof RangeError) return json(request, 400, { error: error.message });
+      console.error("LowSpec database operation failed", error.name);
+      return json(request, 503, { error: UNAVAILABLE });
+    }
+  },
+};

@@ -1,0 +1,121 @@
+import { decodeTier, scoreTier } from "../runtime/compatibility.mjs";
+import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, discoveryProfile, hardwareLabel } from "../prototype/hardware.mjs";
+import { HARDWARE_REFERENCE, MODEL_VERSION, modelComparator } from "../prototype/performance/model.mjs";
+
+export const LOCAL_CATALOGUE = Symbol("local-only catalogue access");
+
+const PAGE_SIZE = 8;
+const MAX_PAGE = 9;
+const RAM = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128];
+const BUDGET = new Map([["any", null], ["free", 0], ["5", 500], ["10", 1000], ["20", 2000], ["unknown", null]]);
+const EVIDENCE = ["tested", "minimum", "likely", "borderline", "below", "unknown"];
+const ORDER = ["tested", "minimum", "likely", "borderline", "unknown", "below"];
+const hardware = {};
+for (const [kind, specs] of [["cpu", CPU_SPECS], ["gpu", GPU_SPECS]]) {
+  hardware[kind] = new Set([...specs.keys(), ...Object.keys(HARDWARE_REFERENCE[kind])]);
+}
+const optionList = (kind) => [...hardware[kind]].map((id) => ({ id, label: hardwareLabel(id, kind) }))
+  .sort((a, b) => a.label.localeCompare(b.label, "en", { numeric: true }));
+const OPTIONS = {
+  cpus: optionList("cpu"), gpus: optionList("gpu"), ram: RAM,
+  defaults: { ...LOW_END_CONFIGS[1], modernDirectX: true }, performanceModel: MODEL_VERSION,
+};
+
+const CANDIDATES = `
+WITH candidates AS (
+  SELECT appid, min(position) AS position
+  FROM pools WHERE scope IN (?, ?, ?)
+  GROUP BY appid
+)
+SELECT t.*, c.position, m.observation
+FROM candidates c
+CROSS JOIN titles t ON t.appid = c.appid
+LEFT JOIN measurements m ON m.appid = c.appid AND m.cpu = ? AND m.gpu = ? AND m.ram_mib = ?
+`;
+
+export async function catalogueInfo(db, allowPrivate = false) {
+  const row = await db.prepare("SELECT revision, mode, genres FROM catalogue WHERE id = 1").first();
+  if (!row || (!["demo", "cleared"].includes(row.mode) && !(allowPrivate && row.mode === "private"))) return null;
+  return { ...row, genres: JSON.parse(row.genres) };
+}
+
+export function options(info) {
+  return { ...OPTIONS, demo: info.mode === "demo", genres: info.genres, snapshot: info.revision };
+}
+
+export function searchParams(query, info) {
+  const cpu = query.get("cpu");
+  const gpu = query.get("gpu");
+  const ram = Number(query.get("ram"));
+  const genre = query.get("genre") || "";
+  const budget = query.get("budget") || "any";
+  const view = query.get("view") || "actionable";
+  const page = Number(query.get("page") || 1);
+  const dx = query.get("modernDirectX") ?? "0";
+  if (!hardware.cpu.has(cpu) || !hardware.gpu.has(gpu) || !RAM.includes(ram)) {
+    throw new RangeError("Choose a processor, graphics card, and memory amount from the lists.");
+  }
+  if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) || !["0", "1"].includes(dx) ||
+      !["actionable", "all", ...EVIDENCE].includes(view) || !Number.isInteger(page) || page < 1 || page > MAX_PAGE) {
+    throw new RangeError("Check the genre, budget, evidence, or page selection.");
+  }
+  return { cpu, gpu, ram, genre, budget, view, page, modernDirectX: dx === "1" };
+}
+
+export function evidenceFor(row, profile, compareModels) {
+  const tier = scoreTier(decodeTier(row), profile, undefined, compareModels);
+  const observation = row.observation ? JSON.parse(row.observation) : null;
+  if (observation) return { type: "tested", classification: "tested", actionable: observation.average_fps >= 30,
+    tier, observation };
+  const [type, classification] = {
+    compatible: tier.evidence === "hardware_estimate" ? ["likely", "strong_estimated"] : ["minimum", "documented_minimum"],
+    borderline: ["borderline", "borderline"],
+    incompatible: ["below", "hard_failure"],
+    estimated_below: ["unknown", "below_estimated"],
+  }[tier.status] ?? ["unknown", "unknown"];
+  return { type, classification, actionable: type === "minimum" || type === "likely", tier };
+}
+
+export async function rankGames(db, info, config) {
+  const { cpu, gpu, ram, genre, budget } = config;
+  const { results } = await db.prepare(CANDIDATES).bind(
+    JSON.stringify(["browse", genre, budget]), JSON.stringify(["cpu", cpu]), JSON.stringify(["gpu", gpu]),
+    cpu, gpu, ram * 1024,
+  ).all();
+  const profile = discoveryProfile(config);
+  const compareModels = modelComparator(profile);
+  const items = [];
+  for (const row of results) {
+    const genres = JSON.parse(row.genres);
+    const price = row.price_cents;
+    if (genre && !genres.includes(genre)) continue;
+    if (budget === "unknown" ? price != null : budget !== "any" && (price == null || price > BUDGET.get(budget))) continue;
+    items.push({
+      appid: row.appid, name: row.name, genres, priceCents: price, position: row.position,
+      ...evidenceFor(row, profile, compareModels), requirementsSource: row.source_id,
+      storeUrl: info.mode === "demo" ? null : `https://store.steampowered.com/app/${row.appid}/`,
+    });
+  }
+  items.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) ||
+    Number(b.actionable) - Number(a.actionable) || a.position - b.position || a.appid - b.appid);
+  return items;
+}
+
+export function pageOf(items, config) {
+  const counts = Object.fromEntries(EVIDENCE.map((type) => [type, 0]));
+  let actionable = 0;
+  for (const item of items) {
+    counts[item.type]++;
+    if (item.actionable) actionable++;
+  }
+  const shown = items.filter((item) => config.view === "all" ||
+    (config.view === "actionable" ? item.actionable : item.type === config.view));
+  const pages = Math.ceil(shown.length / PAGE_SIZE);
+  const page = Math.min(config.page, pages || 1);
+  return {
+    counts, actionable, total: items.length, shown: shown.length, page, pages, pageSize: PAGE_SIZE,
+    scope: "shortlist",
+    profile: { cpu: hardwareLabel(config.cpu, "cpu"), gpu: hardwareLabel(config.gpu, "gpu"), ram: config.ram },
+    items: shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(({ position, ...item }) => item),
+  };
+}

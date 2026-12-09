@@ -3,12 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node prototype/server.mjs",
+    "start": "npm run dev",
+    "dev": "node --experimental-sqlite prototype/server.mjs",
+    "dev:worker": "wrangler dev",
+    "deploy:staging": "wrangler deploy",
     "prepare:data": "python -m prototype.prepare_metadata",
-    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "test": "node --experimental-sqlite --test tests/*.test.mjs",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.2",
+    "wrangler": "4.172.1"
   }
 }

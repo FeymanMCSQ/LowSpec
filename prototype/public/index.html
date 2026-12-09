@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#101311">
   <title>LowSpec — Steam games for your PC</title>
+  <link rel="icon" href="/assets/icon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.mjs"></script>
 </head>
@@ -19,9 +20,8 @@
   <main class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> STEAM GAME DISCOVERY</p>
-        <h1 id="hero-title">Find games for <em>your PC.</em></h1>
-        <p>Match your hardware to Steam game requirements and see the evidence behind every result.</p>
+        <h1 id="hero-title">Find Steam games <em>your PC can run.</em></h1>
+        <p>Choose your processor, graphics card, and RAM to find games that fit your setup.</p>
       </div>
     </section>
 
@@ -30,36 +30,49 @@
         <form id="profile-form">
           <div class="panel-heading">
             <h2 id="controls-title"><span class="panel-icon" aria-hidden="true">▦</span> Your hardware</h2>
-            <button type="button" class="text-button" id="sample">Use sample</button>
+            <button type="button" class="text-button" id="sample" disabled>Try an example</button>
           </div>
+          <div class="hardware-fields">
+          <div>
           <label for="cpu">Processor</label>
           <div class="combobox">
             <input id="cpu" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="cpu-list" placeholder="Search CPU models" required disabled>
             <span class="select-caret" aria-hidden="true"></span>
             <ul id="cpu-list" class="options" role="listbox" aria-label="Processor models" hidden></ul>
           </div>
+          </div>
+          <div>
           <label for="gpu">Graphics card</label>
           <div class="combobox">
             <input id="gpu" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="gpu-list" placeholder="Search GPU models" required disabled>
             <span class="select-caret" aria-hidden="true"></span>
             <ul id="gpu-list" class="options" role="listbox" aria-label="Graphics card models" hidden></ul>
           </div>
+          </div>
+          <div>
           <label for="ram">System memory</label>
           <div class="select-wrap"><select id="ram" required disabled></select></div>
+          </div>
+          </div>
           <label class="check" for="directx"><input type="checkbox" id="directx" checked> Windows 10/11 DirectX runtime</label>
 
-          <div class="divider"></div>
-          <h2 class="filter-title"><span class="panel-icon" aria-hidden="true">≡</span> Refine discovery</h2>
+          <div class="search-fields">
+          <div>
           <label for="genre">Genre</label>
           <div class="select-wrap"><select id="genre"><option value="">All genres</option></select></div>
+          </div>
+          <div>
           <label for="budget">Budget <span class="unit">USD</span></label>
           <div class="select-wrap"><select id="budget">
             <option value="any">Any price</option><option value="free">Free to play</option>
             <option value="5">Up to $5</option><option value="10">Up to $10</option><option value="20">Up to $20</option>
             <option value="unknown">Price unavailable</option>
           </select></div>
+          </div>
           <button class="primary" type="submit" id="find" disabled>Find games <span aria-hidden="true">→</span></button>
+          </div>
           <p class="field-error" id="field-error" role="alert" hidden></p>
+          <p class="form-note" id="catalogue-status" role="status" hidden></p>
         </form>
       </aside>
 
@@ -67,18 +80,21 @@
         <div class="results-heading">
           <div>
             <h2 id="results-title">Game recommendations</h2>
-            <p id="result-caption" aria-live="polite">Loading the local catalogue…</p>
+            <p id="result-caption" aria-live="polite">Loading game search…</p>
           </div>
           <div class="view-control">
             <label for="view">Evidence</label>
             <div class="select-wrap"><select id="view" disabled>
-              <option value="actionable">Recommended</option><option value="all">All evidence</option>
+              <option value="actionable">Recommended</option>
+              <option value="borderline">Potentially playable</option>
+              <option value="all">All evidence</option>
               <option value="tested">Tested on matching hardware</option><option value="minimum">Meets publisher minimum</option>
               <option value="likely">Likely compatible</option><option value="below">Below minimum</option>
               <option value="unknown">Unknown</option>
             </select></div>
           </div>
         </div>
+        <p id="borderline-note" class="form-note" hidden>These borderline matches may need lower settings. Performance is uncertain.</p>
         <div id="result-context" class="result-context" hidden></div>
         <div class="cards" id="game-list"></div>
         <div class="empty" id="empty" hidden>
@@ -87,6 +103,7 @@
           <p id="empty-copy"></p>
           <div class="empty-actions">
             <button type="button" id="clear" class="secondary">Clear genre and budget</button>
+            <button type="button" id="show-borderline" class="secondary">See potentially playable games</button>
             <button type="button" id="show-unknown" class="secondary">Browse unknown evidence</button>
             <button type="button" id="retry" class="secondary" hidden>Retry</button>
           </div>
@@ -100,8 +117,8 @@
     </div>
 
     <footer class="site-footer">
-      <span>Private catalogue evaluation</span>
       <p>List prices are from the indexed snapshot. Check Steam for current pricing and availability.</p>
+      <button class="text-button" id="open-privacy" type="button">Privacy</button>
     </footer>
   </main>
 
@@ -112,11 +129,20 @@
         <dt>Tested on matching hardware</dt><dd>A measured run matches the CPU, GPU, RAM and Windows platform. The game version and settings belong to that run.</dd>
         <dt>Meets publisher minimum</dt><dd>The named hardware or stated thresholds match the available specs.</dd>
         <dt>Likely compatible</dt><dd>A conservative comparison of published hardware specs supports a substitution. This is an estimate.</dd>
+        <dt>Potentially playable</dt><dd>The hardware estimate crosses the game's stated minimum. Try lower settings and expect performance to vary.</dd>
         <dt>Below stated minimum</dt><dd>The profile has a documented shortfall, such as insufficient system memory.</dd>
         <dt>Unknown</dt><dd>Some requirement, capability or defensible comparison is missing.</dd>
       </dl>
       <p class="guide-note">Game performance varies with settings and drivers. Blender rendering results do not count toward game verdicts.</p>
     </div>
   </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog-inner">
+      <div class="panel-heading"><h2 id="privacy-title">Privacy</h2><button id="close-privacy" class="secondary" type="button" aria-label="Close privacy details">✕</button></div>
+      <p>LowSpec counts a sample of visits by day. Voluntary game feedback is counted by game and outcome. These counts contain no account, hardware profile, or IP address.</p>
+      <label class="check"><input type="checkbox" id="opt-out"> Skip visit analytics on this browser</label>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to choose your hardware and find games.</p></noscript>
 </body>
 </html>

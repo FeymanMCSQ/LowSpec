@@ -1,146 +1,74 @@
-import { mkdirSync } from "node:fs";
-import { test, expect, devices } from "@playwright/test";
-import { LOW_END_CONFIGS, hardwareLabel } from "../hardware.mjs";
+﻿import { expect, test } from "@playwright/test";
 
-const articles = (page) => page.locator("#game-list article");
-const ready = async (page) => {
-  await expect(page.locator(".results")).toHaveAttribute("aria-busy", "false");
-  await expect(page.locator("#result-context")).toBeVisible();
-};
+const emptyURL = process.env.LOWSPEC_EMPTY_TEST_URL || "http://127.0.0.1:3001";
 
-async function choose(page, field, label) {
-  const input = page.getByRole("combobox", { name: field, exact: true });
-  await input.fill(label);
-  await page.getByRole("option", { name: label, exact: true }).click();
-  await expect(input).toHaveValue(label);
-}
-
-for (const profile of LOW_END_CONFIGS) {
-  const cpu = hardwareLabel(profile.cpu, "cpu");
-  const gpu = hardwareLabel(profile.gpu, "gpu");
-  test(`scores and browses ${gpu}`, async ({ page }) => {
-    await page.goto("/");
-    await ready(page);
-    await choose(page, "Processor", cpu);
-    await choose(page, "Graphics card", gpu);
-    await page.getByLabel("System memory").selectOption(String(profile.ram));
-    const response = page.waitForResponse((item) => item.url().includes("/api/games?") && item.ok());
-    await page.getByRole("button", { name: "Find games" }).click();
-    const results = await (await response).json();
-    await ready(page);
-    expect(results.profile).toEqual({ cpu, gpu, ram: profile.ram });
-    expect(Object.values(results.counts).reduce((sum, value) => sum + value, 0)).toBe(results.total);
-    expect(Object.values(results.classificationCounts).reduce((sum, value) => sum + value, 0)).toBe(results.total);
-    await expect(articles(page)).toHaveCount(Math.min(results.actionable, results.pageSize));
-    if (results.actionable) {
-      await expect(articles(page).first().getByRole("link", { name: /on Steam/ }))
-        .toHaveAttribute("href", /^https:\/\/store\.steampowered\.com\/app\/\d+\/$/);
-      await articles(page).first().getByRole("button", { name: /view evidence/i }).click();
-      await expect(articles(page).first().locator(".card-evidence")).toBeVisible();
-      if (results.items[0].classification === "strong_estimated") {
-        await expect(articles(page).first().locator(".card-evidence")).toContainText("Strong estimated hardware match.");
-      }
-    } else {
-      await expect(page.getByRole("heading", { name: "No confirmed matches for this setup" })).toBeVisible();
-      await page.getByRole("button", { name: "Browse unknown evidence" }).click();
-      await ready(page);
-      await expect(articles(page).first().getByText("Unknown", { exact: true })).toBeVisible();
-    }
-    expect(results.total).toBeGreaterThan(150000);
-  });
-}
-
-test("paginates, filters real prices and genres, and recovers from an empty view", async ({ page }) => {
+async function openExample(page) {
   await page.goto("/");
-  await ready(page);
-  const firstLink = await articles(page).first().getByRole("link").getAttribute("href");
+  await page.getByRole("button", { name: "Try an example" }).click();
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
+}
+
+test("homepage, hardware selection, evidence and paging", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find Steam games your PC can run.");
+  await expect(page.getByText("Demo catalogue with fictional games", { exact: false })).toBeVisible();
+  const cpu = page.getByRole("combobox", { name: "Processor" });
+  await cpu.fill("8250u");
+  await page.getByRole("option", { name: "Intel Core i5-8250U" }).click();
+  const gpu = page.getByRole("combobox", { name: "Graphics card" });
+  await gpu.fill("uhd 620");
+  await page.getByRole("option", { name: "Intel UHD Graphics 620" }).click();
+  await page.getByLabel("System memory").selectOption("8");
+  await page.getByRole("button", { name: "Find games" }).click();
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
+  await expect(page.getByText("Page 1 of 2")).toBeVisible();
+  await page.getByRole("button", { name: "View evidence for Paper Harbor" }).click();
+  const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Paper Harbor" }) });
+  await expect(card.getByText("Example requirements", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Next" }).click();
-  await ready(page);
-  await expect(page.locator("#page-status")).toHaveText(/Page 2 of/);
-  await expect(articles(page).first().getByRole("link")).not.toHaveAttribute("href", firstLink);
-  await page.getByRole("button", { name: "Previous" }).click();
-  await ready(page);
-  await expect(articles(page).first().getByRole("link")).toHaveAttribute("href", firstLink);
-
-  await page.getByLabel("Genre", { exact: true }).selectOption("Action");
-  await page.getByLabel("Budget USD").selectOption("free");
-  await page.getByRole("button", { name: "Find games" }).click();
-  await ready(page);
-  await expect(page.locator("#result-caption")).toHaveText(/within your filters/);
-  for (const game of await articles(page).all()) {
-    await expect(game.locator(".price")).toHaveText("Free to play");
-    await expect(game.locator(".card-genres")).toContainText("Action");
-  }
-  await page.getByLabel("Evidence", { exact: true }).selectOption("tested");
-  await ready(page);
-  await expect(page.locator("#empty")).toBeVisible();
-  await page.getByRole("button", { name: "Clear genre and budget" }).click();
-  await ready(page);
-  await expect(page.getByLabel("Genre", { exact: true })).toHaveValue("");
-  await page.getByRole("button", { name: "Use sample" }).click();
-  await ready(page);
-  await expect(articles(page).first()).toBeVisible();
+  await expect(page.getByText("Page 2 of 2")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
-test("uses keyboard search and shows a real matching measurement separately", async ({ page }) => {
-  await page.goto("/");
-  await ready(page);
-  const cpu = page.getByRole("combobox", { name: "Processor", exact: true });
-  await cpu.fill("9800x3d");
-  await cpu.press("ArrowDown");
-  await cpu.press("Enter");
-  await expect(cpu).toHaveValue(/9800x3d/i);
-  const gpu = page.getByRole("combobox", { name: "Graphics card", exact: true });
-  await gpu.fill("2080ti");
-  await gpu.press("ArrowDown");
-  await gpu.press("Enter");
-  await expect(gpu).toHaveValue(/2080 Ti/i);
-  await page.getByLabel("System memory").selectOption("64");
+test("budget and genre filters plus borderline results", async ({ page }) => {
+  await openExample(page);
+  await expect(page.getByRole("heading", { name: "Garden of Signals" })).toHaveCount(0);
+  await page.getByLabel("Evidence", { exact: true }).selectOption("borderline");
+  await expect(page.getByText("These borderline matches", { exact: false })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Garden of Signals" })).toBeVisible();
+  await expect(page.locator(".evidence-badge")).toHaveText("Potentially playable");
+  await page.getByLabel("Evidence", { exact: true }).selectOption("actionable");
+  await page.getByLabel("Genre", { exact: true }).selectOption("Puzzle");
+  await page.getByLabel("Budget").selectOption("free");
   await page.getByRole("button", { name: "Find games" }).click();
-  await ready(page);
-  await page.getByLabel("Evidence", { exact: true }).selectOption("tested");
-  await ready(page);
-  const game = articles(page).filter({ has: page.getByRole("heading", { name: "Cyberpunk 2077" }) });
-  await expect(game.getByText("Tested on matching hardware")).toBeVisible();
-  await game.getByRole("button", { name: /view evidence/i }).click();
-  await expect(game.locator(".card-evidence")).toContainText(/FPS average/);
-  await expect(game.getByRole("link", { name: "Open GPU Benchmarks" }))
-    .toHaveAttribute("href", "https://opengpubenchmarks.com/");
-  await expect(game.getByRole("link", { name: "CC BY 4.0" }))
-    .toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
+  await expect(page.locator(".game-card")).toHaveCount(2);
+  await expect(page.getByText("Free to play", { exact: true }).filter({ visible: true })).toHaveCount(2);
 });
 
-test("captures the desktop prototype and exposes all five evidence definitions", async ({ page }) => {
-  const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
-  await ready(page);
-  await expect(articles(page).first()).toBeVisible();
+test("recommendation feedback and analytics preference", async ({ page }) => {
+  await openExample(page);
+  const card = page.locator(".game-card").filter({ has: page.getByRole("heading", { name: "Paper Harbor" }) });
+  await card.getByRole("button", { name: "View evidence for Paper Harbor" }).click();
+  await card.getByLabel("Tried this game?").selectOption("played");
+  await card.getByRole("button", { name: "Send feedback" }).click();
+  await expect(card.getByRole("status")).toHaveText("Feedback sent. Thanks!");
+  await page.getByRole("button", { name: "Privacy", exact: true }).click();
+  await page.getByLabel("Skip visit analytics on this browser").check();
+  await page.reload();
+  await page.getByRole("button", { name: "Privacy", exact: true }).click();
+  await expect(page.getByLabel("Skip visit analytics on this browser")).toBeChecked();
+});
+
+test("the homepage and retry stay usable without data", async ({ page, request }) => {
+  const api = await request.get(new URL("/api/options", emptyURL).href);
+  expect(api.status()).toBe(503);
+  const homepage = await page.goto(emptyURL);
+  expect(homepage.status()).toBe(200);
+  await expect(page.getByRole("heading", { name: "Game search unavailable" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Processor" })).toBeDisabled();
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByRole("heading", { name: "Game search unavailable" })).toBeVisible();
   await page.getByRole("button", { name: "How it works" }).click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByText("Likely compatible", { exact: true })).toBeVisible();
-  await expect(dialog.getByText("Unknown", { exact: true })).toBeVisible();
-  await dialog.getByRole("button", { name: "Close evidence guide" }).click();
-  await expect(dialog).not.toBeVisible();
-  expect(errors).toEqual([]);
-  mkdirSync("artifacts", { recursive: true });
-  await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: "artifacts/lowspec-desktop.png", fullPage: true });
-});
-
-test("captures the mobile prototype without horizontal overflow", async ({ browser }) => {
-  const context = await browser.newContext(devices["iPhone 13"]);
-  try {
-    const page = await context.newPage();
-    await page.goto("/");
-    await ready(page);
-    await expect(page.getByRole("button", { name: "Find games" })).toBeVisible();
-    await expect(articles(page).first()).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-    mkdirSync("artifacts", { recursive: true });
-    await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: "artifacts/lowspec-mobile.png", fullPage: true });
-  } finally {
-    await context.close();
-  }
+  await expect(page.getByRole("dialog")).toBeVisible();
 });

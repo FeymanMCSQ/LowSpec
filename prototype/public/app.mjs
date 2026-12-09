@@ -5,10 +5,12 @@ const evidenceLabels = {
   tested: "Tested on matching hardware",
   minimum: "Meets publisher minimum",
   likely: "Likely compatible",
+  borderline: "Potentially playable",
   below: "Below stated minimum",
   unknown: "Unknown",
 };
 const sourceLabels = {
+  demo: "Example requirements",
   "steam-full-market": "Steam Full Market snapshot",
   "pc-game-benchmarks": "PCGameBenchmarks requirements snapshot",
   "nik-davis": "Nik Davis Steam requirements snapshot",
@@ -20,6 +22,7 @@ let activeFilters = { genre: "", budget: "any" };
 let isSample = true;
 let result;
 let pending;
+const submittedFeedback = new Set();
 
 function create(tag, value, className) {
   const node = document.createElement(tag);
@@ -143,7 +146,7 @@ function componentMessage(check) {
     listed_gpu_directx_api: `Supports the listed DirectX ${check.required} graphics API.`,
     hardware_estimate: check.comparison
       ? (check.comparison.ratio
-          ? `${check.comparison.group} puts the selected part at ${number.format(check.comparison.ratio.lower)}–${number.format(check.comparison.ratio.upper)}× the listed model. ${check.comparison.sharedMemoryAssumption ? "Shared memory configuration affects this range." : ""}`
+          ? `Estimated capability is ${number.format(check.comparison.ratio.lower)}–${number.format(check.comparison.ratio.upper)}× the listed part. ${check.comparison.sharedMemoryAssumption ? "Your memory configuration affects this range." : ""}`
           : `${check.comparison.actual} compares favorably with ${check.comparison.required} within ${check.comparison.group}.`)
       : "Supported by a conservative hardware estimate.",
     missing_or_unrecognized_hardware: "Hardware identity is unresolved.",
@@ -197,7 +200,7 @@ function details(game) {
     const row = create("div");
     const response = create("dd", componentMessage(check));
     if (check?.comparison) {
-      check.comparison.sources.forEach((url, index) => {
+      (check.comparison.sources ?? []).forEach((url, index) => {
         const link = create("a", ` Specification source ${index + 1} →`);
         link.href = url;
         link.target = "_blank";
@@ -212,7 +215,48 @@ function details(game) {
   if (game.requirementsSource) {
     panel.append(create("p", sourceLabels[game.requirementsSource] || "Publisher requirements snapshot"));
   }
+  panel.append(feedbackForm(game));
   return panel;
+}
+
+function feedbackForm(game) {
+  const form = create("form", null, "feedback");
+  const label = create("label", "Tried this game?");
+  const select = create("select");
+  select.id = `feedback-${game.appid}`;
+  label.htmlFor = select.id;
+  option(select, "", "Choose an outcome");
+  option(select, "played", "Played well");
+  option(select, "performance_issues", "Played with performance issues");
+  option(select, "would_not_launch", "Would not launch");
+  select.required = true;
+  const button = create("button", "Send feedback", "secondary");
+  button.type = "submit";
+  const status = create("p", submittedFeedback.has(game.appid) ? "Feedback sent. Thanks!" : "");
+  status.setAttribute("role", "status");
+  select.disabled = button.disabled = submittedFeedback.has(game.appid);
+  form.append(label, select, button, status);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    button.disabled = select.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const response = await post("/api/feedback", { appid: game.appid, outcome: select.value });
+      if (!response.ok) throw new Error((await response.json()).error);
+      submittedFeedback.add(game.appid);
+      status.textContent = "Feedback sent. Thanks!";
+    } catch (error) {
+      status.textContent = error.message || "Feedback could not be saved. Try again.";
+      button.disabled = select.disabled = false;
+    }
+  });
+  return form;
+}
+
+function post(url, data) {
+  return fetch(url, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true,
+  });
 }
 
 function card(game) {
@@ -234,12 +278,15 @@ function card(game) {
     explain.setAttribute("aria-expanded", String(!expanded.hidden));
     explain.textContent = expanded.hidden ? "View evidence +" : "Hide evidence –";
   });
-  const store = create("a", "Steam store →");
-  store.href = game.storeUrl;
-  store.target = "_blank";
-  store.rel = "noopener noreferrer";
-  store.setAttribute("aria-label", `${game.name} on Steam (opens in a new tab)`);
-  bottom.append(explain, store);
+  bottom.append(explain);
+  if (game.storeUrl) {
+    const store = create("a", "Steam store →");
+    store.href = game.storeUrl;
+    store.target = "_blank";
+    store.rel = "noopener noreferrer";
+    store.setAttribute("aria-label", `${game.name} on Steam (opens in a new tab)`);
+    bottom.append(store);
+  }
   box.append(top, create("h3", game.name, "card-title"),
     create("p", game.genres.slice(0, 3).join(" · "), "card-genres"), bottom, expanded);
   return box;
@@ -251,6 +298,7 @@ function empty(title, message, error = false) {
   $("empty-copy").textContent = message;
   $("retry").hidden = !error;
   $("clear").hidden = error || (!activeFilters.genre && activeFilters.budget === "any");
+  $("show-borderline").hidden = error || $("view").value === "borderline" || !result?.counts.borderline;
   $("show-unknown").hidden = error || $("view").value === "unknown" || !(result?.counts.unknown);
 }
 
@@ -258,8 +306,9 @@ function render(data) {
   result = data;
   const filtered = Boolean(activeFilters.genre || activeFilters.budget !== "any");
   $("result-caption").textContent = $("view").value === "actionable"
-    ? `${number.format(data.actionable)} recommended ${data.actionable === 1 ? "game" : "games"}${filtered ? " within your filters" : ""}.`
-    : `${number.format(data.shown)} games in this view · ${number.format(data.actionable)} recommended.`;
+    ? `${number.format(data.actionable)} recommended ${data.actionable === 1 ? "game" : "games"} in this shortlist.`
+    : `${number.format(data.shown)} games in this view.`;
+  $("borderline-note").hidden = $("view").value !== "borderline";
   const context = $("result-context");
   context.replaceChildren(
     create("span", isSample ? "Sample setup" : "Selected setup", "context-label"),
@@ -271,8 +320,8 @@ function render(data) {
   if (!data.items.length) {
     if (filtered && !data.total) empty("No games match these filters", "Try another genre or broaden your budget.");
     else if ($("view").value === "actionable") {
-      empty("No confirmed matches for this setup",
-        "The catalogue has too little matching evidence for these settings. You can browse games with unknown evidence or try another setup.");
+      empty("No strong matches in this shortlist",
+        "Check potentially playable games, browse unknown results, or try different filters.");
     } else {
       empty("No games in this evidence category", "Choose a different evidence view or adjust the genre and budget.");
     }
@@ -285,7 +334,9 @@ function render(data) {
 
 async function readJson(url, signal) {
   const response = await fetch(url, { signal });
-  const payload = await response.json();
+  const payload = await response.json().catch(() => {
+    throw new Error("Game search is temporarily unavailable. Please try again.");
+  });
   if (!response.ok) throw new Error(payload.error || "The catalogue could not be loaded.");
   return payload;
 }
@@ -300,6 +351,7 @@ async function search(page = 1, scroll = false) {
   $("pagination").hidden = true;
   $("empty").hidden = true;
   $("game-list").replaceChildren();
+  $("borderline-note").hidden = true;
   const query = new URLSearchParams({
     ...active, modernDirectX: active.modernDirectX ? "1" : "0", ...activeFilters,
     view: $("view").value, page: String(page),
@@ -312,7 +364,7 @@ async function search(page = 1, scroll = false) {
   } catch (error) {
     if (request.signal.aborted) return;
     $("result-caption").textContent = "Unable to load recommendations.";
-    empty("Catalogue unavailable", error.message, true);
+    empty("Game search unavailable", error.message, true);
   } finally {
     if (pending === request) document.querySelector(".results").setAttribute("aria-busy", "false");
   }
@@ -331,11 +383,12 @@ function useSample() {
   active = { ...options.defaults };
   activeFilters = { genre: "", budget: "any" };
   isSample = true;
-  search();
+  search(1, true);
 }
 
 $("profile-form").addEventListener("submit", (event) => {
   event.preventDefault();
+  if (!options) return;
   const cpu = selector.cpu.value();
   const gpu = selector.gpu.value();
   if (!cpu || !gpu) {
@@ -350,7 +403,7 @@ $("profile-form").addEventListener("submit", (event) => {
   active = { cpu, gpu, ram: Number($("ram").value), modernDirectX: $("directx").checked };
   activeFilters = { genre: $("genre").value, budget: $("budget").value };
   isSample = Object.keys(options.defaults).every((key) => active[key] === options.defaults[key]);
-  search();
+  search(1, true);
 });
 $("view").addEventListener("change", () => search());
 $("sample").addEventListener("click", useSample);
@@ -363,23 +416,45 @@ $("clear").addEventListener("click", () => {
   search();
 });
 $("show-unknown").addEventListener("click", () => { $("view").value = "unknown"; search(); });
+$("show-borderline").addEventListener("click", () => { $("view").value = "borderline"; search(); });
 $("retry").addEventListener("click", () => { if (options) search(); else initialize(); });
 $("open-method").addEventListener("click", () => $("method").showModal());
 $("close-method").addEventListener("click", () => $("method").close());
+$("open-privacy").addEventListener("click", () => $("privacy").showModal());
+$("close-privacy").addEventListener("click", () => $("privacy").close());
+try {
+  $("opt-out").checked = localStorage.getItem("lowspec-analytics-opt-out") === "1";
+} catch {
+  $("opt-out").checked = true;
+}
+$("opt-out").addEventListener("change", () => {
+  try { localStorage.setItem("lowspec-analytics-opt-out", $("opt-out").checked ? "1" : "0"); }
+  catch { $("opt-out").checked = true; }
+});
 
 async function initialize() {
   try {
     options = await readJson("/api/options");
     selector.cpu = makeCombobox($("cpu"), $("cpu-list"), options.cpus);
     selector.gpu = makeCombobox($("gpu"), $("gpu-list"), options.gpus);
+    option($("ram"), "", "Choose RAM");
     for (const ram of options.ram) option($("ram"), String(ram), `${ram} GiB`);
     for (const genre of options.genres) option($("genre"), genre, genre);
-    for (const id of ["cpu", "gpu", "ram", "find", "view"]) $(id).disabled = false;
-    useSample();
+    for (const id of ["cpu", "gpu", "ram", "find", "view", "sample"]) $(id).disabled = false;
+    document.querySelector(".results").setAttribute("aria-busy", "false");
+    $("empty").hidden = true;
+    $("result-caption").textContent = "Choose your hardware above or try an example.";
+    $("catalogue-status").hidden = !options.demo;
+    $("catalogue-status").textContent = "Demo catalogue with fictional games and example requirements.";
+    if (!$("opt-out").checked && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1") {
+      post("/api/analytics", { event: "page_view" }).catch(() => {});
+    }
   } catch (error) {
     document.querySelector(".results").setAttribute("aria-busy", "false");
-    $("result-caption").textContent = "Unable to load the catalogue.";
-    empty("Catalogue unavailable", error.message, true);
+    $("result-caption").textContent = "Game search is temporarily unavailable.";
+    $("catalogue-status").textContent = "Game search is temporarily unavailable. You can retry below.";
+    $("catalogue-status").hidden = false;
+    empty("Game search unavailable", error.message, true);
   }
 }
 initialize();

@@ -1,4 +1,21 @@
-# Steam data pipeline for low-end PCs
+# LowSpec
+
+LowSpec helps you discover Steam games for your Windows PC. Choose a CPU, GPU,
+and RAM, then browse recommendations and the evidence behind them.
+
+```sh
+npm run dev
+```
+
+Open http://127.0.0.1:3000/. Use Node.js 24 LTS. The local app starts with
+a clearly labelled fictional demo and needs no npm dependencies, Python, or
+data download. Use **Try an example** to see results immediately. If data is
+missing, the homepage still loads and game search offers a retry.
+
+- [Local and Cloudflare staging setup](docs/deployment.md)
+- [Catalogue pipeline](#steam-data-pipeline)
+
+## Steam data pipeline
 
 The pipeline builds an AppID-keyed SQLite snapshot, a Cloudflare D1 SQL import, and a coverage report. The local CLI checks one game's requirements or ranks catalogue games by hardware evidence and gaming preferences. The snapshot is for local evaluation while upstream Steam redistribution rights are unresolved.
 
