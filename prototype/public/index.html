@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#101311">
+  <meta name="theme-color" content="#edf0f9">
   <title>LowSpec — Steam games for your PC</title>
   <link rel="icon" href="/assets/icon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
@@ -18,18 +18,15 @@
     </div>
   </header>
   <main class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <h1 id="hero-title">Find Steam games <em>your PC can run.</em></h1>
-        <p>Choose your processor, graphics card, and RAM to find games that fit your setup.</p>
-      </div>
-    </section>
-
     <div class="workspace">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Find Steam games <em>your PC can run.</em></h1>
+        <p>Enter your Windows PC specs to see which games are worth trying.</p>
+      </section>
       <aside class="controls" aria-labelledby="controls-title">
         <form id="profile-form">
           <div class="panel-heading">
-            <h2 id="controls-title"><span class="panel-icon" aria-hidden="true">▦</span> Your hardware</h2>
+            <h2 id="controls-title">Your hardware</h2>
             <button type="button" class="text-button" id="sample" disabled>Try an example</button>
           </div>
           <div class="hardware-fields">
@@ -69,7 +66,7 @@
             <option value="unknown">Price unavailable</option>
           </select></div>
           </div>
-          <button class="primary" type="submit" id="find" disabled>Find games <span aria-hidden="true">→</span></button>
+          <button class="primary" type="submit" id="find" disabled>Find games</button>
           </div>
           <p class="field-error" id="field-error" role="alert" hidden></p>
           <p class="form-note" id="catalogue-status" role="status" hidden></p>
@@ -98,7 +95,6 @@
         <div id="result-context" class="result-context" hidden></div>
         <div class="cards" id="game-list"></div>
         <div class="empty" id="empty" hidden>
-          <span class="empty-icon" aria-hidden="true">⌕</span>
           <h3 id="empty-title"></h3>
           <p id="empty-copy"></p>
           <div class="empty-actions">

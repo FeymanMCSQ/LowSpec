@@ -268,7 +268,7 @@ function card(game) {
   top.append(create("span", price, game.priceCents == null ? "price missing" : "price"));
   const bottom = create("div", null, "card-bottom");
   const expanded = details(game);
-  const explain = create("button", "View evidence +");
+  const explain = create("button", "View evidence");
   explain.type = "button";
   explain.setAttribute("aria-label", `View evidence for ${game.name}`);
   explain.setAttribute("aria-expanded", "false");
@@ -276,19 +276,19 @@ function card(game) {
   explain.addEventListener("click", () => {
     expanded.hidden = !expanded.hidden;
     explain.setAttribute("aria-expanded", String(!expanded.hidden));
-    explain.textContent = expanded.hidden ? "View evidence +" : "Hide evidence –";
+    explain.textContent = expanded.hidden ? "View evidence" : "Hide evidence";
   });
   bottom.append(explain);
   if (game.storeUrl) {
-    const store = create("a", "Steam store →");
+    const store = create("a", "Steam store");
     store.href = game.storeUrl;
     store.target = "_blank";
     store.rel = "noopener noreferrer";
     store.setAttribute("aria-label", `${game.name} on Steam (opens in a new tab)`);
     bottom.append(store);
   }
-  box.append(top, create("h3", game.name, "card-title"),
-    create("p", game.genres.slice(0, 3).join(" · "), "card-genres"), bottom, expanded);
+  box.append(create("h3", game.name, "card-title"),
+    create("p", game.genres.slice(0, 3).join(", "), "card-genres"), top, bottom, expanded);
   return box;
 }
 
