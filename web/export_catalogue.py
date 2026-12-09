@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import re
 import sqlite3
 import subprocess
+import unicodedata
 from contextlib import closing
 from itertools import groupby
 from pathlib import Path
@@ -16,6 +18,8 @@ POOL_SIZE = 24
 BUDGETS = {"any": None, "free": 0, "5": 500, "10": 1000, "20": 2000, "unknown": None}
 TABLES = ("titles", "pools", "measurements", "profile_matches", "catalogue")
 GAME_SCHEMA = SCHEMA.parents[1] / "prototype" / "game-metadata.sql"
+DISCOVERY_SCHEMA = SCHEMA.with_name("full-discovery.sql")
+FULL_TABLES = ("requirement_groups", "discovery_titles")
 
 
 def models(raw):
@@ -34,13 +38,16 @@ def sql_literal(value):
 
 
 def write_d1(db, output):
-    for table in TABLES:
+    complete = db.execute("SELECT 1 FROM sqlite_schema WHERE name='discovery_titles'").fetchone()
+    if complete:
+        output.write(DISCOVERY_SCHEMA.read_text(encoding="utf-8") + "\n")
+    for table in (*TABLES, *(FULL_TABLES if complete else ())):
         for row in db.execute(f"SELECT * FROM {table}"):
             values = ", ".join(map(sql_literal, row))
             output.write(f"INSERT INTO {table} VALUES ({values});\n")
 
 
-def build(source, dest, revision, mode, expanded_file=None):
+def build(source, dest, revision, mode, expanded_file=None, complete=False):
     dest.executescript(SCHEMA.read_text(encoding="utf-8"))
     if expanded_file:
         dest.execute("""
@@ -52,6 +59,12 @@ def build(source, dest, revision, mode, expanded_file=None):
     pools = {}
     light_pools = {}
     genre_set = set()
+    groups = {}
+    dates = {}
+    if complete:
+        dest.executescript(DISCOVERY_SCHEMA.read_text(encoding="utf-8"))
+        if has_game_metadata(source):
+            dates = dict(source.execute("SELECT appid, release_date FROM discovery.game_metadata WHERE release_date IS NOT NULL"))
 
     def add(target, key, appid):
         members = target.setdefault(key, [])
@@ -67,9 +80,21 @@ def build(source, dest, revision, mode, expanded_file=None):
         WHERE g.windows = 1 AND g.name <> ''
         ORDER BY d.review_rank DESC, d.review_count DESC, g.appid
     """)
-    for row in records:
-        appid, _, price, genre_json, _, cpu, gpu, ram, _, _, review_rank, review_count = row
+    for position, row in enumerate(records, 1):
+        appid, name, price, genre_json, _, cpu, gpu, ram, _, _, review_rank, review_count = row
         dest.execute("INSERT INTO titles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", row[:10])
+        if complete:
+            year = re.search(r"\b(19\d{2}|20\d{2})\b", dates.get(appid, ""))
+            era = (1 if int(year[1]) <= 2011 else 2 if int(year[1]) <= 2019 else 0) if year else 0
+            components = (*row[4:10], era if cpu and "clock_mhz" in cpu else 0)
+            identifier = groups.get(components)
+            if identifier is None:
+                identifier = len(groups) + 1
+                groups[components] = identifier
+                dest.execute("INSERT INTO requirement_groups VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (identifier, *components))
+            dest.execute("INSERT INTO discovery_titles VALUES (?, ?, ?, ?, ?, ?)", (
+                appid, identifier, position, unicodedata.normalize("NFKC", name).lower(), price, genre_json,
+            ))
         if expanded_file and cpu and gpu and ram is not None:
             dest.execute("INSERT INTO release_popularity VALUES (?, ?, ?)", (appid, review_rank, review_count))
         genres = json.loads(genre_json)
@@ -127,13 +152,30 @@ def build(source, dest, revision, mode, expanded_file=None):
             WHERE g.windows = 1 AND g.name <> ''
         """)
         dest.executemany("INSERT INTO game_metadata VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
-    else:
+    elif not complete:
         dest.execute("""
             DELETE FROM titles
             WHERE appid NOT IN (SELECT appid FROM pools)
               AND appid NOT IN (SELECT appid FROM measurements)
               AND appid NOT IN (SELECT appid FROM profile_matches)
         """)
+    if mode == "private" and source.execute("SELECT 1 FROM sqlite_schema WHERE name='requirement_text'").fetchone():
+        dest.execute("""CREATE TABLE publisher_minimum (
+            appid INTEGER PRIMARY KEY REFERENCES titles(appid),
+            original_text TEXT NOT NULL, display_text TEXT NOT NULL, unresolved_fields TEXT NOT NULL
+        )""")
+        previous = source.row_factory
+        source.row_factory = None
+        rows = source.execute("""
+            SELECT t.appid, t.original_text, t.display_text, t.unresolved_fields
+            FROM requirement_text t
+            JOIN requirements r USING (appid, platform, tier, source_id)
+            JOIN games g USING (appid)
+            WHERE t.platform='windows' AND t.tier='minimum' AND g.windows=1 AND g.name <> ''
+        """)
+        identifiers = {row[0] for row in dest.execute("SELECT appid FROM titles")}
+        dest.executemany("INSERT INTO publisher_minimum VALUES (?, ?, ?, ?)", (row for row in rows if row[0] in identifiers))
+        source.row_factory = previous
     dest.execute("INSERT INTO catalogue VALUES (1, ?, ?, ?)", (
         revision, mode, json.dumps(sorted(genre_set, key=str.casefold)),
     ))
@@ -157,7 +199,11 @@ def main():
     parser.add_argument("--d1-sql", type=Path, help="Also emit import SQL for a cleared catalogue.")
     parser.add_argument("--approval", type=Path, help="Release record for the exact approved snapshot and discovery index.")
     parser.add_argument("--expand-profiles", action="store_true", help="Evaluate the catalogue for supported integrated profiles using Node.js.")
+    parser.add_argument("--complete", action="store_true", help="Group all Windows titles for complete catalogue search.")
+    parser.add_argument("--requirements-db", type=Path, help="Use a privately rebuilt requirements snapshot.")
     args = parser.parse_args()
+    if args.requirements_db and (args.approval or args.d1_sql):
+        parser.error("Rebuilt requirements can only be exported for private evaluation.")
     snapshot = args.snapshot or Path("dist") / json.loads(Path("dist/current.json").read_text())["snapshot_id"]
     if args.output.exists() or (args.d1_sql and args.d1_sql.exists()):
         parser.error("Output paths must be new files.")
@@ -165,9 +211,11 @@ def main():
         parser.error("SQLite and D1 SQL need different output paths.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_name(f".{args.output.name}.{uuid4().hex}")
-    steam = snapshot / "steam.sqlite"
+    steam = args.requirements_db or snapshot / "steam.sqlite"
     with closing(sqlite3.connect(steam.resolve().as_uri() + "?mode=ro", uri=True)) as source:
         revision, verified = source.execute("SELECT id, steam_redistribution_verified FROM snapshot").fetchone()
+        if revision != snapshot.name:
+            parser.error("The requirements database and snapshot IDs differ.")
         metadata = args.metadata or Path("data/discovery") / f"{revision}.sqlite"
         if args.approval:
             approval = json.loads(args.approval.read_text(encoding="utf-8"))
@@ -188,8 +236,9 @@ def main():
             parser.error("Discovery metadata and catalogue revisions do not match.")
         try:
             with closing(sqlite3.connect(temporary)) as dest:
-                build(source, dest, revision, "cleared" if verified and not has_game_metadata(source) else "private",
-                      temporary if args.expand_profiles else None)
+                mode = "cleared" if verified and not args.requirements_db and not has_game_metadata(source) else "private"
+                complete = args.complete or bool(args.requirements_db)
+                build(source, dest, revision, mode, temporary if args.expand_profiles and not complete else None, complete)
                 if args.d1_sql:
                     with args.d1_sql.open("x", encoding="utf-8") as output:
                         write_d1(dest, output)

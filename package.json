@@ -6,6 +6,7 @@
   "scripts": {
     "start": "npm run dev",
     "dev": "node --experimental-sqlite prototype/server.mjs",
+    "dev:private": "node --experimental-sqlite prototype/server.mjs --private-preview",
     "dev:worker": "wrangler dev",
     "deploy:staging": "wrangler deploy",
     "prepare:data": "python -m prototype.prepare_metadata",

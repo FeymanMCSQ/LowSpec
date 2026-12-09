@@ -1,6 +1,7 @@
 import { decodeTier, scoreTier } from "../runtime/compatibility.mjs";
 import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, discoveryProfile, hardwareLabel } from "../prototype/hardware.mjs";
 import { HARDWARE_REFERENCE, MODEL_VERSION, modelComparator } from "../prototype/performance/model.mjs";
+import { normalizeModel } from "../runtime/hardware.mjs";
 
 export const LOCAL_CATALOGUE = Symbol("local-only catalogue access");
 
@@ -91,16 +92,31 @@ export function options(info, measured) {
 }
 
 export function needsMeasuredHardware(query) {
-  return !hardware.cpu.has(query.get("cpu")) || !hardware.gpu.has(query.get("gpu"));
+  const { cpu, gpu } = resolveHardware(query);
+  return !hardware.cpu.has(cpu) || !hardware.gpu.has(gpu);
+}
+
+function resolveHardware(query) {
+  const resolve = (kind) => {
+    const reported = query.get(kind);
+    return hardware[kind].has(reported) ? reported : normalizeModel(reported, kind) ?? reported;
+  };
+  const cpu = resolve("cpu");
+  const gpu = resolve("gpu");
+  const reportedGpu = query.get("gpu");
+  const genericXe = typeof reportedGpu === "string" && /^intelirisxe(?:graphics)?$/.test(
+    reportedGpu.toLowerCase().replace(/\((?:r|tm)\)|[^a-z0-9]/g, ""),
+  );
+  return { cpu, gpu: genericXe ? CPU_SPECS.get(cpu)?.integratedGpu ?? gpu : gpu };
 }
 
 export function searchParams(query, info, measured) {
-  const cpu = query.get("cpu");
-  const gpu = query.get("gpu");
+  const { cpu, gpu } = resolveHardware(query);
   const ram = Number(query.get("ram"));
   const genre = query.get("genre") || "";
   const budget = query.get("budget") || "any";
   const view = query.get("view") || "actionable";
+  const title = (query.get("title") || "").trim().normalize("NFKC");
   const page = Number(query.get("page") || 1);
   const dx = query.get("modernDirectX") ?? "0";
   if ((!hardware.cpu.has(cpu) && !measured?.cpu.has(cpu)) ||
@@ -108,10 +124,11 @@ export function searchParams(query, info, measured) {
     throw new RangeError("Choose a processor, graphics card, and memory amount from the lists.");
   }
   if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) || !["0", "1"].includes(dx) ||
-      !["best", "actionable", "all", ...EVIDENCE].includes(view) || !Number.isSafeInteger(page) || page < 1) {
+      !["best", "actionable", "all", "estimated", ...EVIDENCE].includes(view) ||
+      title.length > 100 || !Number.isSafeInteger(page) || page < 1) {
     throw new RangeError("Check the genre, budget, evidence, or page selection.");
   }
-  return { cpu, gpu, ram, genre, budget, view, page, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
+  return { cpu, gpu, ram, genre, budget, view, page, title, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
 }
 
 export function evidenceFor(row, profile, compareModels) {

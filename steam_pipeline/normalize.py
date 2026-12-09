@@ -4,6 +4,7 @@ import html
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -44,6 +45,13 @@ CONDITIONAL_RAM = re.compile(r"(?<!v)\bram\b|\bsystem memory\b|\bshared\b|"
                              r".*\bintegrated\b", re.I)
 
 
+class PublisherText(str):
+    def __new__(cls, text, original):
+        value = super().__new__(cls, text)
+        value.original = original
+        return value
+
+
 class RequirementHTML(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -78,6 +86,7 @@ def normalized_text(value):
     return unicodedata.normalize("NFKC", value.replace("™", "").replace("®", ""))
 
 
+@lru_cache(maxsize=16000)
 def model(name, kind):
     value = normalized_text(name).lower()
     value = re.sub(r"\((?:r|tm)\)|[®™]", "", value).replace("–", "-").replace("‑", "-")
@@ -86,12 +95,15 @@ def model(name, kind):
         value = re.sub(r"^\d{1,2}(?:st|nd|rd|th) gen ", "", value)
         value = re.sub(r"^intel cpu ", "intel ", value)
         value = re.sub(r"\bcore\s*2\s*(duo|quad)\b", r"core 2 \1", value)
+        value = re.sub(r"\b(i[3579])\s+[mM](\d{3})\b", r"\1-\2m", value)
+        value = re.sub(r"\b(i[3579])\s+(\d{3,5}[a-z]*)\b", r"\1-\2", value)
         value = re.sub(r"\s+(?:intel|amd)$", "", value)
         value = re.sub(r"(?: @ \d+(?:\.\d+)?\s*(?:ghz|mhz))$", "", value)
         value = re.sub(r" (?:(?:with|w/) (?:amd )?radeon(?: [a-z0-9]+)? graphics|"
                        r"(?:(?:\d+|six|eight|twelve|sixteen)[ -]core )?processor|cpu)$", "", value)
     else:
         value = re.sub(r"^(nvidia|amd|intel) gpu ", r"\1 ", value)
+        value = re.sub(r"^(nvidia|geforce|nvidia geforce)\s+(\d{3})\s+(gt|gts|gtx|rtx)\b", r"\1 \3 \2", value)
         value = re.sub(r"(?: /pcie/sse2|/pcie/sse2| \(display\))$", "", value)
         value = re.sub(r" (?:mobile|notebook|laptop|\((?:mobile|notebook|laptop)\))$", " laptop gpu", value)
     for pattern, replacement in RULES[kind]:
@@ -103,6 +115,8 @@ def model(name, kind):
 
 
 def parse_memory(value):
+    if len(value) > 256:
+        return None
     value = EQUIVALENT.sub("", value).strip()
     match = re.fullmatch(MEMORY_PREFIX + MEMORY + r"\s*\+?" + RAM_SUFFIX + r"\s*\+?\.?", value, re.I)
     if not match:
@@ -118,16 +132,16 @@ def tier_texts(minimum, recommended):
             continue
         matches = list(TIER.finditer(text))
         if not matches:
-            results[default] = text
+            results[default] = PublisherText(text, raw)
             continue
         prefix = text[:matches[0].start()].strip()
         if prefix:
-            results[default] = prefix
+            results[default] = PublisherText(prefix, raw)
         for i, match in enumerate(matches):
             end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
             value = text[match.end():end].strip()
             if value:
-                results[match[1].split()[0].lower()] = value
+                results[match[1].split()[0].lower()] = PublisherText(value, raw)
     return results
 
 
@@ -163,6 +177,16 @@ def parse_requirements(text):
             ram = memory_mib(mentions[0])
     if extra_hardware_conditions and CONDITIONAL_RAM.search(notes):
         ram = None
+    if not labelled and not re.search(r"\b(?:recommended|if|required for|depending)\b", text, re.I):
+        # Recognize explicitly typed clauses in old unlabelled listings. A bare
+        # capacity remains ambiguous between system, graphics and storage.
+        clauses = re.split(r"[\n;]|,(?!\d)", text)
+        patterns = {"cpu": r"\b(?:processor|dual.core|quad.core|pentium|athlon|ryzen)\b",
+                    "gpu": r"\b(?:geforce|radeon|shader model|video memory|vram)\b"}
+        for field, pattern in patterns.items():
+            candidates = [clause.strip() for clause in clauses if re.search(pattern, clause, re.I)]
+            if len(candidates) == 1:
+                fields[field] = candidates[0]
     cpu, cpu_unparsed, _ = alternatives(fields.get("cpu"), "cpu", model)
     gpu, gpu_unparsed, vram_condition = alternatives(fields.get("gpu"), "gpu", model)
     directx = directx_constraint(fields.get("directx", ""))
@@ -175,10 +199,20 @@ def parse_requirements(text):
                 gpu = [{"vram_mib": vram}]
         else:
             vram_condition = True
+    unresolved = {
+        "cpu": fields.get("cpu") and (cpu_unparsed or not cpu or any(item.get("unparsed") for item in cpu)),
+        "gpu": fields.get("gpu") and (gpu_unparsed or not gpu or any(item.get("unparsed") for item in gpu) or vram_condition),
+        "ram": "ram" in fields and ram is None,
+        "directx": fields.get("directx") and not directx_constraint(fields["directx"]),
+        "vram": "vram" in fields and memory_threshold(fields["vram"]) is None,
+        "notes": extra_hardware_conditions,
+        "free_form": text and not labelled,
+    }
     return {
         "cpu": encode_options(cpu, cpu_unparsed),
         "gpu": encode_options(gpu, gpu_unparsed, directx),
         "ram_mib": ram,
         "gpu_vram_condition": vram_condition,
         "extra_hardware_conditions": extra_hardware_conditions,
+        "unresolved_fields": sorted(field for field, is_unresolved in unresolved.items() if is_unresolved),
     }

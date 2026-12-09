@@ -88,6 +88,8 @@ select, .combobox > input, #page-number { appearance: none; width: 100%; min-hei
 .view-control { display: flex; align-items: center; gap: 8px; }
 .view-control label { color: var(--muted); font-size: 12px; }
 .view-control select { width: 182px; }
+.title-search { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin-bottom: 10px; }
+.title-search .combobox { flex: 1 1 170px; max-width: 320px; }
 #borderline-note, .evidence-notice { padding: 7px 10px; margin: 0 0 8px; background: var(--surface); border-left: 2px solid var(--line); font-size: 12px; }
 #borderline-note { border-color: #ae8653; }
 .result-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; margin: 0 0 11px; color: var(--muted); font-size: 12px; }
@@ -113,6 +115,7 @@ select, .combobox > input, #page-number { appearance: none; width: 100%; min-hei
 .evidence-badge.tested { color: #a7def4; }
 .evidence-badge.borderline { color: var(--caution); }
 .evidence-badge.below { color: #ffaaa9; }
+.evidence-badge.estimated { color: var(--caution); }
 .evidence-badge.unknown { color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; min-width: 0; margin: 0; padding: 0; }
 .tags:empty { display: none; }
@@ -142,6 +145,7 @@ dialog::backdrop { background: #080d15c9; }
 .back-link { display: inline-block; margin: 19px 0 13px; color: var(--muted); text-decoration: none; font-weight: 650; }
 .back-link:hover { color: var(--accent); }
 .detail-hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.detail-hero.compact-detail { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
 .detail-hero > .artwork { align-self: start; border-radius: 8px; border: 1px solid var(--line); }
 .game-overview { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 15px 17px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .game-overview h1 { font-size: clamp(24px, 3.8vw, 39px); letter-spacing: -.045em; overflow-wrap: anywhere; }
@@ -166,10 +170,10 @@ dialog::backdrop { background: #080d15c9; }
 #image-viewer { width: min(1150px, calc(100% - 24px)); }
 #image-viewer form { padding: 8px; display: flex; justify-content: end; }
 #image-viewer .screenshot img { object-fit: contain; }
-.detail-info { display: grid; align-items: start; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; margin-top: 18px; }
-.detail-info .game-section { margin-top: 0; }
+.about-game { max-width: 75ch; }
 .game-description { margin-top: 8px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
 .game-compatibility { min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 14px; }
+.game-overview > .game-compatibility { border-width: 1px 0 0; border-radius: 0; padding: 10px 0 0; }
 .game-compatibility > * + * { margin-top: 6px; }
 .game-compatibility .evidence-badge { font-size: 15px; }
 .technical-evidence { border-top: 1px solid var(--line); padding-top: 8px; }
@@ -179,6 +183,7 @@ dialog::backdrop { background: #080d15c9; }
 .card-evidence dl > div { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 6px; margin-bottom: 5px; }
 .card-evidence dt, .feedback label { font-weight: 650; color: var(--text); }
 .card-evidence dd { margin: 0; }
+.publisher-text { white-space: pre-line; overflow-wrap: anywhere; }
 .feedback { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line); }
 .feedback label, .feedback p { flex-basis: 100%; }
 .feedback p:empty { display: none; }
@@ -194,7 +199,7 @@ dialog::backdrop { background: #080d15c9; }
   .header-inner, .shell { width: calc(100% - 30px); }
   .filter-fields { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .hardware-fields > div, .search-fields > div, #find { grid-column: span 2; }
-  .detail-hero, .detail-info { gap: 12px; }
+  .detail-hero { gap: 12px; }
   .gallery { grid-auto-columns: calc((100% - 18px) / 3); }
 }
 @media (max-width: 570px) {
@@ -214,8 +219,7 @@ dialog::backdrop { background: #080d15c9; }
   .card-content { padding: 7px; }
   .card-title { font-size: 14px; }
   .card-facts, .evidence-badge { font-size: 11px; }
-  .detail-hero, .detail-info { grid-template-columns: minmax(0, 1fr); }
-  .detail-info .game-compatibility { grid-row: 1; }
+  .detail-hero { grid-template-columns: minmax(0, 1fr); }
   .game-overview { padding: 10px 12px; gap: 7px; }
   .game-section { margin-top: 15px; }
   .gallery { grid-auto-columns: 63%; }

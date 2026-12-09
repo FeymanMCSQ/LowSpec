@@ -1,0 +1,155 @@
+import { ASSESSED_TYPES, assessmentFor } from "../prototype/performance/assessment.mjs";
+import { BUDGET, pageSize, presentProfile } from "./catalogue.mjs";
+
+const schemas = new WeakMap();
+const ranks = new WeakMap();
+
+export async function discoveryFeatures(db) {
+  const cached = schemas.get(db);
+  if (cached) return cached;
+  const query = Promise.resolve().then(() => db.prepare(`SELECT name FROM sqlite_master
+    WHERE type='table' AND name IN ('discovery_titles', 'publisher_minimum')`).all())
+    .then(({ results }) => ({
+      complete: results.some(({ name }) => name === "discovery_titles"),
+      publisherText: results.some(({ name }) => name === "publisher_minimum"),
+    }));
+  schemas.set(db, query);
+  try {
+    return await query;
+  } catch (error) {
+    schemas.delete(db);
+    throw error;
+  }
+}
+
+const SELECT_PAGE = `
+WITH input AS (
+  SELECT ? AS cpu, ? AS gpu, ? AS ram_mib, ? AS genre, ? AS budget, ? AS cap,
+    ? AS requested_view, ? AS requested_page, ? AS fallback, CAST(? AS INTEGER) AS page_size, ? AS title
+), grades AS MATERIALIZED (
+  SELECT CAST(key AS INTEGER) + 1 AS group_id, CAST(value AS INTEGER) AS rank
+  FROM json_each(?)
+), candidates AS MATERIALIZED (
+  SELECT d.appid, d.position, grades.rank, m.observation,
+    CASE WHEN i.title <> '' AND (d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title) THEN 0 ELSE 1 END AS exact_match,
+    CASE WHEN m.observation IS NOT NULL THEN 0 ELSE grades.rank / 10 END AS grade,
+    CASE WHEN m.observation IS NOT NULL THEN json_extract(m.observation, '$.average_fps') >= 30
+         ELSE grades.rank / 10 IN (1, 2) END AS actionable
+  FROM grades JOIN discovery_titles d USING (group_id)
+  CROSS JOIN input i
+  LEFT JOIN measurements m ON m.appid = d.appid AND m.cpu = i.cpu AND m.gpu = i.gpu AND m.ram_mib = i.ram_mib
+  WHERE (i.genre = '' OR EXISTS (SELECT 1 FROM json_each(d.genres) WHERE value = i.genre))
+    AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
+    AND (i.title = '' OR instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)
+), filtered AS MATERIALIZED (
+  SELECT candidates.*, CASE requested_view
+    WHEN 'all' THEN 1 WHEN 'best' THEN actionable OR grade = 3 WHEN 'actionable' THEN actionable
+    WHEN 'tested' THEN grade = 0 WHEN 'minimum' THEN grade = 1 WHEN 'likely' THEN grade = 2
+    WHEN 'borderline' THEN grade = 3 WHEN 'unknown' THEN grade = 4 WHEN 'estimated' THEN grade = 5
+    WHEN 'below' THEN grade = 6 ELSE 0 END AS matches_view
+  FROM candidates CROSS JOIN input
+), totals AS (
+  SELECT count(*) AS total, count(*) FILTER (WHERE actionable) AS actionable,
+    count(*) FILTER (WHERE grade = 0) AS tested, count(*) FILTER (WHERE grade = 1) AS minimum,
+    count(*) FILTER (WHERE grade = 2) AS likely, count(*) FILTER (WHERE grade = 3) AS borderline,
+    count(*) FILTER (WHERE grade = 4) AS unknown, count(*) FILTER (WHERE grade = 5) AS estimated,
+    count(*) FILTER (WHERE grade = 6) AS below, count(*) FILTER (WHERE matches_view) AS matched
+  FROM filtered
+), selected AS (
+  SELECT totals.*, input.title, page_size, requested_page,
+    CASE WHEN matched = 0 AND fallback = 1 THEN total ELSE matched END AS shown,
+    CASE WHEN matched = 0 AND total > 0 AND fallback = 1 THEN 'all' ELSE requested_view END AS view
+  FROM totals CROSS JOIN input
+), nav AS (
+  SELECT selected.*, (shown + page_size - 1) / page_size AS pages,
+    min(requested_page, max(1, (shown + page_size - 1) / page_size)) AS page
+  FROM selected
+), visible AS (
+  SELECT f.appid, f.observation, f.grade, f.actionable, f.rank, f.position, f.exact_match
+  FROM filtered f CROSS JOIN nav n
+  WHERE f.matches_view OR n.view = 'all'
+  ORDER BY exact_match, f.grade, f.actionable DESC, f.rank, f.position, f.appid
+  LIMIT (SELECT page_size FROM nav) OFFSET (SELECT (page - 1) * page_size FROM nav)
+)
+SELECT n.*, t.*, v.observation, r.era
+FROM nav n LEFT JOIN visible v ON 1=1
+LEFT JOIN titles t ON t.appid = v.appid
+LEFT JOIN discovery_titles d ON d.appid = v.appid
+LEFT JOIN requirement_groups r ON r.group_id = d.group_id
+ORDER BY v.exact_match, v.grade, v.actionable DESC, v.rank, v.position, v.appid
+`;
+
+function rankCode({ type, tier }) {
+  // Within a verdict, prefer usable evidence and a plausible central estimate.
+  // Coarse bands keep the popularity order meaningful within each group.
+  const uncertain = tier.confidence.level === "unassessed";
+  const band = tier.suitability?.central ?? 1;
+  const penalty = uncertain ? 9 : (band >= 1.25 ? 0 : band >= 1 ? 1 : 2)
+    + tier.confidence.incompleteComponents * 2;
+  return 10 * ASSESSED_TYPES.indexOf(type) + penalty;
+}
+
+async function groupGrades(db, info, config, assess) {
+  if (config.title) {
+    const title = config.title.toLowerCase();
+    // Exact-title checks should not need a full-profile assessment first.
+    const { results } = await db.prepare(`
+      SELECT g.* FROM requirement_groups g
+      WHERE g.group_id IN (
+        SELECT DISTINCT group_id FROM discovery_titles
+        WHERE instr(search_name, ?) > 0 OR CAST(appid AS TEXT) = ?
+      )
+    `).bind(title, title).all();
+    return JSON.stringify(Object.fromEntries(results.map((row) => [row.group_id - 1, rankCode(assess(row))])));
+  }
+  let cache = ranks.get(db);
+  if (!cache) {
+    cache = new Map();
+    ranks.set(db, cache);
+  }
+  const { cpu, gpu, ram, modernDirectX } = config;
+  const key = JSON.stringify([info.revision, cpu, gpu, ram, modernDirectX]);
+  const cached = cache.get(key);
+  if (cached) {
+    cache.delete(key);
+    cache.set(key, cached);
+    return cached;
+  }
+  const result = Promise.resolve().then(() => db.prepare("SELECT * FROM requirement_groups ORDER BY group_id").all())
+    .then(({ results }) => {
+      const grades = [];
+      for (const row of results) grades[row.group_id - 1] = rankCode(assess(row));
+      return JSON.stringify(grades);
+    });
+  cache.set(key, result);
+  if (cache.size > 12) cache.delete(cache.keys().next().value);
+  try {
+    return await result;
+  } catch (error) {
+    if (cache.get(key) === result) cache.delete(key);
+    throw error;
+  }
+}
+
+export function presentAssessment(row, info, assess) {
+  return {
+    appid: row.appid, name: row.name, genres: JSON.parse(row.genres), priceCents: row.price_cents,
+    ...assess(row), requirementsSource: row.source_id, storeUrl: `https://store.steampowered.com/app/${row.appid}/`,
+  };
+}
+
+export async function searchCatalogue(db, info, config) {
+  const assess = assessmentFor(config);
+  const grades = await groupGrades(db, info, config, assess);
+  const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
+  const { results } = await db.prepare(SELECT_PAGE).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
+    view, page, Number(browseFallback), pageSize(info), title.toLowerCase(), grades).all();
+  const summary = results[0];
+  return {
+    counts: Object.fromEntries(ASSESSED_TYPES.map((type) => [type, summary[type]])),
+    actionable: summary.actionable, total: summary.total, shown: summary.shown,
+    page: summary.page, pages: summary.pages, pageSize: summary.page_size,
+    view: summary.view, requestedView: view, scope: "catalogue", profile: presentProfile(config),
+    items: results.filter(({ appid }) => appid != null).map((row) => presentAssessment(row, info, assess)),
+  };
+}

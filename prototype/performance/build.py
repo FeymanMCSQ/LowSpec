@@ -23,11 +23,11 @@ CPU_ARCHITECTURES = {
     # for the AMD module designs. These are structural proxies for IPC.
     "core2": (4, 1), "nehalem": (4, 1), "sandy": (4, 1), "ivy": (4, 1),
     "haswell": (4, 1), "broadwell": (4, 1), "skylake": (4, 1),
-    "willow": (4, 1), "k10": (3, 1), "bulldozer": (4, 2),
+    "willow": (4, 1), "golden-cove": (6, 1), "k10": (3, 1), "bulldozer": (4, 2),
     "piledriver": (4, 2), "steamroller": (4, 1), "zen": (4, 1),
     "zen+": (4, 1), "zen2": (4, 1), "zen3": (4, 1), "zen3+": (4, 1), "zen4": (4, 1),
 }
-RELATED_ARCHITECTURES = {"broadwell": "haswell", "willow": "skylake",
+RELATED_ARCHITECTURES = {"broadwell": "haswell", "willow": "skylake", "golden-cove": "skylake",
                          "bulldozer": "piledriver", "zen+": "zen", "zen2": "zen",
                          "zen3": "zen2", "zen3+": "zen3", "zen4": "zen3"}
 GPU_FAMILIES = {
@@ -40,9 +40,12 @@ PAIRED_HOSTS = [
     ("uhd graphics 620", "i5-8250u", 300, 1100, [1866, 2400], [10, 25], "ark:124967"),
     ("iris xe 96 eu", "i7-1165g7", 300, 1300, [3200, 4267], [12, 28], "ark:208921"),
     ("iris xe 80 eu", "i5-1135g7", 300, 1300, [3200, 4267], [12, 28], "ark:208658"),
+    ("iris xe 80 eu", "i5-1240p", None, 1300, [3200, 5200], [20, 64], "ark:132221"),
     ("radeon vega 8", "ryzen 7 5800h", None, 2000, [3200, 3200], [35, 54], "amd:7-5800h"),
 ]
-MOBILE = re.compile(r"\d(?:u|h|hs|hx|qm|m|g[147])$")
+MOBILE = re.compile(r"\d(?:u|p|h|hs|hx|qm|m|g[147])$")
+HYBRID_PERFORMANCE_CORES = {"i5-1235u": 2, "i7-1255u": 2, "i5-1240p": 4, "i5-1250p": 4,
+                            "i7-1260p": 4, "i7-1270p": 4, "i7-1280p": 6}
 
 
 def rows(filename):
@@ -52,6 +55,17 @@ def rows(filename):
 
 
 def source(key):
+    manufacturers = {
+        "intel-i3-380m": "https://cdrdv2-public.intel.com/600249/core-mobile-spec-update.pdf#page=22",
+        "amd-rx5700": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-5000-series/amd-radeon-rx-5700.html",
+        "nvidia-1070ti": "https://www.nvidia.com/content/nvidiaGDC/zz/en_ZZ/geforce/products/10series/geforce-gtx-1070-ti.html",
+    }
+    if key in manufacturers:
+        return manufacturers[key]
+    if key == "intel-hybrid":
+        return "https://download.intel.com/newsroom/2022/ces2022/12th-gen-intel-mobile-product-brief.pdf#page=8"
+    if key == "golden-cove":
+        return "https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf#page=62"
     if key.startswith("ark:"):
         return f"https://www.intel.com/content/www/us/en/products/sku/{key[4:]}/specifications.html"
     if key.startswith("amd:"):
@@ -132,7 +146,9 @@ def build():
         parts[model] = {"architecture": arch, "cores": cores, "threads": threads, "baseMHz": base,
                         "maxMHz": boost, "mobile": bool(MOBILE.search(name)),
                         "status": "manufacturer_or_reference_specification",
-                        "sources": [source(origin), source("cpu-architecture")]}
+                        "sources": [source(origin), source(arch if arch == "golden-cove" else "cpu-architecture")]}
+        if name in HYBRID_PERFORMANCE_CORES:
+            parts[model]["performanceCores"] = HYBRID_PERFORMANCE_CORES[name]
         if anchor and anchor["split"] == "train":
             capacity = cores * width / shared
             clock = math.sqrt(base * boost) / 1000
@@ -163,13 +179,16 @@ def build():
         single_scale = math.sqrt(per_cycle)
         st = work_clock(base, boost, part["mobile"], False)
         mt = work_clock(base, boost, part["mobile"], True)
+        performance_cores = part.get("performanceCores", cores)
+        # Hybrid throughput uses only P-cores in the lower scenario. The
+        # upper bound uses the scheduler having access to all hardware threads.
         def axis(values, capacity, scale, bounds, max_capacity):
             return {"range": [rounded(values[0] * capacity * bounds[0]),
                                rounded(values[1] * max_capacity * bounds[1])],
                     "point": rounded(math.sqrt(values[0] * values[1]) * capacity * scale)}
         part["derived"] = {
             "singleThread": axis(st, width, single_scale, list(map(math.sqrt, spread)), width),
-            "multiThread": axis(mt, cores * width / shared, per_cycle, spread, threads * width / shared),
+            "multiThread": axis(mt, performance_cores * width / shared, per_cycle, spread, threads * width / shared),
             "architectureAnchors": [m for m, _ in samples],
             "frontendWidth": width, "coresPerSharedFrontend": shared,
             "relativeRatePerCycle": rounded(per_cycle),

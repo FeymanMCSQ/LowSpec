@@ -34,6 +34,13 @@ function componentMessage(check) {
     listed_ram: `${number.format(check.required_mib * check.ratio / 1024)} GiB selected · ${number.format(check.required_mib / 1024)} GiB minimum.`,
     listed_hardware_thresholds: "The stated hardware check is satisfied.",
     listed_gpu_directx_api: `Supports the listed DirectX ${check.required} graphics API.`,
+    legacy_cpu_clock_estimate: "Estimated CPU throughput using older desktop processors as a reference. Laptop clocks may vary.",
+    cpu_family_estimate: "Estimated against documented processors in the listed family.",
+    shared_graphics_memory_estimate: "Graphics memory is estimated from shared system RAM. Driver limits and memory use can affect availability.",
+    requires_dedicated_video_memory: "The publisher explicitly requires dedicated graphics memory.",
+    inferred_shader_model: `The graphics feature level supports Shader Model ${check.required}.`,
+    inferred_gpu_api: `The graphics feature level supports DirectX ${check.required} hardware features.`,
+    legacy_graphics_capability: "The GPU has newer graphics features. Support for the legacy runtime still depends on Windows and the driver.",
     hardware_estimate: check.comparison
       ? (check.comparison.ratio
           ? `Estimated capability is ${number.format(check.comparison.ratio.lower)}–${number.format(check.comparison.ratio.upper)}× the listed part. ${check.comparison.sharedMemoryAssumption ? "Your memory configuration affects this range." : ""}`
@@ -80,6 +87,7 @@ export function details(game) {
   const estimateSummary = {
     strong_estimated: "Strong estimated hardware match.",
     borderline: "At least one hardware estimate spans both sides of the listed minimum.",
+    worth_trying: "Some checks support trying this game, with uncertainty about performance or an unresolved requirement.",
     below_estimated: "Estimated performance falls below the listed hardware.",
   }[game.classification];
   if (estimateSummary) panel.append(create("p", estimateSummary, "note"));
@@ -103,6 +111,12 @@ export function details(game) {
   panel.append(components);
   if (game.requirementsSource) {
     panel.append(create("p", sourceLabels[game.requirementsSource] || "Publisher requirements snapshot"));
+  }
+  if (game.publisherMinimum) {
+    const publisher = create("details");
+    publisher.append(create("summary", "Publisher minimum requirements"),
+      create("p", game.publisherMinimum, "publisher-text"));
+    panel.append(publisher);
   }
   if (!game.readOnly) panel.append(feedbackForm(game));
   return panel;

@@ -1,0 +1,229 @@
+import { checkHardware, decodeTier } from "../../runtime/compatibility.mjs";
+import { discoveryProfile } from "../hardware.mjs";
+import { compareHardware, HARDWARE_REFERENCE, modelComparator } from "./model.mjs";
+
+export const ASSESSMENT_VERSION = 1;
+export const ASSESSED_TYPES = ["tested", "minimum", "likely", "borderline", "unknown", "estimated", "below"];
+const CLASSIFICATION = {
+  minimum: "documented_minimum", likely: "strong_estimated", borderline: "worth_trying",
+  unknown: "uncertain", estimated: "below_estimated", below: "hard_failure",
+};
+const MS_FEATURE_LEVELS = "https://learn.microsoft.com/en-us/windows/win32/direct3d11/overviews-direct3d-11-devices-downlevel-intro";
+const MS_SHARED_MEMORY = "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/calculating-graphics-memory";
+const GPU_MANUFACTURER = {
+  "intel iris xe 80 eu": "https://www.intel.com/content/www/us/en/products/sku/132221/intel-core-i51240p-processor-12m-cache-up-to-4-40-ghz/specifications.html",
+  "intel iris xe 96 eu": "https://www.intel.com/content/www/us/en/products/sku/208921/intel-core-i71165g7-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+};
+const INTEL_E5200 = "https://cdrdv2-public.intel.com/840305/320469.pdf#page=16";
+const NO_RENDERING_BENCHMARKS = new Map();
+
+const meets = (evidence, details = {}) => ({ state: "meets", evidence, ratio: 1, ...details });
+const unknown = (evidence) => ({ state: "unknown", evidence });
+
+function estimated(evidence, lower, central, upper, details) {
+  return {
+    state: upper < 1 ? "estimated_below" : lower >= 1 ? "meets" : "borderline", evidence,
+    comparison: { ratio: { lower, central, upper }, ...details },
+  };
+}
+
+function estimateClock(required, cpu, era) {
+  const part = HARDWARE_REFERENCE.cpu[cpu.model];
+  // For an older title, interpret a generic clock as a proxy for CPU throughput.
+  // The two documented reference CPUs bracket legacy desktop architectures.
+  const anchors = era === 1 ? ["intel core 2 duo e4500", "intel core i3-2100"]
+    : era === 2 ? ["intel core 2 duo e8400", "intel core i3-2100"] : [];
+  const estimates = anchors.map((anchor) => {
+    const reference = HARDWARE_REFERENCE.cpu[anchor];
+    const comparison = compareHardware("cpu", cpu.model, anchor, null, { cpuModel: "single", extended: true });
+    const scale = reference.baseMHz / required;
+    return comparison ? { ratio: comparison.ratio, scale, sources: comparison.sources } : null;
+  }).filter(Boolean);
+  if (!part || !estimates.length) return null;
+  const lower = Math.min(...estimates.map(({ ratio, scale }) => ratio.lower * scale));
+  const upper = Math.max(...estimates.map(({ ratio, scale }) => ratio.upper * scale));
+  const central = Math.sqrt(estimates.reduce((product, { ratio, scale }) => product * ratio.central * scale, 1));
+  return estimated("legacy_cpu_clock_estimate", lower, central, upper, {
+    method: "historical single-thread throughput proxy", requiredMHz: required, anchorModels: anchors,
+    documentedBaseMHz: part.baseMHz, maxTurboMHz: part.maxMHz, sources: [...new Set(estimates.flatMap((item) => item.sources))],
+  });
+}
+
+function estimateFamily(requirement, cpu, compare) {
+  const family = requirement.family.replace(/^(?:intel|amd) /, "").replace(/^(?=i[3579]$)/, "core ");
+  const generation = requirement.generation;
+  if (!generation) {
+    const legacy = { "core2duo": "intel core 2 duo e4500", "core 2 duo": "intel core 2 duo e4500" }[family];
+    const result = legacy ? compare("cpu", cpu.model, legacy) : null;
+    if (result) return { ...estimated("cpu_family_estimate", result.ratio.lower, result.ratio.central, result.ratio.upper,
+      { ...result, method: "older CPU family reference model" }), incomplete: true };
+    // A family name without a generation spans parts with very different speeds.
+    return cpu.model?.includes(`${family} `) || cpu.model?.includes(`${family}-`)
+      ? { ...meets("listed_cpu_family"), incomplete: true, capabilityOnly: true } : null;
+  }
+  if (!/^core i[3579]$/.test(family)) return null;
+  const prefix = `intel ${family}-`;
+  const partGeneration = (id) => {
+    const sku = /^(\d{4,5})([a-z]+\d?)?$/.exec(id.slice(prefix.length));
+    if (!sku) return null;
+    const modernMobile = /^(?:g\d|p|u)$/.test(sku[2] ?? "") && /^1[0-4]/.test(sku[1]);
+    return Number(sku[1].slice(0, sku[1].length === 5 || modernMobile ? 2 : 1));
+  };
+  const anchors = Object.keys(HARDWARE_REFERENCE.cpu).filter((id) => id.startsWith(prefix) && partGeneration(id) === generation);
+  const comparisons = anchors.map((anchor) => compare("cpu", cpu.model, anchor)).filter(Boolean);
+  if (!comparisons.length) return null;
+  return estimated("cpu_family_estimate", Math.min(...comparisons.map(({ ratio }) => ratio.lower)),
+    Math.min(...comparisons.map(({ ratio }) => ratio.central)), Math.max(...comparisons.map(({ ratio }) => ratio.upper)), {
+      method: "comparison with indexed models from the listed CPU generation", anchorModels: anchors,
+      sources: [...new Set(comparisons.flatMap(({ sources }) => sources))],
+    });
+}
+
+function familyFeature(adapter) {
+  return Number(adapter.feature_level?.replace("_", ".") ?? 0);
+}
+
+function gpuApi(required, adapter) {
+  if (adapter.apis.includes(required)) return meets("listed_gpu_directx_api", { required });
+  const version = Number.parseFloat(required);
+  const level = familyFeature(adapter);
+  // A feature-level floor is enough for the D3D10/11 hardware feature set.
+  // D3D12 runtime availability and the installed driver are separate checks.
+  const floor = version === 9 ? 10 : version;
+  if (version >= 9 && version <= 12.1 && level >= floor) {
+    return meets("inferred_gpu_api", { required, sources: [MS_FEATURE_LEVELS], capabilityOnly: true });
+  }
+  if (version >= 8 && version < 9 && level >= 10) {
+    return { ...meets("legacy_graphics_capability", { required, sources: [MS_FEATURE_LEVELS], capabilityOnly: true }), incomplete: true };
+  }
+  return unknown("unassessed_gpu_directx_api");
+}
+
+function graphicsChecks(requirement, adapter) {
+  const checks = [];
+  if (requirement.integrated_allowed && HARDWARE_REFERENCE.gpu[adapter.model]) {
+    checks.push(meets("integrated_graphics_listed", { capabilityOnly: true }));
+  }
+  const level = familyFeature(adapter);
+  if (requirement.shader_model) {
+    const required = Number(requirement.shader_model);
+    const documented = level >= 12 ? 5.1 : level >= 11 ? 5 : level >= 10 ? 4 : 0;
+    const evidence = { required, actual: documented, sources: [MS_FEATURE_LEVELS], capabilityOnly: true };
+    if (documented >= required) checks.push(meets("inferred_shader_model", evidence));
+    else if (level >= 10 && level < 11 && required >= 5) checks.push({
+      ...evidence, state: "below", evidence: "insufficient_shader_model",
+    });
+    else checks.push(unknown("unassessed_shader_model"));
+  }
+  if (requirement.opengl) {
+    const source = GPU_MANUFACTURER[adapter.model];
+    checks.push(source && Number(requirement.opengl) <= 4.6
+      ? meets("listed_opengl_support", { required: requirement.opengl, sources: [source], capabilityOnly: true })
+      : unknown("unassessed_opengl"));
+  }
+  if (requirement.vulkan) checks.push(unknown("unassessed_vulkan"));
+  return checks;
+}
+
+function graphicsMemory(requirement, adapter, capacity, profile, ramRequired) {
+  const integrated = HARDWARE_REFERENCE.gpu[adapter.model]?.variants?.every((part) => part.memory === "shared");
+  if (!integrated) return null;
+  if (requirement.dedicated_memory) return {
+    state: "below", evidence: "requires_dedicated_video_memory", required: requirement.vram_mib,
+    sources: [MS_SHARED_MEMORY],
+  };
+  if (capacity == null && !profile.ramMiB) return null;
+  if (capacity != null && capacity >= requirement.vram_mib) return null;
+  const available = Math.max(0, profile.ramMiB - Math.max(2048, ramRequired ?? 2048));
+  const upper = Math.min(profile.ramMiB / 2, available);
+  const lower = upper / 4;
+  const requested = requirement.vram_mib;
+  return estimated("shared_graphics_memory_estimate", lower / requested, upper / 2 / requested, upper / requested, {
+    method: "shared-memory scenario with system and game memory reserved",
+    requiredMiB: requested, sources: [MS_SHARED_MEMORY],
+  });
+}
+
+function assess(row, profile, compare, memo) {
+  const requirements = decodeTier(row);
+  const grade = (type, tier) => ({ type, classification: CLASSIFICATION[type],
+    actionable: type === "minimum" || type === "likely", tier });
+  if (!requirements) return grade("unknown", {
+    status: "unknown", score: null, evidence: "no_requirements", components: null,
+    suitability: null, confidence: { level: "unassessed", assessedComponents: 0, incompleteComponents: 3 },
+  });
+  const components = checkHardware(requirements, profile, NO_RENDERING_BENCHMARKS, compare, {
+    cpuCache: memo.cpu, cpuKey: JSON.stringify([row.cpu, row.era]),
+    gpuCache: memo.gpu, gpuKey: JSON.stringify([row.gpu, row.ram_mib, row.gpu_vram_condition]),
+    clock: (speed, cpu) => estimateClock(speed, cpu, row.era),
+    family: (requirement, cpu) => estimateFamily(requirement, cpu, compare),
+    memory: (requirement, adapter, capacity) => graphicsMemory(requirement, adapter, capacity, profile, requirements.ram_mib),
+    api: gpuApi, graphics: graphicsChecks,
+    runtime: (required) => profile.runtimeApis.includes(required)
+      ? meets("listed_directx_runtime", { required, capabilityOnly: true })
+      : /^9\.0[abc]?$/.test(required) && profile.runtimeApis.includes("9")
+        ? { ...meets("inferred_legacy_directx_runtime", { required, capabilityOnly: true }), incomplete: true }
+        : unknown("unassessed_directx_runtime"),
+  });
+  const { cpu, gpu, ram } = components;
+  const checks = Object.values(components);
+  const incomplete = checks.filter((check) => check.state === "unknown" || check.incomplete).length
+    + Number(Boolean(requirements.extra_hardware_conditions));
+  const useful = checks.filter((check) => check.state !== "unknown");
+  const bands = useful.map((check) => check.comparison?.ratio).filter(Boolean);
+  const hardFailure = ram.state === "below" ? ram : !requirements.extra_hardware_conditions
+    ? checks.find((check) => check.state === "below") : undefined;
+  const suitability = useful.length ? {
+    central: bands.length ? Math.min(...bands.map(({ central }) => central)) : null,
+    lower: bands.length ? Math.min(...bands.map(({ lower }) => lower)) : null,
+    upper: bands.length ? Math.min(...bands.map(({ upper }) => upper)) : null,
+    assessment: hardFailure ? "documented_shortfall" : "partial_or_estimated",
+  } : null;
+  const hasEstimate = bands.length > 0;
+  const performance = (check) => check.state !== "unknown" && !check.capabilityOnly;
+  const gpuChecks = gpu.checks ?? [gpu];
+  const capacity = gpuChecks.find((item) => item.evidence === "shared_graphics_memory_estimate");
+  const namedGraphics = gpuChecks.some((item) => item.model || item.evidence === "hardware_estimate");
+  const lowVideoMemory = capacity?.comparison.requiredMiB <= 512 && capacity.state === "meets";
+  const oldGraphicsApi = gpuChecks.some((item) => ["listed_opengl_support", "legacy_graphics_capability"].includes(item.evidence)
+    && item.state === "meets" && Number(item.required) < 9);
+  const integratedListed = gpuChecks.some((item) => item.evidence === "integrated_graphics_listed");
+  const lowRequirements = lowVideoMemory || oldGraphicsApi || integratedListed;
+  const twoParts = performance(cpu) && (namedGraphics || lowVideoMemory);
+  const partialLightweight = ram.state === "meets" && ram.required_mib <= 4096 && lowRequirements
+    && (performance(cpu) || !requirements.cpu) && gpu.state !== "unknown";
+  const partialNamedGraphics = namedGraphics && gpu.state !== "unknown" && ram.state === "meets" && ram.required_mib <= 4096
+    && (cpu.evidence === "listed_cpu_family" || !requirements.cpu);
+  const status = hardFailure ? "below"
+    : checks.some((check) => check.state === "estimated_below") || (twoParts && hasEstimate && suitability.central < 0.75) ? "estimated"
+    : !hasEstimate && !incomplete && twoParts ? "minimum"
+    : twoParts && !incomplete && (!hasEstimate || (suitability.central >= 1.2 && suitability.lower >= 0.65)) ? "likely"
+    : (twoParts || partialLightweight || partialNamedGraphics) &&
+      (!hasEstimate || suitability.central >= 0.85) ? "borderline" : "unknown";
+  return grade(status, {
+    status, score: null, evidence: hardFailure?.evidence ?? CLASSIFICATION[status], components, suitability,
+    confidence: {
+      level: !useful.length ? "unassessed" : incomplete ? "limited" : hasEstimate ? "estimated" : "documented",
+      assessedComponents: useful.length, incompleteComponents: Math.min(3, incomplete),
+    },
+  });
+}
+
+export function assessmentFor(config) {
+  const profile = discoveryProfile(config, { extended: true });
+  const memo = { cpu: new Map(), gpu: new Map() };
+  const compareKnown = modelComparator(profile, { extended: true });
+  const compare = (kind, actual, required) => {
+    if (kind === "cpu" && required === "intel core 2 duo e5200") {
+      const result = compareKnown(kind, actual, "intel pentium e5200");
+      return result && { ...result, required, resolvedModel: "intel pentium e5200", sources: [...result.sources, INTEL_E5200] };
+    }
+    return compareKnown(kind, actual, required);
+  };
+  return (row) => {
+    const assessment = assess(row, profile, compare, memo);
+    if (!row.observation) return assessment;
+    const observation = JSON.parse(row.observation);
+    return { ...assessment, type: "tested", classification: "tested", actionable: observation.average_fps >= 30, observation };
+  };
+}

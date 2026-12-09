@@ -11,6 +11,14 @@ export const evidenceLabels = {
   unknown: "Compatibility unknown",
 };
 
+export function verdictLabel(game) {
+  if (game.type === "unknown" && game.tier?.confidence?.level === "unassessed") return "Compatibility unassessed";
+  return (game.tier?.confidence && {
+    minimum: "Strong match", likely: "Likely playable", borderline: "Worth trying",
+    below: "Known incompatibility", estimated: "Below estimated requirements", unknown: "Compatibility uncertain",
+  }[game.type]) || evidenceLabels[game.type];
+}
+
 export function create(tag, value, className) {
   const node = document.createElement(tag);
   if (value != null) node.textContent = value;

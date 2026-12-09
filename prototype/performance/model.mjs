@@ -133,11 +133,13 @@ export function compareHardware(kind, actualId, requiredId, profile, options = {
     const actual = reference.cpu[actualId];
     const required = reference.cpu[requiredId];
     if (!actual || !required) return null;
+    if (!options.extended && [actual, required].some((part) => part.architecture === "golden-cove")) return null;
     return { actual: actualId, required: requiredId, ...cpuComparison(actual, required, options.cpuModel) };
   }
 
   const model = { gpuModel: DEFAULT_GPU_MODEL, ...options };
-  const actual = variants(actualId, profile);
+  const host = !options.extended && profile?.cpu === "intel core i5-1240p" ? { ...profile, cpu: null } : profile;
+  const actual = variants(actualId, host);
   const required = variants(requiredId);
   if (!actual.length || !required.length) return null;
   const pairs = actual.flatMap((a) => required.map((r) => gpuPair(a, r, model, profile)));

@@ -1,6 +1,9 @@
 # Benchmark provenance and Steam publication rights
 
-Checked December 8, 2026. The existing acquisition lock, SQLite build and D1 export remain the delivery paths. Open GPU Benchmarks adds measured game observations. The source lock pins its payload by SHA-256 and records the corresponding upstream commit.
+Source review dated December 8, 2026. Open GPU Benchmarks adds measured game
+observations. The source lock pins the payload by SHA-256 and records the
+upstream commit. See [data sources and rights](data-sources.md) for the
+subsequent limited release approval and [deployment](deployment.md) for current procedures.
 
 ## Hardware sources
 
@@ -24,4 +27,7 @@ The clearest route is **direct publisher or developer opt-in**. Obtain title, Ap
 
 For broader catalogue identifiers, Valve's documented `IStoreService/GetAppList` is a possible complement under an application-specific Steam Web API grant and its conditions. It supplies app identity and update metadata. A documented bulk system-requirements endpoint was unavailable. Commercial use of Valve-sourced metadata through this particular app would need a verified grant consistent with Valve's terms. Publisher-provided requirements can coexist with a separately cleared identity feed. [Steam Web API Terms](https://steamcommunity.com/dev/apiterms) · [IStoreService](https://partner.steamgames.com/doc/webapi/IStoreService) · [Steamworks Web API overview](https://partner.steamgames.com/doc/webapi_overview)
 
-The current snapshot mixes Valve, Steam Spy and publisher-derived inputs under third-party data cards. The open benchmark licenses cover their hardware datasets. They do not grant rights to the Steam catalogue or publisher requirement material. The current data status remains `steam_redistribution_verified = 0`. [Original Steam source review](data-sources.md)
+The audited inputs mix Valve, Steam Spy and publisher-derived material under
+third-party data cards. The open benchmark licences cover their hardware
+datasets. The underlying source review recorded `steam_redistribution_verified = 0`.
+The later approval is scoped to the pinned serving export. [Release and source review](data-sources.md)

@@ -1,5 +1,6 @@
 # Model (vendor/core prefixes expanded by generator) | architecture | cores | threads | base MHz | boost MHz | source
 i5-3317u|ivy|2|4|1700|2600|ark:65707
+i3-380m|nehalem|2|4|2530|2530|intel-i3-380m
 i7-3632qm|ivy|4|8|2200|3200|ark:71458
 i5-8250u|skylake|4|8|1600|3400|ark:124967
 i5-8350u|skylake|4|8|1700|3600|ark:124969
@@ -7,6 +8,13 @@ i5-8265u|skylake|4|8|1600|3900|ark:149088
 i7-8550u|skylake|4|8|1800|4000|ark:122589
 i5-1135g7|willow|4|8|900|4200|ark:208658
 i7-1165g7|willow|4|8|1200|4700|ark:208921
+i5-1235u|golden-cove|10|12|1300|4400|intel-hybrid
+i5-1240p|golden-cove|12|16|1700|4400|intel-hybrid
+i5-1250p|golden-cove|12|16|1700|4400|intel-hybrid
+i7-1255u|golden-cove|10|12|1700|4700|intel-hybrid
+i7-1260p|golden-cove|12|16|2100|4700|intel-hybrid
+i7-1270p|golden-cove|12|16|2200|4800|intel-hybrid
+i7-1280p|golden-cove|14|20|1800|4800|intel-hybrid
 ryzen 7 5800h|zen3|8|16|3200|4400|amd:7-5800h
 i3-8100|skylake|4|4|3600|3600|ark:126688
 i5-6400|skylake|4|4|2700|3300|ark:88185

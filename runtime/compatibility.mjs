@@ -140,9 +140,9 @@ function modelEvidence(kind, actual, required, benchmarks, compareModels) {
   return render ? { ...unknown("rendering_benchmark_only"), ...render } : unknown("no_shared_gaming_benchmark");
 }
 
-function cpuChecks(requirement, cpu, benchmarks, compareModels) {
+function cpuChecks(requirement, cpu, benchmarks, compareModels, estimates) {
   const checks = [];
-  if (requirement.family) checks.push(unknown("unbounded_cpu_family"));
+  if (requirement.family) checks.push(estimates?.family(requirement, cpu) ?? unknown("unbounded_cpu_family"));
   if (requirement.model) checks.push(modelEvidence("cpu", cpu.model, requirement.model, benchmarks, compareModels));
   for (const instruction of requirement.instruction_sets ?? []) {
     if (cpu.instruction_sets?.includes(instruction)) checks.push(meets("listed_instruction_set", { required: instruction }));
@@ -159,26 +159,27 @@ function cpuChecks(requirement, cpu, benchmarks, compareModels) {
       checks.push(meets("listed_clock_threshold", { actual: cpu.base_mhz, required: speed }));
     }
     else if (cpu.max_mhz != null && cpu.max_mhz < speed) checks.push(threshold(cpu.max_mhz, speed, "clock_mhz"));
-    else checks.push(unknown("unassessed_clock_threshold"));
+    else checks.push(estimates?.clock(speed, cpu) ?? unknown("unassessed_clock_threshold"));
   }
   return checks;
 }
 
-function gpuChecks(requirement, adapter, benchmarks, compareModels) {
+function gpuChecks(requirement, adapter, benchmarks, compareModels, estimates, platform) {
   const checks = [];
   if (requirement.model) checks.push(modelEvidence("gpu", adapter.model, requirement.model, benchmarks, compareModels));
   if (requirement.vram_mib != null) {
     const memory = requirement.shared_memory_allowed && adapter.shared_memory_mib != null
       ? Math.max(adapter.vram_mib ?? 0, adapter.shared_memory_mib) : adapter.vram_mib;
-    checks.push(threshold(memory, requirement.vram_mib, "video_memory"));
+    checks.push(estimates?.memory(requirement, adapter, memory) ?? threshold(memory, requirement.vram_mib, "video_memory"));
   }
   if (requirement.feature_level) {
     checks.push(threshold(levelNumber(adapter.feature_level), levelNumber(requirement.feature_level), "directx_feature_level"));
   }
   if (requirement.gpu_api) {
-    checks.push(supportsVersion(adapter.apis, requirement.gpu_api)
-      ? meets("listed_gpu_directx_api", { required: requirement.gpu_api }) : unknown("unassessed_gpu_directx_api"));
+    checks.push(estimates?.api(requirement.gpu_api, adapter) ?? (supportsVersion(adapter.apis, requirement.gpu_api)
+      ? meets("listed_gpu_directx_api", { required: requirement.gpu_api }) : unknown("unassessed_gpu_directx_api")));
   }
+  if (estimates) checks.push(...estimates.graphics(requirement, adapter, platform));
   return checks;
 }
 
@@ -189,29 +190,42 @@ function options(value) {
   } : value;
 }
 
-function conjunction(checks) {
+function conjunction(checks, partial = false) {
   if (!checks.length) return unknown("missing_or_unsupported_requirement");
   const incomplete = checks.find((check) => check.state === "unknown");
   const below = checks.find((check) => check.state === "below");
-  if (below || incomplete) return below || incomplete;
+  if (below) return below;
+  if (incomplete) {
+    if (!partial) return incomplete;
+    const useful = checks.filter((check) => check.state !== "unknown");
+    if (!useful.length) return incomplete;
+    return { ...conjunction(useful), incomplete: true, checks };
+  }
   const estimated = checks.find((check) => check.state === "estimated_below")
     ?? checks.find((check) => check.state === "borderline");
   if (estimated) return { ...estimated, ...(checks.length > 1 ? { checks } : {}) };
   if (checks.length === 1) return checks[0];
-  const estimate = checks.find((check) => check.evidence === "hardware_estimate");
+  const estimate = checks.filter((check) => check.comparison?.ratio)
+    .sort((a, b) => a.comparison.ratio.central - b.comparison.ratio.central)[0];
   if (estimate) return { ...estimate, checks };
   const model = checks.find((check) => check.evidence === "listed_model");
   return meets("listed_hardware_thresholds", { checks, ...(model ? { model: model.model } : {}) });
 }
 
-function disjunction(results, hasUnparsedAlternative) {
-  const pass = results.find((result) => result.state === "meets" && result.evidence !== "hardware_estimate")
+function disjunction(results, hasUnparsedAlternative, partial = false) {
+  if (partial) {
+    // Alternative published configurations are separate paths to satisfying a
+    // requirement. Prefer the best evidenced alternative within a verdict.
+    results = [...results].sort((a, b) => Number(Boolean(a.incomplete)) - Number(Boolean(b.incomplete)) ||
+      (b.comparison?.ratio?.central ?? b.ratio ?? 0) - (a.comparison?.ratio?.central ?? a.ratio ?? 0));
+  }
+  const pass = results.find((result) => result.state === "meets" && !result.comparison && !result.incomplete)
     ?? results.find((result) => result.state === "meets");
   if (pass) return pass;
   if (results.length && !hasUnparsedAlternative && results.every((result) => result.state === "below")) {
     return results[0];
   }
-  if (!hasUnparsedAlternative) {
+  if (!hasUnparsedAlternative || partial) {
     const borderline = results.find((result) => result.state === "borderline");
     if (borderline) return borderline;
     const estimated = results.find((result) => result.state === "estimated_below");
@@ -220,40 +234,25 @@ function disjunction(results, hasUnparsedAlternative) {
   return results.find((result) => result.state === "unknown") ?? unknown("unresolved_alternative");
 }
 
-export function scoreTier(requirements, profile, benchmarks = new Map(), compareModels) {
-  if (!requirements) {
-    return { status: "unknown", score: null, evidence: "no_requirements", components: null };
-  }
+function cachedCheck(cache, key, evaluate) {
+  if (!cache) return evaluate();
+  if (!cache.has(key)) cache.set(key, evaluate());
+  return cache.get(key);
+}
+
+export function checkHardware(requirements, profile, benchmarks, compareModels, estimates) {
   const cpuRequirement = options(requirements.cpu);
   const cpuDetails = profile.cpuDetails ?? { model: profile.cpu };
-  const cpu = disjunction(
-    cpuRequirement.options.map((option) => conjunction(cpuChecks(option, cpuDetails, benchmarks, compareModels))),
-    cpuRequirement.unparsed_alternative,
-  );
-  const graphics = options(requirements.gpu);
-  const adapters = profile.gpuAdapters ?? profile.gpus.map((model) => ({ model, apis: [] }));
-  const gpuBranches = [];
-  const gpuOptions = graphics.options.length ? graphics.options
-    : (!graphics.unparsed_alternative && (graphics.vram_mib || graphics.feature_level) ? [{}] : []);
-  for (const adapter of adapters) {
-    for (const option of gpuOptions) {
-      const common = {
-        ...option,
-        vram_mib: Math.max(option.vram_mib ?? 0, graphics.vram_mib ?? 0) || undefined,
-        feature_level: levelNumber(graphics.feature_level) >= levelNumber(option.feature_level)
-          ? graphics.feature_level : option.feature_level,
-      };
-      gpuBranches.push(conjunction(gpuChecks(common, adapter, benchmarks, compareModels)));
-    }
-  }
-  let gpu = disjunction(gpuBranches, graphics.unparsed_alternative);
-  if (requirements.gpu_vram_condition) gpu = unknown("unassessed_video_memory");
-  const viable = gpu.state === "meets" || gpu.state === "borderline";
-  if (graphics.unparsed_feature_level && viable) gpu = unknown("unassessed_directx_feature_level");
-  if (graphics.runtime_api && viable && !supportsVersion(profile.runtimeApis ?? [], graphics.runtime_api)) {
-    gpu = unknown("unassessed_directx_runtime");
-  }
-
+  const cpu = cachedCheck(estimates?.cpuCache, estimates?.cpuKey, () => disjunction(
+    cpuRequirement.options.map((option) => {
+      const checks = cpuChecks(option, cpuDetails, benchmarks, compareModels, estimates);
+      if (estimates && option.unparsed) checks.push(unknown("unparsed_cpu_clause"));
+      return conjunction(checks, !!estimates);
+    }),
+    cpuRequirement.unparsed_alternative, !!estimates,
+  ));
+  const gpu = cachedCheck(estimates?.gpuCache, estimates?.gpuKey,
+    () => checkGraphics(requirements, profile, benchmarks, compareModels, estimates));
   let ram = unknown("missing_or_conditional_ram_requirement");
   if (requirements.ram_mib != null) {
     ram = profile.ramMiB == null ? unknown("missing_profile_ram") : {
@@ -263,7 +262,52 @@ export function scoreTier(requirements, profile, benchmarks = new Map(), compare
       ratio: profile.ramMiB / requirements.ram_mib,
     };
   }
-  const components = { cpu, gpu, ram };
+  return { cpu, gpu, ram };
+}
+
+function checkGraphics(requirements, profile, benchmarks, compareModels, estimates) {
+  const graphics = options(requirements.gpu);
+  const adapters = profile.gpuAdapters ?? profile.gpus.map((model) => ({ model, apis: [] }));
+  const gpuBranches = [];
+  const gpuOptions = graphics.options.length ? graphics.options
+    : (!graphics.unparsed_alternative && (graphics.vram_mib || graphics.feature_level || (estimates && graphics.runtime_api)) ? [{}] : []);
+  for (const adapter of adapters) {
+    for (const option of gpuOptions) {
+      const common = {
+        ...option,
+        vram_mib: Math.max(option.vram_mib ?? 0, graphics.vram_mib ?? 0) || undefined,
+        feature_level: levelNumber(graphics.feature_level) >= levelNumber(option.feature_level)
+          ? graphics.feature_level : option.feature_level,
+      };
+      const checks = gpuChecks(common, adapter, benchmarks, compareModels, estimates, profile.platform);
+      if (estimates && common.unparsed) checks.push(unknown("unparsed_graphics_clause"));
+      if (estimates && graphics.runtime_api) checks.push(estimates.runtime(graphics.runtime_api, adapter));
+      gpuBranches.push(conjunction(checks, !!estimates));
+    }
+  }
+  let gpu = disjunction(gpuBranches, graphics.unparsed_alternative, !!estimates);
+  if (requirements.gpu_vram_condition) {
+    if (!estimates || ["requires_dedicated_video_memory", "insufficient_video_memory"].includes(gpu.evidence)) {
+      gpu = unknown("unassessed_video_memory");
+    } else {
+      gpu = { ...gpu, incomplete: true };
+    }
+  }
+  const viable = gpu.state === "meets" || gpu.state === "borderline";
+  if (graphics.unparsed_feature_level && viable) gpu = unknown("unassessed_directx_feature_level");
+  if (!estimates && graphics.runtime_api && viable && !supportsVersion(profile.runtimeApis ?? [], graphics.runtime_api)) {
+    gpu = unknown("unassessed_directx_runtime");
+  }
+
+  return gpu;
+}
+
+export function scoreTier(requirements, profile, benchmarks = new Map(), compareModels) {
+  if (!requirements) {
+    return { status: "unknown", score: null, evidence: "no_requirements", components: null };
+  }
+  const components = checkHardware(requirements, profile, benchmarks, compareModels);
+  const { ram } = components;
   const checks = Object.values(components);
   const score = requirements.extra_hardware_conditions || checks.some((check) => check.ratio == null)
     ? null

@@ -83,6 +83,10 @@
       "nvidia gtx 1060 $1"
     ],
     [
+      "(?:nvidia\\s+)?geforce\\s+(10[5678]0)(?:\\s+(ti))?",
+      "nvidia gtx $1 $2"
+    ],
+    [
       "(?:nvidia\\s+)?(?:geforce\\s+)?(rtx|gtx|gts|gt|mx)\\s*(\\d{3,4}m?)(?:\\s*(ti super|ti|super))?(?:\\s+(laptop gpu|mobile))?",
       "nvidia $1 $2 $3 $4"
     ],

@@ -117,6 +117,10 @@ def ingest_requirements(db, sources, paths, catalogue):
                     if platform == "windows" and tier == "minimum":
                         windows_min_appids.add(key)
                     parsed = parse_requirements(text)
+                    db.execute("""
+                        INSERT OR IGNORE INTO requirement_text VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """, (key, platform, tier, source["id"], getattr(text, "original", text),
+                          text, json.dumps(parsed["unresolved_fields"])))
                     cursor = db.execute(
                         """INSERT INTO requirements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                         ON CONFLICT(appid, platform, tier) DO NOTHING""",

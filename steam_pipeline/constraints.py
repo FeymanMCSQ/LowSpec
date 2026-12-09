@@ -2,11 +2,12 @@
 
 import re
 from decimal import Decimal, ROUND_CEILING
+from functools import lru_cache
 
 MEMORY = r"(\d{1,7}(?:[.,]\d{1,2})?)\s*(gib|gb|gbytes?|mib|mb|mbytes?|kib|kb|kbytes?)"
 MEMORY_PREFIX = r"(?:(?:at least|min(?:imum)?\.?|>=|≥)\s*)?"
 RAM_SUFFIX = r"(?:\s*(?:of\s+)?(?:system\s+)?(?:ram|memory))?"
-VRAM_SUFFIX = r"(?:\s*(?:of\s+)?(?:dedicated\s+)?(?:vram|video memory|graphics memory|memory))?"
+VRAM_SUFFIX = r"(?:\s*(?:of\s+)?(?:dedicated\s+)?(?:vram|video memory|graphics memory|graphics card|video card|memory))?"
 CLOCK = re.compile(r"(?:\b(at least|base(?: clock)?)\s+)?(\d+(?:[.,]\d{1,2})?)\s*(ghz|mhz)\b", re.I)
 CPU_CORES = re.compile(r"\b(single|dual|quad|hexa|octa|six|eight|\d{1,2})\s*[- ]?\s*(cores?|threads?)\b", re.I)
 CORE_NUMBERS = {"single": 1, "dual": 2, "quad": 4, "hexa": 6, "six": 6, "octa": 8, "eight": 8}
@@ -14,6 +15,13 @@ DX_VERSION = r"(?:[5-9]|1[012])(?:\.\d)?[abc]?"
 FEATURE_LEVEL = r"(?:9[_.][123]|10[_.][01]|11[_.][01]|12[_.][012])"
 DX_API = re.compile(rf"\b(?:direct\s*x|d3d|dx)\s*({DX_VERSION})(?![\w.])", re.I)
 DX_FEATURE = re.compile(rf"\b(?:feature\s*level|fl)\s*({FEATURE_LEVEL})(?![\w.])", re.I)
+SHADER = re.compile(r"\b(?:pixel\s+|vertex\s+)?shader(?:\s+model)?\s*([2-6](?:\.[0-9])?)[ab]?\s*[+]?", re.I)
+GL_API = re.compile(r"\b(opengl|vulkan)\s*(\d\.\d)\s*[+]?", re.I)
+INSTRUCTION = re.compile(r"\b(sse[234](?:\.[12])?|ssse3|avx2?)\b", re.I)
+GENERATION = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)\s+gen(?:eration)?\b", re.I)
+GRAPHICS_MEMORY = re.compile(MEMORY_PREFIX + MEMORY + r"\s*[+]?\s*(?:of\s+)?(?:dedicated\s+)?"
+                             r"(?:vram|video memory|graphics memory)\b", re.I)
+GRAPHICS_MEMORY_PREFIX = re.compile(r"^" + MEMORY_PREFIX + MEMORY + r"\s*[+]?\s*(?=[,(])", re.I)
 DIRECTX_FIELD = re.compile(
     rf"(?:version\s+)?(?:direct\s*x\s*|dx\s*)?({DX_VERSION})(?:\s*\(?{DX_FEATURE.pattern}\)?)?",
     re.I,
@@ -25,7 +33,7 @@ EQUIVALENT = re.compile(
 )
 MODEL_SPEED = re.compile(r"(?:\s+@?\s*\(?\d+(?:[.,]\d+)?\s*(?:ghz|mhz)\)?|\s+\(\d\s*\*\s*\d{3,4}\))$", re.I)
 CPU_FAMILY = re.compile(r"(?:intel\s+)?(?:core\s*)?i[3579]|(?:amd\s+)?ryzen\s+[3579]|"
-                        r"(?:intel\s+)?core\s*2\s+(?:duo|quad)|(?:amd\s+)?athlon(?:\s+xp)?|"
+                        r"(?:intel\s+)?core\s*2\s*(?:duo|quad)|(?:amd\s+)?athlon(?:\s+xp)?|"
                         r"(?:intel\s+)?(?:celeron|pentium(?:\s+[34]|\s+ii|\s+iii|\s+iv)?)", re.I)
 VRAM_ONLY = re.compile(MEMORY_PREFIX + MEMORY + r"\s*\+?" + VRAM_SUFFIX, re.I)
 VRAM_LAST = re.compile(r"(?:\s+with\s+|\s+|\s*\()(" + MEMORY_PREFIX + MEMORY +
@@ -48,6 +56,7 @@ def memory_threshold(value):
 
 
 def cpu_option(value, model):
+    value = re.sub(r"\b((?:dual|quad)[ -]?core\s+[1-5]\.\d)\s*\(or higher\)", r"\1 GHz", value, flags=re.I)
     key = model(value, "cpu") or model(MODEL_SPEED.sub("", value), "cpu")
     if key:
         return {"model": key}
@@ -56,6 +65,13 @@ def cpu_option(value, model):
         return {"family": lower}
 
     constraints = {}
+    instructions = list(dict.fromkeys(INSTRUCTION.findall(lower)))
+    if instructions:
+        constraints["instruction_sets"] = instructions
+    generation = GENERATION.search(lower)
+    family = GENERATION.sub("", lower).strip()
+    if generation and CPU_FAMILY.fullmatch(family):
+        return {"family": family, "generation": int(generation[1])}
     if match := CLOCK.search(lower):
         frequency = Decimal(match[2].replace(",", "."))
         if match[3] == "ghz":
@@ -71,10 +87,15 @@ def cpu_option(value, model):
             return None
         field = "cores" if match[2].startswith("core") else "threads"
         constraints[field] = count
-    rest = CPU_CORES.sub("", CLOCK.sub("", lower, count=1), count=1)
-    rest = re.sub(r"\b(?:at least|and|processor|cpu|minimum|of|or faster)\b|[+(),]", "", rest).strip()
-    if rest or not constraints:
+    rest = INSTRUCTION.sub("", CPU_CORES.sub("", CLOCK.sub("", lower, count=1), count=1))
+    rest = re.sub(r"\b(?:at least|and|with|supports?|supporting|processor|cpu|minimum|of|or faster)\b|[+(),]", "", rest).strip()
+    if CPU_FAMILY.fullmatch(rest):
+        constraints["family"] = rest
+        rest = ""
+    if not constraints:
         return None
+    if rest:
+        constraints["unparsed"] = True
     return constraints
 
 
@@ -92,42 +113,83 @@ def directx_constraint(value):
 
 
 def gpu_option(value, model):
+    value = re.sub(r"\b(?:min(?:imum)?\s+)?\d{3,4}\s*x\s*\d{3,4}(?:\s+minimum)?\s+resolution\b", "", value, flags=re.I)
+    value = re.sub(r"\band recommended\b.*$", "", value, flags=re.I).strip()
+    value = re.sub(r"\b(video card|graphics card)\s+must be\s+(" + MEMORY + r")\b",
+                   lambda match: match[2] + " video memory", value, flags=re.I)
     if key := model(value, "gpu"):
         return {"model": key}
     if memory := memory_threshold(value):
-        return {"vram_mib": memory}
+        return {"vram_mib": memory, **({"dedicated_memory": True} if re.search(r"\bdedicated\b", value, re.I) else {})}
     if match := VRAM_LAST.search(value):
         key = model(value[:match.start()].strip(), "gpu")
         quantity = memory_threshold(match[1])
         if key and quantity:
-            return {"model": key, "vram_mib": quantity}
+            return {"model": key, "vram_mib": quantity,
+                    **({"dedicated_memory": True} if re.search(r"\bdedicated\b", match[1], re.I) else {})}
 
     api = DX_API.search(value)
     feature = DX_FEATURE.search(value)
-    if not (api or feature):
-        return None
-    rest = DX_FEATURE.sub("", DX_API.sub("", value.lower(), count=1), count=1)
+    shader = SHADER.search(value)
+    graphics_api = GL_API.search(value)
+    memory = GRAPHICS_MEMORY.search(value) or GRAPHICS_MEMORY_PREFIX.search(value)
+    rest = value.lower()
+    for pattern in (DX_API, DX_FEATURE, SHADER, GL_API, GRAPHICS_MEMORY):
+        rest = pattern.sub("", rest, count=1)
+    if memory and memory.re is GRAPHICS_MEMORY_PREFIX:
+        rest = GRAPHICS_MEMORY_PREFIX.sub("", rest, count=1)
+    name = re.sub(r"\b(?:or (?:better|more|higher|greater|faster)|with|and)\b", "", rest).strip(" ,;()")
+    remaining_model = model(name, "gpu")
     rest = re.sub(r"\b(?:graphics(?: card| adapter)?|gpu|video card|with|support(?:s|ing)?|"
-                  r"compatible|capable|card|at least|hardware|and|accelerated|level)\b|[+(),-]", "", rest).strip()
-    if rest:
-        return None
+                  r"compatible|capable|card|at least|hardware|and|accelerated|level|minimum|of)\b|[+(),;.-]", "", rest).strip()
     result = {}
+    if remaining_model:
+        result["model"] = remaining_model
+        rest = ""
+    if memory and (quantity := memory_mib(memory)):
+        result["vram_mib"] = quantity
+        if "dedicated" in memory[0]:
+            result["dedicated_memory"] = True
     if api:
         result["gpu_api"] = api[1].lower()
     if feature:
         result["feature_level"] = feature[1].replace(".", "_")
+    if shader:
+        result["shader_model"] = shader[1]
+    if graphics_api:
+        result[graphics_api[1].lower()] = graphics_api[2]
+    if re.fullmatch(r"(?:any\s+)?(?:integrated|onboard)(?:\s+or\s+dedicated)?", rest):
+        result["integrated_allowed"] = True
+        rest = ""
+    if result and rest:
+        result["unparsed"] = True
+    if not result:
+        return None
     return result
 
 
+@lru_cache(maxsize=20000)
 def alternatives(value, kind, model):
     if not value:
         return [], False, False
+    if len(value) > 1024:
+        # Some snapshots concatenate pages of prose into a hardware field.
+        # Retain the source text for review without guessing its clause scope.
+        return [], True, False
     value = value.strip().rstrip(".")
     value = EQUIVALENT.sub("", value)
+    value = re.sub(r"\s+or\s+(?:more|higher|greater|faster|better)\s*[,;–-]\s*(?:for\s+)?"
+                   r"(?=(?:amd|intel|nvidia|ati)\b)", " or ", value, flags=re.I)
+    value = re.sub(r"(\d\s*(?:gb|mb|ghz|mhz))\s+or\s+(?:more|higher|greater)\b", r"\1", value, flags=re.I)
     if kind == "gpu":
         value = re.sub(r"\s*/pcie/sse2\b", "", value, flags=re.I)
+        if re.search(r"\b(?:nvidia|amd|ati|intel)\s*:", value, re.I):
+            value = re.sub(r"\b(?:nvidia|amd|ati|intel)\s*:\s*", "", value, flags=re.I)
+            value = re.sub(r"\s*\|\s*", " or ", value)
     else:
         value = re.sub(r"\bw/ ", "with ", value, flags=re.I)
+    if kind == "gpu":
+        value = re.sub(r"\bintegrated or dedicated\b|\bdedicated or integrated\b", "integrated", value, flags=re.I)
     # Explicit OR and slash are alternatives only outside parentheses.
     parts = re.split(r"(?:\s+or\s+|\s*/\s*)(?![^()]*\))", value, flags=re.I)
     parser = cpu_option if kind == "cpu" else gpu_option
@@ -135,9 +197,7 @@ def alternatives(value, kind, model):
         candidates = [item.strip() for item in value.split(",")]
         listed = [parser(candidate, model) for candidate in candidates]
         if all(item and item.get("model") for item in listed):
-            vendors = {item["model"].split()[0] for item in listed}
-            if len(vendors) == len(candidates):
-                parts = candidates
+            parts = candidates
     options = [parser(EQUIVALENT.sub("", item).strip(), model) for item in parts]
     # A slash between a standalone VRAM threshold and a different kind of
     # restriction is commonly a conjunction, e.g. "1GB VRAM / DirectX 10+".
@@ -148,7 +208,9 @@ def alternatives(value, kind, model):
             if len(options) == 2 and all(options) and not set(options[0]).intersection(options[1]):
                 options = [{**options[0], **options[1]}]
             else:
-                return [], True, False
+                # Preserve the known adapters even when a trailing memory/API
+                # clause cannot be assigned to every branch safely.
+                return [option for option in options if option and "model" in option], True, True
     unclear = any(item is None for item in options)
     options = [item for item in options if item is not None]
     vram_scoping = (

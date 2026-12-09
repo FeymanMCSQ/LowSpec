@@ -1,5 +1,5 @@
 import { details } from "./evidence.mjs";
-import { artwork, create, evidenceLabels, number, priceText, readProfile, reviewLine, tagList } from "./game-ui.mjs";
+import { artwork, create, number, priceText, readProfile, reviewLine, tagList, verdictLabel } from "./game-ui.mjs";
 
 const status = document.getElementById("game-status");
 const container = document.getElementById("game");
@@ -15,7 +15,7 @@ function compatibility(game) {
     section.append(create("p", "Add your PC specs to check this game."), link);
     return section;
   }
-  section.append(create("p", evidenceLabels[game.type], `evidence-badge ${game.type}`),
+  section.append(create("p", verdictLabel(game), `evidence-badge ${game.type}`),
     create("p", `${game.profile.cpu} · ${game.profile.gpu} · ${game.profile.ram} GiB RAM`, "game-specs"));
   const evidence = create("details", null, "technical-evidence");
   evidence.append(create("summary", "Technical evidence"), details(game));
@@ -62,22 +62,25 @@ function gallery(game) {
 
 function present(game) {
   document.title = `${game.name} | LowSpec`;
-  const hero = create("div", null, "detail-hero");
-  const cover = artwork(game.headerImage, game.name, { eager: true });
+  const hero = create("div", null, game.gameMetadata ? "detail-hero" : "detail-hero compact-detail");
   const sidebar = create("section", null, "game-overview");
   sidebar.append(create("h1", game.name), tagList(game));
-  const rating = create("div", null, "detail-rating");
-  rating.append(reviewLine(game.reviews, true));
-  if (game.reviews?.total) rating.append(create("span",
-    `${number.format(game.reviews.total)} Steam reviews`, "review-caption"));
-  sidebar.append(rating);
-  const facts = create("dl", null, "game-facts");
-  for (const [label, value] of [["Developer", game.developers], ["Publisher", game.publishers], ["Release date", game.releaseDate]]) {
-    const row = create("div");
-    row.append(create("dt", label), create("dd", value || "Unavailable"));
-    facts.append(row);
+  if (game.gameMetadata) {
+    hero.append(artwork(game.headerImage, game.name, { eager: true }));
+    const rating = create("div", null, "detail-rating");
+    rating.append(reviewLine(game.reviews, true));
+    if (game.reviews?.total) rating.append(create("span",
+      `${number.format(game.reviews.total)} Steam reviews`, "review-caption"));
+    sidebar.append(rating);
+    const facts = create("dl", null, "game-facts");
+    for (const [label, value] of [["Developer", game.developers], ["Publisher", game.publishers], ["Release date", game.releaseDate]]) {
+      const row = create("div");
+      row.append(create("dt", label), create("dd", value || "Unavailable"));
+      facts.append(row);
+    }
+    sidebar.append(facts);
   }
-  sidebar.append(facts);
+  sidebar.append(compatibility(game));
   const purchase = create("div", null, "game-purchase");
   purchase.append(create("strong", priceText(game.priceCents)));
   if (game.storeUrl) {
@@ -88,13 +91,14 @@ function present(game) {
     purchase.append(steam);
   }
   sidebar.append(purchase);
-  hero.append(cover, sidebar);
-  const description = create("section", null, "game-section about-game");
-  description.append(create("h2", "About the game"),
-    create("p", game.description || "Description unavailable.", game.description ? "game-description" : "metadata-unavailable"));
-  const info = create("div", null, "detail-info");
-  info.append(description, compatibility(game));
-  container.append(hero, gallery(game), info);
+  hero.append(sidebar);
+  container.append(hero);
+  if (game.gameMetadata) {
+    const description = create("section", null, "game-section about-game");
+    description.append(create("h2", "About the game"),
+      create("p", game.description || "Description unavailable.", game.description ? "game-description" : "metadata-unavailable"));
+    container.append(gallery(game), description);
+  }
   container.hidden = false;
   status.hidden = true;
 }

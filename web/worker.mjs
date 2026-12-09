@@ -2,7 +2,9 @@ import {
   LOCAL_CATALOGUE, catalogueInfo, measuredHardware, needsMeasuredHardware, options, pageOf, pageSize, rankGames, searchParams,
 } from "./catalogue.mjs";
 import { searchIndexed } from "./indexed-search.mjs";
-import { enrichPage, gameDetails } from "./game-metadata.mjs";
+import { discoveryFeatures, searchCatalogue } from "./full-discovery.mjs";
+import { ASSESSMENT_VERSION } from "../prototype/performance/assessment.mjs";
+import { enrichPage, gameDetails, hasGameMetadata } from "./game-metadata.mjs";
 
 const UNAVAILABLE = "Game recommendations are temporarily unavailable. Please try again shortly.";
 const OUTCOMES = new Set(["played", "performance_issues", "would_not_launch"]);
@@ -123,7 +125,10 @@ export default {
       if (!info) return json(request, 503, { error: UNAVAILABLE });
       if (pathname === "/api/options") {
         const measured = await measuredHardware(env.DB, info.revision);
-        return json(request, 200, { ...options(info, measured), readOnly: env.READ_ONLY === true });
+        return json(request, 200, {
+          ...options(info, measured), gameMetadata: await hasGameMetadata(env.DB, info), readOnly: env.READ_ONLY === true,
+          completeCatalogue: (await discoveryFeatures(env.DB)).complete,
+        });
       }
       const detail = pathname === "/api/game";
       const appid = Number(url.searchParams.get("appid"));
@@ -139,14 +144,16 @@ export default {
         return game ? json(request, 200, game) : json(request, 404, { error: "Game not found in this catalogue." });
       }
       const config = searchParams(url.searchParams, info, measured);
+      const { complete } = await discoveryFeatures(env.DB);
       const cacheURL = new URL("/api/games", url);
       cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,
-        version: env.CACHE_VERSION ?? "1", ...config });
+        version: env.CACHE_VERSION ?? "1", assessment: complete ? ASSESSMENT_VERSION : 0, ...config });
       const edgeKey = new Request(cacheURL);
       const cache = info.mode === "private" ? undefined : globalThis.caches?.default;
       const hit = await cache?.match(edgeKey).catch(() => null);
       const data = hit ? await hit.json() : (
-        await searchIndexed(env.DB, info, config) ?? pageOf(await cachedRanks(env.DB, info, config), config, pageSize(info))
+        complete ? await searchCatalogue(env.DB, info, config)
+          : await searchIndexed(env.DB, info, config) ?? pageOf(await cachedRanks(env.DB, info, config), config, pageSize(info))
       );
       if (cache && !hit) {
         context.waitUntil(cache.put(edgeKey, new Response(JSON.stringify(data), {

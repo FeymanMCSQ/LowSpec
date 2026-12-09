@@ -32,6 +32,12 @@ test("homepage, hardware selection, evidence and paging", async ({ page }) => {
   await page.getByRole("button", { name: "Next" }).click();
   await expect(page.getByText("Page 2 of 2")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toHaveCount(0);
+  const lastPageGame = page.locator(".card-link").first();
+  const lastPagePath = await lastPageGame.getAttribute("href");
+  await lastPageGame.click();
+  await page.getByRole("link", { name: /Browse games/ }).click();
+  await expect(page.getByText("Page 2 of 2")).toBeVisible();
+  await expect(page.locator(`.card-link[href="${lastPagePath}"]`)).toBeFocused();
   await page.getByRole("link", { name: "Edit hardware" }).click();
   await expect(page.getByRole("combobox", { name: "Processor" })).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);

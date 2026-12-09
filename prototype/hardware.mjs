@@ -107,9 +107,10 @@ function instructionSets(id, part) {
   return { instructionSets: sets, knownAbsentInstructionSets: absent };
 }
 
-export function discoveryProfile({ cpu, gpu, ram, modernDirectX, memoryChannels }, { legacy = false } = {}) {
+export function discoveryProfile({ cpu, gpu, ram, modernDirectX, memoryChannels }, { legacy = false, extended = false } = {}) {
   const specs = CPU_SPECS.get(cpu);
-  const part = legacy ? null : HARDWARE_REFERENCE.cpu[cpu];
+  const reference = HARDWARE_REFERENCE.cpu[cpu];
+  const part = legacy || (!extended && reference?.architecture === "golden-cove") ? null : reference;
   const video = GPU_SPECS.get(gpu);
   const capabilities = legacy ? {} : gpuCapabilities(gpu, { cpu });
   return makeProfile({

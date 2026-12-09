@@ -1,8 +1,10 @@
 import { gamePresenter, presentProfile } from "./catalogue.mjs";
+import { discoveryFeatures, presentAssessment } from "./full-discovery.mjs";
+import { assessmentFor } from "../prototype/performance/assessment.mjs";
 
 const metadataTables = new WeakMap();
 
-async function hasMetadata(db, info) {
+export async function hasGameMetadata(db, info) {
   // The enriched metadata export is intentionally available only on localhost.
   if (info.mode !== "private") return false;
   const cached = metadataTables.get(db);
@@ -29,7 +31,7 @@ function summary(row) {
 }
 
 export async function enrichPage(db, info, data) {
-  if (!data.items.length || !await hasMetadata(db, info)) return data;
+  if (!data.items.length || !await hasGameMetadata(db, info)) return data;
   const ids = data.items.map(({ appid }) => appid);
   const { results } = await db.prepare(`
     SELECT appid, header_image, positive, negative, tags FROM game_metadata
@@ -40,22 +42,29 @@ export async function enrichPage(db, info, data) {
 }
 
 export async function gameDetails(db, info, appid, config, readOnly) {
+  const { complete, publisherText } = await discoveryFeatures(db);
+  const era = complete ? ", (SELECT g.era FROM discovery_titles d JOIN requirement_groups g USING(group_id) WHERE d.appid=t.appid) AS era" : "";
   const row = config ? await db.prepare(`
-    SELECT t.*, m.observation FROM titles t
+    SELECT t.*, m.observation ${era} FROM titles t
     LEFT JOIN measurements m ON m.appid = t.appid AND m.cpu = ? AND m.gpu = ? AND m.ram_mib = ?
     WHERE t.appid = ?
   `).bind(config.cpu, config.gpu, config.ram * 1024, appid).first()
     : await db.prepare("SELECT * FROM titles WHERE appid = ?").bind(appid).first();
   if (!row) return null;
-  const game = config ? gamePresenter(info, config)(row) : {
+  const game = config ? (complete ? presentAssessment(row, info, assessmentFor(config)) : gamePresenter(info, config)(row)) : {
     appid, name: row.name, genres: JSON.parse(row.genres), priceCents: row.price_cents,
     storeUrl: info.mode === "demo" ? null : `https://store.steampowered.com/app/${appid}/`,
   };
-  const details = await hasMetadata(db, info)
+  const gameMetadata = await hasGameMetadata(db, info);
+  const details = gameMetadata
     ? await db.prepare("SELECT * FROM game_metadata WHERE appid = ?").bind(appid).first()
     : null;
+  const publisher = publisherText && info.mode === "private" ? await db.prepare(
+    "SELECT display_text, unresolved_fields FROM publisher_minimum WHERE appid = ?",
+  ).bind(appid).first() : null;
   return {
-    ...game, profile: config ? presentProfile(config) : null, readOnly,
+    ...game, profile: config ? presentProfile(config) : null, readOnly, gameMetadata,
+    ...(publisher ? { publisherMinimum: publisher.display_text, unresolvedFields: JSON.parse(publisher.unresolved_fields) } : {}),
     ...(details ? {
       ...summary(details), screenshots: JSON.parse(details.screenshots), description: details.description,
       releaseDate: details.release_date, developers: details.developers, publishers: details.publishers,

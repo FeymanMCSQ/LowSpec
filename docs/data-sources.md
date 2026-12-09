@@ -4,6 +4,9 @@ The project owner confirmed permission for public use of snapshot
 `921589ebd591759d3b42c295` on December 9, 2026. The
 [release record](../web/releases/921589ebd591759d3b42c295.json) pins the inputs
 used for that release. The notes below retain the ingestion-time records.
+Clearance applies to the approved export. The separate enriched preview
+uses additional fields from the FronkonGames CSV and rebuilt publisher
+requirements in private evaluation.
 
 Review date is December 8, 2026. `sources.lock.json` records the acquired files, revisions, byte counts, hashes, and upstream rights status. Snapshot data is kept in the workspace. The source licenses and the upstream permissions each apply to their own material.
 
@@ -18,7 +21,12 @@ The follow-up audit covers FPSHQ, Calculate Bottleneck, Open GPU Benchmarks, and
 | PCGameBenchmarks | December 1, 2026 requirements supplement. Only AppID and the fields the source identifies as published Steam minimum and recommended CPU, GPU and RAM are used. | The repository declares CC BY 4.0 and asks for credit to PCGameBenchmarks. Credit the source, link the license, and indicate normalization when sharing permitted material. Publisher requirement text has separate upstream provenance. [Dataset and license](https://github.com/emilioagustin83/pc-game-fps-dataset/tree/16db2cddc7adc17585d9af579040f608e47c21ac) · [PCGameBenchmarks](https://pcgamebenchmarks.com/) |
 | Nik Davis, Steam Store Games | Kaggle v3 `steam_requirements_data.csv`, 27,319 rows from 2019. Windows fallback and the current source for native macOS and Linux minimum and recommended text. | Kaggle declares CC BY 4.0. Credit Nik Davis, link the license, and indicate normalization when sharing permitted material. Davis describes his collection from Valve's Store endpoint and Steam Spy. [Dataset card](https://www.kaggle.com/datasets/nikdavis/steam-store-games) · [Collection notes](https://nik-davis.github.io/posts/2019/steam-data-collection/) |
 
-One row per AppID, platform and tier is selected in this order: Steam Full Market Dataset, PCGameBenchmarks, Nik Davis. Each row retains its source ID. This keeps a publisher configuration together and avoids filling missing fields with potentially conflicting specs from another snapshot. A requirements-only AppID is counted in the coverage report. Admission to the recommendation catalogue requires a game row from Fronkon Games.
+The importer selects a primary row per AppID, platform and tier, in order
+from Steam Full Market Dataset to PCGameBenchmarks to Nik Davis. The rebuilt
+private snapshot also retains source text and unresolved fields. Any future
+evidence reconciliation follows the [product specification](PRODUCT_SPEC.md#compatibility)
+and retains provenance and applicability. Requirements-only AppIDs are counted
+in the coverage report. Catalogue membership comes from Fronkon Games.
 
 Valve's Steam Web API terms grant rights subject to the terms for an application identified by the licensee. They reserve other rights and link to the Steam Subscriber Agreement, which includes automation restrictions. Steam Spy publishes endpoint and rate-limit documentation. That documentation provides no explicit data reuse license. The dataset uploader's license cannot establish publisher or platform permissions. All four Steam inputs are marked `unverified` for upstream redistribution in the source lock. No bulk Steam or SteamDB collection was performed. [Valve Web API Terms](https://steamcommunity.com/dev/apiterms) · [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/#4) · [Steam Spy API documentation](https://steamspy.com/api.php)
 

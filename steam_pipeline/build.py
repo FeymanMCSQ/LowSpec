@@ -16,6 +16,7 @@ from .normalize import RULES_PATH
 HERE = Path(__file__).resolve().parent
 SCHEMA = HERE / "schema.sql"
 INDEXES = HERE / "indexes.sql"
+REQUIREMENT_TEXT_SCHEMA = HERE / "requirement-text.sql"
 TABLES = ("snapshot", "sources", "games", "preferences", "requirements", "benchmarks", "gaming_observations")
 D1_FREE_DATABASE_BYTES = 500_000_000
 SQL_STATEMENT_BYTES = 80_000
@@ -27,7 +28,7 @@ def json_text(data):
 
 def snapshot_id(lock):
     digest = hashlib.sha256(json_text(lock).encode())
-    for path in sorted([*HERE.glob("*.py"), SCHEMA, INDEXES, RULES_PATH]):
+    for path in sorted([*HERE.glob("*.py"), SCHEMA, INDEXES, REQUIREMENT_TEXT_SCHEMA, RULES_PATH]):
         digest.update(path.name.encode())
         digest.update(path.read_bytes())
     return digest.hexdigest()[:24]
@@ -130,6 +131,7 @@ def create_database(directory, key, lock, paths):
     with closing(sqlite3.connect(database_path)) as db:
         db.execute("PRAGMA foreign_keys = ON")
         db.executescript(SCHEMA.read_text())
+        db.executescript(REQUIREMENT_TEXT_SCHEMA.read_text(encoding="utf-8"))
         sources = lock["sources"]
         steam = [source for source in sources if source["adapter"] not in HARDWARE_ADAPTERS]
         redistributable = all(source["upstream_rights"] == "verified" for source in steam)

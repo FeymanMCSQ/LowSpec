@@ -91,10 +91,16 @@
               <option value="all">All evidence</option>
               <option value="tested">Tested on matching hardware</option><option value="minimum">Meets publisher minimum</option>
               <option value="likely">Likely compatible</option><option value="below">Below minimum</option>
+              <option value="estimated" hidden>Below estimated requirements</option>
               <option value="unknown">Unknown</option>
             </select></div>
           </div>
         </div>
+        <form id="title-search" class="title-search" role="search" hidden>
+          <label for="title-query">Check a game</label>
+          <div class="combobox"><input id="title-query" type="search" placeholder="Search by Steam game title" maxlength="100"></div>
+          <button class="secondary" type="submit">Search</button>
+        </form>
         <p id="evidence-notice" class="evidence-notice" role="status" hidden></p>
         <p id="borderline-note" class="form-note" hidden></p>
         <div id="result-context" class="result-context" hidden></div>

@@ -76,7 +76,8 @@ class NormalizeTests(unittest.TestCase):
         self.assertEqual(parse_requirements("CPU: 4 threads, base clock 1800 MHz")["cpu"]["options"],
                          [{"threads": 4, "base_mhz": 1800}])
         self.assertEqual(parse_requirements("CPU: Intel Core i5")["cpu"]["options"], [{"family": "intel core i5"}])
-        self.assertIsNone(parse_requirements("CPU: Dual core 2 GHz with SSE2")["cpu"])
+        self.assertEqual(parse_requirements("CPU: Dual core 2 GHz with SSE2")["cpu"]["options"],
+                         [{"cores": 2, "clock_mhz": 2000, "instruction_sets": ["sse2"]}])
         self.assertEqual(parse_requirements("CPU: Intel Core 2 Duo E6300 1.86GHz")["cpu"],
                          ["intel core 2 duo e6300"])
 
@@ -115,7 +116,27 @@ class NormalizeTests(unittest.TestCase):
     def test_slash_joined_video_memory_and_api_are_conjunctive(self):
         result = parse_requirements("Graphics: 1GB VRAM / DirectX 10+ support")
         self.assertEqual(result["gpu"]["options"], [{"vram_mib": 1024, "gpu_api": "10"}])
-        self.assertIsNone(parse_requirements("Graphics: 1GB VRAM / OpenGL 3.3")["gpu"])
+        self.assertEqual(parse_requirements("Graphics: 1GB VRAM / OpenGL 3.3")["gpu"]["options"],
+                         [{"vram_mib": 1024, "opengl": "3.3"}])
+
+    def test_stardew_valley_keeps_compound_graphics_requirements(self):
+        original = ("<b>Minimum:</b><br>Processor: 2 GHz<br>Memory: 2 GB RAM<br>"
+                    "Graphics: 256 mb video memory, shader model 3.0+<br>DirectX: Version 10")
+        text = tier_texts(original, "")["minimum"]
+        parsed = parse_requirements(text)
+        self.assertEqual(text.original, original)
+        self.assertEqual(parsed["gpu"]["options"], [{"vram_mib": 256, "shader_model": "3.0"}])
+        self.assertEqual(parsed["gpu"]["runtime_api"], "10")
+        self.assertEqual(parsed["unresolved_fields"], [])
+
+    def test_loose_vendor_separators_and_threshold_notes_keep_named_models(self):
+        cpu = parse_requirements("CPU: Intel i3-10100 or higher, for AMD Ryzen 5 2600 or higher")["cpu"]
+        self.assertEqual(cpu, ["amd ryzen 5 2600", "intel core i3-10100"])
+        gpu = parse_requirements("GPU: GTX 970 or greater (cannot use AMD cards!)")["gpu"]
+        self.assertIn({"model": "nvidia gtx 970"}, gpu["options"])
+        self.assertEqual(model("Nvidia GeForce 1070 Ti", "gpu"), "nvidia gtx 1070 ti")
+        self.assertEqual(parse_requirements("Graphics: 32MB or greater graphics card")["gpu"]["options"],
+                         [{"vram_mib": 32}])
 
 
 def write_csv(path, header, rows):

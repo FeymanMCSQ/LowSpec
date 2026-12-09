@@ -29,15 +29,24 @@ const headers = {
   "Referrer-Policy": "no-referrer",
   "X-Robots-Tag": "noindex, nofollow",
 };
-const host = process.env.LOWSPEC_HOST || "127.0.0.1";
-const port = Number(process.env.LOWSPEC_PORT || 3000);
+const privatePreview = process.argv.includes("--private-preview");
+const host = privatePreview ? "127.0.0.1" : process.env.LOWSPEC_HOST || "127.0.0.1";
+const port = Number(process.env.LOWSPEC_PORT || (privatePreview ? 3030 : 3000));
+const repairedCatalogue = new URL(".dist/private-recommendations.sqlite", root);
+const originalPreview = new URL(".dist/private-visual-catalogue.sqlite", root);
+const path = privatePreview
+  ? fileURLToPath(existsSync(repairedCatalogue) ? repairedCatalogue : originalPreview)
+  : process.env.LOWSPEC_DB;
 const releaseFile = new URL("web/releases/catalogue.sqlite", root);
-const useRelease = !process.env.LOWSPEC_DB && process.env.LOWSPEC_EMPTY !== "1" &&
+const useRelease = !path && process.env.LOWSPEC_EMPTY !== "1" &&
   !process.argv.includes("--demo") && existsSync(releaseFile);
+if (privatePreview && !existsSync(path)) {
+  console.error("Private catalogue missing. Build .dist/private-visual-catalogue.sqlite using docs/deployment.md.");
+  process.exit(1);
+}
 async function openDatabase() {
   const { DatabaseSync } = await import("node:sqlite");
   if (useRelease) return new DatabaseSync(fileURLToPath(releaseFile), { readOnly: true });
-  const path = process.env.LOWSPEC_DB;
   const db = new DatabaseSync(path || ":memory:");
   try {
     db.exec(await readFile(new URL("web/schema.sql", root), "utf8"));

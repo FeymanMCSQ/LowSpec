@@ -6,6 +6,7 @@ import worker from "../web/worker.mjs";
 import { parseDxDiag } from "../prototype/public/dxdiag.mjs";
 import vercelOptions from "../api/options.mjs";
 import vercelGames from "../api/games.mjs";
+import vercelGame from "../api/game.mjs";
 
 test("DxDiag import reads hardware fields only and supports UTF-16 reports", () => {
   const report = [
@@ -128,12 +129,14 @@ test("an exact benchmark can surface a title outside the usual shortlist", async
   assert.equal(items[0].observation.average_fps, 42);
 });
 
-test("Vercel serves the cleared Steam release with read-only search", async () => {
+test("Vercel searches the complete cleared catalogue and excludes private game metadata", async () => {
   const response = await vercelOptions.fetch(new Request("https://lowspec.test/api/options"));
   assert.equal(response.status, 200);
-  const { demo, readOnly, defaults, snapshot, cpus, gpus } = await response.json();
+  const { demo, readOnly, completeCatalogue, gameMetadata, defaults, snapshot, cpus, gpus } = await response.json();
   assert.equal(demo, false);
   assert.equal(readOnly, true);
+  assert.equal(completeCatalogue, true);
+  assert.equal(gameMetadata, false);
   assert.equal(snapshot, "921589ebd591759d3b42c295");
   assert.equal(cpus.find(({ id }) => id === "intel core i5-1240p")?.integratedGpu, "intel iris xe 80 eu");
   assert.equal(cpus.find(({ id }) => id === "intel core i7-1260p")?.integratedGpu, "intel iris xe 96 eu");
@@ -148,26 +151,37 @@ test("Vercel serves the cleared Steam release with read-only search", async () =
   const irisResponse = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`));
   assert.equal(irisResponse.status, 200);
   const { items: irisGames, actionable } = await irisResponse.json();
-  assert.ok(irisGames.some(({ name, type }) => name === "Worms Clan Wars" && type === "likely"));
-  assert.ok(actionable >= 3);
+  assert.ok(irisGames.length > 0);
+  assert.ok(actionable > 3);
   iris.set("view", "best");
   const best = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
-  assert.equal(best.scope, "indexed_matches");
-  assert.equal(best.counts.borderline, 233);
-  assert.equal(best.shown, 236);
-  assert.equal(best.pages, 30);
-  assert.ok(best.items.some(({ type }) => type === "borderline"));
+  assert.equal(best.scope, "catalogue");
+  assert.equal(best.shown, best.actionable + best.counts.borderline);
+  assert.ok(best.shown > 236);
   assert.ok(best.items.every(({ actionable, type }) => actionable || type === "borderline"));
   iris.set("page", "13");
   const next = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
   assert.equal(next.page, 13);
   assert.equal(next.items.length, 8);
   assert.ok(next.items.every(({ appid }) => !best.items.some((game) => game.appid === appid)));
-  iris.set("page", "999");
+  iris.set("view", "all");
+  iris.set("page", "999999");
   const last = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
-  assert.equal(last.page, 30);
-  assert.equal(last.items.length, 4);
+  assert.equal(last.shown, 154_152);
+  assert.equal(last.page, last.pages);
+  assert.ok(last.counts.unknown > 0);
+  assert.ok(last.items.length > 0);
+
   iris.delete("page");
+  iris.set("title", "Stardew Valley");
+  const search = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
+  assert.equal(search.items[0].appid, 413150);
+  const detail = await (await vercelGame.fetch(new Request(`https://lowspec.test/api/game?appid=413150&${iris}`))).json();
+  assert.equal(detail.type, search.items[0].type);
+  for (const key of ["headerImage", "reviews", "description", "screenshots", "publisherMinimum"]) {
+    assert.equal(Object.hasOwn(detail, key), false);
+  }
+  iris.delete("title");
   iris.set("genre", "Strategy");
   iris.set("budget", "10");
   const filtered = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();

@@ -1,5 +1,8 @@
 # LowSpec development and deployment
 
+This guide describes the available builds and release procedures. Intended
+recommendation behaviour is defined in the [product specification](PRODUCT_SPEC.md).
+
 ## Open the site locally
 
 Use Node.js 24 LTS, then run `npm run dev` and open
@@ -30,7 +33,7 @@ The exporter checks that the snapshot and discovery index have the same
 revision. Use a new output filename when rebuilding. The Node process binds
 to loopback by default. Keep this local catalogue on loopback.
 
-### Private game catalogue with Steam artwork and reviews
+### Prepare the private artwork and review index
 
 With the pinned FronkonGames CSV in `data/raw` or its checksum subdirectory,
 copy the existing discovery index and build a separate SQLite catalogue.
@@ -39,17 +42,31 @@ Use the snapshot ID reported in `dist/current.json`.
 ```powershell
 $snapshot = (Get-Content dist/current.json -Raw | ConvertFrom-Json).snapshot_id
 python -m prototype.prepare_metadata --enrich "data/discovery/$snapshot.sqlite" --output .dist/private-game-metadata.sqlite
-python -m web.export_catalogue .dist/private-visual-catalogue.sqlite --metadata .dist/private-game-metadata.sqlite --expand-profiles
-$env:LOWSPEC_HOST = "127.0.0.1"
-$env:LOWSPEC_PORT = "3030"
-$env:LOWSPEC_DB = ".dist/private-visual-catalogue.sqlite"
-npm run dev
 ```
 
-Open http://127.0.0.1:3030/. The enriched index and catalogue go in the
-ignored `.dist` directory. The export is marked private and is excluded
-from the cleared SQLite release and D1 export. Images load from Steam
-CDN URLs when a visitor opens the private site.
+The enriched index is stored under the ignored `.dist` directory. It is
+private evaluation data. Images load from Steam CDN URLs in the preview.
+To recreate the earlier artwork preview for a comparison, export this
+index to `.dist/private-visual-catalogue.sqlite` with `--expand-profiles`.
+
+### Build the repaired recommendation catalogue
+
+Use the pinned Windows requirements sources from the snapshot lock and the
+private game metadata index from the preceding section.
+
+```powershell
+python -m steam_pipeline.reparse_requirements "dist/$snapshot" .dist/private-requirements.sqlite
+python -m web.export_catalogue .dist/private-recommendations.sqlite --requirements-db .dist/private-requirements.sqlite --metadata .dist/private-game-metadata.sqlite
+npm run dev:private
+```
+
+Open http://127.0.0.1:3030/. The private startup command binds to loopback
+and prefers the repaired catalogue. When it is absent, startup uses the
+older private artwork catalogue if that file is present.
+The rebuilt requirements database preserves the original text and unresolved
+fields by AppID, platform, requirement tier and source. The serving database
+groups identical requirements and indexes the complete Windows title list.
+It supports title lookup and full-catalogue **All evidence** pagination.
 
 ## Import Windows hardware
 
@@ -154,7 +171,7 @@ search returns fictional titles, and feedback can be submitted. Leave
 [D1 CLI](https://developers.cloudflare.com/workers/wrangler/commands/d1/) ·
 [Cloudflare Access setup](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)
 
-### Public Vercel site
+## Public Vercel site
 
 `vercel.json` serves the homepage from `prototype/public`. The functions in
 `api/` open the approved serving export `web/releases/catalogue.sqlite` as
@@ -162,43 +179,34 @@ read-only SQLite on Node.js 24. Vercel bundles it into the functions outside
 the static site directory. Feedback and visit analytics use the Cloudflare
 D1 deployment.
 
-To reproduce this release from the original local snapshot and discovery
-index, export to a new file, verify it, then replace the serving catalogue
-and commit it. The existing Git integration deploys new commits.
+To reproduce the bundled public export, use the original approved snapshot
+and discovery index. Build to a new file and verify its mode and row counts
+before updating the serving file. The complete export groups the approved
+records for title search, ranking and pagination. Promotion through the Git
+integration requires clearance and verification.
 
 ```sh
-python -m web.export_catalogue .dist/lowspec-release.sqlite --approval web/releases/921589ebd591759d3b42c295.json --expand-profiles
+python -m web.export_catalogue .dist/lowspec-release.sqlite --snapshot dist/921589ebd591759d3b42c295 --metadata data/discovery/921589ebd591759d3b42c295.sqlite --approval web/releases/921589ebd591759d3b42c295.json --complete
 ```
 
 ## Traffic and data handling
 
 - Static assets are served directly. Only API requests run the Worker.
-- Each search checks the catalogue marker with a primary-key lookup. A cold
-  search reads indexed lists of up to 24 titles each for the selected genre
-  and budget, exact CPU requirements, exact GPU requirements, and benchmark
-  runs on the exact hardware profile. The export balances broadly popular
-  and lightweight picks in the browse list.
-- Hardware choices come from the bundled hardware reference and explicit
-  specification records. The site currently supports Windows discovery.
-- The release build evaluates the complete Windows catalogue for common
-  integrated graphics setups, using the same compatibility scorer. It indexes
-  games with documented, likely or borderline evidence. It orders borderline
-  picks by the conservative end of their CPU/GPU estimate. Search filters
-  the complete index for that setup by genre, budget and RAM and paginates
-  the matches in SQLite. Exact benchmark runs have their own evidence class.
-- Search uses the regular bounded lists when the expanded index has no
-  matches for the setup or the DirectX runtime option is off. The API marks
-  those results as a shortlist. The application performs zero game-catalogue
-  scans at request time.
-- Result cards show available CPU/GPU ranges relative to the game's listed
-  hardware minimum. Details show the underlying checks and assumptions.
-  Recorded gameplay FPS is presented separately from hardware estimates.
-- Warm isolates reuse rankings for two minutes. Cloudflare's edge cache
-  stores equivalent successful pages for five minutes where Cache API
-  caching is available. Cache keys contain the data revision and
-  `CACHE_VERSION`. Increment that variable when changing search semantics or
-  replacing data under the same revision. Browser and proxy responses use
-  `private, no-store`.
+- The approved complete export and rebuilt private catalogue share the
+  approximate assessor, indexed requirement groups, profile evaluation
+  caching and SQLite pagination. Both cover the complete applicable Windows
+  catalogue for title search and **All evidence**. Older serving files and the
+  demo use the legacy shortlist path.
+- The approved export uses the pinned requirement interpretations. The
+  private catalogue adds rebuilt requirements, publisher text, artwork and
+  review fields. Shortlisting scope is the same in both complete exports,
+  while individual verdicts can differ with available evidence.
+- Cards show the verdict. Game details show underlying checks, available ranges
+  and assumptions. Measured gameplay and modeled estimates are reported separately.
+- Legacy ranking caches and eligible Cloudflare edge responses expire.
+  Cache keys include the data revision and `CACHE_VERSION`. Increment that
+  variable when changing search or replacing serving data under the same
+  revision. Browser and proxy responses use `private, no-store`.
 - Analytics sample page visits at 5% and store only a UTC date and count.
   The browser preference, Global Privacy Control, and Do Not Track skip visit
   analytics. Feedback increments a counter for a game and one of three
@@ -215,8 +223,9 @@ npx wrangler d1 execute DB --remote --command="SELECT appid, outcome, count FROM
 ```
 
 Inspect D1 `rows_read`, Worker CPU time, cache hits, and write volume with
-real staging traffic before a release. The design bounds per-request work.
-Free-tier capacity depends on request mix, edge cache hit rates, and traffic.
+representative staging traffic before a release. Improve indexing, grouping,
+precomputation and pagination where needed to meet the budget. Keep catalogue
+scope explicit. Additional infrastructure expenditure requires authorisation.
 [D1 pricing and quotas](https://developers.cloudflare.com/d1/platform/pricing/)
 
 ## Data rights and promotion
@@ -226,13 +235,15 @@ The project owner approved public use of snapshot
 Steam database and discovery index. Other snapshots retain their recorded
 clearance status. The Cloudflare Worker serves cleared and fixture datasets.
 The Node development server also supports private snapshots on loopback.
+Private artwork, reviews, raw publisher text and rebuilt private requirements
+are outside the scope of the recorded public release.
 
-For Cloudflare deployment with the approved data, use a fresh D1 database
+To reproduce the complete serving format on Cloudflare with the approved data, use a fresh D1 database
 and import the serving export, then check the data and switch the binding.
 Keep the previous database for rollback.
 
 ```sh
-python -m web.export_catalogue .dist/lowspec-cleared.sqlite --approval web/releases/921589ebd591759d3b42c295.json --expand-profiles --d1-sql .dist/lowspec-cleared.sql
+python -m web.export_catalogue .dist/lowspec-cleared.sqlite --snapshot dist/921589ebd591759d3b42c295 --metadata data/discovery/921589ebd591759d3b42c295.sqlite --approval web/releases/921589ebd591759d3b42c295.json --complete --d1-sql .dist/lowspec-cleared.sql
 npx wrangler d1 execute DB --remote --file=web/schema.sql
 npx wrangler d1 execute DB --remote --file=.dist/lowspec-cleared.sql
 npx wrangler d1 execute DB --remote --command="SELECT revision, mode FROM catalogue WHERE id = 1"

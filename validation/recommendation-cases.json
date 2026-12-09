@@ -1,0 +1,19 @@
+{
+  "profile": {"cpu":"intel core i5-1240p","gpu":"intel iris xe 80 eu","ram":16,"modernDirectX":true},
+  "cases": [
+    {"appid":413150,"name":"Stardew Valley","publisherExpected":"try","observation":"nearby hardware owner report","proof":"https://www.reddit.com/r/lowendgaming/comments/1pppd13/i_have_an_thinkpad_i5_1245u_16gb_iris_xe_graphics/"},
+    {"appid":105600,"name":"Terraria","publisherExpected":"try","observation":"nearby hardware owner report","proof":"https://www.reddit.com/r/INTELIRISXE/comments/1xab2yu/with_these_specifications_what_games_can_it_run/"},
+    {"appid":391540,"name":"Undertale","publisherExpected":"try"},
+    {"appid":212680,"name":"FTL: Faster Than Light","publisherExpected":"try"},
+    {"appid":239030,"name":"Papers, Please","publisherExpected":"try"},
+    {"appid":504230,"name":"Celeste","publisherExpected":"try"},
+    {"appid":620,"name":"Portal 2","publisherExpected":"try","observation":"nearby hardware owner report","proof":"https://www.reddit.com/r/INTELIRISXE/comments/1xab2yu/with_these_specifications_what_games_can_it_run/"},
+    {"appid":220,"name":"Half-Life 2","publisherExpected":"try"},
+    {"appid":367520,"name":"Hollow Knight","publisherExpected":"try","observation":"nearby hardware owner report","proof":"https://www.reddit.com/r/lowendgaming/comments/1pppd13/i_have_an_thinkpad_i5_1245u_16gb_iris_xe_graphics/"},
+    {"appid":588650,"name":"Dead Cells","publisherExpected":"try"},
+    {"appid":1091500,"name":"Cyberpunk 2077","publisherExpected":"below","observation":"independent same-GPU-class benchmark, preset-specific","proof":"https://www.notebookcheck.net/Intel-Tiger-Lake-U-Xe-Graphics-G7-80EUs-GPU-Benchmarks-and-Specs.466209.0.html"},
+    {"appid":1716740,"name":"Starfield","publisherExpected":"below"},
+    {"appid":1888930,"name":"The Last of Us Part I","publisherExpected":"below"},
+    {"appid":2358720,"name":"Black Myth: Wukong","publisherExpected":"below"}
+  ]
+}
