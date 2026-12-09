@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import worker from "../web/worker.mjs";
+import vercelOptions from "../api/options.mjs";
+import vercelGames from "../api/games.mjs";
 
 function setup(t, demo = true) {
   const sqlite = new DatabaseSync(":memory:");
@@ -72,4 +74,16 @@ test("feedback and privacy preferences update aggregate counters only", async (t
   assert.equal((await post("/api/feedback", { appid: 1, outcome: "played" })).status, 201);
   const row = sqlite.prepare("SELECT appid, outcome, count FROM feedback").get();
   assert.deepEqual({ ...row }, { appid: 1, outcome: "played", count: 2 });
+});
+
+test("Vercel serves the fictional catalogue with read-only search", async () => {
+  const response = await vercelOptions.fetch(new Request("https://lowspec.test/api/options"));
+  assert.equal(response.status, 200);
+  const { demo, readOnlyDemo, defaults } = await response.json();
+  assert.equal(demo, true);
+  assert.equal(readOnlyDemo, true);
+  const query = new URLSearchParams({ ...defaults, modernDirectX: "1" });
+  const games = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${query}`));
+  assert.equal(games.status, 200);
+  assert.equal((await games.json()).items[0].name, "Paper Harbor");
 });

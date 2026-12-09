@@ -215,7 +215,7 @@ function details(game) {
   if (game.requirementsSource) {
     panel.append(create("p", sourceLabels[game.requirementsSource] || "Publisher requirements snapshot"));
   }
-  panel.append(feedbackForm(game));
+  if (!options.readOnlyDemo) panel.append(feedbackForm(game));
   return panel;
 }
 
@@ -446,7 +446,8 @@ async function initialize() {
     $("result-caption").textContent = "Choose your hardware above or try an example.";
     $("catalogue-status").hidden = !options.demo;
     $("catalogue-status").textContent = "Demo catalogue with fictional games and example requirements.";
-    if (!$("opt-out").checked && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1") {
+    $("open-privacy").hidden = options.readOnlyDemo;
+    if (!options.readOnlyDemo && !$("opt-out").checked && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1") {
       post("/api/analytics", { event: "page_view" }).catch(() => {});
     }
   } catch (error) {

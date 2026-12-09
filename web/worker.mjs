@@ -105,7 +105,7 @@ export default {
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const isWrite = pathname === "/api/analytics" || pathname === "/api/feedback";
     const isRead = pathname === "/api/options" || pathname === "/api/games";
-    if (!isRead && !isWrite) return json(request, 404, { error: "Page not found." });
+    if (!isRead && (!isWrite || env.DEMO_READ_ONLY)) return json(request, 404, { error: "Page not found." });
     const allowed = isWrite ? ["POST"] : ["GET", "HEAD"];
     if (!allowed.includes(request.method)) {
       return json(request, 405, { error: "Method not allowed." }, { Allow: allowed.join(", ") });
@@ -114,7 +114,9 @@ export default {
       if (isWrite) return await record(request, env, url);
       const info = await catalogueInfo(env.DB, env[LOCAL_CATALOGUE]);
       if (!info) return json(request, 503, { error: UNAVAILABLE });
-      if (pathname === "/api/options") return json(request, 200, options(info));
+      if (pathname === "/api/options") {
+        return json(request, 200, { ...options(info), readOnlyDemo: env.DEMO_READ_ONLY === true });
+      }
       const config = searchParams(url.searchParams, info);
       const cacheURL = new URL("/api/games", url);
       cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,

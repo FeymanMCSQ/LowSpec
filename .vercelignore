@@ -1,0 +1,8 @@
+/data
+/dist
+/.dist
+/.wrangler
+/.dev.vars*
+/artifacts
+/playwright-report
+/test-results

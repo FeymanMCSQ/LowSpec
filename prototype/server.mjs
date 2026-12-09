@@ -2,6 +2,7 @@
 import { Readable } from "node:stream";
 import { readFile } from "node:fs/promises";
 import { LOCAL_CATALOGUE } from "../web/catalogue.mjs";
+import { sqliteBinding } from "../web/sqlite-binding.mjs";
 import worker from "../web/worker.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -22,8 +23,6 @@ const headers = {
 };
 const host = process.env.LOWSPEC_HOST || "127.0.0.1";
 const port = Number(process.env.LOWSPEC_PORT || 3000);
-let database;
-
 async function openDatabase() {
   const { DatabaseSync } = await import("node:sqlite");
   const path = process.env.LOWSPEC_DB;
@@ -43,24 +42,7 @@ async function openDatabase() {
 const env = {
   [LOCAL_CATALOGUE]: ["127.0.0.1", "localhost", "::1"].includes(host),
   ANALYTICS_SAMPLE_RATE: process.env.ANALYTICS_SAMPLE_RATE,
-  DB: {
-    prepare(sql) {
-      let args = [];
-      async function statement() {
-        database ??= openDatabase().catch((error) => {
-          database = undefined;
-          throw error;
-        });
-        return (await database).prepare(sql);
-      }
-      return {
-        bind(...values) { args = values; return this; },
-        async first() { return (await statement()).get(...args) ?? null; },
-        async all() { return { results: (await statement()).all(...args) }; },
-        async run() { return { meta: (await statement()).run(...args) }; },
-      };
-    },
-  },
+  DB: sqliteBinding(openDatabase),
   ASSETS: {
     async fetch(request) {
       if (!["GET", "HEAD"].includes(request.method)) return new Response(null, { status: 405 });

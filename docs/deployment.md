@@ -95,6 +95,15 @@ search returns fictional titles, and feedback can be submitted. Leave
 [D1 CLI](https://developers.cloudflare.com/workers/wrangler/commands/d1/) ·
 [Cloudflare Access setup](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)
 
+### Vercel demo
+
+`vercel.json` serves the homepage from `prototype/public`. The functions in
+`api/` run the fictional catalogue in read-only, in-memory SQLite on Node.js
+24. A Vercel project connected to this repository can use this demo without
+Cloudflare credentials. Feedback and visit analytics are available in the
+Cloudflare deployment with D1. Vercel builds only the fictional fixture into
+the functions and does not need the bundled Steam files.
+
 ## Traffic and data handling
 
 - Static assets are served directly. Only API requests run the Worker.
