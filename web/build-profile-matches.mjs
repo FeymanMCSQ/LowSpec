@@ -28,13 +28,22 @@ try {
     // Apply each game's installed-memory requirement at request time.
     const profile = discoveryProfile({ cpu, gpu, ram: 1024, modernDirectX: true });
     const compare = modelComparator(profile);
-    const positions = [0, 0, 0];
+    const matches = [[], [], []];
     for (const title of titles) {
-      const { type } = evidenceFor(title, profile, compare);
+      const { type, tier } = evidenceFor(title, profile, compare);
       const grade = grades[type];
-      if (grade !== undefined) insert.run(cpu, gpu, grade, ++positions[grade], title.appid);
+      if (grade === undefined) continue;
+      const lower = Math.min(
+        tier.components.cpu.comparison?.ratio?.lower ?? 1,
+        tier.components.gpu.comparison?.ratio?.lower ?? 1,
+      );
+      matches[grade].push({ appid: title.appid, lower });
     }
-    console.log(`${cpu} / ${gpu}: ${positions[0] + positions[1]} stronger, ${positions[2]} borderline`);
+    // Put borderline games with the best conservative margin first. Stable
+    // sorting leaves review order intact when two estimates have the same margin.
+    matches[2].sort((a, b) => b.lower - a.lower);
+    matches.forEach((list, grade) => list.forEach(({ appid }, index) => insert.run(cpu, gpu, grade, index + 1, appid)));
+    console.log(`${cpu} / ${gpu}: ${matches[0].length + matches[1].length} stronger, ${matches[2].length} borderline`);
   }
   db.exec("COMMIT");
 } finally {

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#12161d">
+  <title>Game details | LowSpec</title>
+  <link rel="icon" href="/assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/game.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="LowSpec home"><span class="brand-mark" aria-hidden="true"><i></i></span>LowSpec<span class="brand-dot">.</span></a>
+      <a class="header-link" href="/#hardware">Edit hardware</a>
+    </div>
+  </header>
+  <main class="shell detail-shell">
+    <a class="back-link" href="/">&#8592; Browse games</a>
+    <p id="game-status" role="status">Loading game details&hellip;</p>
+    <article id="game" hidden></article>
+    <footer class="site-footer">
+      <p>Prices and reviews reflect the indexed Steam snapshot.</p>
+    </footer>
+  </main>
+  <dialog id="image-viewer" aria-label="Gameplay screenshot">
+    <form method="dialog"><button class="secondary" aria-label="Close screenshot">Close</button></form>
+    <div id="image-viewer-content"></div>
+  </dialog>
+</body>
+</html>

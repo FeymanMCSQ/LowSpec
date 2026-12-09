@@ -4,10 +4,12 @@ import { HARDWARE_REFERENCE, MODEL_VERSION, modelComparator } from "../prototype
 
 export const LOCAL_CATALOGUE = Symbol("local-only catalogue access");
 
-const PAGE_SIZE = 8;
-const MAX_PAGE = 15;
+export const PAGE_SIZE = 8;
+export function pageSize(info) {
+  return info.mode === "private" ? 24 : PAGE_SIZE;
+}
 const RAM = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128];
-const BUDGET = new Map([["any", null], ["free", 0], ["5", 500], ["10", 1000], ["20", 2000], ["unknown", null]]);
+export const BUDGET = new Map([["any", null], ["free", 0], ["5", 500], ["10", 1000], ["20", 2000], ["unknown", null]]);
 const EVIDENCE = ["tested", "minimum", "likely", "borderline", "below", "unknown"];
 const ORDER = ["tested", "minimum", "likely", "borderline", "unknown", "below"];
 const IRIS_XE_BROWSE_MODELS = ["intel hd graphics 4000", "amd radeon hd 4650"];
@@ -32,25 +34,15 @@ const OPTIONS = {
 };
 
 const CANDIDATES = `
-WITH expanded AS (
-  SELECT p.appid, p.position
-  FROM profile_matches p
-  JOIN titles t ON t.appid = p.appid
-  WHERE p.cpu = ? AND p.gpu = ? AND ? = 1 AND t.ram_mib <= ?
-    AND (? = '' OR EXISTS (SELECT 1 FROM json_each(t.genres) WHERE value = ?))
-    AND CASE ? WHEN 'any' THEN 1 WHEN 'unknown' THEN t.price_cents IS NULL ELSE t.price_cents <= ? END
-  ORDER BY p.grade, p.position LIMIT 96
-), measured AS (
+WITH measured AS (
   SELECT appid FROM measurements WHERE cpu = ? AND gpu = ? AND ram_mib = ?
   ORDER BY appid LIMIT 24
 ), candidates AS (
   SELECT appid, min(position) AS position FROM (
-    SELECT appid, position FROM expanded
-    UNION ALL
-    SELECT appid, position FROM pools WHERE scope IN (?, ?, ?) AND NOT EXISTS (SELECT 1 FROM expanded)
+    SELECT appid, position FROM pools WHERE scope IN (?, ?, ?)
     UNION ALL
     SELECT appid, position + 24 FROM pools
-    WHERE scope IN (?, ?) AND position <= 12 AND NOT EXISTS (SELECT 1 FROM expanded)
+    WHERE scope IN (?, ?) AND position <= 12
     UNION ALL
     SELECT appid, 0 AS position FROM measured
   )
@@ -91,7 +83,8 @@ export async function measuredHardware(db, revision) {
 
 export function options(info, measured) {
   return {
-    ...OPTIONS, demo: info.mode === "demo", genres: info.genres, snapshot: info.revision,
+    ...OPTIONS, demo: info.mode === "demo", privatePreview: info.mode === "private",
+    genres: info.genres, snapshot: info.revision,
     cpus: measured?.cpu.size ? optionList("cpu", measured.cpu) : BASE_MODELS.cpu,
     gpus: measured?.gpu.size ? optionList("gpu", measured.gpu) : BASE_MODELS.gpu,
   };
@@ -115,7 +108,7 @@ export function searchParams(query, info, measured) {
     throw new RangeError("Choose a processor, graphics card, and memory amount from the lists.");
   }
   if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) || !["0", "1"].includes(dx) ||
-      !["best", "actionable", "all", ...EVIDENCE].includes(view) || !Number.isInteger(page) || page < 1 || page > MAX_PAGE) {
+      !["best", "actionable", "all", ...EVIDENCE].includes(view) || !Number.isSafeInteger(page) || page < 1) {
     throw new RangeError("Check the genre, budget, evidence, or page selection.");
   }
   return { cpu, gpu, ram, genre, budget, view, page, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
@@ -135,6 +128,20 @@ export function evidenceFor(row, profile, compareModels) {
   return { type, classification, actionable: type === "minimum" || type === "likely", tier };
 }
 
+export function presentProfile({ cpu, gpu, ram }) {
+  return { cpu: hardwareLabel(cpu, "cpu"), gpu: hardwareLabel(gpu, "gpu"), ram };
+}
+
+export function gamePresenter(info, config) {
+  const profile = discoveryProfile(config);
+  const compareModels = modelComparator(profile);
+  return (row) => ({
+    appid: row.appid, name: row.name, genres: JSON.parse(row.genres), priceCents: row.price_cents,
+    ...evidenceFor(row, profile, compareModels), requirementsSource: row.source_id,
+    storeUrl: info.mode === "demo" ? null : `https://store.steampowered.com/app/${row.appid}/`,
+  });
+}
+
 export async function rankGames(db, info, config) {
   const { cpu, gpu, ram, genre, budget } = config;
   // Broaden candidate discovery for these iGPUs. The scorer still evaluates
@@ -142,32 +149,26 @@ export async function rankGames(db, info, config) {
   const irisBrowse = /^intel iris xe (?:80|96) eu$/.test(gpu)
     ? IRIS_XE_BROWSE_MODELS.map((model) => JSON.stringify(["gpu", model])) : [null, null];
   const { results } = await db.prepare(CANDIDATES).bind(
-    cpu, gpu, Number(config.modernDirectX), ram * 1024, genre, genre, budget, BUDGET.get(budget),
     cpu, gpu, ram * 1024,
     JSON.stringify(["browse", genre, budget]), JSON.stringify(["cpu", cpu]), JSON.stringify(["gpu", gpu]),
     ...irisBrowse,
     cpu, gpu, ram * 1024,
   ).all();
-  const profile = discoveryProfile(config);
-  const compareModels = modelComparator(profile);
+  const present = gamePresenter(info, config);
   const items = [];
   for (const row of results) {
-    const genres = JSON.parse(row.genres);
     const price = row.price_cents;
-    if (genre && !genres.includes(genre)) continue;
     if (budget === "unknown" ? price != null : budget !== "any" && (price == null || price > BUDGET.get(budget))) continue;
-    items.push({
-      appid: row.appid, name: row.name, genres, priceCents: price, position: row.position,
-      ...evidenceFor(row, profile, compareModels), requirementsSource: row.source_id,
-      storeUrl: info.mode === "demo" ? null : `https://store.steampowered.com/app/${row.appid}/`,
-    });
+    const game = present(row);
+    if (genre && !game.genres.includes(genre)) continue;
+    items.push({ ...game, position: row.position });
   }
   items.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) ||
     Number(b.actionable) - Number(a.actionable) || a.position - b.position || a.appid - b.appid);
   return items;
 }
 
-export function pageOf(items, config) {
+export function pageOf(items, config, size = PAGE_SIZE) {
   const counts = Object.fromEntries(EVIDENCE.map((type) => [type, 0]));
   let actionable = 0;
   for (const item of items) {
@@ -179,13 +180,13 @@ export function pageOf(items, config) {
     (config.view === "actionable" ? item.actionable : item.type === config.view));
   const useFallback = config.browseFallback && matches.length === 0 && items.length > 0;
   const shown = useFallback ? items : matches;
-  const pages = Math.ceil(shown.length / PAGE_SIZE);
+  const pages = Math.ceil(shown.length / size);
   const page = Math.min(config.page, pages || 1);
   return {
-    counts, actionable, total: items.length, shown: shown.length, page, pages, pageSize: PAGE_SIZE,
+    counts, actionable, total: items.length, shown: shown.length, page, pages, pageSize: size,
     view: useFallback ? "all" : config.view, requestedView: config.view,
     scope: "shortlist",
-    profile: { cpu: hardwareLabel(config.cpu, "cpu"), gpu: hardwareLabel(config.gpu, "gpu"), ram: config.ram },
-    items: shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(({ position, ...item }) => item),
+    profile: presentProfile(config),
+    items: shown.slice((page - 1) * size, page * size).map(({ position, ...item }) => item),
   };
 }

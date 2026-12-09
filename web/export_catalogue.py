@@ -15,6 +15,7 @@ SCHEMA = Path(__file__).with_name("schema.sql")
 POOL_SIZE = 24
 BUDGETS = {"any": None, "free": 0, "5": 500, "10": 1000, "20": 2000, "unknown": None}
 TABLES = ("titles", "pools", "measurements", "profile_matches", "catalogue")
+GAME_SCHEMA = SCHEMA.parents[1] / "prototype" / "game-metadata.sql"
 
 
 def models(raw):
@@ -118,12 +119,21 @@ def build(source, dest, revision, mode, expanded_file=None):
             str(expanded_file),
         ], check=True)
         dest.execute("DROP TABLE release_popularity")
-    dest.execute("""
-        DELETE FROM titles
-        WHERE appid NOT IN (SELECT appid FROM pools)
-          AND appid NOT IN (SELECT appid FROM measurements)
-          AND appid NOT IN (SELECT appid FROM profile_matches)
-    """)
+    if mode == "private" and has_game_metadata(source):
+        dest.executescript(GAME_SCHEMA.read_text(encoding="utf-8"))
+        rows = source.execute("""
+            SELECT m.* FROM discovery.game_metadata m
+            JOIN games g USING (appid)
+            WHERE g.windows = 1 AND g.name <> ''
+        """)
+        dest.executemany("INSERT INTO game_metadata VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
+    else:
+        dest.execute("""
+            DELETE FROM titles
+            WHERE appid NOT IN (SELECT appid FROM pools)
+              AND appid NOT IN (SELECT appid FROM measurements)
+              AND appid NOT IN (SELECT appid FROM profile_matches)
+        """)
     dest.execute("INSERT INTO catalogue VALUES (1, ?, ?, ?)", (
         revision, mode, json.dumps(sorted(genre_set, key=str.casefold)),
     ))
@@ -131,6 +141,12 @@ def build(source, dest, revision, mode, expanded_file=None):
     dest.execute("VACUUM")
     if tuple(dest.execute("PRAGMA quick_check").fetchone()) != ("ok",) or dest.execute("PRAGMA foreign_key_check").fetchone():
         raise ValueError("Serving database failed its integrity checks")
+
+
+def has_game_metadata(source):
+    return source.execute("""
+        SELECT 1 FROM discovery.sqlite_schema WHERE type = 'table' AND name = 'game_metadata'
+    """).fetchone() is not None
 
 
 def main():
@@ -166,11 +182,13 @@ def main():
         if args.d1_sql and not verified:
             parser.error("Redistribution clearance is unresolved. This snapshot can only be packaged for local use.")
         source.execute("ATTACH DATABASE ? AS discovery", (metadata.resolve().as_uri() + "?mode=ro",))
+        if has_game_metadata(source) and (args.approval or args.d1_sql):
+            parser.error("The enriched metadata is available only for private SQLite evaluation.")
         if source.execute("SELECT snapshot_id FROM discovery.discovery_snapshot").fetchone() != (revision,):
             parser.error("Discovery metadata and catalogue revisions do not match.")
         try:
             with closing(sqlite3.connect(temporary)) as dest:
-                build(source, dest, revision, "cleared" if verified else "private",
+                build(source, dest, revision, "cleared" if verified and not has_game_metadata(source) else "private",
                       temporary if args.expand_profiles else None)
                 if args.d1_sql:
                     with args.d1_sql.open("x", encoding="utf-8") as output:

@@ -1,6 +1,8 @@
 import {
-  LOCAL_CATALOGUE, catalogueInfo, measuredHardware, needsMeasuredHardware, options, pageOf, rankGames, searchParams,
+  LOCAL_CATALOGUE, catalogueInfo, measuredHardware, needsMeasuredHardware, options, pageOf, pageSize, rankGames, searchParams,
 } from "./catalogue.mjs";
+import { searchIndexed } from "./indexed-search.mjs";
+import { enrichPage, gameDetails } from "./game-metadata.mjs";
 
 const UNAVAILABLE = "Game recommendations are temporarily unavailable. Please try again shortly.";
 const OUTCOMES = new Set(["played", "performance_issues", "would_not_launch"]);
@@ -104,9 +106,12 @@ export default {
   async fetch(request, env, context) {
     const url = new URL(request.url);
     const { pathname } = url;
+    if (/^\/game\/[1-9]\d*$/.test(pathname)) {
+      return env.ASSETS.fetch(new Request(new URL("/game.html", url), request));
+    }
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const isWrite = pathname === "/api/analytics" || pathname === "/api/feedback";
-    const isRead = pathname === "/api/options" || pathname === "/api/games";
+    const isRead = ["/api/options", "/api/games", "/api/game"].includes(pathname);
     if (!isRead && (!isWrite || env.READ_ONLY)) return json(request, 404, { error: "Page not found." });
     const allowed = isWrite ? ["POST"] : ["GET", "HEAD"];
     if (!allowed.includes(request.method)) {
@@ -120,21 +125,35 @@ export default {
         const measured = await measuredHardware(env.DB, info.revision);
         return json(request, 200, { ...options(info, measured), readOnly: env.READ_ONLY === true });
       }
-      const measured = needsMeasuredHardware(url.searchParams) ? await measuredHardware(env.DB, info.revision) : undefined;
+      const detail = pathname === "/api/game";
+      const appid = Number(url.searchParams.get("appid"));
+      if (detail && (!Number.isSafeInteger(appid) || appid < 1)) {
+        return json(request, 400, { error: "Choose a valid Steam AppID." });
+      }
+      const useHardware = !detail || ["cpu", "gpu", "ram", "modernDirectX"].some((key) => url.searchParams.has(key));
+      const measured = useHardware && needsMeasuredHardware(url.searchParams)
+        ? await measuredHardware(env.DB, info.revision) : undefined;
+      if (detail) {
+        const config = useHardware ? searchParams(url.searchParams, info, measured) : null;
+        const game = await gameDetails(env.DB, info, appid, config, env.READ_ONLY === true);
+        return game ? json(request, 200, game) : json(request, 404, { error: "Game not found in this catalogue." });
+      }
       const config = searchParams(url.searchParams, info, measured);
       const cacheURL = new URL("/api/games", url);
       cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,
         version: env.CACHE_VERSION ?? "1", ...config });
       const edgeKey = new Request(cacheURL);
-      const cache = globalThis.caches?.default;
+      const cache = info.mode === "private" ? undefined : globalThis.caches?.default;
       const hit = await cache?.match(edgeKey).catch(() => null);
-      const data = hit ? await hit.json() : pageOf(await cachedRanks(env.DB, info, config), config);
+      const data = hit ? await hit.json() : (
+        await searchIndexed(env.DB, info, config) ?? pageOf(await cachedRanks(env.DB, info, config), config, pageSize(info))
+      );
       if (cache && !hit) {
         context.waitUntil(cache.put(edgeKey, new Response(JSON.stringify(data), {
           headers: { "Cache-Control": "public, max-age=300" },
         })).catch(() => {}));
       }
-      return json(request, 200, data);
+      return json(request, 200, await enrichPage(env.DB, info, data));
     } catch (error) {
       if (error instanceof RangeError) return json(request, 400, { error: error.message });
       console.error("LowSpec database operation failed", error.name);

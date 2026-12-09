@@ -12,6 +12,10 @@ const files = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/app.mjs", ["app.mjs", "text/javascript; charset=utf-8"]],
+  ["/game.html", ["game.html", "text/html; charset=utf-8"]],
+  ["/game.mjs", ["game.mjs", "text/javascript; charset=utf-8"]],
+  ["/game-ui.mjs", ["game-ui.mjs", "text/javascript; charset=utf-8"]],
+  ["/evidence.mjs", ["evidence.mjs", "text/javascript; charset=utf-8"]],
   ["/dxdiag.mjs", ["dxdiag.mjs", "text/javascript; charset=utf-8"]],
   ["/assets/desk.webp", ["assets/desk.webp", "image/webp"]],
   ["/assets/icon.png", ["assets/icon.png", "image/png"]],
@@ -20,7 +24,7 @@ const files = new Map([
   ["/downloads/LowSpecHardware.exe", ["downloads/LowSpecHardware.exe", "application/octet-stream"]],
 ]);
 const headers = {
-  "Content-Security-Policy": "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  "Content-Security-Policy": "default-src 'self'; img-src 'self' https://*.steamstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "X-Robots-Tag": "noindex, nofollow",

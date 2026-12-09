@@ -9,6 +9,7 @@
       "includeFiles": "web/releases/catalogue.sqlite"
     }
   },
+  "rewrites": [{ "source": "/game/:appid", "destination": "/game.html" }],
   "headers": [
     {
       "source": "/(.*)",

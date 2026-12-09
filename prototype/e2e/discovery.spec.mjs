@@ -10,7 +10,7 @@ async function openExample(page) {
 
 test("homepage, hardware selection, evidence and paging", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find Steam games your PC can run.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find Steam games for your PC");
   await expect(page.getByText("Demo catalogue with fictional games", { exact: false })).toBeVisible();
   const cpu = page.getByRole("combobox", { name: "Processor" });
   await cpu.fill("8250u");
@@ -22,9 +22,13 @@ test("homepage, hardware selection, evidence and paging", async ({ page }) => {
   await page.getByRole("button", { name: "Find games" }).click();
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
   await expect(page.getByText("Page 1 of 2")).toBeVisible();
-  await page.getByRole("button", { name: "View evidence for Paper Harbor" }).click();
-  const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Paper Harbor" }) });
-  await expect(card.getByText("Example requirements", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Paper Harbor" }).click();
+  await expect(page).toHaveURL(/\/game\/\d+$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Paper Harbor");
+  await page.getByText("Technical evidence", { exact: true }).click();
+  await expect(page.getByText("Example requirements", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /Browse games/ }).click();
+  await expect(page.getByRole("combobox", { name: "Processor" })).toHaveValue("Intel Core i5-8250U");
   await page.getByRole("button", { name: "Next" }).click();
   await expect(page.getByText("Page 2 of 2")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toHaveCount(0);
@@ -37,9 +41,13 @@ test("budget and genre filters plus borderline results", async ({ page }) => {
   await openExample(page);
   await expect(page.getByRole("heading", { name: "Garden of Signals" })).toHaveCount(0);
   await page.getByLabel("Evidence", { exact: true }).selectOption("borderline");
-  await expect(page.getByText("These borderline matches", { exact: false })).toBeVisible();
+  await expect(page.getByText("100% is the listed minimum", { exact: false })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Garden of Signals" })).toBeVisible();
-  await expect(page.locator(".evidence-badge")).toHaveText("Potentially playable");
+  await expect(page.locator(".evidence-badge")).toHaveText("Near minimum");
+  await page.getByRole("link", { name: "Garden of Signals" }).click();
+  await page.getByText("Technical evidence", { exact: true }).click();
+  await expect(page.locator(".card-evidence")).toContainText("Estimated capability");
+  await page.getByRole("link", { name: /Browse games/ }).click();
   await page.getByLabel("Evidence", { exact: true }).selectOption("actionable");
   await page.getByLabel("Genre", { exact: true }).selectOption("Puzzle");
   await page.getByLabel("Budget").selectOption("free");
@@ -75,11 +83,12 @@ test("empty genre or price intersections can be cleared in place", async ({ page
 
 test("recommendation feedback and analytics preference", async ({ page }) => {
   await openExample(page);
-  const card = page.locator(".game-card").filter({ has: page.getByRole("heading", { name: "Paper Harbor" }) });
-  await card.getByRole("button", { name: "View evidence for Paper Harbor" }).click();
-  await card.getByLabel("Tried this game?").selectOption("played");
-  await card.getByRole("button", { name: "Send feedback" }).click();
-  await expect(card.getByRole("status")).toHaveText("Feedback sent. Thanks!");
+  await page.getByRole("link", { name: "Paper Harbor" }).click();
+  await page.getByText("Technical evidence", { exact: true }).click();
+  await page.getByLabel("Tried this game?").selectOption("played");
+  await page.getByRole("button", { name: "Send feedback" }).click();
+  await expect(page.locator(".feedback").getByRole("status")).toHaveText("Feedback sent. Thanks!");
+  await page.getByRole("link", { name: /Browse games/ }).click();
   await page.getByRole("button", { name: "Privacy", exact: true }).click();
   await page.getByLabel("Skip visit analytics on this browser").check();
   await page.reload();

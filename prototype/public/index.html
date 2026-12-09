@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#edf0f9">
+  <meta name="theme-color" content="#12161d">
   <title>LowSpec — Steam games for your PC</title>
   <link rel="icon" href="/assets/icon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
@@ -19,21 +19,18 @@
   </header>
   <main class="shell">
     <div class="workspace">
-      <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">Find Steam games <em>your PC can run.</em></h1>
-        <p>Enter your Windows PC specs to see which games are worth trying.</p>
-      </section>
       <aside id="hardware" class="controls" aria-labelledby="controls-title" tabindex="-1">
         <form id="profile-form">
           <div class="panel-heading">
-            <h2 id="controls-title">Your hardware</h2>
-            <button type="button" class="text-button" id="sample" disabled>Try an example</button>
-          </div>
-          <div class="hardware-helper">
-            <button type="button" class="secondary" id="open-helper" disabled>Import Windows specs</button>
+            <h1 id="controls-title">Find Steam games for your PC</h1>
+            <div class="hardware-helper">
+              <button type="button" class="text-button" id="open-helper" disabled>Import Windows specs</button>
+              <button type="button" class="text-button" id="sample" disabled>Try an example</button>
+            </div>
           </div>
           <p class="form-note" id="hardware-report" role="status" hidden></p>
           <div class="detected-gpus" id="detected-gpus" hidden></div>
+          <div class="filter-fields">
           <div class="hardware-fields">
           <div>
           <label for="cpu">Processor</label>
@@ -56,7 +53,6 @@
           <div class="select-wrap"><select id="ram" required disabled></select></div>
           </div>
           </div>
-          <label class="check" for="directx"><input type="checkbox" id="directx" checked> Windows 10/11 DirectX runtime</label>
 
           <div class="search-fields">
           <div>
@@ -73,6 +69,8 @@
           </div>
           <button class="primary" type="submit" id="find" disabled>Find games</button>
           </div>
+          </div>
+          <label class="check" for="directx"><input type="checkbox" id="directx" checked> Windows 10/11 DirectX runtime</label>
           <p class="field-error" id="field-error" role="alert" hidden></p>
           <p class="form-note" id="catalogue-status" role="status" hidden></p>
         </form>
@@ -89,7 +87,7 @@
             <div class="select-wrap"><select id="view" disabled>
               <option value="best">Best matches</option>
               <option value="actionable">Recommended</option>
-              <option value="borderline">Potentially playable</option>
+              <option value="borderline">Near minimum</option>
               <option value="all">All evidence</option>
               <option value="tested">Tested on matching hardware</option><option value="minimum">Meets publisher minimum</option>
               <option value="likely">Likely compatible</option><option value="below">Below minimum</option>
@@ -98,7 +96,7 @@
           </div>
         </div>
         <p id="evidence-notice" class="evidence-notice" role="status" hidden></p>
-        <p id="borderline-note" class="form-note" hidden>These borderline matches may need lower settings. Performance is uncertain.</p>
+        <p id="borderline-note" class="form-note" hidden></p>
         <div id="result-context" class="result-context" hidden></div>
         <div class="cards" id="game-list"></div>
         <div class="empty" id="empty" hidden>
@@ -112,7 +110,11 @@
         </div>
         <nav class="pagination" id="pagination" aria-label="Result pages" hidden>
           <button type="button" id="previous" class="secondary">‹ <span>Previous</span></button>
-          <span id="page-status"></span>
+          <form id="page-jump">
+            <label id="page-status" for="page-number"></label>
+            <input id="page-number" aria-label="Go to page" type="number" min="1" step="1" inputmode="numeric" required>
+            <button class="secondary" type="submit">Go</button>
+          </form>
           <button type="button" id="next" class="secondary"><span>Next</span> ›</button>
         </nav>
       </section>
@@ -132,7 +134,7 @@
         <dt>Tested on matching hardware</dt><dd>A measured run matches the CPU, GPU, RAM and Windows platform. The game version and settings belong to that run.</dd>
         <dt>Meets publisher minimum</dt><dd>The named hardware or stated thresholds match the available specs.</dd>
         <dt>Likely compatible</dt><dd>A conservative comparison of published hardware specs supports a substitution. This is an estimate.</dd>
-        <dt>Potentially playable</dt><dd>The hardware estimate crosses the game's stated minimum. Try lower settings and expect performance to vary.</dd>
+        <dt>Near minimum</dt><dd>At least one estimate spans both sides of 100%, the listed minimum. Settings and hardware configuration can affect the outcome.</dd>
         <dt>Below stated minimum</dt><dd>The profile has a documented shortfall, such as insufficient system memory.</dd>
         <dt>Unknown</dt><dd>Some requirement, capability or defensible comparison is missing.</dd>
       </dl>

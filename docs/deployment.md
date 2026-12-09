@@ -30,6 +30,27 @@ The exporter checks that the snapshot and discovery index have the same
 revision. Use a new output filename when rebuilding. The Node process binds
 to loopback by default. Keep this local catalogue on loopback.
 
+### Private game catalogue with Steam artwork and reviews
+
+With the pinned FronkonGames CSV in `data/raw` or its checksum subdirectory,
+copy the existing discovery index and build a separate SQLite catalogue.
+Use the snapshot ID reported in `dist/current.json`.
+
+```powershell
+$snapshot = (Get-Content dist/current.json -Raw | ConvertFrom-Json).snapshot_id
+python -m prototype.prepare_metadata --enrich "data/discovery/$snapshot.sqlite" --output .dist/private-game-metadata.sqlite
+python -m web.export_catalogue .dist/private-visual-catalogue.sqlite --metadata .dist/private-game-metadata.sqlite --expand-profiles
+$env:LOWSPEC_HOST = "127.0.0.1"
+$env:LOWSPEC_PORT = "3030"
+$env:LOWSPEC_DB = ".dist/private-visual-catalogue.sqlite"
+npm run dev
+```
+
+Open http://127.0.0.1:3030/. The enriched index and catalogue go in the
+ignored `.dist` directory. The export is marked private and is excluded
+from the cleared SQLite release and D1 export. Images load from Steam
+CDN URLs when a visitor opens the private site.
+
 ## Import Windows hardware
 
 The **Import Windows specs** button accepts a text report from the Windows
@@ -161,15 +182,17 @@ python -m web.export_catalogue .dist/lowspec-release.sqlite --approval web/relea
   specification records. The site currently supports Windows discovery.
 - The release build evaluates the complete Windows catalogue for common
   integrated graphics setups, using the same compatibility scorer. It indexes
-  games with documented, likely or borderline evidence. Search applies genre,
-  budget and RAM filters before choosing up to 96 of these games. Exact
-  benchmark matches are considered separately.
-- Search uses the regular lists when the expanded index has no matches for
-  the setup or the DirectX runtime option is off. It scores at most 120
-  unique games, then paginates in groups of eight.
-  The result count is scoped to the shortlist. Long-tail titles and qualifying
-  titles beyond the shortlist may be absent. The application performs zero
-  catalogue-wide counts or scans at request time.
+  games with documented, likely or borderline evidence. It orders borderline
+  picks by the conservative end of their CPU/GPU estimate. Search filters
+  the complete index for that setup by genre, budget and RAM and paginates
+  the matches in SQLite. Exact benchmark runs have their own evidence class.
+- Search uses the regular bounded lists when the expanded index has no
+  matches for the setup or the DirectX runtime option is off. The API marks
+  those results as a shortlist. The application performs zero game-catalogue
+  scans at request time.
+- Result cards show available CPU/GPU ranges relative to the game's listed
+  hardware minimum. Details show the underlying checks and assumptions.
+  Recorded gameplay FPS is presented separately from hardware estimates.
 - Warm isolates reuse rankings for two minutes. Cloudflare's edge cache
   stores equivalent successful pages for five minutes where Cache API
   caching is available. Cache keys contain the data revision and
