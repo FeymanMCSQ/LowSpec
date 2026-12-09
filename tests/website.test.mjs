@@ -58,6 +58,22 @@ test("shortlists paginate and keep borderline candidates out of recommendations"
   query.set("view", "borderline");
   const alternate = await (await request(`/api/games?${query}`)).json();
   assert.deepEqual(alternate.items.map(({ type, actionable }) => [type, actionable]), [["borderline", false]]);
+
+  query.set("view", "tested");
+  const noMeasurements = await (await request(`/api/games?${query}`)).json();
+  assert.equal(noMeasurements.shown, 0);
+  query.set("fallback", "1");
+  const fallback = await (await request(`/api/games?${query}`)).json();
+  assert.equal(fallback.view, "all");
+  assert.equal(fallback.requestedView, "tested");
+  assert.equal(fallback.counts.tested, 0);
+  assert.equal(fallback.items.length, 8);
+
+  query.set("view", "actionable");
+  query.set("cpu", "amd ryzen 7 5800h");
+  query.set("gpu", "amd radeon vega 8");
+  const amdDemo = await (await request(`/api/games?${query}`)).json();
+  assert.ok(amdDemo.items.some(({ classification }) => classification === "documented_minimum"));
 });
 
 test("feedback and privacy preferences update aggregate counters only", async (t) => {

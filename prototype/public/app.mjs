@@ -15,6 +15,16 @@ const sourceLabels = {
   "pc-game-benchmarks": "PCGameBenchmarks requirements snapshot",
   "nik-davis": "Nik Davis Steam requirements snapshot",
 };
+const viewLabels = new Map([...$("view").options].map(({ value, textContent }) => [value, textContent]));
+const noEvidence = {
+  actionable: "No strong matches for this setup and filters.",
+  tested: "No benchmark runs match this setup and filters.",
+  minimum: "No games with fully confirmed minimum requirements fit this setup and filters.",
+  likely: "No games have a strong hardware estimate for this setup and filters.",
+  borderline: "No borderline matches for this setup and filters.",
+  below: "No games have a documented shortfall for this setup and filters.",
+  unknown: "No games have unknown evidence for this setup and filters.",
+};
 const selector = {};
 const hardwareRequestKey = "lowspec-hardware-request";
 let options;
@@ -413,17 +423,29 @@ function empty(title, message, error = false) {
   $("empty-copy").textContent = message;
   $("retry").hidden = !error;
   $("clear").hidden = error || (!activeFilters.genre && activeFilters.budget === "any");
-  $("show-borderline").hidden = error || $("view").value === "borderline" || !result?.counts.borderline;
-  $("show-unknown").hidden = error || $("view").value === "unknown" || !(result?.counts.unknown);
+  $("empty-sample").hidden = error || isSample;
 }
 
 function render(data) {
   result = data;
   const filtered = Boolean(activeFilters.genre || activeFilters.budget !== "any");
-  $("result-caption").textContent = $("view").value === "actionable"
+  const view = $("view");
+  view.disabled = false;
+  for (const item of view.options) {
+    const count = item.value === "all" ? data.total
+      : item.value === "actionable" ? data.actionable : data.counts[item.value];
+    item.textContent = `${viewLabels.get(item.value)} (${number.format(count)})`;
+    item.disabled = data.total > 0 && count === 0;
+  }
+  view.value = data.view;
+  const switched = data.view !== data.requestedView;
+  const notice = $("evidence-notice");
+  notice.hidden = !switched;
+  notice.textContent = switched ? `${noEvidence[data.requestedView]} Showing all evidence for these games instead.` : "";
+  $("result-caption").textContent = data.view === "actionable"
     ? `${number.format(data.actionable)} recommended ${data.actionable === 1 ? "game" : "games"} in this shortlist.`
     : `${number.format(data.shown)} games in this view.`;
-  $("borderline-note").hidden = $("view").value !== "borderline";
+  $("borderline-note").hidden = data.view !== "borderline" || data.shown === 0;
   const context = $("result-context");
   const editHardware = create("a", "Edit hardware", "edit-hardware");
   editHardware.href = "#hardware";
@@ -437,12 +459,7 @@ function render(data) {
   $("empty").hidden = true;
   if (!data.items.length) {
     if (filtered && !data.total) empty("No games match these filters", "Try another genre or broaden your budget.");
-    else if ($("view").value === "actionable") {
-      empty("No strong matches in this shortlist",
-        "Check potentially playable games, browse unknown results, or try different filters.");
-    } else {
-      empty("No games in this evidence category", "Choose a different evidence view or adjust the genre and budget.");
-    }
+    else empty("No games in this shortlist", "Check your hardware or try the example setup.");
   }
   $("pagination").hidden = data.pages < 2;
   $("previous").disabled = data.page <= 1;
@@ -470,9 +487,10 @@ async function search(page = 1, scroll = false) {
   $("empty").hidden = true;
   $("game-list").replaceChildren();
   $("borderline-note").hidden = true;
+  $("evidence-notice").hidden = true;
   const query = new URLSearchParams({
     ...active, modernDirectX: active.modernDirectX ? "1" : "0", ...activeFilters,
-    view: $("view").value, page: String(page),
+    view: $("view").value, page: String(page), fallback: "1",
   });
   try {
     const payload = await readJson(`/api/games?${query}`, request.signal);
@@ -523,6 +541,7 @@ $("profile-form").addEventListener("submit", (event) => {
   active = { cpu, gpu, ram: Number($("ram").value), modernDirectX: $("directx").checked };
   activeFilters = { genre: $("genre").value, budget: $("budget").value };
   isSample = false;
+  $("view").value = "actionable";
   search(1, true);
 });
 $("view").addEventListener("change", () => search());
@@ -535,8 +554,7 @@ $("clear").addEventListener("click", () => {
   activeFilters = { genre: "", budget: "any" };
   search();
 });
-$("show-unknown").addEventListener("click", () => { $("view").value = "unknown"; search(); });
-$("show-borderline").addEventListener("click", () => { $("view").value = "borderline"; search(); });
+$("empty-sample").addEventListener("click", useSample);
 $("retry").addEventListener("click", () => { if (options) search(); else initialize(); });
 $("open-method").addEventListener("click", () => $("method").showModal());
 $("close-method").addEventListener("click", () => $("method").close());
@@ -575,12 +593,12 @@ async function initialize() {
     option($("ram"), "", "Choose RAM");
     for (const ram of options.ram) option($("ram"), String(ram), `${ram} GiB`);
     for (const genre of options.genres) option($("genre"), genre, genre);
-    for (const id of ["cpu", "gpu", "ram", "find", "view", "sample"]) $(id).disabled = false;
+    for (const id of ["cpu", "gpu", "ram", "find", "sample"]) $(id).disabled = false;
     document.querySelector(".results").setAttribute("aria-busy", "false");
     $("empty").hidden = true;
     $("result-caption").textContent = "Choose your hardware above or try an example.";
     $("catalogue-status").hidden = !options.demo;
-    $("catalogue-status").textContent = "Demo catalogue with fictional games and example requirements.";
+    $("catalogue-status").textContent = "Demo catalogue with fictional games and example requirements. No real benchmarks are included.";
     $("open-privacy").hidden = options.readOnlyDemo;
     const local = ["http://127.0.0.1:3000", "http://localhost:3000"].includes(location.origin);
     const windows = /^Win/.test(navigator.userAgentData?.platform || navigator.platform);

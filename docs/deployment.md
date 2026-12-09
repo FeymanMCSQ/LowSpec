@@ -104,7 +104,7 @@ npx wrangler d1 execute DB --remote --command="SELECT revision, mode FROM catalo
 npm run deploy:staging
 ```
 
-The query should return `demo-v1` and `demo`. To give reviewers access, use
+The query should return `demo-v2` and `demo`. To give reviewers access, use
 a hostname in your Cloudflare zone. First create a Cloudflare Access
 self-hosted application for that hostname with an Allow policy for your
 reviewers. Then add the following top-level line near `name` in

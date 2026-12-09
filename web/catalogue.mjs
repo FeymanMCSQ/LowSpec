@@ -63,7 +63,7 @@ export function searchParams(query, info) {
       !["actionable", "all", ...EVIDENCE].includes(view) || !Number.isInteger(page) || page < 1 || page > MAX_PAGE) {
     throw new RangeError("Check the genre, budget, evidence, or page selection.");
   }
-  return { cpu, gpu, ram, genre, budget, view, page, modernDirectX: dx === "1" };
+  return { cpu, gpu, ram, genre, budget, view, page, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
 }
 
 export function evidenceFor(row, profile, compareModels) {
@@ -112,12 +112,15 @@ export function pageOf(items, config) {
     counts[item.type]++;
     if (item.actionable) actionable++;
   }
-  const shown = items.filter((item) => config.view === "all" ||
+  const matches = items.filter((item) => config.view === "all" ||
     (config.view === "actionable" ? item.actionable : item.type === config.view));
+  const useFallback = config.browseFallback && matches.length === 0 && items.length > 0;
+  const shown = useFallback ? items : matches;
   const pages = Math.ceil(shown.length / PAGE_SIZE);
   const page = Math.min(config.page, pages || 1);
   return {
     counts, actionable, total: items.length, shown: shown.length, page, pages, pageSize: PAGE_SIZE,
+    view: useFallback ? "all" : config.view, requestedView: config.view,
     scope: "shortlist",
     profile: { cpu: hardwareLabel(config.cpu, "cpu"), gpu: hardwareLabel(config.gpu, "gpu"), ram: config.ram },
     items: shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(({ position, ...item }) => item),

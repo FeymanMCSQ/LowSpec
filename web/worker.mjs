@@ -19,7 +19,7 @@ function json(request, status, value, headers = {}) {
 }
 
 async function cachedRanks(db, info, config) {
-  const { page, view, ...hardwareAndFilters } = config;
+  const { page, view, browseFallback, ...hardwareAndFilters } = config;
   const key = JSON.stringify([info.revision, info.mode, hardwareAndFilters]);
   let cache = ranksByDatabase.get(db);
   if (!cache) {

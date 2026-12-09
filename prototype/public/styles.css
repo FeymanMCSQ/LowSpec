@@ -90,6 +90,7 @@ select:hover, .combobox > input:hover { border-color: var(--brand); }
 .view-control label { color: var(--muted); font-size: 13px; font-weight: 600; }
 .view-control select { width: 180px; }
 #borderline-note { padding: 8px 12px; margin: 0 0 10px; background: #fff2d9; color: #633b12; border-left: 3px solid #b47124; }
+.evidence-notice { padding: 8px 12px; margin: 0 0 10px; background: var(--surface); color: var(--text); border-left: 3px solid var(--brand); }
 .result-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 18px; padding: 9px 14px; margin-bottom: 8px; background: #e1e6f7; color: var(--muted); font-size: 13px; }
 .result-context .context-label { color: var(--brand-dark); font-weight: 700; }
 .result-context .edit-hardware { margin-inline-start: auto; font-weight: 650; }

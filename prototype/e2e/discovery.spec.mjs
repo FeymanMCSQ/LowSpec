@@ -48,6 +48,31 @@ test("budget and genre filters plus borderline results", async ({ page }) => {
   await expect(page.getByText("Free to play", { exact: true }).filter({ visible: true })).toHaveCount(2);
 });
 
+test("a shortlist with no recommendations still shows evidence and filter counts", async ({ page }) => {
+  await page.goto("/");
+  const evidence = page.getByLabel("Evidence", { exact: true });
+  await expect(evidence).toBeDisabled();
+  await page.getByRole("button", { name: "Try an example" }).click();
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
+  await page.getByLabel("System memory").selectOption("2");
+  await page.getByRole("button", { name: "Find games" }).click();
+  await expect(evidence).toHaveValue("all");
+  await expect(page.getByText("No strong matches for this setup", { exact: false })).toBeVisible();
+  await expect(page.getByRole("option", { name: "Tested on matching hardware (0)" })).toBeDisabled();
+  await expect(page.getByRole("option", { name: "All evidence (13)" })).toBeAttached();
+  await expect(page.locator(".game-card").first()).toBeVisible();
+});
+
+test("empty genre or price intersections can be cleared in place", async ({ page }) => {
+  await openExample(page);
+  await page.getByLabel("Genre", { exact: true }).selectOption("Puzzle");
+  await page.getByLabel("Budget").selectOption("unknown");
+  await page.getByRole("button", { name: "Find games" }).click();
+  await expect(page.getByRole("heading", { name: "No games match these filters" })).toBeVisible();
+  await page.getByRole("button", { name: "Clear genre and budget" }).click();
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
+});
+
 test("recommendation feedback and analytics preference", async ({ page }) => {
   await openExample(page);
   const card = page.locator(".game-card").filter({ has: page.getByRole("heading", { name: "Paper Harbor" }) });
