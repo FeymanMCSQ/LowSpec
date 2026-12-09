@@ -7,6 +7,15 @@ function cpu(label, sku, group, cores, threads, baseMHz, maxMHz, cacheMiB, upper
   return { label, source: intel(sku), group, cores, threads, baseMHz, maxMHz, cacheMiB, upperBaseMHz };
 }
 
+function intelMobile(model, sku, cores, threads, maxMHz, integratedGpu) {
+  // These hybrid processors use different base clocks for their two core types.
+  // Only use the documented core counts and turbo ceiling for threshold checks.
+  return {
+    label: `Intel Core ${model}`, source: intel(sku), architecture: "alder-lake",
+    cores, threads, maxMHz, integratedGpu: `intel iris xe ${integratedGpu} eu`,
+  };
+}
+
 // Individual first-party specifications. Only explicit like-for-like groups
 // below can produce a performance estimate.
 export const CPU_SPECS = new Map([
@@ -16,8 +25,21 @@ export const CPU_SPECS = new Map([
   ["intel core i5-8350u", cpu("Intel Core i5-8350U", 124969, "Kaby Lake R · 15 W", 4, 8, 1700, 3600, 6)],
   ["intel core i5-8265u", cpu("Intel Core i5-8265U", 149088, null, 4, 8, 1600, 3900, 6)],
   ["intel core i7-8550u", cpu("Intel Core i7-8550U", 122589, null, 4, 8, 1800, 4000, 8)],
-  ["intel core i5-1135g7", cpu("Intel Core i5-1135G7", 208658, "Tiger Lake · 12–28 W", 4, 8, 900, 4200, 8, 2400)],
-  ["intel core i7-1165g7", cpu("Intel Core i7-1165G7", 208921, "Tiger Lake · 12–28 W", 4, 8, 1200, 4700, 12, 2800)],
+  ["intel core i5-1135g7", {
+    ...cpu("Intel Core i5-1135G7", 208658, "Tiger Lake · 12–28 W", 4, 8, 900, 4200, 8, 2400),
+    integratedGpu: "intel iris xe 80 eu",
+  }],
+  ["intel core i7-1165g7", {
+    ...cpu("Intel Core i7-1165G7", 208921, "Tiger Lake · 12–28 W", 4, 8, 1200, 4700, 12, 2800),
+    integratedGpu: "intel iris xe 96 eu",
+  }],
+  ["intel core i5-1235u", intelMobile("i5-1235U", 226261, 10, 12, 4400, 80)],
+  ["intel core i5-1240p", intelMobile("i5-1240P", 132221, 12, 16, 4400, 80)],
+  ["intel core i5-1250p", intelMobile("i5-1250P", 226256, 12, 16, 4400, 80)],
+  ["intel core i7-1255u", intelMobile("i7-1255U", 226259, 10, 12, 4700, 96)],
+  ["intel core i7-1260p", intelMobile("i7-1260P", 226254, 12, 16, 4700, 96)],
+  ["intel core i7-1270p", intelMobile("i7-1270P", 226255, 12, 16, 4800, 96)],
+  ["intel core i7-1280p", intelMobile("i7-1280P", 226253, 14, 20, 4800, 96)],
   ["intel core i3-8100", cpu("Intel Core i3-8100", 126688, null, 4, 4, 3600, 3600, 6)],
   ["intel core i5-6400", cpu("Intel Core i5-6400", 88185, "Skylake · 65 W", 4, 4, 2700, 3300, 6)],
   ["intel core i5-6500", cpu("Intel Core i5-6500", 88184, "Skylake · 65 W", 4, 4, 3200, 3600, 6)],
@@ -86,11 +108,12 @@ function instructionSets(id, part) {
 }
 
 export function discoveryProfile({ cpu, gpu, ram, modernDirectX, memoryChannels }, { legacy = false } = {}) {
+  const specs = CPU_SPECS.get(cpu);
   const part = legacy ? null : HARDWARE_REFERENCE.cpu[cpu];
   const video = GPU_SPECS.get(gpu);
   const capabilities = legacy ? {} : gpuCapabilities(gpu, { cpu });
   return makeProfile({
-    cpu: { ...part, ...CPU_SPECS.get(cpu), ...instructionSets(cpu, part), model: cpu },
+    cpu: { ...part, ...specs, ...instructionSets(cpu, legacy ? null : (part ?? specs)), model: cpu },
     gpu: { ...capabilities, ...video, model: gpu },
     ramMiB: ram * 1024,
     memoryChannels,

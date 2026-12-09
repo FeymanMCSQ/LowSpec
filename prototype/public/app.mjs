@@ -189,8 +189,10 @@ function applyHardwareReport(report) {
   if (cpu) selector.cpu.set(cpu.id);
 
   const gpus = new Map();
+  const irisXeReported = report.gpus.some((name) => modelKey(name) === "intelirisxe");
+  const pairedGraphics = irisXeReported && options.gpus.find((model) => model.id === cpu?.integratedGpu);
   for (const name of report.gpus) {
-    const model = findReportedModel(name, options.gpus);
+    const model = (modelKey(name) === "intelirisxe" && pairedGraphics) || findReportedModel(name, options.gpus);
     if (model) gpus.set(model.id, model);
   }
   const choices = $("detected-gpus");
@@ -227,8 +229,11 @@ function applyHardwareReport(report) {
   ].filter(Boolean);
   const message = $("hardware-report");
   const reportedGraphics = report.gpus.length > 1 ? ` Windows reported: ${report.gpus.join(", ")}.` : "";
+  const variantHint = irisXeReported && !pairedGraphics
+    ? " Windows reported Iris Xe without the variant. Search for Iris Xe to see the 80 EU and 96 EU choices."
+    : "";
   message.textContent = missing.length
-    ? `Choose your ${missing.join(", ")} manually before searching.${reportedGraphics}`
+    ? `LowSpec couldn’t match the reported ${missing.join(", ")}. Check the fields before searching.${reportedGraphics}${variantHint}`
     : `Review your detected hardware${gpus.size > 1 ? " and choose a graphics card" : ""}, then select Find games.${reportedGraphics}`;
   message.hidden = false;
   $("field-error").hidden = true;

@@ -159,3 +159,22 @@ test("a DxDiag report fills the form locally and waits for the user to search", 
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
   expect(searches).toBe(1);
 });
+
+test("a 12th-generation Intel report resolves the Iris Xe variant from the processor", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Import Windows specs" }).click();
+  await page.getByLabel("DxDiag report (.txt)").setInputFiles({
+    name: "DxDiag.txt", mimeType: "text/plain",
+    buffer: Buffer.from([
+      "Processor: 12th Gen Intel(R) Core(TM) i5-1240P (16 CPUs), ~1.7GHz",
+      "Memory: 16384MB RAM",
+      "Card name: Intel(R) Iris(R) Xe Graphics",
+    ].join("\r\n")),
+  });
+  await expect(page.getByRole("combobox", { name: "Processor" })).toHaveValue("Intel Core i5-1240P");
+  await expect(page.getByRole("combobox", { name: "Graphics card" })).toHaveValue("Intel Iris Xe · 80 EU");
+  await expect(page.getByLabel("System memory")).toHaveValue("16");
+  await page.getByRole("button", { name: "Find games" }).click();
+  await expect(page.getByRole("heading", { name: "Game recommendations" })).toBeVisible();
+  await expect(page.locator(".game-card").first()).toBeVisible();
+});

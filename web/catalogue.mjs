@@ -5,11 +5,12 @@ import { HARDWARE_REFERENCE, MODEL_VERSION, modelComparator } from "../prototype
 export const LOCAL_CATALOGUE = Symbol("local-only catalogue access");
 
 const PAGE_SIZE = 8;
-const MAX_PAGE = 12;
+const MAX_PAGE = 15;
 const RAM = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128];
 const BUDGET = new Map([["any", null], ["free", 0], ["5", 500], ["10", 1000], ["20", 2000], ["unknown", null]]);
 const EVIDENCE = ["tested", "minimum", "likely", "borderline", "below", "unknown"];
 const ORDER = ["tested", "minimum", "likely", "borderline", "unknown", "below"];
+const IRIS_XE_BROWSE_MODELS = ["intel hd graphics 4000", "amd radeon hd 4650"];
 const hardware = {};
 for (const [kind, specs] of [["cpu", CPU_SPECS], ["gpu", GPU_SPECS]]) {
   hardware[kind] = new Set([...specs.keys(), ...Object.keys(HARDWARE_REFERENCE[kind])]);
@@ -17,7 +18,12 @@ for (const [kind, specs] of [["cpu", CPU_SPECS], ["gpu", GPU_SPECS]]) {
 const optionList = (kind, extra = []) => [...new Set([...hardware[kind], ...extra])].map((id) => {
   const part = HARDWARE_REFERENCE[kind][id];
   const requiresVariant = kind === "gpu" && (part?.variantsOf?.length > 0 || part?.variants?.length > 1);
-  return { id, label: hardwareLabel(id, kind), ...(requiresVariant ? { requiresVariant: true } : {}) };
+  const integratedGpu = kind === "cpu" ? CPU_SPECS.get(id)?.integratedGpu : undefined;
+  return {
+    id, label: hardwareLabel(id, kind),
+    ...(requiresVariant ? { requiresVariant: true } : {}),
+    ...(integratedGpu ? { integratedGpu } : {}),
+  };
 })
   .sort((a, b) => a.label.localeCompare(b.label, "en", { numeric: true }));
 const OPTIONS = {
@@ -32,6 +38,8 @@ WITH measured AS (
 ), candidates AS (
   SELECT appid, min(position) AS position FROM (
     SELECT appid, position FROM pools WHERE scope IN (?, ?, ?)
+    UNION ALL
+    SELECT appid, position + 24 FROM pools WHERE scope IN (?, ?) AND position <= 12
     UNION ALL
     SELECT appid, 0 AS position FROM measured
   )
@@ -118,9 +126,14 @@ export function evidenceFor(row, profile, compareModels) {
 
 export async function rankGames(db, info, config) {
   const { cpu, gpu, ram, genre, budget } = config;
+  // Broaden candidate discovery for these iGPUs. The scorer still evaluates
+  // each title against the selected hardware and its published requirements.
+  const irisBrowse = /^intel iris xe (?:80|96) eu$/.test(gpu)
+    ? IRIS_XE_BROWSE_MODELS.map((model) => JSON.stringify(["gpu", model])) : [null, null];
   const { results } = await db.prepare(CANDIDATES).bind(
     cpu, gpu, ram * 1024,
     JSON.stringify(["browse", genre, budget]), JSON.stringify(["cpu", cpu]), JSON.stringify(["gpu", gpu]),
+    ...irisBrowse,
     cpu, gpu, ram * 1024,
   ).all();
   const profile = discoveryProfile(config);

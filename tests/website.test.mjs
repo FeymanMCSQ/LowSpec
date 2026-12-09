@@ -135,12 +135,20 @@ test("Vercel serves the cleared Steam release with read-only search", async () =
   assert.equal(demo, false);
   assert.equal(readOnly, true);
   assert.equal(snapshot, "921589ebd591759d3b42c295");
+  assert.equal(cpus.find(({ id }) => id === "intel core i5-1240p")?.integratedGpu, "intel iris xe 80 eu");
+  assert.equal(cpus.find(({ id }) => id === "intel core i7-1260p")?.integratedGpu, "intel iris xe 96 eu");
   const query = new URLSearchParams({ ...defaults, modernDirectX: "1" });
   const games = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${query}`));
   assert.equal(games.status, 200);
   const { items } = await games.json();
   assert.ok(items.length > 0);
   assert.ok(items.every(({ storeUrl, appid }) => storeUrl === `https://store.steampowered.com/app/${appid}/`));
+
+  const iris = new URLSearchParams({ cpu: "intel core i5-1240p", gpu: "intel iris xe 80 eu", ram: "16", modernDirectX: "1" });
+  const irisResponse = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`));
+  assert.equal(irisResponse.status, 200);
+  const irisGames = (await irisResponse.json()).items;
+  assert.ok(irisGames.some(({ name, type }) => name === "Worms Clan Wars" && type === "likely"));
 
   const cpu = "amd ryzen 7 9800x3d";
   const gpu = "nvidia rtx 2080 ti";

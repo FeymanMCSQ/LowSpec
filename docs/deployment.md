@@ -159,7 +159,9 @@ python -m web.export_catalogue .dist/lowspec-release.sqlite --approval web/relea
   and lightweight picks in the browse list.
 - Hardware choices come from the bundled hardware reference and explicit
   specification records. The site currently supports Windows discovery.
-- Search scores at most 96 unique games, then paginates in groups of eight.
+- Iris Xe searches also consider up to 24 games from two older graphics
+  requirement lists. These titles go through the same compatibility checks.
+- Search scores at most 96 unique games, or 120 for Iris Xe, then paginates in groups of eight.
   The result count is scoped to the shortlist. Long-tail titles and qualifying
   titles beyond the shortlist may be absent. The application performs zero
   catalogue-wide counts or scans at request time.
