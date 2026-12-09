@@ -16,6 +16,7 @@ const sourceLabels = {
   "nik-davis": "Nik Davis Steam requirements snapshot",
 };
 const selector = {};
+const hardwareRequestKey = "lowspec-hardware-request";
 let options;
 let active;
 let activeFilters = { genre: "", budget: "any" };
@@ -111,6 +112,11 @@ function makeCombobox(input, list, models) {
   });
   return {
     set(id) { if (byId.has(id)) choose(byId.get(id)); },
+    prefill(value) {
+      selected = null;
+      input.value = value;
+      close();
+    },
     value() {
       if (selected) return selected;
       const query = input.value.trim().toLowerCase();
@@ -118,6 +124,115 @@ function makeCombobox(input, list, models) {
     },
   };
 }
+
+function modelKey(name) {
+  return name.replace(/[®™]|\((?:r|tm)\)/gi, "").normalize("NFKC").toLowerCase()
+    .replace(/^\d{1,2}(?:st|nd|rd|th) gen /, "")
+    .replace(/ @ \d+(?:\.\d+)?\s*(?:ghz|mhz)$/, "")
+    .replace(/ (?:(?:with|w\/) (?:amd )?radeon(?: [a-z0-9]+)? graphics|\d+-core processor|processor|cpu)$/, "")
+    .replace(/\b(?:graphics|geforce)\b/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function findReportedModel(name, models) {
+  const key = modelKey(name);
+  if (!key) return null;
+  const matches = models.filter(({ id, label }) => [id, label].some((part) => modelKey(part) === key));
+  return matches.length === 1 && !matches[0].requiresVariant ? matches[0] : null;
+}
+
+function readHardwareReport() {
+  const prefix = "#lowspec-hardware?";
+  if (!location.hash.startsWith(prefix)) return null;
+  const report = location.hash.slice(prefix.length);
+  history.replaceState(null, "", location.pathname + location.search + "#hardware");
+  if (report.length > 6000) return null;
+  const params = new URLSearchParams(report);
+  return {
+    cpu: (params.get("cpu") || "").slice(0, 200),
+    gpus: [...new Set(params.getAll("gpu").slice(0, 8).map((name) => name.slice(0, 200)))].filter(Boolean),
+    ram: Number(params.get("ramMiB")) / 1024,
+    request: params.get("request"),
+  };
+}
+
+let hardwareReport = readHardwareReport();
+
+function takeHardwareRequest(request) {
+  if (!request || !/^[a-f0-9]{32}$/.test(request)) return false;
+  try {
+    const [token, expires] = (localStorage.getItem(hardwareRequestKey) || "").split(":");
+    if (request !== token) return false;
+    localStorage.removeItem(hardwareRequestKey);
+    return Number(expires) > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+function applyHardwareReport(report) {
+  const autoSearch = takeHardwareRequest(report.request);
+  const cpu = findReportedModel(report.cpu, options.cpus);
+  selector.cpu.prefill(cpu ? "" : report.cpu);
+  if (cpu) selector.cpu.set(cpu.id);
+
+  const gpus = new Map();
+  for (const name of report.gpus) {
+    const model = findReportedModel(name, options.gpus);
+    if (model) gpus.set(model.id, model);
+  }
+  const choices = $("detected-gpus");
+  choices.replaceChildren();
+  selector.gpu.prefill(gpus.size === 0 && report.gpus.length === 1 ? report.gpus[0] : "");
+  if (gpus.size === 1) selector.gpu.set(gpus.keys().next().value);
+  if (gpus.size > 1) {
+    for (const gpu of gpus.values()) {
+      const button = create("button", gpu.label, "secondary");
+      button.type = "button";
+      button.addEventListener("click", () => {
+        selector.gpu.set(gpu.id);
+        $("gpu").focus();
+      });
+      choices.append(button);
+    }
+  }
+  choices.hidden = gpus.size < 2;
+
+  const ram = $("ram");
+  ram.value = "";
+  const memoryKnown = Number.isInteger(report.ram) && report.ram >= 1 && report.ram <= 1024;
+  if (memoryKnown) {
+    if (![...ram.options].some(({ value }) => value === String(report.ram))) {
+      option(ram, String(report.ram), `${report.ram} GiB`);
+    }
+    ram.value = String(report.ram);
+  }
+
+  const missing = [
+    !cpu && "processor",
+    gpus.size === 0 && "graphics card",
+    !memoryKnown && "system memory",
+  ].filter(Boolean);
+  const message = $("hardware-report");
+  const reportedGraphics = report.gpus.length > 1 ? ` Windows reported: ${report.gpus.join(", ")}.` : "";
+  message.textContent = missing.length
+    ? `Choose your ${missing.join(", ")} manually before searching.${reportedGraphics}`
+    : `Review your detected hardware${gpus.size > 1 ? " and choose a graphics card" : ""}, then select Find games.${reportedGraphics}`;
+  message.hidden = false;
+  $("field-error").hidden = true;
+  $("hardware").scrollIntoView({ block: "start" });
+  if (autoSearch && cpu && gpus.size === 1 && report.gpus.length === 1 && memoryKnown) {
+    message.textContent = "Used your detected hardware. You can edit these specs at any time.";
+    $("profile-form").requestSubmit();
+  }
+}
+
+window.addEventListener("hashchange", () => {
+  const report = readHardwareReport();
+  if (!report) return;
+  if (options) applyHardwareReport(report);
+  else hardwareReport = report;
+});
 
 function componentMessage(check) {
   if (!check) return "No published value in this snapshot.";
@@ -375,6 +490,8 @@ async function search(page = 1, scroll = false) {
 
 function useSample() {
   if (!options) return;
+  $("hardware-report").hidden = true;
+  $("detected-gpus").hidden = true;
   selector.cpu.set(options.defaults.cpu);
   selector.gpu.set(options.defaults.gpu);
   $("ram").value = String(options.defaults.ram);
@@ -405,7 +522,7 @@ $("profile-form").addEventListener("submit", (event) => {
   selector.gpu.set(gpu);
   active = { cpu, gpu, ram: Number($("ram").value), modernDirectX: $("directx").checked };
   activeFilters = { genre: $("genre").value, budget: $("budget").value };
-  isSample = Object.keys(options.defaults).every((key) => active[key] === options.defaults[key]);
+  isSample = false;
   search(1, true);
 });
 $("view").addEventListener("change", () => search());
@@ -423,6 +540,21 @@ $("show-borderline").addEventListener("click", () => { $("view").value = "border
 $("retry").addEventListener("click", () => { if (options) search(); else initialize(); });
 $("open-method").addEventListener("click", () => $("method").showModal());
 $("close-method").addEventListener("click", () => $("method").close());
+$("open-helper").addEventListener("click", () => $("helper").showModal());
+$("close-helper").addEventListener("click", () => $("helper").close());
+$("detect-hardware").addEventListener("click", (event) => {
+  const link = event.currentTarget;
+  const target = new URL(link.href);
+  target.search = "";
+  try {
+    const request = crypto.randomUUID().replaceAll("-", "");
+    localStorage.setItem(hardwareRequestKey, `${request}:${Date.now() + 120_000}`);
+    target.searchParams.set("request", request);
+  } catch {
+    // The helper can still prefill the form without browser storage.
+  }
+  link.href = target.href;
+});
 $("open-privacy").addEventListener("click", () => $("privacy").showModal());
 $("close-privacy").addEventListener("click", () => $("privacy").close());
 try {
@@ -450,6 +582,17 @@ async function initialize() {
     $("catalogue-status").hidden = !options.demo;
     $("catalogue-status").textContent = "Demo catalogue with fictional games and example requirements.";
     $("open-privacy").hidden = options.readOnlyDemo;
+    const local = ["http://127.0.0.1:3000", "http://localhost:3000"].includes(location.origin);
+    const windows = /^Win/.test(navigator.userAgentData?.platform || navigator.platform);
+    if (windows && (local || location.origin === "https://lowspec-azure.vercel.app")) {
+      const destination = local ? (location.hostname === "localhost" ? "localhost" : "local") : "detect";
+      $("detect-hardware").href = `lowspec-hardware://${destination}`;
+      $("hardware-helper").hidden = false;
+    }
+    if (hardwareReport) {
+      applyHardwareReport(hardwareReport);
+      hardwareReport = null;
+    }
     if (!options.readOnlyDemo && !$("opt-out").checked && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1") {
       post("/api/analytics", { event: "page_view" }).catch(() => {});
     }

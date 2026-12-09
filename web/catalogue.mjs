@@ -14,7 +14,11 @@ const hardware = {};
 for (const [kind, specs] of [["cpu", CPU_SPECS], ["gpu", GPU_SPECS]]) {
   hardware[kind] = new Set([...specs.keys(), ...Object.keys(HARDWARE_REFERENCE[kind])]);
 }
-const optionList = (kind) => [...hardware[kind]].map((id) => ({ id, label: hardwareLabel(id, kind) }))
+const optionList = (kind) => [...hardware[kind]].map((id) => {
+  const part = HARDWARE_REFERENCE[kind][id];
+  const requiresVariant = kind === "gpu" && (part?.variantsOf?.length > 0 || part?.variants?.length > 1);
+  return { id, label: hardwareLabel(id, kind), ...(requiresVariant ? { requiresVariant: true } : {}) };
+})
   .sort((a, b) => a.label.localeCompare(b.label, "en", { numeric: true }));
 const OPTIONS = {
   cpus: optionList("cpu"), gpus: optionList("gpu"), ram: RAM,
@@ -52,7 +56,7 @@ export function searchParams(query, info) {
   const view = query.get("view") || "actionable";
   const page = Number(query.get("page") || 1);
   const dx = query.get("modernDirectX") ?? "0";
-  if (!hardware.cpu.has(cpu) || !hardware.gpu.has(gpu) || !RAM.includes(ram)) {
+  if (!hardware.cpu.has(cpu) || !hardware.gpu.has(gpu) || !Number.isInteger(ram) || ram < 1 || ram > 1024) {
     throw new RangeError("Choose a processor, graphics card, and memory amount from the lists.");
   }
   if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) || !["0", "1"].includes(dx) ||

@@ -74,3 +74,33 @@ test("the homepage and retry stay usable without data", async ({ page, request }
   await page.getByRole("button", { name: "How it works" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });
+
+test("Windows hardware return selects exact parts and runs a requested search", async ({ page }) => {
+  const request = "ade2129b03a841c9837d9cdd55fa2f68";
+  await page.addInitScript((token) => localStorage.setItem("lowspec-hardware-request", `${token}:${Date.now() + 60000}`), request);
+  const report = new URLSearchParams({
+    cpu: "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    gpu: "Intel(R) UHD Graphics 620",
+    ramMiB: "8192", request,
+  });
+  await page.goto(`/#lowspec-hardware?${report}`);
+  await expect(page.getByRole("combobox", { name: "Processor" })).toHaveValue("Intel Core i5-8250U");
+  await expect(page.getByRole("combobox", { name: "Graphics card" })).toHaveValue("Intel UHD Graphics 620");
+  await expect(page.getByLabel("System memory")).toHaveValue("8");
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
+  await expect(page).toHaveURL(/#hardware$/);
+});
+
+test("hardware return leaves the graphics choice to the user on a dual-GPU PC", async ({ page }) => {
+  const report = new URLSearchParams([
+    ["cpu", "Intel Core i5-8250U"], ["gpu", "Intel UHD Graphics 620"],
+    ["gpu", "NVIDIA GeForce GTX 1050 2GB"], ["ramMiB", "20480"],
+  ]);
+  await page.goto(`/#lowspec-hardware?${report}`);
+  await expect(page.getByLabel("System memory")).toHaveValue("20");
+  await expect(page.getByRole("combobox", { name: "Graphics card" })).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Intel UHD Graphics 620" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Intel UHD Graphics 620" }).click();
+  await expect(page.getByRole("combobox", { name: "Graphics card" })).toHaveValue("Intel UHD Graphics 620");
+});

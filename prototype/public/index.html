@@ -29,6 +29,12 @@
             <h2 id="controls-title">Your hardware</h2>
             <button type="button" class="text-button" id="sample" disabled>Try an example</button>
           </div>
+          <div class="hardware-helper" id="hardware-helper" hidden>
+            <a class="secondary" id="detect-hardware">Detect and find games</a>
+            <button type="button" class="text-button" id="open-helper">Get Windows helper</button>
+          </div>
+          <p class="form-note" id="hardware-report" role="status" hidden></p>
+          <div class="detected-gpus" id="detected-gpus" hidden></div>
           <div class="hardware-fields">
           <div>
           <label for="cpu">Processor</label>
@@ -130,6 +136,14 @@
         <dt>Unknown</dt><dd>Some requirement, capability or defensible comparison is missing.</dd>
       </dl>
       <p class="guide-note">Game performance varies with settings and drivers. Blender rendering results do not count toward game verdicts.</p>
+    </div>
+  </dialog>
+  <dialog id="helper" aria-labelledby="helper-title">
+    <div class="dialog-inner">
+      <div class="panel-heading"><h2 id="helper-title">Windows hardware helper</h2><button id="close-helper" class="secondary" type="button" aria-label="Close hardware helper">✕</button></div>
+      <p>Download and open the helper once to see your specs. Next time, Detect and find games searches immediately when LowSpec can match all three parts.</p>
+      <p class="form-note">This preview build is unsigned. Windows may warn about it or block it. You can always enter your specs directly.</p>
+      <a href="/downloads/LowSpecHardware.exe" class="secondary helper-download" download>Download for Windows</a>
     </div>
   </dialog>
   <dialog id="privacy" aria-labelledby="privacy-title">

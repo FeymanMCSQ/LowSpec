@@ -31,6 +31,35 @@ The exporter checks that the snapshot and discovery index have the same
 revision. Use a new output filename when rebuilding. The Node process binds
 to loopback by default. Keep this local catalogue on loopback.
 
+## Windows hardware helper
+
+Run `./windows/build.ps1` from PowerShell on Windows to compile the helper
+with the system .NET Framework compiler. It uses WMI for CPU and graphics
+names and the Windows physical-memory API for installed RAM. There are no
+third-party dependencies. The resulting `LowSpecHardware.exe` is served from
+`prototype/public/downloads/`.
+
+The first run asks to install for the signed-in Windows account. It copies
+the executable to `%LOCALAPPDATA%\LowSpec`, registers the
+`lowspec-hardware:` protocol under that user's registry, and opens the demo
+with the detected specs. Installation requires no administrator access or
+background process. Use **Detect and find games** on subsequent visits.
+The demo hostname and the two loopback development URLs on port 3000 are
+explicitly allowed. To support a different hostname, update both the native
+protocol mapping and the website link and rebuild the helper.
+
+The helper returns the specs in a URL fragment, which the website clears
+after reading. A single-use browser token enables automatic search only after
+the visitor requests detection and LowSpec matches all three parts with one
+graphics adapter. On hybrid systems or with unmatched hardware, the form
+asks the visitor to review or complete the choices. Search sends selected
+hardware to the game API through the ordinary search request.
+
+The shipped preview executable is unsigned. For wider distribution, sign
+the release binary. To remove the per-user protocol registration, run
+`& "$env:LOCALAPPDATA\LowSpec\LowSpecHardware.exe" --unregister`. Then delete
+the helper executable from that directory. [Windows app signing and reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+
 ## Run the Cloudflare Worker locally
 
 The same Worker handles API requests in the local Node server and on

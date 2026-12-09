@@ -14,6 +14,7 @@ const files = new Map([
   ["/assets/icon.png", ["assets/icon.png", "image/png"]],
   ["/assets/space-grotesk.ttf", ["assets/space-grotesk.ttf", "font/ttf"]],
   ["/assets/OFL-space-grotesk.txt", ["assets/OFL-space-grotesk.txt", "text/plain; charset=utf-8"]],
+  ["/downloads/LowSpecHardware.exe", ["downloads/LowSpecHardware.exe", "application/octet-stream"]],
 ]);
 const headers = {
   "Content-Security-Policy": "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",

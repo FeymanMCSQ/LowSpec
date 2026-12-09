@@ -76,6 +76,11 @@ select:hover, .combobox > input:hover { border-color: var(--brand); }
 .primary:hover:not(:disabled) { background: var(--brand-dark); }
 .field-error { color: #9b2b33; font-size: 13px; margin-top: 8px; }
 .form-note { color: var(--muted); font-size: 13px; margin-top: 12px; }
+.hardware-helper, .detected-gpus { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 12px; }
+.detected-gpus { margin-top: 8px; }
+#hardware-report { margin: 0 0 12px; overflow-wrap: anywhere; }
+.hardware-helper a, .helper-download { display: inline-flex; align-items: center; text-decoration: none; }
+.helper-download { margin-top: 13px; }
 
 .results { grid-column: 1 / -1; margin-top: 31px; min-width: 0; }
 .results-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 20px; margin-bottom: 13px; }
