@@ -1,0 +1,212 @@
+[
+  [
+    "cpu",
+    "Intel® Core™ i7-7700K",
+    "intel core i7-7700k"
+  ],
+  [
+    "cpu",
+    "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    "intel core i5-8250u"
+  ],
+  [
+    "cpu",
+    "12th Gen Intel Core i7-12700H",
+    "intel core i7-12700h"
+  ],
+  [
+    "cpu",
+    "Intel Core i5-1135G7",
+    "intel core i5-1135g7"
+  ],
+  [
+    "cpu",
+    "AMD Ryzen 5 8600G w/ Radeon 760M Graphics",
+    "amd ryzen 5 8600g"
+  ],
+  [
+    "cpu",
+    "AMD Ryzen 7 5700U with Radeon Graphics",
+    "amd ryzen 7 5700u"
+  ],
+  [
+    "cpu",
+    "AMD Ryzen 5 3600 6-Core Processor",
+    "amd ryzen 5 3600"
+  ],
+  [
+    "cpu",
+    "Intel Core Ultra 7 155H",
+    "intel core ultra 7 155h"
+  ],
+  [
+    "cpu",
+    "Intel Core i5",
+    null
+  ],
+  [
+    "gpu",
+    "NVIDIA RTX 3050",
+    "nvidia rtx 3050"
+  ],
+  [
+    "gpu",
+    "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "nvidia rtx 3050 laptop gpu"
+  ],
+  [
+    "gpu",
+    "RTX 3050 Mobile",
+    "nvidia rtx 3050 laptop gpu"
+  ],
+  [
+    "gpu",
+    "Radeon RX 6600M",
+    "amd radeon rx 6600m"
+  ],
+  [
+    "gpu",
+    "Radeon RX 6600",
+    "amd radeon rx 6600"
+  ],
+  [
+    "gpu",
+    "Radeon RX 7600M XT",
+    "amd radeon rx 7600m xt"
+  ],
+  [
+    "gpu",
+    "AMD Radeon 780M Graphics",
+    "amd radeon 780m"
+  ],
+  [
+    "gpu",
+    "Intel® UHD Graphics 620",
+    "intel uhd graphics 620"
+  ],
+  [
+    "gpu",
+    "NVIDIA GeForce GTX 1060 6GB",
+    "nvidia gtx 1060 6gb"
+  ],
+  [
+    "gpu",
+    "NVIDIA GeForce GTX 1060 3GB",
+    "nvidia gtx 1060 3gb"
+  ],
+  [
+    "gpu",
+    "Apple M2 (10-core GPU)",
+    "apple m2 10-core gpu"
+  ],
+  [
+    "gpu",
+    "AMD Radeon(TM) Graphics",
+    null
+  ],
+  [
+    "gpu",
+    "Intel Iris Xe Graphics",
+    null
+  ],
+  [
+    "gpu",
+    "DirectX 11 compatible graphics",
+    null
+  ],
+  [
+    "cpu",
+    "Intel Core2 Duo E6300",
+    "intel core 2 duo e6300"
+  ],
+  [
+    "cpu",
+    "Intel Core i3-3220 INTEL",
+    "intel core i3-3220"
+  ],
+  [
+    "cpu",
+    "AMD Athlon X4 860K",
+    "amd athlon x4 860k"
+  ],
+  [
+    "cpu",
+    "AMD Phenom X4 9850",
+    "amd phenom x4 9850"
+  ],
+  [
+    "cpu",
+    "Intel Xeon E3-1230 v2",
+    "intel xeon e3-1230 v2"
+  ],
+  [
+    "cpu",
+    "Intel Xeon X5460",
+    "intel xeon x5460"
+  ],
+  [
+    "cpu",
+    "Intel Processor N100",
+    "intel n100"
+  ],
+  [
+    "gpu",
+    "Intel HD Graphics 4000",
+    "intel hd graphics 4000"
+  ],
+  [
+    "gpu",
+    "GeForce 9800 GTX+",
+    "nvidia geforce 9800 gtx+"
+  ],
+  [
+    "gpu",
+    "GeForce 9600M GT",
+    "nvidia geforce 9600m gt"
+  ],
+  [
+    "gpu",
+    "AMD Radeon HD 2600 XT",
+    "amd radeon hd 2600 xt"
+  ],
+  [
+    "gpu",
+    "AMD Radeon 7850",
+    "amd radeon hd 7850"
+  ],
+  [
+    "gpu",
+    "AMD HD 3870",
+    "amd radeon hd 3870"
+  ],
+  [
+    "gpu",
+    "Intel Iris Xe G7 96EUs",
+    "intel iris xe 96 eu"
+  ],
+  [
+    "gpu",
+    "Intel Iris Xe Graphics 80 EUs",
+    "intel iris xe 80 eu"
+  ],
+  [
+    "gpu",
+    "Radeon Vega 8 Graphics",
+    "amd radeon vega 8"
+  ],
+  [
+    "gpu",
+    "GeForce GTX 1050 (Notebook)",
+    "nvidia gtx 1050 laptop gpu"
+  ],
+  [
+    "gpu",
+    "GeForce GT 1030 DDR4",
+    "nvidia gt 1030 ddr4"
+  ],
+  [
+    "gpu",
+    "GeForce GT 1030 GDDR5",
+    "nvidia gt 1030 gddr5"
+  ]
+]

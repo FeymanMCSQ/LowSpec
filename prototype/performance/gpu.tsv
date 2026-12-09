@@ -1,0 +1,128 @@
+# name | architecture | lanes | TMUs | ROPs | core MHz (base:boost) | GB/s or DRAM MT/s (one:two channel for shared) | shader MHz if separate | W (board or host envelope) | feature level | source
+gtx 970|maxwell2|1664|104|56|1050:1178|224||145|12_1|nvidia
+gtx 1060 3gb|pascal|1152|72|48|1506:1708|192.2||120|12_1|nvidia
+gtx 1060 6gb|pascal|1280|80|48|1506:1709|192.2:216.7||120|12_1|nvidia
+gtx 960|maxwell2|1024|64|32|1127:1178|112.2||120|12_1|nvidia
+gtx 1050 2gb|pascal|640|40|32|1354:1455|112.1||75|12_1|nvidia
+gtx 1050 3gb|pascal|768|48|24|1392:1518|84.1||75|12_1|nvidia
+radeon r9 290|gcn2|2560|160|64|947|320||275|12_0|amd
+gtx 660|kepler|960|80|24|980:1032|144.2||140|11_0|nvidia
+gtx 750 ti|maxwell1|640|40|16|1020:1085|86.4||60|11_0|nvidia
+radeon rx 580|polaris|2304|144|32|1257:1340|256||185|12_0|amd
+radeon rx 580|polaris|2048|128|32|1168:1284|224||150|12_0|amd
+gtx 1050 ti|pascal|768|48|32|1290:1392|112.1||75|12_1|nvidia
+gtx 760|kepler|1152|96|32|980:1033|192.2||170|11_0|nvidia
+gtx 750|maxwell1|512|32|16|1020:1085|80||55|11_0|nvidia
+gtx 650|kepler|384|32|16|1058|80||65|11_0|nvidia
+gtx 460|fermi|336|56|24|675|86.4|1350|160|11_0|nvidia
+gtx 460|fermi|336|56|32|675|115.2|1350|160|11_0|nvidia
+gtx 950|maxwell2|768|48|32|1024:1188|105.8||90|12_1|nvidia
+radeon hd 7870|gcn1|1280|80|32|1000|153.6||175|11_1|amd
+radeon hd 7870|gcn1|1536|96|32|925:975|153.6||185|11_1|amd
+gtx 1070|pascal|1920|120|64|1506:1683|256||150|12_1|nvidia
+gtx 1650|turing|896|56|32|1485:1665|128||75|12_1|nvidia
+gtx 1650|turing|896|56|32|1410:1590|192||75|12_1|nvidia
+radeon rx 560|polaris|1024|64|16|1175:1275|112||80|12_0|amd
+radeon rx 560|polaris|896|56|16|1090:1176|96:112||60|12_0|amd
+gtx 560|fermi|336|56|32|810|128|1620|150|11_0|nvidia
+radeon rx 570|polaris|2048|128|32|1168:1244|224||150|12_0|amd
+radeon rx 480|polaris|2304|144|32|1120:1266|224:256||150|12_0|amd
+radeon rx 470|polaris|2048|128|32|926:1206|211.2||120|12_0|amd
+gt 1030 gddr5|pascal|384|24|16|1228:1468|48.1||30|12_1|nvidia
+gt 1030 ddr4|pascal|384|24|16|1152:1379|16.8||20|12_1|nvidia
+gtx 1080|pascal|2560|160|64|1607:1733|320:352||180|12_1|nvidia
+radeon hd 7850|gcn1|1024|64|32|860|153.6||130|11_1|amd
+gtx 670|kepler|1344|112|32|915:980|192.2||170|11_0|nvidia
+radeon rx 460|polaris|896|56|16|1090:1200|112||75|12_0|amd
+gt 730|fermi|96|16|4|700|28.8|1400|49|11_0|nvidia
+gt 730|kepler|384|32|8|902|14.4:40||38|11_0|nvidia
+gtx 770|kepler|1536|128|32|1046:1085|224.3||230|11_0|nvidia
+radeon r9 280|gcn1|1792|112|32|827:933|240||250|11_1|amd
+radeon r7 370|gcn1|1024|64|32|975|179.2||110|11_1|amd
+rtx 2060|turing|1920|120|48|1365:1680|336||160|12_1|nvidia
+rtx 2060|turing|2176|136|48|1470:1650|336||185|12_1|nvidia
+radeon rx 550|polaris|512|32|16|1100:1183|112||50|12_0|amd
+radeon rx 550|polaris|640|40|16|1071:1287|96:112||50|12_0|amd
+radeon r7 260x|gcn2|896|56|16|1100|104||115|12_0|amd
+gtx 1660|turing|1408|88|48|1530:1785|192||120|12_1|nvidia
+gts 450|fermi|192|32|16|783|57.7|1566|106|11_0|nvidia
+gtx 260|tesla|192|64|28|576|111.9|1242|182|10_0|nvidia
+gtx 260|tesla|216|72|28|576|111.9|1242|182|10_0|nvidia
+radeon hd 7950|gcn1|1792|112|32|800:925|240||225|11_1|amd
+geforce 8800 gt|tesla|112|56|16|600|57.6|1500|105|10_0|nvidia
+gtx 980|maxwell2|2048|128|64|1126:1216|224||165|12_1|nvidia
+gtx 780|kepler|2304|192|48|863:900|288.4||250|11_0|nvidia
+radeon hd 7750|gcn1|512|32|16|800:900|72||55|11_1|amd
+radeon hd 5750|terascale2|720|36|16|700|73.6||86|11_0|amd
+geforce 9600 gt|tesla|64|32|16|650|57.6|1625|95|10_0|nvidia
+radeon hd 6850|terascale2|960|48|32|775|128||127|11_0|amd
+geforce 9800 gtx+|tesla|128|64|16|738|70.4|1836|141|10_0|nvidia
+gtx 550 ti|fermi|192|32|24|900|98.5|1800|116|11_0|nvidia
+gt 710|kepler|192|16|8|954|14.4:40.1||19|11_0|nvidia
+gtx 650 ti|kepler|768|64|16|928|86.4||110|11_0|nvidia
+gt 630|kepler|384|16|8|902|14.4||25|11_0|nvidia
+gt 630|fermi|96|16|4|810|28.8:51.2|1620|65|11_0|nvidia
+radeon hd 6570|terascale2|480|24|8|650|28.8:64||60|11_0|amd
+radeon hd 7770|gcn1|640|40|16|1000|72||80|11_1|amd
+gt 430|fermi|96|16|4|700|28.8|1400|49|11_0|nvidia
+radeon hd 5850|terascale2|1440|72|32|725|128||151|11_0|amd
+radeon hd 5450|terascale2|80|8|4|650|6.4:12.8||19.1|11_0|amd
+gtx 580|fermi|512|64|48|772|192.4|1544|244|11_0|nvidia
+radeon hd 3870|terascale1|320|16|16|777|57.6:72.1||106|10_1|amd
+radeon hd 7970|gcn1|2048|128|32|925:1050|264:288||250|11_1|amd
+gt 640|kepler|384|32|16|797:1046|14.3:64.1||65|11_0|nvidia
+rtx 3060|ampere|3584|112|48|1320:1780|240:360||170|12_2|nvidia
+geforce 9800 gt|tesla|112|56|16|600|57.6|1500|105|10_0|nvidia
+radeon r9 390|gcn2|2560|160|64|1000|384||275|12_0|amd
+radeon hd 5570|terascale2|400|20|8|650|28.8:64||43|11_0|amd
+radeon hd 4850|terascale1|800|40|16|625|63.6||110|10_1|amd
+geforce 8600 gt|tesla|32|16|8|540|22.4|1180|43|10_0|nvidia
+radeon r9 380|gcn3|1792|112|32|970|182.4||190|12_0|amd
+arc a380|xe-hpg|1024|64|32|2000:2450|186||75|12_2|intelgpu
+mx 150|pascal|384|24|16|937:1531|40:48||25|12_1|nvidia
+mx 250|pascal|384|24|16|937:1582|48||25|12_1|nvidia
+gtx 1050 laptop gpu|pascal|640|40|32|1354:1493|112.1||75|12_1|nvidia
+hd graphics 3000|gen6|48|||350:1350|1333:1333||17:95|10_1|intelgpu
+hd graphics 4000|gen7|128|16|2|350:1350|1333:1600||17:77|11_0|intelgpu
+hd graphics 4400|gen75|160|20|2|200:1100|1333:1600||11:15|11_1|intelgpu
+hd graphics 4600|gen75|160|20|2|200:1350|1333:1600||35:84|11_1|intelgpu
+hd graphics 5000|gen75|320|40|4|200:1100|1333:1600||15:15|11_1|intelgpu
+hd graphics 5500|gen8|192|24|3|300:950|1333:1600||15:15|11_1|intelgpu
+hd graphics 520|gen9|192|24|3|300:1050|1600:2133||15:15|12_1|intelgpu
+hd graphics 530|gen9|192|24|3|350:1150|1866:2133||35:91|12_1|intelgpu
+hd graphics 620|gen95|192|24|3|300:1050|1866:2133||15:15|12_1|intelgpu
+uhd graphics 620|gen95|192|24|3|300:1150|1866:2400||10:25|12_1|intelgpu
+hd graphics 630|gen95|192|24|3|350:1150|1866:2400||35:91|12_1|intelgpu
+uhd graphics 630|gen95|192|24|3|350:1250|2133:2933||35:125|12_1|intelgpu
+iris xe 80 eu|xe-lp|640|||300:1450|3200:4267||12:28|12_1|intelgpu
+iris xe 96 eu|xe-lp|768|||300:1500|3200:4267||12:28|12_1|intelgpu
+radeon vega 3|vega|192|12||:1200|2133:2400||12:35|12_1|amdigpu
+radeon vega 6|vega|384|24||:1500|2400:3200||12:45|12_1|amdigpu
+radeon vega 8|vega|512|32||:2100|2400:4267||12:65|12_1|amdigpu
+radeon vega 11|vega|704|44||:1400|2667:2933||35:65|12_1|amdigpu
+radeon 610m|rdna2|128|8||:2200|5500||15:28|12_2|amdigpu
+radeon 660m|rdna2|384|24||:1900|4800:6400||15:45|12_2|amdigpu
+radeon 680m|rdna2|768|48||:2400|4800:6400||15:45|12_2|amdigpu
+radeon 740m|rdna3|256|16||:2500|4800:7500||15:54|12_2|amdigpu
+radeon 760m|rdna3|512|32||:2800|5600:7500||15:54|12_2|amdigpu
+radeon 780m|rdna3|768|48||:2900|5600:7500||15:54|12_2|amdigpu
+radeon 880m|rdna35|768|48||:2900|5600:8000||15:54|12_2|amdigpu
+radeon 890m|rdna35|1024|64||:2900|5600:8000||15:54|12_2|amdigpu
+radeon hd 4350|terascale1|80|8|4|600|8:12.8||20|10_1|amd
+radeon hd 4550|terascale1|80|8|4|600|12.8||25|10_1|amd
+radeon hd 4650|terascale1|320|32|8|600|12.8:22.4||48|10_1|amd
+radeon hd 3450|terascale1|40|4|4|600|8||25|10_1|amd
+radeon hd 2400 pro|terascale1|40|4|4|525|6.4:12.8||25|10_0|amd
+radeon hd 2600 xt|terascale1|120|8|4|800|22.4:35.2||45|10_0|amd
+radeon hd 6450|terascale2|160|8|4|625:750|8.5:28.8||27|11_0|amd
+geforce 8500 gt|tesla|16|8|4|450|12.8|900|30|10_0|nvidia
+geforce 9400 gt|tesla|16|8|4|550|12.8:25.6|1400|50|10_0|nvidia
+geforce 9500 gt|tesla|32|16|8|550|16:25.6|1375|50|10_0|nvidia
+gt 210|tesla|16|8|4|589|12.6|1402|31|10_1|nvidia
+gt 220|tesla|48|16|8|625|16:25.3|1360|58|10_1|nvidia
+gt 610|fermi|48|8|4|810|14.4|1620|29|11_0|nvidia
+hd graphics 2500|gen7|48|6|1|650:1150|1333:1600||35:77|11_0|intelgpu
+hd graphics 2000|gen6|24|||650:1350|1333:1333||35:95|10_1|intelgpu
+radeon rx 5500xt|rdna1|1408|88|32|1607:1845|224||130|12_1|amd
+radeon vega 7|vega|448|28||:2000|2400:4267||10:65|12_1|amdigpu
+radeon vega 10|vega|640|40||:1400|2133:2400||12:35|12_1|amdigpu

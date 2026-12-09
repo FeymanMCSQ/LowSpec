@@ -1,0 +1,268 @@
+{
+  "snapshot": "921589ebd591759d3b42c295",
+  "profiles": [
+    {
+      "cpu": "Intel Core i5-3317U",
+      "gpu": "Intel HD Graphics 4000",
+      "ramGiB": 4,
+      "tested": 0,
+      "minimum": 48,
+      "likely": 0,
+      "below": 29081,
+      "unknown": 125023,
+      "actionable": 48,
+      "total": 154152,
+      "firstPage": [
+        {
+          "appid": 2849680,
+          "name": "Utopia Must Fall",
+          "type": "minimum"
+        },
+        {
+          "appid": 3110010,
+          "name": "FREE DUROV",
+          "type": "minimum"
+        },
+        {
+          "appid": 772290,
+          "name": "Rainswept",
+          "type": "minimum"
+        },
+        {
+          "appid": 3013460,
+          "name": "Judofuri",
+          "type": "minimum"
+        },
+        {
+          "appid": 489660,
+          "name": "Fabric",
+          "type": "minimum"
+        },
+        {
+          "appid": 756790,
+          "name": "cityglitch",
+          "type": "minimum"
+        },
+        {
+          "appid": 1320550,
+          "name": "The Call of Karen",
+          "type": "minimum"
+        },
+        {
+          "appid": 681110,
+          "name": "Eagle Island Twist",
+          "type": "minimum"
+        }
+      ]
+    },
+    {
+      "cpu": "Intel Core i5-8250U",
+      "gpu": "Intel UHD Graphics 620",
+      "ramGiB": 8,
+      "tested": 0,
+      "minimum": 36,
+      "likely": 0,
+      "below": 3784,
+      "unknown": 150332,
+      "actionable": 36,
+      "total": 154152,
+      "firstPage": [
+        {
+          "appid": 1349060,
+          "name": "It Steals",
+          "type": "minimum"
+        },
+        {
+          "appid": 1259560,
+          "name": "Britannic: Patroness of the Mediterranean",
+          "type": "minimum"
+        },
+        {
+          "appid": 2661210,
+          "name": "WhaleGameOnline",
+          "type": "minimum"
+        },
+        {
+          "appid": 3351990,
+          "name": "BRELOK -ねずみたちの脱出-",
+          "type": "minimum"
+        },
+        {
+          "appid": 1137450,
+          "name": "ENCODYA",
+          "type": "minimum"
+        },
+        {
+          "appid": 2303320,
+          "name": "Three Minutes To Eight",
+          "type": "minimum"
+        },
+        {
+          "appid": 2933090,
+          "name": "Breach the Abyss",
+          "type": "minimum"
+        },
+        {
+          "appid": 2571500,
+          "name": "Speedollama",
+          "type": "minimum"
+        }
+      ]
+    },
+    {
+      "cpu": "Intel Core i7-1165G7",
+      "gpu": "Intel Iris Xe · 96 EU",
+      "ramGiB": 8,
+      "tested": 0,
+      "minimum": 0,
+      "likely": 0,
+      "below": 3567,
+      "unknown": 150585,
+      "actionable": 0,
+      "total": 154152,
+      "firstPage": []
+    },
+    {
+      "cpu": "AMD Ryzen 7 5800H",
+      "gpu": "AMD Radeon Vega 8",
+      "ramGiB": 8,
+      "tested": 0,
+      "minimum": 4,
+      "likely": 0,
+      "below": 3544,
+      "unknown": 150604,
+      "actionable": 4,
+      "total": 154152,
+      "firstPage": [
+        {
+          "appid": 752900,
+          "name": "Prehistoric Hunt",
+          "type": "minimum"
+        },
+        {
+          "appid": 2792160,
+          "name": "SnowDown",
+          "type": "minimum"
+        },
+        {
+          "appid": 3285320,
+          "name": "Clear Drops",
+          "type": "minimum"
+        },
+        {
+          "appid": 3727230,
+          "name": "Love Sphere",
+          "type": "minimum"
+        }
+      ]
+    },
+    {
+      "cpu": "Intel Core i3-8100",
+      "gpu": "GeForce GT 1030 · GDDR5",
+      "ramGiB": 8,
+      "tested": 0,
+      "minimum": 2308,
+      "likely": 0,
+      "below": 5051,
+      "unknown": 146793,
+      "actionable": 2308,
+      "total": 154152,
+      "firstPage": [
+        {
+          "appid": 2206340,
+          "name": "Aokana - Four Rhythms Across the Blue - EXTRA2",
+          "type": "minimum"
+        },
+        {
+          "appid": 433340,
+          "name": "Slime Rancher",
+          "type": "minimum"
+        },
+        {
+          "appid": 1044620,
+          "name": "Aokana - Four Rhythms Across the Blue",
+          "type": "minimum"
+        },
+        {
+          "appid": 1340130,
+          "name": "Aokana - Four Rhythms Across the Blue - EXTRA1",
+          "type": "minimum"
+        },
+        {
+          "appid": 447530,
+          "name": "VA-11 Hall-A: Cyberpunk Bartender Action",
+          "type": "minimum"
+        },
+        {
+          "appid": 1269640,
+          "name": "Beacon Pines",
+          "type": "minimum"
+        },
+        {
+          "appid": 433950,
+          "name": "Bit Blaster XL",
+          "type": "minimum"
+        },
+        {
+          "appid": 1944570,
+          "name": "Boneraiser Minions",
+          "type": "minimum"
+        }
+      ]
+    },
+    {
+      "cpu": "Intel Core i5-6500",
+      "gpu": "GeForce GTX 1050 · 2 GB desktop",
+      "ramGiB": 8,
+      "tested": 0,
+      "minimum": 2368,
+      "likely": 7,
+      "below": 5051,
+      "unknown": 146726,
+      "actionable": 2375,
+      "total": 154152,
+      "firstPage": [
+        {
+          "appid": 2206340,
+          "name": "Aokana - Four Rhythms Across the Blue - EXTRA2",
+          "type": "minimum"
+        },
+        {
+          "appid": 433340,
+          "name": "Slime Rancher",
+          "type": "minimum"
+        },
+        {
+          "appid": 1044620,
+          "name": "Aokana - Four Rhythms Across the Blue",
+          "type": "minimum"
+        },
+        {
+          "appid": 1340130,
+          "name": "Aokana - Four Rhythms Across the Blue - EXTRA1",
+          "type": "minimum"
+        },
+        {
+          "appid": 447530,
+          "name": "VA-11 Hall-A: Cyberpunk Bartender Action",
+          "type": "minimum"
+        },
+        {
+          "appid": 1269640,
+          "name": "Beacon Pines",
+          "type": "minimum"
+        },
+        {
+          "appid": 1817230,
+          "name": "Hi-Fi RUSH",
+          "type": "minimum"
+        },
+        {
+          "appid": 433950,
+          "name": "Bit Blaster XL",
+          "type": "minimum"
+        }
+      ]
+    }
+  ]
+}

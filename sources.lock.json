@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "fronkon-games",
+      "adapter": "fronkon",
+      "file": "fronkon-games.csv",
+      "revision": "3466fde01ee75553ad9cfa3f67a84f3969ae7694",
+      "bytes": 526170188,
+      "sha256": "7a55eeb8ac47044029c1095c26a21a98d97a44722a747bf5f70e3b6bbcdb89d6",
+      "url": "https://huggingface.co/datasets/FronkonGames/steam-games-dataset/resolve/3466fde01ee75553ad9cfa3f67a84f3969ae7694/games.csv?download=true",
+      "license": "MIT (dataset card)",
+      "upstream_rights": "unverified"
+    },
+    {
+      "id": "steam-full-market",
+      "adapter": "steam_full_market",
+      "file": "steam-full-market-v1.csv",
+      "revision": "Kaggle version 1 (March 2026)",
+      "bytes": 185459881,
+      "sha256": "ec1192df3ed0a8720d34d1b69ed652d41f847d70af455e8668c1dde82541d831",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/evyatarbensegal/steam-full-market-dataset/game_analytics.csv?datasetVersionNumber=1",
+      "license": "MIT (Kaggle listing)",
+      "upstream_rights": "unverified"
+    },
+    {
+      "id": "pc-game-benchmarks",
+      "adapter": "pc_game_benchmarks",
+      "file": "pc-game-benchmarks.csv",
+      "revision": "16db2cddc7adc17585d9af579040f608e47c21ac",
+      "bytes": 4316424,
+      "sha256": "5963f77870c966b6d3f32e35dc072edf34bb1cb8eea291297e5d978de8f430f6",
+      "url": "https://raw.githubusercontent.com/emilioagustin83/pc-game-fps-dataset/16db2cddc7adc17585d9af579040f608e47c21ac/data/games.csv",
+      "license": "CC BY 4.0 (PCGameBenchmarks)",
+      "upstream_rights": "unverified"
+    },
+    {
+      "id": "nik-davis",
+      "adapter": "nik_davis",
+      "file": "nik-steam-requirements-v3.zip",
+      "member": "steam_requirements_data.csv",
+      "revision": "Kaggle version 3 (June 2019)",
+      "bytes": 3318313,
+      "sha256": "a0fe02176ad937569828bc980f1647bb480ca183305f61015cb8009fbbab61cd",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/nikdavis/steam-store-games/steam_requirements_data.csv?datasetVersionNumber=3",
+      "license": "CC BY 4.0 (Kaggle listing)",
+      "upstream_rights": "unverified"
+    },
+    {
+      "id": "blender-opendata",
+      "adapter": "blender_runs",
+      "file": "blender-main.csv",
+      "revision": "2026-11-30 snapshot; extract commit 6274b57e8361f61c2cbb3ac41d0259a3153342b6",
+      "bytes": 1829477,
+      "sha256": "cc17c5639213ffa73bf889bace4950db5e4bd3b27e84f5e4a07c01cfe6d9b6e1",
+      "url": "https://raw.githubusercontent.com/BMuffin-B/Hardware-Benchmark-Project/6274b57e8361f61c2cbb3ac41d0259a3153342b6/data/sources/blender-opendata/opendata-2026-11-30-000000%2B0000/runs_extract.csv",
+      "license": "CC0 1.0 Universal (Blender snapshot notice)",
+      "upstream_rights": "verified"
+    },
+    {
+      "id": "blender-opendata-legacy",
+      "adapter": "blender_runs",
+      "file": "blender-legacy.csv",
+      "revision": "2026-11-30 snapshot; extract commit 6274b57e8361f61c2cbb3ac41d0259a3153342b6",
+      "bytes": 1728351,
+      "sha256": "bbd31465e37a9e2efb05535adbb4f3c75e24fbd0f6a38bb8e3d15410922afbe2",
+      "url": "https://raw.githubusercontent.com/BMuffin-B/Hardware-Benchmark-Project/6274b57e8361f61c2cbb3ac41d0259a3153342b6/data/sources/blender-opendata/opendata-2026-11-30-000000%2B0000/runs_extract_legacy-budget.csv",
+      "license": "CC0 1.0 Universal (Blender snapshot notice)",
+      "upstream_rights": "verified"
+    },
+    {
+      "id": "open-gpu-benchmarks",
+      "adapter": "open_gpu_runs",
+      "file": "open-gpu-official.json",
+      "revision": "1.20.0.0 (2026-11-22), e054676c28abc0278423a2e3b5951e49e48d097c",
+      "source_commit": "e054676c28abc0278423a2e3b5951e49e48d097c",
+      "bytes": 790925,
+      "sha256": "ce1c09a412b858f0a2db85279d5c92ea8e002ae7def5f39ca4824ea370c879d7",
+      "url": "https://opengpubenchmarks.com/api/v1/official.json",
+      "license": "CC BY 4.0 (Open GPU Benchmarks)",
+      "upstream_rights": "verified"
+    }
+  ]
+}

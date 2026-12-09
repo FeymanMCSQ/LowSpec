@@ -1,0 +1,48 @@
+{
+  "use": "Local evaluation only. No values are consumed by the performance model.",
+  "sources": {
+    "techspot-2016": "https://www.techspot.com/review/1269-nvidia-geforce-gtx-1050/",
+    "techspot-2018": "https://www.techspot.com/review/1658-geforce-gt-1030-abomination/"
+  },
+  "cohorts": [
+    {
+      "title": "DOOM, 1080p Ultra, Vulkan, AA off",
+      "source": "techspot-2016",
+      "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+      "fps": {"amd radeon rx 480":143,"amd radeon r9 390":141,"nvidia gtx 980":137,"nvidia gtx 970":125,"amd radeon rx 470":123,"nvidia gtx 1060 6gb":121,"amd radeon r9 380":97,"nvidia gtx 1050 ti":78,"nvidia gtx 960":76,"amd radeon rx 460":68,"nvidia gtx 1050 2gb":55,"nvidia gtx 950":46,"amd radeon r7 370":43}
+    },
+    {
+      "title": "DOOM, 1080p Ultra, OpenGL, AA off",
+      "source": "techspot-2016",
+      "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+      "fps": {"amd radeon rx 480":102,"amd radeon r9 390":93,"nvidia gtx 980":130,"nvidia gtx 970":121,"amd radeon rx 470":87,"nvidia gtx 1060 6gb":117,"amd radeon r9 380":60,"nvidia gtx 1050 ti":83,"nvidia gtx 960":74,"amd radeon rx 460":52,"nvidia gtx 1050 2gb":68,"nvidia gtx 950":47,"amd radeon r7 370":39}
+    },
+    {
+      "title": "The Witcher 3 v1.21, 1080p Max, HairWorks off",
+      "source": "techspot-2016",
+      "chart": "https://www.techspot.com/articles-info/1269/bench/Witcher.png",
+      "fps": {"amd radeon rx 480":68,"amd radeon r9 390":62,"nvidia gtx 980":70,"nvidia gtx 970":58,"amd radeon rx 470":59,"nvidia gtx 1060 6gb":73,"amd radeon r9 380":42,"nvidia gtx 1050 ti":44,"nvidia gtx 960":40,"amd radeon rx 460":35,"nvidia gtx 1050 2gb":38,"nvidia gtx 950":34,"amd radeon r7 370":32}
+    },
+    {
+      "title": "Overwatch, 1080p Ultra, 100% render scale",
+      "source": "techspot-2016",
+      "chart": "https://www.techspot.com/articles-info/1269/bench/Overwatch.png",
+      "fps": {"amd radeon rx 480":136,"nvidia gtx 980":167,"nvidia gtx 970":133,"amd radeon rx 470":122,"nvidia gtx 1060 6gb":166,"amd radeon r9 380":92,"nvidia gtx 1050 ti":104,"nvidia gtx 960":89,"amd radeon rx 460":70,"nvidia gtx 1050 2gb":93,"nvidia gtx 950":82}
+    },
+    {
+      "title": "Fortnite, 1080p Medium",
+      "source": "techspot-2018",
+      "fps": {"nvidia gt 1030 gddr5":66,"nvidia gt 1030 ddr4":38}
+    },
+    {
+      "title": "Rocket League, 720p Quality",
+      "source": "techspot-2018",
+      "fps": {"nvidia gt 1030 gddr5":114,"nvidia gt 1030 ddr4":60}
+    },
+    {
+      "title": "Rainbow Six Siege, 720p Low",
+      "source": "techspot-2018",
+      "fps": {"nvidia gt 1030 gddr5":130,"nvidia gt 1030 ddr4":73}
+    }
+  ]
+}

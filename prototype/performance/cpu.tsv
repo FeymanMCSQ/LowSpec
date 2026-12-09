@@ -1,0 +1,158 @@
+# Model (vendor/core prefixes expanded by generator) | architecture | cores | threads | base MHz | boost MHz | source
+i5-3317u|ivy|2|4|1700|2600|ark:65707
+i7-3632qm|ivy|4|8|2200|3200|ark:71458
+i5-8250u|skylake|4|8|1600|3400|ark:124967
+i5-8350u|skylake|4|8|1700|3600|ark:124969
+i5-8265u|skylake|4|8|1600|3900|ark:149088
+i7-8550u|skylake|4|8|1800|4000|ark:122589
+i5-1135g7|willow|4|8|900|4200|ark:208658
+i7-1165g7|willow|4|8|1200|4700|ark:208921
+ryzen 7 5800h|zen3|8|16|3200|4400|amd:7-5800h
+i3-8100|skylake|4|4|3600|3600|ark:126688
+i5-6400|skylake|4|4|2700|3300|ark:88185
+i5-6500|skylake|4|4|3200|3600|ark:88184
+i5-4590|haswell|4|4|3300|3700|intel
+fx-8350|piledriver|8|8|4000|4200|fx
+fx-6300|piledriver|6|6|3500|4100|fx
+ryzen 3 1200|zen|4|4|3100|3400|ryzen
+i3-2100|sandy|2|4|3100|3100|intel
+i3-6100|skylake|2|4|3700|3700|intel
+i5-8400|skylake|6|6|2800|4000|intel
+ryzen 5 1600|zen|6|12|3200|3600|ryzen
+ryzen 5 2600|zen+|6|12|3400|3900|ryzen
+i5-4460|haswell|4|4|3200|3400|intel
+i3-4340|haswell|2|4|3600|3600|intel
+i5-2500k|sandy|4|4|3300|3700|intel
+i5-7500|skylake|4|4|3400|3800|intel
+i5-2400|sandy|4|4|3100|3400|intel
+i5-3470|ivy|4|4|3200|3600|intel
+ryzen 5 1500x|zen|4|8|3500|3700|ryzen
+i5-6600k|skylake|4|4|3500|3900|intel
+i5-7400|skylake|4|4|3000|3500|intel
+ryzen 5 3600|zen2|6|12|3600|4200|ryzen
+fx-4350|piledriver|4|4|4200|4300|fx
+i5-6600|skylake|4|4|3300|3900|intel
+fx-8320|piledriver|8|8|3500|4000|fx
+i3-3220|ivy|2|4|3300|3300|intel
+i5-2300|sandy|4|4|2800|3100|intel
+fx-4300|piledriver|4|4|3800|4000|fx
+ryzen 5 1400|zen|4|8|3200|3400|ryzen
+core 2 duo e6320|core2|2|2|1860|1860|intel
+i3-4130|haswell|2|4|3400|3400|intel
+i5-2500|sandy|4|4|3300|3700|intel
+i5-4430|haswell|4|4|3000|3200|intel
+core 2 duo e8400|core2|2|2|3000|3000|intel
+i5-3570k|ivy|4|4|3400|3800|intel
+i3-7100|skylake|2|4|3900|3900|intel
+pentium e5200|core2|2|2|2500|2500|intel
+i5-3550|ivy|4|4|3300|3700|intel
+i3-4160|haswell|2|4|3600|3600|intel
+fx-4100|bulldozer|4|4|3600|3800|fx
+ryzen 3 3300x|zen2|4|8|3800|4300|ryzen
+i5-4690|haswell|4|4|3500|3900|intel
+i3-530|nehalem|2|4|2930|2930|intel
+i3-4170|haswell|2|4|3700|3700|intel
+i7-6700|skylake|4|8|3400|4000|intel
+i3-3210|ivy|2|4|3200|3200|intel
+ryzen 3 3100|zen2|4|8|3600|3900|ryzen
+ryzen 3 2200g|zen|4|4|3500|3700|ryzen
+ryzen 3 1300x|zen|4|4|3500|3700|ryzen
+ryzen 5 2500x|zen+|4|8|3600|4000|ryzen
+fx-8120|bulldozer|8|8|3100|4000|fx
+i5-4440|haswell|4|4|3100|3300|intel
+fx-8300|piledriver|8|8|3300|4200|fx
+fx-6350|piledriver|6|6|3900|4200|fx
+a8-5600k|piledriver|4|4|3600|3900|amdlist
+i5-4670k|haswell|4|4|3400|3800|intel
+i7-4770|haswell|4|8|3400|3900|intel
+i7-3770|ivy|4|8|3400|3900|intel
+core 2 quad q6600|core2|4|4|2400|2400|intel
+fx-8310|piledriver|8|8|3400|4300|fx
+i5-3570|ivy|4|4|3400|3800|intel
+fx-6100|bulldozer|6|6|3300|3900|fx
+core 2 duo e4500|core2|2|2|2200|2200|intel
+phenom ii x4 965|k10|4|4|3400|3400|phenom
+i5-4570|haswell|4|4|3200|3600|intel
+i5-750|nehalem|4|4|2660|3200|intel
+core 2 duo e6600|core2|2|2|2400|2400|intel
+i7-4790|haswell|4|8|3600|4000|intel
+i5-9600k|skylake|6|6|3700|4600|intel
+i7-7700|skylake|4|8|3600|4200|intel
+i3-10100|skylake|4|8|3600|4300|intel
+ryzen 5 2600x|zen+|6|12|3600|4200|ryzen
+pentium g4560|skylake|2|4|3500|3500|intel
+i5-9400f|skylake|6|6|2900|4100|intel
+ryzen 5 1600x|zen|6|12|3600|4000|ryzen
+ryzen 5 5600x|zen3|6|12|3700|4600|ryzen
+i3-3225|ivy|2|4|3300|3300|intel
+i7-6700k|skylake|4|8|4000|4200|intel
+i5-10400|skylake|6|12|2900|4300|intel
+a8-7600|steamroller|4|4|3100|3800|amdlist
+phenom ii x2 550|k10|2|2|3100|3100|phenom
+i5-4690k|haswell|4|4|3500|3900|intel
+i3-2120|sandy|2|4|3300|3300|intel
+i3-6100u|skylake|2|4|2300|2300|intelmobile
+i5-7200u|skylake|2|4|2500|3100|intelmobile
+i5-6200u|skylake|2|4|2300|2800|intelmobile
+i5-5200u|broadwell|2|4|2200|2700|intelmobile
+i5-4200u|haswell|2|4|1600|2600|intelmobile
+i5-3210m|ivy|2|4|2500|3100|intelmobile
+i5-2410m|sandy|2|4|2300|2900|intelmobile
+i7-2600|sandy|4|8|3400|3800|intel
+i7-2600k|sandy|4|8|3400|3800|intel
+i7-3770k|ivy|4|8|3500|3900|intel
+i7-4770k|haswell|4|8|3500|3900|intel
+i7-4790k|haswell|4|8|4000|4400|intel
+i7-8700|skylake|6|12|3200|4600|intel
+i7-8700k|skylake|6|12|3700|4700|intel
+i3-9100|skylake|4|4|3600|4200|intel
+i3-9300|skylake|4|4|3700|4300|intel
+i5-6600t|skylake|4|4|2700|3500|intel
+i5-6500t|skylake|4|4|2500|3100|intel
+i5-4670|haswell|4|4|3400|3800|intel
+i7-920|nehalem|4|8|2660|2930|intel
+i7-860|nehalem|4|8|2800|3460|intel
+i5-760|nehalem|4|4|2800|3330|intel
+core 2 duo e4300|core2|2|2|1800|1800|intel
+core 2 duo e6300|core2|2|2|1860|1860|intel
+core 2 duo e4700|core2|2|2|2600|2600|intel
+core 2 quad q8200|core2|4|4|2330|2330|intel
+core 2 quad q8300|core2|4|4|2500|2500|intel
+core 2 quad q8400|core2|4|4|2660|2660|intel
+core 2 quad q9400|core2|4|4|2660|2660|intel
+core 2 quad q9550|core2|4|4|2830|2830|intel
+pentium g620|sandy|2|2|2600|2600|intel
+pentium g630|sandy|2|2|2700|2700|intel
+pentium g2020|ivy|2|2|2900|2900|intel
+pentium g2030|ivy|2|2|3000|3000|intel
+pentium g3220|haswell|2|2|3000|3000|intel
+pentium g3258|haswell|2|2|3200|3200|intel
+pentium g4400|skylake|2|2|3300|3300|intel
+celeron g1840|haswell|2|2|2800|2800|intel
+celeron g3900|skylake|2|2|2800|2800|intel
+ryzen 5 2400g|zen|4|8|3600|3900|ryzen
+ryzen 3 3200g|zen+|4|4|3600|4000|ryzen
+ryzen 5 3400g|zen+|4|8|3700|4200|ryzen
+ryzen 5 3500u|zen+|4|8|2100|3700|ryzen
+ryzen 5 4500u|zen2|6|6|2300|4000|ryzen
+ryzen 5 5500u|zen2|6|12|2100|4000|ryzen
+ryzen 5 5600u|zen3|6|12|2300|4200|ryzen
+ryzen 5 5600g|zen3|6|12|3900|4400|ryzen
+ryzen 5 5600|zen3|6|12|3500|4400|ryzen
+ryzen 7 5700u|zen2|8|16|1800|4300|ryzen
+ryzen 7 5700g|zen3|8|16|3800|4600|ryzen
+ryzen 7 5800x|zen3|8|16|3800|4700|ryzen
+ryzen 7 6800u|zen3+|8|16|2700|4700|ryzen
+ryzen 5 6600u|zen3+|6|12|2900|4500|ryzen
+ryzen 7 7840u|zen4|8|16|3300|5100|ryzen
+ryzen 7 7840hs|zen4|8|16|3800|5100|ryzen
+ryzen 7 8840u|zen4|8|16|3300|5100|ryzen
+phenom ii x4 955|k10|4|4|3200|3200|phenom
+phenom ii x4 945|k10|4|4|3000|3000|phenom
+phenom ii x4 940|k10|4|4|3000|3000|phenom
+phenom ii x6 1090t|k10|6|6|3200|3600|phenom
+athlon ii x2 250|k10|2|2|3000|3000|athlon
+athlon ii x4 640|k10|4|4|3000|3000|athlon
+athlon 200ge|zen|2|4|3200|3200|athlon
+i7-3537u|ivy|2|4|2000|3100|intelmobile
+ryzen 5 3550h|zen+|4|8|2100|3700|ryzen

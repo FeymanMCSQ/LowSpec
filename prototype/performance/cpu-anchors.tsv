@@ -1,0 +1,43 @@
+# Retired SPEC CPU 2006. Published SPECint_rate_base2006, one socket, one copy per physical core, SMT off. Comparison only within this cohort.
+# model | base score | sponsor | result disclosure | split
+a8-5600k|82.7|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140725-30585.html|train
+a8-7600|84.3|Intel Corporation|https://www.spec.org/cpu2006/results/res2016q3/cpu2006-20160902-44010.html|train
+celeron g1840|69.2|NEC Corporation|https://www.spec.org/cpu2006/results/res2014q4/cpu2006-20140918-31586.html|train
+celeron g3900|81|Fujitsu|https://www.spec.org/cpu2006/results/res2016q1/cpu2006-20160111-38677.html|heldout
+core 2 duo e4500|24.9|Fujitsu Siemens Computers|https://www.spec.org/cpu2006/results/res2008q1/cpu2006-20080205-03351.html|train
+core 2 duo e8400|36.7|Fujitsu Siemens Computers|https://www.spec.org/cpu2006/results/res2008q2/cpu2006-20080317-03711.html|train
+core 2 quad q8200|54|Intel Corporation|https://www.spec.org/cpu2006/results/res2009q2/cpu2006-20090608-07739.html|train
+core 2 quad q9400|60.9|Intel Corporation|https://www.spec.org/cpu2006/results/res2009q2/cpu2006-20090608-07707.html|heldout
+core 2 quad q9550|61.2|Fujitsu Siemens Computers|https://www.spec.org/cpu2006/results/res2008q2/cpu2006-20080317-03699.html|train
+i5-2300|107|Intel Corporation|https://www.spec.org/cpu2006/results/res2011q2/cpu2006-20110422-15792.html|train
+i5-2400|122|Intel Corporation|https://www.spec.org/cpu2006/results/res2011q4/cpu2006-20111121-18969.html|heldout
+i5-2500|127|Intel Corporation|https://www.spec.org/cpu2006/results/res2011q3/cpu2006-20110718-17551.html|train
+i5-2500k|126|Intel Corporation|https://www.spec.org/cpu2006/results/res2011q3/cpu2006-20110718-17561.html|train
+i5-3470|140|Intel Corporation|https://www.spec.org/cpu2006/results/res2012q4/cpu2006-20121022-24804.html|train
+i5-3570|146|Intel Corporation|https://www.spec.org/cpu2006/results/res2012q3/cpu2006-20120702-23377.html|heldout
+i5-3570k|146|Intel Corporation|https://www.spec.org/cpu2006/results/res2012q3/cpu2006-20120702-23374.html|train
+i5-4430|146|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140715-30452.html|train
+i5-4440|137|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140701-30206.html|train
+i5-4460|153|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140725-30607.html|train
+i5-4570|147|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140701-30210.html|train
+i5-4590|163|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140725-30611.html|heldout
+i5-4670|153|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140701-30216.html|train
+i5-4690|169|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140715-30476.html|train
+i5-6400|179|Supermicro|https://www.spec.org/cpu2006/results/res2015q4/cpu2006-20151116-37985.html|train
+i5-6500|190|Supermicro|https://www.spec.org/cpu2006/results/res2016q1/cpu2006-20160125-38791.html|train
+i5-6500t|165|Supermicro|https://www.spec.org/cpu2006/results/res2015q4/cpu2006-20151116-38026.html|train
+i5-6600|202|Supermicro|https://www.spec.org/cpu2006/results/res2016q1/cpu2006-20160206-38973.html|heldout
+i5-6600k|202|Supermicro|https://www.spec.org/cpu2006/results/res2016q1/cpu2006-20160111-38645.html|train
+i5-6600t|191|Supermicro|https://www.spec.org/cpu2006/results/res2015q4/cpu2006-20151126-38130.html|train
+i5-750|92.4|Fujitsu|https://www.spec.org/cpu2006/results/res2010q1/cpu2006-20100212-09630.html|train
+pentium g2020|67.6|NEC Corporation|https://www.spec.org/cpu2006/results/res2013q2/cpu2006-20130603-25858.html|train
+pentium g2030|65.1|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140701-30221.html|heldout
+pentium g3220|75.6|NEC Corporation|https://www.spec.org/cpu2006/results/res2013q4/cpu2006-20131018-26864.html|train
+pentium g3258|75.2|Intel Corporation|https://www.spec.org/cpu2006/results/res2014q3/cpu2006-20140728-30668.html|heldout
+pentium g4400|95.9|Supermicro|https://www.spec.org/cpu2006/results/res2015q4/cpu2006-20151126-38122.html|train
+pentium g620|53.2|Fujitsu|https://www.spec.org/cpu2006/results/res2011q3/cpu2006-20110816-18414.html|train
+pentium g630|59.8|IBM Corporation|https://www.spec.org/cpu2006/results/res2011q4/cpu2006-20111121-18897.html|heldout
+phenom ii x4 940|51.9|Intel Corporation|https://www.spec.org/cpu2006/results/res2009q2/cpu2006-20090608-07797.html|train
+phenom ii x4 955|80.2|Advanced Micro Devices|https://www.spec.org/cpu2006/results/res2011q2/cpu2006-20110523-16558.html|train
+phenom ii x4 965|79.1|Intel Corporation|https://www.spec.org/cpu2006/results/res2011q3/cpu2006-20110801-18115.html|heldout
+phenom ii x6 1090t|107|Intel Corporation|https://www.spec.org/cpu2006/results/res2011q3/cpu2006-20110801-18126.html|train

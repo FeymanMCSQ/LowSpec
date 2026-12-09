@@ -1,0 +1,2039 @@
+{
+  "model": "lowspec-hardware-1.0.0",
+  "raw_suites": {
+    "rateModels": 41,
+    "blenderCpuModels": 33,
+    "overlap": []
+  },
+  "cpuIntegerThroughput": {
+    "old": {
+      "pairs": 45,
+      "numericCoverage": 0,
+      "intervalDecisionCoverage": 0,
+      "pairwiseRankingAccuracy": null,
+      "decisiveRankingAccuracy": null,
+      "meanAbsoluteRelativeError": null,
+      "medianAbsoluteLogError": null,
+      "intervalContainment": null,
+      "categoricalDecisionCoverage": 0
+    },
+    "structuralCrossAxis": {
+      "pairs": 45,
+      "numericCoverage": 1,
+      "intervalDecisionCoverage": 0.35555555555555557,
+      "pairwiseRankingAccuracy": 0.9333333333333333,
+      "decisiveRankingAccuracy": 1,
+      "meanAbsoluteRelativeError": 0.1599063162139387,
+      "medianAbsoluteLogError": 0.15251767761826293,
+      "intervalContainment": 1,
+      "spearman": 0.9515151515151512,
+      "models": [
+        "amd phenom ii x4 965",
+        "intel celeron g3900",
+        "intel core 2 quad q9400",
+        "intel core i5-2400",
+        "intel core i5-3570",
+        "intel core i5-4590",
+        "intel core i5-6600",
+        "intel pentium g2030",
+        "intel pentium g3258",
+        "intel pentium g630"
+      ]
+    },
+    "multithread": {
+      "pairs": 45,
+      "numericCoverage": 1,
+      "intervalDecisionCoverage": 0.7777777777777778,
+      "pairwiseRankingAccuracy": 0.9777777777777777,
+      "decisiveRankingAccuracy": 1,
+      "meanAbsoluteRelativeError": 0.07891123292762121,
+      "medianAbsoluteLogError": 0.05135436148843438,
+      "intervalContainment": 0.8666666666666667,
+      "spearman": 0.9878787878787876,
+      "models": [
+        "amd phenom ii x4 965",
+        "intel celeron g3900",
+        "intel core 2 quad q9400",
+        "intel core i5-2400",
+        "intel core i5-3570",
+        "intel core i5-4590",
+        "intel core i5-6600",
+        "intel pentium g2030",
+        "intel pentium g3258",
+        "intel pentium g630"
+      ]
+    }
+  },
+  "gpuGamingRanking": {
+    "prior": {
+      "pairs": 292,
+      "numericCoverage": 0,
+      "intervalDecisionCoverage": 0,
+      "pairwiseRankingAccuracy": null,
+      "decisiveRankingAccuracy": null,
+      "meanAbsoluteRelativeError": null,
+      "medianAbsoluteLogError": null,
+      "intervalContainment": null,
+      "macroSpearman": null,
+      "cohorts": [
+        {
+          "title": "DOOM, 1080p Ultra, Vulkan, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 0,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": null,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": null,
+          "medianAbsoluteLogError": null,
+          "intervalContainment": null,
+          "spearman": null
+        },
+        {
+          "title": "DOOM, 1080p Ultra, OpenGL, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 0,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": null,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": null,
+          "medianAbsoluteLogError": null,
+          "intervalContainment": null,
+          "spearman": null
+        },
+        {
+          "title": "The Witcher 3 v1.21, 1080p Max, HairWorks off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Witcher.png",
+          "pairs": 78,
+          "numericCoverage": 0,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": null,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": null,
+          "medianAbsoluteLogError": null,
+          "intervalContainment": null,
+          "spearman": null
+        },
+        {
+          "title": "Overwatch, 1080p Ultra, 100% render scale",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Overwatch.png",
+          "pairs": 55,
+          "numericCoverage": 0,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": null,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": null,
+          "medianAbsoluteLogError": null,
+          "intervalContainment": null,
+          "spearman": null
+        },
+        {
+          "title": "Fortnite, 1080p Medium",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 0,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": null,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": null,
+          "medianAbsoluteLogError": null,
+          "intervalContainment": null,
+          "spearman": null
+        },
+        {
+          "title": "Rocket League, 720p Quality",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 0,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": null,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": null,
+          "medianAbsoluteLogError": null,
+          "intervalContainment": null,
+          "spearman": null
+        },
+        {
+          "title": "Rainbow Six Siege, 720p Low",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 0,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": null,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": null,
+          "medianAbsoluteLogError": null,
+          "intervalContainment": null,
+          "spearman": null
+        }
+      ]
+    },
+    "selected": {
+      "pairs": 292,
+      "numericCoverage": 1,
+      "intervalDecisionCoverage": 0.2534246575342466,
+      "pairwiseRankingAccuracy": 0.8458904109589042,
+      "decisiveRankingAccuracy": 1,
+      "meanAbsoluteRelativeError": 0.21562147576070273,
+      "medianAbsoluteLogError": 0.17281475360595752,
+      "intervalContainment": 0.910958904109589,
+      "macroSpearman": 0.866908091908092,
+      "cohorts": [
+        {
+          "title": "DOOM, 1080p Ultra, Vulkan, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.8589743589743589,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.18967803891008195,
+          "medianAbsoluteLogError": 0.16902154815787845,
+          "intervalContainment": 0.9358974358974359,
+          "spearman": 0.8846153846153849
+        },
+        {
+          "title": "DOOM, 1080p Ultra, OpenGL, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.7948717948717948,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.2929808433181738,
+          "medianAbsoluteLogError": 0.25693393038149615,
+          "intervalContainment": 0.8846153846153846,
+          "spearman": 0.8076923076923079
+        },
+        {
+          "title": "The Witcher 3 v1.21, 1080p Max, HairWorks off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Witcher.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.8333333333333334,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.1878023561000754,
+          "medianAbsoluteLogError": 0.15281498708436428,
+          "intervalContainment": 0.9230769230769231,
+          "spearman": 0.8571428571428574
+        },
+        {
+          "title": "Overwatch, 1080p Ultra, 100% render scale",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Overwatch.png",
+          "pairs": 55,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2545454545454545,
+          "pairwiseRankingAccuracy": 0.9090909090909091,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.1806286851570534,
+          "medianAbsoluteLogError": 0.13318198948509116,
+          "intervalContainment": 0.8909090909090909,
+          "spearman": 0.9181818181818179
+        },
+        {
+          "title": "Fortnite, 1080p Medium",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.21469545454545458,
+          "medianAbsoluteLogError": 0.24168368044214533,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rocket League, 720p Quality",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.2821315789473684,
+          "medianAbsoluteLogError": 0.3314689843145003,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rainbow Six Siege, 720p Low",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.23408961538461537,
+          "medianAbsoluteLogError": 0.2666901074492968,
+          "intervalContainment": 1,
+          "spearman": null
+        }
+      ]
+    },
+    "envelope": {
+      "pairs": 292,
+      "numericCoverage": 1,
+      "intervalDecisionCoverage": 0.15753424657534246,
+      "pairwiseRankingAccuracy": 0.8458904109589042,
+      "decisiveRankingAccuracy": 1,
+      "meanAbsoluteRelativeError": 0.21562147576070273,
+      "medianAbsoluteLogError": 0.17281475360595752,
+      "intervalContainment": 0.958904109589041,
+      "macroSpearman": 0.866908091908092,
+      "cohorts": [
+        {
+          "title": "DOOM, 1080p Ultra, Vulkan, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.15384615384615385,
+          "pairwiseRankingAccuracy": 0.8589743589743589,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.18967803891008195,
+          "medianAbsoluteLogError": 0.16902154815787845,
+          "intervalContainment": 0.9358974358974359,
+          "spearman": 0.8846153846153849
+        },
+        {
+          "title": "DOOM, 1080p Ultra, OpenGL, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.15384615384615385,
+          "pairwiseRankingAccuracy": 0.7948717948717948,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.2929808433181738,
+          "medianAbsoluteLogError": 0.25693393038149615,
+          "intervalContainment": 0.9487179487179487,
+          "spearman": 0.8076923076923079
+        },
+        {
+          "title": "The Witcher 3 v1.21, 1080p Max, HairWorks off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Witcher.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.15384615384615385,
+          "pairwiseRankingAccuracy": 0.8333333333333334,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.1878023561000754,
+          "medianAbsoluteLogError": 0.15281498708436428,
+          "intervalContainment": 0.9871794871794872,
+          "spearman": 0.8571428571428574
+        },
+        {
+          "title": "Overwatch, 1080p Ultra, 100% render scale",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Overwatch.png",
+          "pairs": 55,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.18181818181818182,
+          "pairwiseRankingAccuracy": 0.9090909090909091,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.1806286851570534,
+          "medianAbsoluteLogError": 0.13318198948509116,
+          "intervalContainment": 0.9636363636363636,
+          "spearman": 0.9181818181818179
+        },
+        {
+          "title": "Fortnite, 1080p Medium",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.21469545454545458,
+          "medianAbsoluteLogError": 0.24168368044214533,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rocket League, 720p Quality",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.2821315789473684,
+          "medianAbsoluteLogError": 0.3314689843145003,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rainbow Six Siege, 720p Low",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.23408961538461537,
+          "medianAbsoluteLogError": 0.2666901074492968,
+          "intervalContainment": 1,
+          "spearman": null
+        }
+      ]
+    },
+    "computeBandwidth": {
+      "pairs": 292,
+      "numericCoverage": 1,
+      "intervalDecisionCoverage": 0.2534246575342466,
+      "pairwiseRankingAccuracy": 0.815068493150685,
+      "decisiveRankingAccuracy": 1,
+      "meanAbsoluteRelativeError": 0.2969198490847555,
+      "medianAbsoluteLogError": 0.22287413869871342,
+      "intervalContainment": 0.910958904109589,
+      "macroSpearman": 0.8103146853146853,
+      "cohorts": [
+        {
+          "title": "DOOM, 1080p Ultra, Vulkan, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.8846153846153846,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.19922773798694446,
+          "medianAbsoluteLogError": 0.1603958909175181,
+          "intervalContainment": 0.9358974358974359,
+          "spearman": 0.8901098901098903
+        },
+        {
+          "title": "DOOM, 1080p Ultra, OpenGL, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.7435897435897436,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.41243147945768316,
+          "medianAbsoluteLogError": 0.3273051518731844,
+          "intervalContainment": 0.8846153846153846,
+          "spearman": 0.7197802197802199
+        },
+        {
+          "title": "The Witcher 3 v1.21, 1080p Max, HairWorks off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Witcher.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.8076923076923077,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.28397943952757004,
+          "medianAbsoluteLogError": 0.22604054908166316,
+          "intervalContainment": 0.9230769230769231,
+          "spearman": 0.8131868131868133
+        },
+        {
+          "title": "Overwatch, 1080p Ultra, 100% render scale",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Overwatch.png",
+          "pairs": 55,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2545454545454545,
+          "pairwiseRankingAccuracy": 0.8181818181818182,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.3042746604105769,
+          "medianAbsoluteLogError": 0.2336008834252885,
+          "intervalContainment": 0.8909090909090909,
+          "spearman": 0.8181818181818179
+        },
+        {
+          "title": "Fortnite, 1080p Medium",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.005503030303030343,
+          "medianAbsoluteLogError": 0.0054879439535573515,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rocket League, 720p Quality",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.08084210526315783,
+          "medianAbsoluteLogError": 0.08429735991879761,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rainbow Six Siege, 720p Low",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.019329230769230765,
+          "medianAbsoluteLogError": 0.019518483053594198,
+          "intervalContainment": 1,
+          "spearman": null
+        }
+      ]
+    },
+    "roofline": {
+      "pairs": 292,
+      "numericCoverage": 1,
+      "intervalDecisionCoverage": 0.2534246575342466,
+      "pairwiseRankingAccuracy": 0.8561643835616438,
+      "decisiveRankingAccuracy": 1,
+      "meanAbsoluteRelativeError": 0.2893600558422702,
+      "medianAbsoluteLogError": 0.2222907707335335,
+      "intervalContainment": 0.910958904109589,
+      "macroSpearman": 0.8652597402597404,
+      "cohorts": [
+        {
+          "title": "DOOM, 1080p Ultra, Vulkan, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.9358974358974359,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.15534714396297095,
+          "medianAbsoluteLogError": 0.13472525298573845,
+          "intervalContainment": 0.9358974358974359,
+          "spearman": 0.9615384615384618
+        },
+        {
+          "title": "DOOM, 1080p Ultra, OpenGL, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.7948717948717948,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.38989888936975836,
+          "medianAbsoluteLogError": 0.3337136880434841,
+          "intervalContainment": 0.8846153846153846,
+          "spearman": 0.796703296703297
+        },
+        {
+          "title": "The Witcher 3 v1.21, 1080p Max, HairWorks off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Witcher.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2564102564102564,
+          "pairwiseRankingAccuracy": 0.8589743589743589,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.27777122656910413,
+          "medianAbsoluteLogError": 0.22477155453299238,
+          "intervalContainment": 0.9230769230769231,
+          "spearman": 0.8846153846153849
+        },
+        {
+          "title": "Overwatch, 1080p Ultra, 100% render scale",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Overwatch.png",
+          "pairs": 55,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.2545454545454545,
+          "pairwiseRankingAccuracy": 0.8181818181818182,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.3655793835823218,
+          "medianAbsoluteLogError": 0.297871524568016,
+          "intervalContainment": 0.8909090909090909,
+          "spearman": 0.8181818181818179
+        },
+        {
+          "title": "Fortnite, 1080p Medium",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.10434333333333323,
+          "medianAbsoluteLogError": 0.09925088984559599,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rocket League, 720p Quality",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.009510526315789525,
+          "medianAbsoluteLogError": 0.009465585973241125,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rainbow Six Siege, 720p Low",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.07707007692307699,
+          "medianAbsoluteLogError": 0.07424446283844462,
+          "intervalContainment": 1,
+          "spearman": null
+        }
+      ]
+    },
+    "rooflineStress1_5": {
+      "pairs": 292,
+      "numericCoverage": 1,
+      "intervalDecisionCoverage": 0.565068493150685,
+      "pairwiseRankingAccuracy": 0.8561643835616438,
+      "decisiveRankingAccuracy": 0.9696969696969697,
+      "meanAbsoluteRelativeError": 0.2893600558422702,
+      "medianAbsoluteLogError": 0.2222907707335335,
+      "intervalContainment": 0.8321917808219178,
+      "macroSpearman": 0.8652597402597404,
+      "cohorts": [
+        {
+          "title": "DOOM, 1080p Ultra, Vulkan, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.5641025641025641,
+          "pairwiseRankingAccuracy": 0.9358974358974359,
+          "decisiveRankingAccuracy": 1,
+          "meanAbsoluteRelativeError": 0.15534714396297095,
+          "medianAbsoluteLogError": 0.13472525298573845,
+          "intervalContainment": 0.9230769230769231,
+          "spearman": 0.9615384615384618
+        },
+        {
+          "title": "DOOM, 1080p Ultra, OpenGL, AA off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Doom.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.5641025641025641,
+          "pairwiseRankingAccuracy": 0.7948717948717948,
+          "decisiveRankingAccuracy": 0.9545454545454546,
+          "meanAbsoluteRelativeError": 0.38989888936975836,
+          "medianAbsoluteLogError": 0.3337136880434841,
+          "intervalContainment": 0.717948717948718,
+          "spearman": 0.796703296703297
+        },
+        {
+          "title": "The Witcher 3 v1.21, 1080p Max, HairWorks off",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Witcher.png",
+          "pairs": 78,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.5641025641025641,
+          "pairwiseRankingAccuracy": 0.8589743589743589,
+          "decisiveRankingAccuracy": 0.9772727272727273,
+          "meanAbsoluteRelativeError": 0.27777122656910413,
+          "medianAbsoluteLogError": 0.22477155453299238,
+          "intervalContainment": 0.8717948717948718,
+          "spearman": 0.8846153846153849
+        },
+        {
+          "title": "Overwatch, 1080p Ultra, 100% render scale",
+          "source": "techspot-2016",
+          "chart": "https://www.techspot.com/articles-info/1269/bench/Overwatch.png",
+          "pairs": 55,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0.6,
+          "pairwiseRankingAccuracy": 0.8181818181818182,
+          "decisiveRankingAccuracy": 0.9393939393939394,
+          "meanAbsoluteRelativeError": 0.3655793835823218,
+          "medianAbsoluteLogError": 0.297871524568016,
+          "intervalContainment": 0.8,
+          "spearman": 0.8181818181818179
+        },
+        {
+          "title": "Fortnite, 1080p Medium",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.10434333333333323,
+          "medianAbsoluteLogError": 0.09925088984559599,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rocket League, 720p Quality",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.009510526315789525,
+          "medianAbsoluteLogError": 0.009465585973241125,
+          "intervalContainment": 1,
+          "spearman": null
+        },
+        {
+          "title": "Rainbow Six Siege, 720p Low",
+          "source": "techspot-2018",
+          "pairs": 1,
+          "numericCoverage": 1,
+          "intervalDecisionCoverage": 0,
+          "pairwiseRankingAccuracy": 1,
+          "decisiveRankingAccuracy": null,
+          "meanAbsoluteRelativeError": 0.07707007692307699,
+          "medianAbsoluteLogError": 0.07424446283844462,
+          "intervalContainment": 1,
+          "spearman": null
+        }
+      ]
+    }
+  },
+  "independentlyMeasuredGameplay": {
+    "metrics": {
+      "prior": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 7,
+        "abstain_negative": 6,
+        "n": 13,
+        "coverage": 0,
+        "abstention": 1,
+        "precision": null,
+        "recallOnDecisions": null,
+        "recallIncludingAbstentions": 0,
+        "fprOnDecisions": null,
+        "fnrOnDecisions": null,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "selected": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 7,
+        "abstain_negative": 6,
+        "n": 13,
+        "coverage": 0,
+        "abstention": 1,
+        "precision": null,
+        "recallOnDecisions": null,
+        "recallIncludingAbstentions": 0,
+        "fprOnDecisions": null,
+        "fnrOnDecisions": null,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "envelope": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 7,
+        "abstain_negative": 6,
+        "n": 13,
+        "coverage": 0,
+        "abstention": 1,
+        "precision": null,
+        "recallOnDecisions": null,
+        "recallIncludingAbstentions": 0,
+        "fprOnDecisions": null,
+        "fnrOnDecisions": null,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "computeBandwidth": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 7,
+        "abstain_negative": 6,
+        "n": 13,
+        "coverage": 0,
+        "abstention": 1,
+        "precision": null,
+        "recallOnDecisions": null,
+        "recallIncludingAbstentions": 0,
+        "fprOnDecisions": null,
+        "fnrOnDecisions": null,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "roofline": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 7,
+        "abstain_negative": 6,
+        "n": 13,
+        "coverage": 0,
+        "abstention": 1,
+        "precision": null,
+        "recallOnDecisions": null,
+        "recallIncludingAbstentions": 0,
+        "fprOnDecisions": null,
+        "fnrOnDecisions": null,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "rooflineStress1_5": {
+        "tp": 0,
+        "tn": 1,
+        "fp": 0,
+        "fn": 1,
+        "abstain_positive": 6,
+        "abstain_negative": 5,
+        "n": 13,
+        "coverage": 0.15384615384615385,
+        "abstention": 0.8461538461538461,
+        "precision": null,
+        "recallOnDecisions": 0,
+        "recallIncludingAbstentions": 0,
+        "fprOnDecisions": 0,
+        "fnrOnDecisions": 1,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0.14285714285714285
+      }
+    },
+    "cases": [
+      {
+        "id": "hd4000-bioshock-samsung",
+        "profile": "samsung-hd4000",
+        "appid": 8870,
+        "family": "hd4000",
+        "locator": "gamebench_2822_182",
+        "settings": "1280×720 very low",
+        "average_fps": 15.9,
+        "expected": "incompatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "hd4000-bioshock-fujitsu",
+        "profile": "fujitsu-hd4000",
+        "appid": 8870,
+        "family": "hd4000",
+        "locator": "gamebench_2822_191",
+        "settings": "1280×720 very low",
+        "average_fps": 32.6,
+        "expected": "compatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "hd4000-tomb-raider-fujitsu",
+        "profile": "fujitsu-hd4000",
+        "appid": 203160,
+        "family": "hd4000",
+        "locator": "gamebench_2822_274",
+        "settings": "1024×768 low",
+        "average_fps": 35.8,
+        "expected": "compatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        }
+      },
+      {
+        "id": "hd4000-tomb-raider-asus",
+        "profile": "asus-hd4000",
+        "appid": 203160,
+        "family": "hd4000",
+        "locator": "gamebench_2822_261",
+        "settings": "1024×768 low",
+        "average_fps": 14,
+        "expected": "incompatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unresolved_alternative",
+            "ram": "missing_or_conditional_ram_requirement"
+          }
+        }
+      },
+      {
+        "id": "uhd620-bioshock-toshiba",
+        "profile": "toshiba-uhd620",
+        "appid": 8870,
+        "family": "uhd620",
+        "locator": "gamebench_8098_1735",
+        "settings": "1280×720 very low",
+        "average_fps": 18.3,
+        "expected": "incompatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "uhd620-bioshock-fujitsu",
+        "profile": "fujitsu-uhd620",
+        "appid": 8870,
+        "family": "uhd620",
+        "locator": "gamebench_8098_1737",
+        "settings": "1280×720 very low",
+        "average_fps": 32.6,
+        "expected": "compatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "irisxe-shadow-spectre",
+        "profile": "spectre-irisxe",
+        "appid": 750920,
+        "family": "irisxe",
+        "locator": "gamebench_10364_2174",
+        "settings": "1280×720 lowest",
+        "average_fps": 29,
+        "expected": "incompatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "irisxe-shadow-probook",
+        "profile": "probook-irisxe",
+        "appid": 750920,
+        "family": "irisxe",
+        "locator": "gamebench_10364_2175",
+        "settings": "1280×720 lowest",
+        "average_fps": 31,
+        "expected": "compatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "vega8-cyberpunk",
+        "profile": "geekom-vega8",
+        "appid": 1091500,
+        "family": "vega8",
+        "locator": "gamebench_10313_42",
+        "settings": "1920×1080 low, FSR off, version 2.21",
+        "average_fps": 19.9,
+        "expected": "incompatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "vega8-shadow",
+        "profile": "geekom-vega8",
+        "appid": 750920,
+        "family": "vega8",
+        "locator": "gamebench_10313_1224",
+        "settings": "1280×720 lowest",
+        "average_fps": 65.9,
+        "expected": "compatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "gt1030-prey-720",
+        "profile": "techspot-gt1030-ddr4",
+        "appid": 480490,
+        "family": "gt1030",
+        "locator": "Prey 720p result paragraph",
+        "settings": "1280×720 low",
+        "average_fps_gt": 60,
+        "expected": "compatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "borderline",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "borderline",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "borderline",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "borderline",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "incompatible",
+          "classification": "below_estimated",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "gt1030-prey-1080",
+        "profile": "techspot-gt1030-ddr4",
+        "appid": 480490,
+        "family": "gt1030",
+        "locator": "Prey 1080p result paragraph",
+        "settings": "1920×1080 low",
+        "average_fps_lt": 30,
+        "expected": "incompatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "borderline",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "borderline",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "borderline",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "borderline",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "incompatible",
+          "classification": "below_estimated",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "hardware_estimate",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "gtx1050-mobile-shadow",
+        "profile": "pavilion-gtx1050",
+        "appid": 750920,
+        "family": "gtx1050",
+        "locator": "gamebench_7503_644",
+        "settings": "1280×720 lowest",
+        "average_fps": 64,
+        "expected": "compatible",
+        "prior": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "no_shared_gaming_benchmark",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "unknown",
+          "classification": "unknown",
+          "components": {
+            "cpu": "hardware_estimate",
+            "gpu": "unassessed_directx_runtime",
+            "ram": "listed_ram"
+          }
+        }
+      }
+    ]
+  },
+  "documentedMinimumChecks": {
+    "metrics": {
+      "prior": {
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "n": 4,
+        "coverage": 1,
+        "abstention": 0,
+        "precision": 1,
+        "recallOnDecisions": 1,
+        "recallIncludingAbstentions": 1,
+        "fprOnDecisions": 0,
+        "fnrOnDecisions": 0,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "selected": {
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "n": 4,
+        "coverage": 1,
+        "abstention": 0,
+        "precision": 1,
+        "recallOnDecisions": 1,
+        "recallIncludingAbstentions": 1,
+        "fprOnDecisions": 0,
+        "fnrOnDecisions": 0,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "envelope": {
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "n": 4,
+        "coverage": 1,
+        "abstention": 0,
+        "precision": 1,
+        "recallOnDecisions": 1,
+        "recallIncludingAbstentions": 1,
+        "fprOnDecisions": 0,
+        "fnrOnDecisions": 0,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "computeBandwidth": {
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "n": 4,
+        "coverage": 1,
+        "abstention": 0,
+        "precision": 1,
+        "recallOnDecisions": 1,
+        "recallIncludingAbstentions": 1,
+        "fprOnDecisions": 0,
+        "fnrOnDecisions": 0,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "roofline": {
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "n": 4,
+        "coverage": 1,
+        "abstention": 0,
+        "precision": 1,
+        "recallOnDecisions": 1,
+        "recallIncludingAbstentions": 1,
+        "fprOnDecisions": 0,
+        "fnrOnDecisions": 0,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      },
+      "rooflineStress1_5": {
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 0,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "n": 4,
+        "coverage": 1,
+        "abstention": 0,
+        "precision": 1,
+        "recallOnDecisions": 1,
+        "recallIncludingAbstentions": 1,
+        "fprOnDecisions": 0,
+        "fnrOnDecisions": 0,
+        "fprAllNegatives": 0,
+        "fnrAllPositives": 0
+      }
+    },
+    "cases": [
+      {
+        "id": "encodya-listed-laptop",
+        "appid": 1137450,
+        "profile": {
+          "cpu": "i5-8250U",
+          "gpu": "UHD 620",
+          "ramMiB": 8192
+        },
+        "expected": "compatible",
+        "prior": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "encodya-ram-shortfall",
+        "appid": 1137450,
+        "profile": {
+          "cpu": "i5-8250U",
+          "gpu": "UHD 620",
+          "ramMiB": 2048
+        },
+        "expected": "incompatible",
+        "prior": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "shadow-listed-desktop",
+        "appid": 750920,
+        "profile": {
+          "cpu": "i3-3220",
+          "gpu": "GTX 1050",
+          "ramMiB": 8192,
+          "directxVersions": [
+            "11"
+          ]
+        },
+        "expected": "compatible",
+        "prior": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "compatible",
+          "classification": "documented_minimum",
+          "components": {
+            "cpu": "listed_model",
+            "gpu": "listed_model",
+            "ram": "listed_ram"
+          }
+        }
+      },
+      {
+        "id": "palworld-ram-shortfall",
+        "appid": 1623730,
+        "profile": {
+          "cpu": "i5-9400F",
+          "gpu": "GTX 1660",
+          "ramMiB": 8192,
+          "directxVersions": [
+            "11"
+          ]
+        },
+        "expected": "incompatible",
+        "prior": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "no_shared_gaming_benchmark",
+            "ram": "listed_ram"
+          }
+        },
+        "selected": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "envelope": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "computeBandwidth": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "roofline": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        },
+        "rooflineStress1_5": {
+          "verdict": "incompatible",
+          "classification": "hard_failure",
+          "components": {
+            "cpu": "unresolved_alternative",
+            "gpu": "unassessed_video_memory",
+            "ram": "listed_ram"
+          }
+        }
+      }
+    ]
+  }
+}

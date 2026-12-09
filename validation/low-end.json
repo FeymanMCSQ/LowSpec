@@ -1,0 +1,84 @@
+{
+  "reviewed_on": "2026-12-08",
+  "average_fps_threshold": 30,
+  "profiles": {
+    "samsung-hd4000": {
+      "hardware": {"cpu": "i5-3317U", "gpu": "Intel HD 4000", "ramMiB": 4096},
+      "configuration_url": "https://www.notebookcheck.net/Review-Samsung-ATIV-Smart-PC-Pro-XE700T1C-A02-Convertible.91691.0.html"
+    },
+    "fujitsu-hd4000": {
+      "hardware": {"cpu": "i7-3632QM", "gpu": "Intel HD 4000", "ramMiB": 8192},
+      "configuration_url": "https://www.notebookcheck.net/Review-Fujitsu-LifeBook-E733-0MXP41DE-Premium-Selection-Notebook.104931.0.html"
+    },
+    "asus-hd4000": {
+      "hardware": {"cpu": "i7-3537U", "gpu": "Intel HD 4000", "ramMiB": 4096},
+      "configuration_url": "https://www.notebookcheck.net/Review-Asus-Transformer-Book-TX300CA-Convertible.99910.0.html"
+    },
+    "toshiba-uhd620": {
+      "hardware": {"cpu": "i5-8250U", "gpu": "Intel UHD 620", "ramMiB": 8192},
+      "configuration_url": "https://www.notebookcheck.net/Toshiba-Tecra-A50-E-110-Core-i5-8250U-256-GB-SSD-8-GB-RAM-Laptop-Review.376271.0.html"
+    },
+    "fujitsu-uhd620": {
+      "hardware": {"cpu": "i5-8250U", "gpu": "Intel UHD 620", "ramMiB": 8192},
+      "configuration_url": "https://www.notebookcheck.net/Fujitsu-Lifebook-T938-i5-8250U-UHD620-Laptop-Review.308016.0.html"
+    },
+    "spectre-irisxe": {
+      "hardware": {"cpu": "i7-1165G7", "gpu": "Intel Iris Xe 96 EU", "ramMiB": 16384},
+      "configuration_url": "https://www.notebookcheck.net/HP-Spectre-x360-14-Review-High-resolution-OLED-display-poor-battery-life.541349.0.html"
+    },
+    "probook-irisxe": {
+      "hardware": {"cpu": "i7-1255U", "gpu": "Intel Iris Xe 96 EU", "ramMiB": 16384},
+      "configuration_url": "https://www.notebookcheck.net/HP-ProBook-450-G9-laptop-review-An-efficient-Intel-CPU-at-last.642790.0.html"
+    },
+    "geekom-vega8": {
+      "hardware": {"cpu": "Ryzen 7 5800H", "gpu": "Radeon Vega 8", "ramMiB": 32768},
+      "configuration_url": "https://www.notebookcheck.net/Geekom-A5-review-A-rose-colored-mini-PC-NUC-alternative-with-an-AMD-Ryzen-7-APU-and-32-GB-of-RAM.759614.0.html"
+    },
+    "techspot-gt1030-ddr4": {
+      "hardware": {"cpu": "i3-8100", "gpu": {"model": "GT 1030 DDR4", "vramMiB": 2048}, "ramMiB": 8192},
+      "configuration_url": "https://www.techspot.com/review/1658-geforce-gt-1030-abomination/"
+    },
+    "pavilion-gtx1050": {
+      "hardware": {"cpu": "Ryzen 5 3550H", "gpu": {"model": "GTX 1050 Mobile", "vramMiB": 3072}, "ramMiB": 8192},
+      "configuration_url": "https://www.notebookcheck.net/HP-Pavilion-Gaming-15-in-Review-Cheap-gaming-laptop-with-good-battery-life.458898.0.html"
+    }
+  },
+  "publishers": {
+    "8870": {"minimum_ram_mib": 2048, "url": "https://store.steampowered.com/app/8870/BioShock_Infinite/"},
+    "203160": {"minimum_ram_mib": null, "ram_note": "The publisher distinguishes 1 GiB and 2 GiB on Vista.", "url": "https://store.steampowered.com/app/203160/Tomb_Raider/"},
+    "750920": {"minimum_ram_mib": 8192, "url": "https://store.steampowered.com/app/750920/Shadow_of_the_Tomb_Raider_Definitive_Edition/"},
+    "1091500": {"minimum_ram_mib": 12288, "url": "https://www.cyberpunk.net/en/news/48271/update-to-pc-system-requirements"},
+    "480490": {"minimum_ram_mib": 8192, "url": "https://store.steampowered.com/app/480490/Prey/"},
+    "1137450": {"minimum_ram_mib": 4096, "url": "https://store.steampowered.com/app/1137450/ENCODYA/"},
+    "1623730": {"minimum_ram_mib": 16384, "url": "https://store.steampowered.com/app/1623730/Palworld/"}
+  },
+  "measurement_sources": {
+    "hd4000": "https://www.notebookcheck.net/Intel-HD-Graphics-4000.69168.0.html",
+    "uhd620": "https://www.notebookcheck.net/Intel-UHD-Graphics-620-GPU-Review-Benchmarks-and-Specs.239936.0.html",
+    "irisxe": "https://www.notebookcheck.net/Intel-Tiger-Lake-U-Xe-Graphics-G7-96EUs-GPU-Benchmarks-and-Specs.462145.0.html",
+    "vega8": "https://www.notebookcheck.net/AMD-Radeon-RX-Vega-8-Ryzen-4000-5000-GPU-Benchmarks-and-Specs.453150.0.html",
+    "gt1030": "https://www.techspot.com/review/1658-geforce-gt-1030-abomination/",
+    "gtx1050": "https://www.notebookcheck.net/NVIDIA-GeForce-GTX-1050-Notebook.178614.0.html"
+  },
+  "measurements": [
+    {"id":"hd4000-bioshock-samsung", "profile":"samsung-hd4000", "appid":8870, "family":"hd4000", "locator":"gamebench_2822_182", "settings":"1280×720 very low", "average_fps":15.9},
+    {"id":"hd4000-bioshock-fujitsu", "profile":"fujitsu-hd4000", "appid":8870, "family":"hd4000", "locator":"gamebench_2822_191", "settings":"1280×720 very low", "average_fps":32.6},
+    {"id":"hd4000-tomb-raider-fujitsu", "profile":"fujitsu-hd4000", "appid":203160, "family":"hd4000", "locator":"gamebench_2822_274", "settings":"1024×768 low", "average_fps":35.8},
+    {"id":"hd4000-tomb-raider-asus", "profile":"asus-hd4000", "appid":203160, "family":"hd4000", "locator":"gamebench_2822_261", "settings":"1024×768 low", "average_fps":14},
+    {"id":"uhd620-bioshock-toshiba", "profile":"toshiba-uhd620", "appid":8870, "family":"uhd620", "locator":"gamebench_8098_1735", "settings":"1280×720 very low", "average_fps":18.3},
+    {"id":"uhd620-bioshock-fujitsu", "profile":"fujitsu-uhd620", "appid":8870, "family":"uhd620", "locator":"gamebench_8098_1737", "settings":"1280×720 very low", "average_fps":32.6},
+    {"id":"irisxe-shadow-spectre", "profile":"spectre-irisxe", "appid":750920, "family":"irisxe", "locator":"gamebench_10364_2174", "settings":"1280×720 lowest", "average_fps":29},
+    {"id":"irisxe-shadow-probook", "profile":"probook-irisxe", "appid":750920, "family":"irisxe", "locator":"gamebench_10364_2175", "settings":"1280×720 lowest", "average_fps":31},
+    {"id":"vega8-cyberpunk", "profile":"geekom-vega8", "appid":1091500, "family":"vega8", "locator":"gamebench_10313_42", "settings":"1920×1080 low, FSR off, version 2.21", "average_fps":19.9},
+    {"id":"vega8-shadow", "profile":"geekom-vega8", "appid":750920, "family":"vega8", "locator":"gamebench_10313_1224", "settings":"1280×720 lowest", "average_fps":65.9},
+    {"id":"gt1030-prey-720", "profile":"techspot-gt1030-ddr4", "appid":480490, "family":"gt1030", "locator":"Prey 720p result paragraph", "settings":"1280×720 low", "average_fps_gt":60},
+    {"id":"gt1030-prey-1080", "profile":"techspot-gt1030-ddr4", "appid":480490, "family":"gt1030", "locator":"Prey 1080p result paragraph", "settings":"1920×1080 low", "average_fps_lt":30},
+    {"id":"gtx1050-mobile-shadow", "profile":"pavilion-gtx1050", "appid":750920, "family":"gtx1050", "locator":"gamebench_7503_644", "settings":"1280×720 lowest", "average_fps":64}
+  ],
+  "documented_controls": [
+    {"id":"encodya-listed-laptop", "appid":1137450, "profile":{"cpu":"i5-8250U","gpu":"UHD 620","ramMiB":8192}, "expected":"compatible"},
+    {"id":"encodya-ram-shortfall", "appid":1137450, "profile":{"cpu":"i5-8250U","gpu":"UHD 620","ramMiB":2048}, "expected":"incompatible"},
+    {"id":"shadow-listed-desktop", "appid":750920, "profile":{"cpu":"i3-3220","gpu":"GTX 1050","ramMiB":8192,"directxVersions":["11"]}, "expected":"compatible"},
+    {"id":"palworld-ram-shortfall", "appid":1623730, "profile":{"cpu":"i5-9400F","gpu":"GTX 1660","ramMiB":8192,"directxVersions":["11"]}, "expected":"incompatible"}
+  ]
+}
