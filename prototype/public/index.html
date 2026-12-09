@@ -29,9 +29,8 @@
             <h2 id="controls-title">Your hardware</h2>
             <button type="button" class="text-button" id="sample" disabled>Try an example</button>
           </div>
-          <div class="hardware-helper" id="hardware-helper" hidden>
-            <a class="secondary" id="detect-hardware">Detect and find games</a>
-            <button type="button" class="text-button" id="open-helper">Get Windows helper</button>
+          <div class="hardware-helper">
+            <button type="button" class="secondary" id="open-helper" disabled>Import Windows specs</button>
           </div>
           <p class="form-note" id="hardware-report" role="status" hidden></p>
           <div class="detected-gpus" id="detected-gpus" hidden></div>
@@ -141,10 +140,23 @@
   </dialog>
   <dialog id="helper" aria-labelledby="helper-title">
     <div class="dialog-inner">
-      <div class="panel-heading"><h2 id="helper-title">Windows hardware helper</h2><button id="close-helper" class="secondary" type="button" aria-label="Close hardware helper">✕</button></div>
-      <p>Download and open the helper once to see your specs. Next time, Detect and find games searches immediately when LowSpec can match all three parts.</p>
-      <p class="form-note">This preview build is unsigned. Windows may warn about it or block it. You can always enter your specs directly.</p>
-      <a href="/downloads/LowSpecHardware.exe" class="secondary helper-download" download>Download for Windows</a>
+      <div class="panel-heading"><h2 id="helper-title">Import Windows specs</h2><button id="close-helper" class="secondary" type="button" aria-label="Close hardware import">✕</button></div>
+      <ol class="import-steps">
+        <li>Press <kbd>Windows</kbd> + <kbd>R</kbd>, type <kbd>dxdiag</kbd>, then press <kbd>Enter</kbd>.</li>
+        <li>Choose <strong>Save All Information</strong>, then select the saved text file below.</li>
+      </ol>
+      <p class="form-note">The report stays in your browser. Review your processor, graphics, and RAM before searching.</p>
+      <label class="report-file-label" for="dxdiag-file">DxDiag report (.txt)</label>
+      <input type="file" id="dxdiag-file" accept=".txt,text/plain">
+      <p class="field-error" id="dxdiag-error" role="alert" hidden></p>
+      <details class="form-note" id="native-helper" hidden>
+        <summary>Windows helper for preview testing</summary>
+        <p>The preview helper is unsigned. Windows may warn about it or block it.</p>
+        <div class="helper-actions">
+          <a class="secondary" id="detect-hardware">Open installed helper</a>
+          <a href="/downloads/LowSpecHardware.exe" class="secondary" download>Download preview helper</a>
+        </div>
+      </details>
     </div>
   </dialog>
   <dialog id="privacy" aria-labelledby="privacy-title">

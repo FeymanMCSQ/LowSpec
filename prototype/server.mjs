@@ -12,6 +12,7 @@ const files = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/app.mjs", ["app.mjs", "text/javascript; charset=utf-8"]],
+  ["/dxdiag.mjs", ["dxdiag.mjs", "text/javascript; charset=utf-8"]],
   ["/assets/desk.webp", ["assets/desk.webp", "image/webp"]],
   ["/assets/icon.png", ["assets/icon.png", "image/png"]],
   ["/assets/space-grotesk.ttf", ["assets/space-grotesk.ttf", "font/ttf"]],

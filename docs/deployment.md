@@ -30,7 +30,16 @@ The exporter checks that the snapshot and discovery index have the same
 revision. Use a new output filename when rebuilding. The Node process binds
 to loopback by default. Keep this local catalogue on loopback.
 
-## Windows hardware helper
+## Import Windows hardware
+
+The **Import Windows specs** button accepts a text report from the Windows
+DirectX Diagnostic Tool. Run `dxdiag`, select **Save All Information**, and
+choose the file in LowSpec. The report stays in the browser. LowSpec reads
+only the processor, graphics adapter names, and installed memory from the
+English report. Search starts when the visitor confirms the populated
+hardware. [Microsoft’s DxDiag guide](https://support.microsoft.com/en-gb/windows/hardware/display-graphics/which-version-of-directx-is-on-your-pc)
+
+### Windows helper for preview testing
 
 Run `./windows/build.ps1` from PowerShell on Windows to compile the helper
 with the system .NET Framework compiler. It uses WMI for CPU and graphics
@@ -54,8 +63,9 @@ graphics adapter. On hybrid systems or with unmatched hardware, the form
 asks the visitor to review or complete the choices. Search sends selected
 hardware to the game API through the ordinary search request.
 
-The shipped preview executable is unsigned. For wider distribution, sign
-the release binary. To remove the per-user protocol registration, run
+The optional preview executable is unsigned. For wider distribution, package
+it for the Microsoft Store or use a trusted code signing certificate. To
+remove the per-user protocol registration, run
 `& "$env:LOCALAPPDATA\LowSpec\LowSpecHardware.exe" --unregister`. Then delete
 the helper executable from that directory. [Windows app signing and reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 

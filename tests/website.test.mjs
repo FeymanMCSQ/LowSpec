@@ -3,8 +3,30 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import worker from "../web/worker.mjs";
+import { parseDxDiag } from "../prototype/public/dxdiag.mjs";
 import vercelOptions from "../api/options.mjs";
 import vercelGames from "../api/games.mjs";
+
+test("DxDiag import reads hardware fields only and supports UTF-16 reports", () => {
+  const report = [
+    "Machine name: EXAMPLE-PC",
+    "Processor: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz (8 CPUs), ~1.8GHz",
+    "Memory: 8192MB RAM",
+    "Available OS Memory: 7936MB RAM",
+    "Card name: Intel(R) UHD Graphics 620",
+    "Card name: Microsoft Basic Render Driver",
+    "Card name: Intel(R) UHD Graphics 620",
+    "Card name: NVIDIA GeForce RTX 3060 Laptop GPU",
+  ].join("\r\n");
+  const expected = {
+    cpu: "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    ram: 8,
+    gpus: ["Intel(R) UHD Graphics 620", "NVIDIA GeForce RTX 3060 Laptop GPU"],
+  };
+  assert.deepEqual(parseDxDiag(new TextEncoder().encode(report)), expected);
+  assert.deepEqual(parseDxDiag(Buffer.from(`\uFEFF${report}`, "utf16le")), expected);
+  assert.equal(parseDxDiag(new TextEncoder().encode("Machine name: EXAMPLE-PC")), null);
+});
 
 function setup(t, demo = true) {
   const sqlite = new DatabaseSync(":memory:");

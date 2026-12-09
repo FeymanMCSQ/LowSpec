@@ -1,3 +1,5 @@
+import { parseDxDiag } from "./dxdiag.mjs";
+
 const $ = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat("en-US");
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -558,8 +560,29 @@ $("empty-sample").addEventListener("click", useSample);
 $("retry").addEventListener("click", () => { if (options) search(); else initialize(); });
 $("open-method").addEventListener("click", () => $("method").showModal());
 $("close-method").addEventListener("click", () => $("method").close());
-$("open-helper").addEventListener("click", () => $("helper").showModal());
+$("open-helper").addEventListener("click", () => {
+  $("dxdiag-error").hidden = true;
+  $("helper").showModal();
+});
 $("close-helper").addEventListener("click", () => $("helper").close());
+$("dxdiag-file").addEventListener("change", async (event) => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  input.value = "";
+  const error = $("dxdiag-error");
+  error.hidden = true;
+  try {
+    if (file.size > 5 * 1024 * 1024) throw new Error("Choose a DxDiag text report under 5 MB.");
+    const report = parseDxDiag(await file.arrayBuffer());
+    if (!report) throw new Error("LowSpec couldn’t read specs from this file. Try an English DxDiag text report or fill in your specs manually.");
+    $("helper").close();
+    applyHardwareReport(report);
+  } catch (failure) {
+    error.textContent = failure.message || "The report could not be read.";
+    error.hidden = false;
+  }
+});
 $("detect-hardware").addEventListener("click", (event) => {
   const link = event.currentTarget;
   const target = new URL(link.href);
@@ -593,7 +616,7 @@ async function initialize() {
     option($("ram"), "", "Choose RAM");
     for (const ram of options.ram) option($("ram"), String(ram), `${ram} GiB`);
     for (const genre of options.genres) option($("genre"), genre, genre);
-    for (const id of ["cpu", "gpu", "ram", "find", "sample"]) $(id).disabled = false;
+    for (const id of ["cpu", "gpu", "ram", "find", "sample", "open-helper"]) $(id).disabled = false;
     document.querySelector(".results").setAttribute("aria-busy", "false");
     $("empty").hidden = true;
     $("result-caption").textContent = "Choose your hardware above or try an example.";
@@ -605,7 +628,7 @@ async function initialize() {
     if (windows && (local || location.origin === "https://lowspec-azure.vercel.app")) {
       const destination = local ? (location.hostname === "localhost" ? "localhost" : "local") : "detect";
       $("detect-hardware").href = `lowspec-hardware://${destination}`;
-      $("hardware-helper").hidden = false;
+      $("native-helper").hidden = false;
     }
     if (hardwareReport) {
       applyHardwareReport(hardwareReport);

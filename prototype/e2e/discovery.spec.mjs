@@ -129,3 +129,33 @@ test("hardware return leaves the graphics choice to the user on a dual-GPU PC", 
   await page.getByRole("button", { name: "Intel UHD Graphics 620" }).click();
   await expect(page.getByRole("combobox", { name: "Graphics card" })).toHaveValue("Intel UHD Graphics 620");
 });
+
+test("a DxDiag report fills the form locally and waits for the user to search", async ({ page }) => {
+  let searches = 0;
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === "/api/games") searches++;
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Import Windows specs" }).click();
+  const file = page.getByLabel("DxDiag report (.txt)");
+  await file.setInputFiles({
+    name: "other.txt", mimeType: "text/plain", buffer: Buffer.from("Machine name: EXAMPLE"),
+  });
+  await expect(page.getByText("LowSpec couldn’t read specs", { exact: false })).toBeVisible();
+  await file.setInputFiles({
+    name: "DxDiag.txt", mimeType: "text/plain",
+    buffer: Buffer.from([
+      "\uFEFFMachine name: EXAMPLE-PC",
+      "Processor: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz (8 CPUs), ~1.8GHz",
+      "Memory: 8192MB RAM",
+      "Card name: Intel(R) UHD Graphics 620",
+    ].join("\r\n"), "utf16le"),
+  });
+  await expect(page.getByRole("combobox", { name: "Processor" })).toHaveValue("Intel Core i5-8250U");
+  await expect(page.getByRole("combobox", { name: "Graphics card" })).toHaveValue("Intel UHD Graphics 620");
+  await expect(page.getByLabel("System memory")).toHaveValue("8");
+  expect(searches).toBe(0);
+  await page.getByRole("button", { name: "Find games" }).click();
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
+  expect(searches).toBe(1);
+});
