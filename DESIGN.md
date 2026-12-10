@@ -20,9 +20,11 @@ owns compatibility, evidence, and catalogue rules.
   Use system text for forms, metadata, and long descriptions.
   Keep statistics tabular and descriptive copy around 65–70 characters wide.
 - **Artwork.** Use available Steam covers and screenshots in their native
-  wide ratios. A cover from farther along the shelf can lead the compact
-  masthead as a link to its game. Stable artwork frames reserve space before
-  an image arrives. Missing artwork has one subdued text fallback.
+  wide ratios. The masthead picks a cover at random from farther along the
+  shelf, avoids repeating the previous pick in the same tab when possible,
+  and keeps that pick when the visitor returns from a game. Stable artwork
+  frames reserve space before an image arrives. Missing artwork has one
+  subdued text fallback.
 - **Spacing and shape.** Use 4–8px within related facts and 12–24px between
   interactive groups and shelves. Let artwork carry each game card.
   Use a thin shelf divider, unboxed card text, and a modest radius on covers

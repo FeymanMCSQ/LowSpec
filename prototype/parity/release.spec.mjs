@@ -111,6 +111,24 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       const anonymousTitles = await cards.locator("h3").allTextContents();
       await confirmArtwork(cards.first().locator("img"));
       await expect(page.getByRole("navigation", { name: "Browse collections" })).toBeVisible();
+      if (testInfo.project.name === "desktop") {
+        const spotlight = page.locator("#spotlight");
+        await expect(spotlight).toBeVisible();
+        const firstPick = await spotlight.getAttribute("href");
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await expect(spotlight).toBeVisible();
+        const secondPick = await spotlight.getAttribute("href");
+        expect(secondPick).not.toBe(firstPick);
+        const cardLinks = await cards.locator("a.card-link").evaluateAll((links) =>
+          links.slice(6).map((link) => link.getAttribute("href")));
+        expect(cardLinks).toContain(secondPick);
+        expect(await cards.locator("h3").allTextContents()).toEqual(anonymousTitles);
+        await spotlight.click();
+        await expect(page).toHaveURL(new URL(secondPick, origin).href);
+        await page.getByRole("link", { name: /Browse games/ }).click();
+        await expect(spotlight).toHaveAttribute("href", secondPick);
+        await expect(spotlight).toBeFocused();
+      }
       const setup = page.locator("#hardware-options");
       if (viewport.width <= 850) await setup.locator("summary").first().click();
       await page.getByRole("combobox", { name: "Processor" }).fill("1240p");

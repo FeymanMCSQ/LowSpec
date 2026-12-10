@@ -19,6 +19,7 @@ const noEvidence = {
 const selector = {};
 const hardwareRequestKey = "lowspec-hardware-request";
 const browseReturnKey = "lowspec-browse-return";
+const spotlightKey = "lowspec-spotlight";
 const collectionButtons = [...$("collections").querySelectorAll("button")];
 let options;
 let active = null;
@@ -253,17 +254,38 @@ function card(game) {
   return box;
 }
 
-function setSpotlight(items) {
+function setSpotlight(items, returning) {
   const spotlight = $("spotlight");
   if (!spotlight.hidden || !options.gameMetadata) return;
+
+  let previous;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(spotlightKey));
+    if (saved?.snapshot === options.snapshot && Number.isSafeInteger(saved.appid) && saved.appid > 0 &&
+        typeof saved.name === "string" && typeof saved.headerImage === "string") previous = saved;
+  } catch {
+    // The spotlight still works if tab storage is unavailable.
+  }
+
   const hasCover = ({ headerImage }) => Boolean(headerImage);
-  const game = items.slice(6).find(hasCover) ?? items.find(hasCover);
+  const laterCovers = items.slice(6).filter(hasCover);
+  const pool = laterCovers.length ? laterCovers : items.filter(hasCover);
+  const alternatives = pool.filter(({ appid }) => appid !== previous?.appid);
+  const choices = alternatives.length ? alternatives : pool;
+  const game = (returning && previous) || choices[Math.floor(Math.random() * choices.length)];
   if (!game) return;
+
   spotlight.href = `/game/${game.appid}`;
   spotlight.setAttribute("aria-label", `Explore ${game.name}`);
   spotlight.append(artwork(game.headerImage, game.name, { eager: true }),
     create("span", game.name, "spotlight-title"));
   spotlight.hidden = false;
+  try {
+    const { appid, name, headerImage } = game;
+    sessionStorage.setItem(spotlightKey, JSON.stringify({ snapshot: options.snapshot, appid, name, headerImage }));
+  } catch {
+    // A tab without storage can still pick a game on each load.
+  }
 }
 
 function selectedCollection(view) {
@@ -297,7 +319,7 @@ function empty(title, message, error = false) {
   $("empty-sample").hidden = error || isSample;
 }
 
-function render(data) {
+function render(data, returning) {
   result = data;
   const filtered = Boolean(activeFilters.genre || activeFilters.budget !== "any");
   const filterCount = Number(Boolean(activeFilters.genre)) + Number(activeFilters.budget !== "any");
@@ -345,7 +367,7 @@ function render(data) {
   ] : []));
   context.hidden = !data.profile;
   $("hardware-hint").textContent = active ? "Edit your specs" : "Add your specs";
-  setSpotlight(data.items);
+  setSpotlight(data.items, returning);
   $("game-list").replaceChildren(...data.items.map(card));
   $("empty").hidden = true;
   if (!data.items.length) {
@@ -391,7 +413,7 @@ async function search(page = 1, scroll = false, returning = null) {
   try {
     const payload = await readJson(`/api/games?${query}`, request.signal);
     if (pending !== request) return;
-    render(payload);
+    render(payload, returning);
     if (scroll) document.querySelector(".results").scrollIntoView({ block: "start" });
     else if (returning && !location.hash) {
       const spotlight = $("spotlight");
