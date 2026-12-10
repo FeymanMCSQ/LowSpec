@@ -67,9 +67,9 @@ export function reviewLine(reviews, detailed = false) {
   return line;
 }
 
-export function tagList(game) {
+export function tagList(game, limit = 3) {
   const tags = create("ul", null, "tags");
-  for (const tag of (game.tags?.length ? game.tags : game.genres).slice(0, 3)) {
+  for (const tag of (game.tags?.length ? game.tags : game.genres).slice(0, limit)) {
     const item = create("li", tag);
     item.title = tag;
     tags.append(item);

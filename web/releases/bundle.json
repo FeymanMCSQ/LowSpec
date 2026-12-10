@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "snapshot": "921589ebd591759d3b42c295",
+  "preparation": "a75fd79c920e71114d78dd3e807a8737d86d7f7394882d449e08f73580fba938",
+  "approvals": {
+    "compatibility": "c9a2547ed9c1ab92156ebde7f707842ea5871b046ad16702b8153f6fb9c22e69",
+    "media": "f99018b4bb9dcb822550e9e5303db219c2ae97f71593023918370045a8367205"
+  },
+  "files": {
+    "catalogue.sqlite": "5a66b7f0eba0a639bc4d5f682877afca659efab8944fb50bb462ae60c4b9c017",
+    "game-details-0.sqlite": "45a735e642a85da71fc034da846f6fcaf3d2de41f5e7630bc7dd83fd7989138e",
+    "game-details-1.sqlite": "50f57be047e40feccbeeb7c4f5290096cf9c7920d7bbf15f3c64952075650b6e"
+  }
+}

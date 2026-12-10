@@ -6,9 +6,9 @@ const container = document.getElementById("game");
 const viewer = document.getElementById("image-viewer");
 const viewerContent = document.getElementById("image-viewer-content");
 
-function compatibility(game) {
+function compatibility(game, sample) {
   const section = create("section", null, "game-compatibility");
-  section.append(create("h2", "Your PC"));
+  section.append(create("h2", sample ? "Example PC" : "Your PC"));
   if (!game.profile) {
     const link = create("a", "Choose your hardware");
     link.href = "/#hardware";
@@ -48,19 +48,34 @@ function gallery(game) {
     strip.append(thumbnail);
   }
   const controls = create("div", null, "gallery-controls");
-  for (const [direction, symbol, label] of [[-1, "‹", "Previous screenshots"], [1, "›", "Next screenshots"]]) {
-    const button = create("button", symbol, "secondary");
+  const buttons = [];
+  for (const [direction, label] of [[-1, "Previous screenshots"], [1, "Next screenshots"]]) {
+    const button = create("button", null, direction < 0 ? "secondary gallery-prev" : "secondary gallery-next");
     button.type = "button";
     button.setAttribute("aria-label", label);
-    button.addEventListener("click", () => strip.scrollBy({ left: direction * strip.clientWidth, behavior: "smooth" }));
+    button.addEventListener("click", () => {
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      strip.scrollBy({ left: direction * strip.clientWidth, behavior: reduceMotion ? "instant" : "smooth" });
+    });
+    buttons.push(button);
     controls.append(button);
   }
-  if (game.screenshots.length > 1) heading.append(controls);
+  if (game.screenshots.length > 1) {
+    const update = () => {
+      const end = strip.scrollWidth - strip.clientWidth;
+      controls.hidden = end <= 1;
+      buttons[0].disabled = strip.scrollLeft <= 1;
+      buttons[1].disabled = strip.scrollLeft >= end - 1;
+    };
+    strip.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(strip);
+    heading.append(controls);
+  }
   section.append(strip);
   return section;
 }
 
-function present(game) {
+function present(game, sample) {
   document.title = `${game.name} | LowSpec`;
   const hero = create("div", null, game.gameMetadata ? "detail-hero" : "detail-hero compact-detail");
   const sidebar = create("section", null, "game-overview");
@@ -80,7 +95,7 @@ function present(game) {
     }
     sidebar.append(facts);
   }
-  sidebar.append(compatibility(game));
+  sidebar.append(compatibility(game, sample));
   const purchase = create("div", null, "game-purchase");
   purchase.append(create("strong", priceText(game.priceCents)));
   if (game.storeUrl) {
@@ -97,7 +112,7 @@ function present(game) {
     const description = create("section", null, "game-section about-game");
     description.append(create("h2", "About the game"),
       create("p", game.description || "Description unavailable.", game.description ? "game-description" : "metadata-unavailable"));
-    container.append(gallery(game), description);
+    hero.append(gallery(game), description);
   }
   container.hidden = false;
   status.hidden = true;
@@ -118,7 +133,7 @@ async function loadGame() {
   if (saved && response.status === 400) response = await fetch(`/api/game?appid=${id}`);
   const game = await response.json();
   if (!response.ok) throw new Error(game.error);
-  present(game);
+  present(game, saved?.isSample);
 }
 
 loadGame().catch((error) => {

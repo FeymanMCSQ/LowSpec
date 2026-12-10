@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
+  "buildCommand": "npm run prepare:release -- --build",
   "installCommand": "",
   "outputDirectory": "prototype/public",
   "functions": {
@@ -17,6 +17,10 @@
   },
   "rewrites": [{ "source": "/game/:appid", "destination": "/game.html" }],
   "headers": [
+    {
+      "source": "/release.json",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
     {
       "source": "/(.*)",
       "headers": [

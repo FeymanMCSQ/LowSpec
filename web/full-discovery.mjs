@@ -132,10 +132,46 @@ async function groupGrades(db, info, config, assess) {
   }
 }
 
-export function presentAssessment(row, info, assess) {
+function presentTitle(row) {
   return {
     appid: row.appid, name: row.name, genres: JSON.parse(row.genres), priceCents: row.price_cents,
-    ...assess(row), requirementsSource: row.source_id, storeUrl: `https://store.steampowered.com/app/${row.appid}/`,
+    storeUrl: `https://store.steampowered.com/app/${row.appid}/`,
+  };
+}
+
+export function presentAssessment(row, info, assess) {
+  return { ...presentTitle(row), ...assess(row), requirementsSource: row.source_id };
+}
+
+export async function browseCatalogue(db, { genre, budget, title, page }) {
+  // Catalogue position is already ranked using the pinned review snapshot.
+  const { results } = await db.prepare(`
+    WITH input AS (SELECT ? AS genre, ? AS budget, ? AS cap, ? AS title, ? AS requested_page, CAST(? AS INTEGER) AS page_size),
+    candidates AS MATERIALIZED (
+      SELECT d.appid, d.position,
+        CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END AS exact_match
+      FROM discovery_titles d CROSS JOIN input i
+      WHERE (i.genre = '' OR EXISTS (SELECT 1 FROM json_each(d.genres) WHERE value = i.genre))
+        AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
+        AND (i.title = '' OR instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)
+    ), totals AS (
+      SELECT c.total, (c.total + i.page_size - 1) / i.page_size AS pages, i.requested_page, i.page_size
+      FROM (SELECT count(*) AS total FROM candidates) c CROSS JOIN input i
+    ), nav AS (
+      SELECT total, pages, min(requested_page, max(1, pages)) AS page, page_size FROM totals
+    ), visible AS (
+      SELECT * FROM candidates ORDER BY exact_match, position, appid
+      LIMIT (SELECT page_size FROM nav) OFFSET (SELECT (page - 1) * page_size FROM nav)
+    )
+    SELECT nav.*, t.appid, t.name, t.genres, t.price_cents
+    FROM nav LEFT JOIN visible ON 1=1 LEFT JOIN titles t ON t.appid = visible.appid
+    ORDER BY visible.exact_match, visible.position, visible.appid
+  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, PAGE_SIZE).all();
+  const summary = results[0];
+  return {
+    total: summary.total, shown: summary.total, page: summary.page, pages: summary.pages, pageSize: PAGE_SIZE,
+    view: "all", requestedView: "all", scope: "catalogue", profile: null,
+    items: results.filter(({ appid }) => appid != null).map(presentTitle),
   };
 }
 

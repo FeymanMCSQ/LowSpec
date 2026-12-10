@@ -46,7 +46,8 @@ test("homepage, hardware selection, evidence and paging", async ({ page }) => {
 test("budget and genre filters plus borderline results", async ({ page }) => {
   await openExample(page);
   await expect(page.getByRole("heading", { name: "Garden of Signals" })).toHaveCount(0);
-  await page.getByLabel("Evidence", { exact: true }).selectOption("borderline");
+  await page.getByText("Filters", { exact: true }).click();
+  await page.getByLabel("Compatibility", { exact: true }).selectOption("borderline");
   await expect(page.getByText("100% is the listed minimum", { exact: false })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Garden of Signals" })).toBeVisible();
   await expect(page.locator(".evidence-badge")).toHaveText("Near minimum");
@@ -54,7 +55,8 @@ test("budget and genre filters plus borderline results", async ({ page }) => {
   await page.getByText("Technical evidence", { exact: true }).click();
   await expect(page.locator(".card-evidence")).toContainText("Estimated capability");
   await page.getByRole("link", { name: /Browse games/ }).click();
-  await page.getByLabel("Evidence", { exact: true }).selectOption("actionable");
+  await page.getByText("Filters", { exact: true }).click();
+  await page.getByLabel("Compatibility", { exact: true }).selectOption("actionable");
   await page.getByLabel("Genre", { exact: true }).selectOption("Puzzle");
   await page.getByLabel("Budget").selectOption("free");
   await page.getByRole("button", { name: "Find games" }).click();
@@ -64,7 +66,7 @@ test("budget and genre filters plus borderline results", async ({ page }) => {
 
 test("a shortlist with no recommendations still shows evidence and filter counts", async ({ page }) => {
   await page.goto("/");
-  const evidence = page.getByLabel("Evidence", { exact: true });
+  const evidence = page.getByLabel("Compatibility", { exact: true });
   await expect(evidence).toBeDisabled();
   await page.getByRole("button", { name: "Try an example" }).click();
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
@@ -79,6 +81,7 @@ test("a shortlist with no recommendations still shows evidence and filter counts
 
 test("empty genre or price intersections can be cleared in place", async ({ page }) => {
   await openExample(page);
+  await page.getByText("Filters", { exact: true }).click();
   await page.getByLabel("Genre", { exact: true }).selectOption("Puzzle");
   await page.getByLabel("Budget").selectOption("unknown");
   await page.getByRole("button", { name: "Find games" }).click();

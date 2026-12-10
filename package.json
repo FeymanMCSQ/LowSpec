@@ -10,8 +10,10 @@
     "dev:worker": "wrangler dev",
     "deploy:staging": "wrangler deploy",
     "prepare:data": "python -m prototype.prepare_metadata",
+    "prepare:release": "node --experimental-sqlite scripts/prepare-release.mjs",
     "test": "node --experimental-sqlite --test tests/*.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:parity": "playwright test --config playwright.parity.config.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

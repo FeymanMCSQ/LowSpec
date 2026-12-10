@@ -1,8 +1,8 @@
 # LowSpec
 
 LowSpec helps you discover Steam games your Windows PC is reasonably likely to
-run. Choose your CPU, GPU and RAM, then browse games and the evidence behind
-their recommendations. [Product specification](docs/PRODUCT_SPEC.md)
+run. Browse the catalogue or enter your CPU, GPU and RAM to see the matches
+and their evidence. [Product specification](docs/PRODUCT_SPEC.md)
 
 ## Open the site
 
@@ -12,9 +12,10 @@ This opens the bundled, approved Steam release in read-only mode. Select
 requires no npm install or Python. Run `npm run dev -- --demo` for the fictional
 test fixture.
 
-Run `npm run dev:private` for private evaluation at http://127.0.0.1:3030/.
-Build the repaired SQLite catalogue to use full-catalogue discovery and title
-search. The public Vercel deployment uses the approved serving export.
+Run `npm run dev:private` for the same site with the private evaluation
+catalogue at http://127.0.0.1:3030/. Prepare the private data and validate the
+public release with `npm run prepare:release`. After an authorised
+deployment, run `npm run prepare:release -- --live` to check the live site.
 [Local build and deployment steps](docs/deployment.md)
 
 - [Hardware assessment implementation](docs/hardware-performance.md)

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#12161d">
+  <meta name="theme-color" content="#14201f">
   <title>LowSpec — Steam games for your PC</title>
   <link rel="icon" href="/assets/icon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
@@ -13,25 +13,34 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/" aria-label="LowSpec home"><span class="brand-mark" aria-hidden="true"><i></i></span>LowSpec<span class="brand-dot">.</span></a>
-      <button class="header-link" id="open-method" type="button"><span class="info-icon" aria-hidden="true">i</span> How it works</button>
+      <a class="brand" href="/" aria-label="LowSpec home"><span class="brand-mark" aria-hidden="true"><i></i></span>LowSpec</a>
+      <button class="header-link" id="open-method" type="button">How it works</button>
     </div>
   </header>
   <main class="shell">
     <div class="workspace">
+      <div class="shopfront">
+      <section class="shop-intro" aria-labelledby="intro-title">
+        <div class="shop-copy">
+          <h1 id="intro-title">Find Steam games for your PC</h1>
+          <a class="browse-link" href="#results-title">Browse games <span class="down-arrow" aria-hidden="true"></span></a>
+        </div>
+        <a id="spotlight" class="spotlight" hidden></a>
+      </section>
       <aside id="hardware" class="controls" aria-labelledby="controls-title" tabindex="-1">
+        <details id="hardware-options" open>
+          <summary class="hardware-summary">
+            <span id="controls-title">Your hardware</span>
+            <span id="hardware-hint" class="hardware-hint">Add your specs</span>
+          </summary>
         <form id="profile-form">
-          <div class="panel-heading">
-            <h1 id="controls-title">Find Steam games for your PC</h1>
-            <div class="hardware-helper">
-              <button type="button" class="text-button" id="open-helper" disabled>Import Windows specs</button>
-              <button type="button" class="text-button" id="sample" disabled>Try an example</button>
-            </div>
+          <div class="hardware-helper">
+            <button type="button" class="text-button" id="open-helper" disabled>Import Windows specs</button>
+            <button type="button" class="text-button" id="sample" disabled>Try an example</button>
           </div>
           <p class="form-note" id="hardware-report" role="status" hidden></p>
           <div class="detected-gpus" id="detected-gpus" hidden></div>
           <div class="filter-fields">
-          <div class="hardware-fields">
           <div>
           <label for="cpu">Processor</label>
           <div class="combobox">
@@ -52,39 +61,56 @@
           <label for="ram">System memory</label>
           <div class="select-wrap"><select id="ram" required disabled></select></div>
           </div>
-          </div>
-
-          <div class="search-fields">
-          <div>
-          <label for="genre">Genre</label>
-          <div class="select-wrap"><select id="genre"><option value="">All genres</option></select></div>
-          </div>
-          <div>
-          <label for="budget">Budget <span class="unit">USD</span></label>
-          <div class="select-wrap"><select id="budget">
-            <option value="any">Any price</option><option value="free">Free to play</option>
-            <option value="5">Up to $5</option><option value="10">Up to $10</option><option value="20">Up to $20</option>
-            <option value="unknown">Price unavailable</option>
-          </select></div>
-          </div>
           <button class="primary" type="submit" id="find" disabled>Find games</button>
           </div>
-          </div>
-          <label class="check" for="directx"><input type="checkbox" id="directx" checked> Windows 10/11 DirectX runtime</label>
+          <details class="windows-settings">
+            <summary>Windows settings</summary>
+            <label class="check" for="directx"><input type="checkbox" id="directx" checked> Windows 10/11 DirectX runtime</label>
+          </details>
           <p class="field-error" id="field-error" role="alert" hidden></p>
           <p class="form-note" id="catalogue-status" role="status" hidden></p>
         </form>
+        </details>
       </aside>
+      </div>
 
       <section class="results" aria-labelledby="results-title" aria-busy="true">
+        <nav id="collections" class="collections" aria-label="Browse collections" hidden>
+          <button type="button" data-collection="best" hidden>Best matches</button>
+          <button type="button" data-collection="all" aria-pressed="true">All games</button>
+          <button type="button" data-collection="free">Free to play</button>
+          <button type="button" data-collection="indie">Indie</button>
+          <button type="button" data-collection="borderline" hidden>Worth trying</button>
+        </nav>
         <div class="results-heading">
           <div>
-            <h2 id="results-title">Game recommendations</h2>
+            <h2 id="results-title" tabindex="-1">Browse games</h2>
             <p id="result-caption" aria-live="polite">Loading game search…</p>
           </div>
-          <div class="view-control">
-            <label for="view">Evidence</label>
-            <div class="select-wrap"><select id="view" disabled>
+          <div class="discovery-tools">
+            <form id="title-search" class="title-search" role="search" hidden>
+              <label for="title-query" class="visually-hidden">Check a game</label>
+              <input id="title-query" type="search" placeholder="Find a game by title" maxlength="100">
+              <button class="secondary" type="submit" aria-label="Search"><span class="search-icon" aria-hidden="true"></span></button>
+            </form>
+            <details id="filters" class="filter-menu">
+              <summary><span id="filter-label">Filters</span></summary>
+              <div class="discovery-fields">
+                <div>
+                  <label for="genre">Genre</label>
+                  <div class="select-wrap"><select id="genre"><option value="">All genres</option></select></div>
+                </div>
+                <div>
+                  <label for="budget">Budget <span class="unit">USD</span></label>
+                  <div class="select-wrap"><select id="budget">
+                    <option value="any">Any price</option><option value="free">Free to play</option>
+                    <option value="5">Up to $5</option><option value="10">Up to $10</option><option value="20">Up to $20</option>
+                    <option value="unknown">Price unavailable</option>
+                  </select></div>
+                </div>
+                <div class="view-control" id="view-control" hidden>
+                  <label for="view">Compatibility</label>
+                  <div class="select-wrap"><select id="view" disabled>
               <option value="best">Best matches</option>
               <option value="actionable">Recommended</option>
               <option value="borderline">Near minimum</option>
@@ -93,14 +119,12 @@
               <option value="likely">Likely compatible</option><option value="below">Below minimum</option>
               <option value="estimated" hidden>Below estimated requirements</option>
               <option value="unknown">Unknown</option>
-            </select></div>
+                  </select></div>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
-        <form id="title-search" class="title-search" role="search" hidden>
-          <label for="title-query">Check a game</label>
-          <div class="combobox"><input id="title-query" type="search" placeholder="Search by Steam game title" maxlength="100"></div>
-          <button class="secondary" type="submit">Search</button>
-        </form>
         <p id="evidence-notice" class="evidence-notice" role="status" hidden></p>
         <p id="borderline-note" class="form-note" hidden></p>
         <div id="result-context" class="result-context" hidden></div>
@@ -139,8 +163,8 @@
       <dl class="guide">
         <dt>Tested on matching hardware</dt><dd>A measured run matches the CPU, GPU, RAM and Windows platform. The game version and settings belong to that run.</dd>
         <dt>Meets publisher minimum</dt><dd>The named hardware or stated thresholds match the available specs.</dd>
-        <dt>Likely compatible</dt><dd>A conservative comparison of published hardware specs supports a substitution. This is an estimate.</dd>
-        <dt>Near minimum</dt><dd>At least one estimate spans both sides of 100%, the listed minimum. Settings and hardware configuration can affect the outcome.</dd>
+        <dt>Likely playable</dt><dd>Published requirements and hardware comparisons point to a good match. This is an estimate.</dd>
+        <dt>Worth trying</dt><dd>Some checks support trying the game. Settings or missing hardware details can affect the outcome.</dd>
         <dt>Below stated minimum</dt><dd>The profile has a documented shortfall, such as insufficient system memory.</dd>
         <dt>Unknown</dt><dd>Some requirement, capability or defensible comparison is missing.</dd>
       </dl>

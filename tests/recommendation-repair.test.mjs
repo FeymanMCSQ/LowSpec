@@ -70,4 +70,21 @@ test("full catalogue pages include unassessed games and title search returns an 
   const exact = await run({ view: "all", title: "stardew valley" });
   assert.equal(exact.total, 1);
   assert.equal(exact.items[0].appid, 413150);
+
+  const browse = async (query) => {
+    const response = await worker.fetch(
+      new Request(`https://lowspec.test/api/games?browse=1&${new URLSearchParams(query)}`), env, { waitUntil() {} },
+    );
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  const shelf = await browse({ genre: "Indie", title: "Stardew" });
+  assert.equal(shelf.profile, null);
+  assert.equal(shelf.total, 1);
+  assert.equal(shelf.items[0].appid, 413150);
+  assert.equal(Object.hasOwn(shelf.items[0], "type"), false);
+  const emptyShelf = await browse({ budget: "free" });
+  assert.equal(emptyShelf.total, 0);
+  assert.equal(emptyShelf.pages, 0);
+  assert.deepEqual(emptyShelf.items, []);
 });

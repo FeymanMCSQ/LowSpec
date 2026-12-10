@@ -11,7 +11,7 @@ run_worker_first = ["/api/*", "/game/*"]
 html_handling = "none"
 
 [vars]
-CACHE_VERSION = "3"
+CACHE_VERSION = "4"
 ANALYTICS_SAMPLE_RATE = "0.05"
 
 [[d1_databases]]

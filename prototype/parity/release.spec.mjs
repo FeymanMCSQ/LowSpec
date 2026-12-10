@@ -1,0 +1,187 @@
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { expect, test } from "@playwright/test";
+
+const privateURL = "http://127.0.0.1:3041";
+const profile = {
+  cpu: "12th Gen Intel(R) Core(TM) i5-1240P",
+  gpu: "Intel(R) Iris(R) Xe Graphics",
+  ram: "16",
+  modernDirectX: "1",
+};
+
+async function readApi(request, origin, path, params) {
+  const url = new URL(path, origin);
+  url.search = new URLSearchParams(params);
+  const response = await request.get(url.href);
+  expect(response.status(), url.href).toBe(200);
+  return response.json();
+}
+
+test("public and private APIs agree on shared titles, hardware and evidence", async ({ request, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "API comparison is viewport independent");
+  const compare = async (path, params) => Promise.all([
+    readApi(request, baseURL, path, params),
+    readApi(request, privateURL, path, params),
+  ]);
+
+  const [publicOptions, privateOptions] = await compare("/api/options");
+  expect(publicOptions).toMatchObject({ completeCatalogue: true, gameMetadata: true, readOnly: true, privatePreview: false });
+  expect(privateOptions).toMatchObject({ completeCatalogue: true, gameMetadata: true, readOnly: false, privatePreview: true });
+  expect(publicOptions).toEqual({ ...privateOptions, privatePreview: false, readOnly: true });
+
+  for (const query of [
+    { browse: "1" },
+    { browse: "1", budget: "free", genre: "Indie", page: "2" },
+    { ...profile, view: "best" },
+    { ...profile, view: "borderline", budget: "10", genre: "Indie", page: "2" },
+    { ...profile, view: "all", page: "999999" },
+    { ...profile, view: "all", title: "Stardew Valley" },
+  ]) {
+    const [publicGames, privateGames] = await compare("/api/games", query);
+    expect(publicGames, JSON.stringify(query)).toEqual(privateGames);
+    if (query.view === "best") {
+      expect(publicGames.profile.gpu).toContain("80 EU");
+      expect(publicGames.counts.likely).toBeGreaterThan(0);
+      expect(publicGames.counts.borderline).toBeGreaterThan(0);
+    }
+    if (query.title) expect(publicGames.items[0].appid).toBe(413150);
+    if (query.page === "999999") expect(publicGames.page).toBe(publicGames.pages);
+    if (query.browse && query.budget === "free") {
+      expect(publicGames.page).toBe(2);
+      expect(publicGames.items.every(({ priceCents, genres }) => priceCents === 0 && genres.includes("Indie"))).toBe(true);
+    }
+  }
+
+  for (const appid of [413150, 105600, 773620]) {
+    const [publicGame, privateGame] = await compare("/api/game", { ...profile, appid });
+    const { publisherMinimum, unresolvedFields, readOnly, ...shared } = privateGame;
+    expect(publicGame).toEqual({ ...shared, readOnly: true });
+    expect(readOnly).toBe(false);
+    if (appid === 413150) {
+      expect(publisherMinimum).toMatch(/2 ghz/i);
+      expect(publicGame.headerImage).toMatch(/^https:\/\/[^/]+\.steamstatic\.com\//);
+      expect(publicGame.reviews.total).toBeGreaterThan(0);
+      expect(publicGame.screenshots.length).toBeGreaterThan(0);
+    }
+    if (appid === 773620) {
+      expect(publicGame.headerImage).toBeNull();
+      expect(publicGame.screenshots).toEqual([]);
+    }
+  }
+  expect((await request.get(`${baseURL}/api/feedback`)).status()).toBe(404);
+  expect((await request.get(`${privateURL}/api/feedback`)).status()).toBe(405);
+});
+
+async function decodeVisible(page) {
+  await page.locator("main img").evaluateAll(async (images) => {
+    const visible = images.filter((image) => {
+      const bounds = image.getBoundingClientRect();
+      return bounds.top < innerHeight && bounds.bottom > 0 && bounds.left < innerWidth && bounds.right > 0;
+    });
+    await Promise.race([
+      Promise.all(visible.map((image) => image.decode().catch(() => {}))),
+      new Promise((resolve) => setTimeout(resolve, 12000)),
+    ]);
+  });
+}
+
+async function confirmArtwork(locator) {
+  await locator.scrollIntoViewIfNeeded();
+  await expect(locator).toHaveAttribute("src", /^https:\/\/[^/]+\.steamstatic\.com\//);
+  await expect.poll(() => locator.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+}
+
+test("matching catalogue and game pages render on desktop and mobile", async ({ browser, baseURL }, testInfo) => {
+  const outcomes = [];
+  for (const [environment, origin] of [["public", baseURL], ["private", privateURL]]) {
+    const { viewport, isMobile, hasTouch, deviceScaleFactor } = testInfo.project.use;
+    const page = await browser.newPage({ viewport, isMobile, hasTouch, deviceScaleFactor });
+    try {
+      if (!process.env.LOWSPEC_PARITY_PUBLIC_URL) {
+        // The local gate tests image wiring and decoding independently of CDN availability.
+        await page.route("https://*.steamstatic.com/**", (route) => route.fulfill({
+          path: "prototype/public/assets/desk.webp", contentType: "image/webp",
+        }));
+      }
+      await page.goto(origin);
+      const cards = page.locator(".game-card");
+      await expect(cards).toHaveCount(24);
+      await expect(page.locator(".game-card .evidence-badge")).toHaveCount(0);
+      const anonymousTitles = await cards.locator("h3").allTextContents();
+      await confirmArtwork(cards.first().locator("img"));
+      await expect(page.getByRole("navigation", { name: "Browse collections" })).toBeVisible();
+      const setup = page.locator("#hardware-options");
+      if (viewport.width <= 850) await setup.locator("summary").first().click();
+      await page.getByRole("combobox", { name: "Processor" }).fill("1240p");
+      await page.getByRole("option", { name: "Intel Core i5-1240P", exact: true }).click();
+      await page.getByRole("combobox", { name: "Graphics card" }).fill("iris xe");
+      await page.getByRole("option", { name: "Intel Iris Xe · 80 EU", exact: true }).click();
+      await page.getByLabel("System memory").selectOption("16");
+      await page.getByRole("button", { name: "Find games", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "Best for your PC" })).toBeVisible();
+      await expect(cards.first().locator(".evidence-badge")).toHaveText("Likely playable");
+      await expect(cards.first().locator(".rating strong")).toHaveText(/\d+%/);
+      const counts = await page.locator("#result-caption").textContent();
+      const recommendedTitles = await cards.locator("h3").allTextContents();
+      const columns = await page.locator("#game-list").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length);
+      const design = await page.evaluate(() => {
+        const tokens = getComputedStyle(document.documentElement);
+        return ["--background", "--accent", "--heading"].map((name) => tokens.getPropertyValue(name).trim());
+      });
+      expect(columns).toBe(viewport.width <= 570 ? 2 : 6);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+
+      const screenshotDir = environment === "public" && process.env.LOWSPEC_PARITY_SCREENSHOTS;
+      if (screenshotDir) {
+        await mkdir(screenshotDir, { recursive: true });
+        if (viewport.width <= 850 && await setup.getAttribute("open") !== null) await setup.locator("summary").first().click();
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await decodeVisible(page);
+        await page.screenshot({ path: join(screenshotDir, `${testInfo.project.name}-catalogue.png`), animations: "disabled" });
+      }
+
+      await page.getByRole("navigation", { name: "Browse collections" }).getByRole("button", { name: "Indie", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "Indie games" })).toBeVisible();
+      const titleSearch = page.getByRole("searchbox", { name: "Check a game" });
+      await titleSearch.fill("Stardew Valley");
+      await titleSearch.press("Enter");
+      const card = cards.getByRole("link", { name: "Stardew Valley", exact: true });
+      await expect(card).toBeVisible();
+      await card.click();
+      await expect(page).toHaveURL(/\/game\/413150$/);
+      await expect(page.getByRole("heading", { name: "Stardew Valley", level: 1 })).toBeVisible();
+      await expect(page.locator(".game-compatibility .evidence-badge")).toHaveText("Likely playable");
+      await expect(page.locator(".game-description")).toContainText("Stardew Valley");
+      const rating = await page.locator(".detail-rating").textContent();
+      await expect(page.locator(".review-caption")).toContainText("Steam reviews");
+      await confirmArtwork(page.locator(".detail-hero > .artwork img"));
+      const thumb = page.getByRole("button", { name: "Enlarge Stardew Valley gameplay screenshot 1", exact: true });
+      await thumb.scrollIntoViewIfNeeded();
+      await confirmArtwork(thumb.locator("img"));
+      await thumb.click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.getByRole("button", { name: "Close screenshot", exact: true }).click();
+      await page.getByText("Technical evidence", { exact: true }).click();
+      const sourceText = page.getByText("Publisher minimum requirements", { exact: true });
+      if (environment === "private") await expect(sourceText).toBeVisible();
+      else await expect(sourceText).toHaveCount(0);
+      await page.getByText("Technical evidence", { exact: true }).click();
+      if (screenshotDir) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await decodeVisible(page);
+        await page.screenshot({ path: join(screenshotDir, `${testInfo.project.name}-game.png`), animations: "disabled" });
+      }
+
+      await page.getByRole("link", { name: /Browse games/ }).click();
+      await expect(titleSearch).toHaveValue("Stardew Valley");
+      await expect(card).toBeFocused();
+      await page.getByText("Filters (1)", { exact: true }).click();
+      await expect(page.getByLabel("Genre", { exact: true })).toHaveValue("Indie");
+      outcomes.push({ anonymousTitles, recommendedTitles, counts, columns, design, rating });
+    } finally {
+      await page.close();
+    }
+  }
+  expect(outcomes[0]).toEqual(outcomes[1]);
+});

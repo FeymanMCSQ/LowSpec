@@ -1,8 +1,9 @@
 import {
-  LOCAL_CATALOGUE, catalogueInfo, measuredHardware, needsMeasuredHardware, options, pageOf, pageSize, rankGames, searchParams,
+  LOCAL_CATALOGUE, catalogueFilters, catalogueInfo, measuredHardware, needsMeasuredHardware,
+  options, pageOf, pageSize, rankGames, searchParams,
 } from "./catalogue.mjs";
 import { searchIndexed } from "./indexed-search.mjs";
-import { discoveryFeatures, searchCatalogue } from "./full-discovery.mjs";
+import { browseCatalogue, discoveryFeatures, searchCatalogue } from "./full-discovery.mjs";
 import { ASSESSMENT_VERSION } from "../prototype/performance/assessment.mjs";
 import { enrichPage, gameDetails, hasGameMetadata } from "./game-metadata.mjs";
 
@@ -131,11 +132,12 @@ export default {
         });
       }
       const detail = pathname === "/api/game";
+      const browse = !detail && url.searchParams.get("browse") === "1";
       const appid = Number(url.searchParams.get("appid"));
       if (detail && (!Number.isSafeInteger(appid) || appid < 1)) {
         return json(request, 400, { error: "Choose a valid Steam AppID." });
       }
-      const useHardware = !detail || ["cpu", "gpu", "ram", "modernDirectX"].some((key) => url.searchParams.has(key));
+      const useHardware = !browse && (!detail || ["cpu", "gpu", "ram", "modernDirectX"].some((key) => url.searchParams.has(key)));
       const measured = useHardware && needsMeasuredHardware(url.searchParams)
         ? await measuredHardware(env.DB, info.revision) : undefined;
       if (detail) {
@@ -143,8 +145,10 @@ export default {
         const game = await gameDetails(env.DB, info, appid, config, env.READ_ONLY === true);
         return game ? json(request, 200, game) : json(request, 404, { error: "Game not found in this catalogue." });
       }
-      const config = searchParams(url.searchParams, info, measured);
       const { complete } = await discoveryFeatures(env.DB);
+      if (browse && !complete) return json(request, 400, { error: "This catalogue requires a hardware setup." });
+      const config = browse ? { ...catalogueFilters(url.searchParams, info), browse }
+        : searchParams(url.searchParams, info, measured);
       const cacheURL = new URL("/api/games", url);
       cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,
         version: env.CACHE_VERSION ?? "1", assessment: complete ? ASSESSMENT_VERSION : 0, ...config });
@@ -152,7 +156,8 @@ export default {
       const cache = info.mode === "private" ? undefined : globalThis.caches?.default;
       const hit = await cache?.match(edgeKey).catch(() => null);
       const data = hit ? await hit.json() : (
-        complete ? await searchCatalogue(env.DB, info, config)
+        browse ? await browseCatalogue(env.DB, config)
+          : complete ? await searchCatalogue(env.DB, info, config)
           : await searchIndexed(env.DB, info, config) ?? pageOf(await cachedRanks(env.DB, info, config), config, pageSize(info))
       );
       if (cache && !hit) {

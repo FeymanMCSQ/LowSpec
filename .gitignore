@@ -3,6 +3,7 @@
 /node_modules/
 /playwright-report/
 /test-results/
+/prototype/public/release.json
 /generated_images/
 /.dist/
 /.wrangler/

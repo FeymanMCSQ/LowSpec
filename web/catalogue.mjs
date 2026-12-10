@@ -110,25 +110,31 @@ function resolveHardware(query) {
   return { cpu, gpu: genericXe ? CPU_SPECS.get(cpu)?.integratedGpu ?? gpu : gpu };
 }
 
+export function catalogueFilters(query, info) {
+  const genre = query.get("genre") || "";
+  const budget = query.get("budget") || "any";
+  const title = (query.get("title") || "").trim().normalize("NFKC");
+  const page = Number(query.get("page") || 1);
+  if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) ||
+      title.length > 100 || !Number.isSafeInteger(page) || page < 1) {
+    throw new RangeError("Check the genre, budget, title, or page selection.");
+  }
+  return { genre, budget, title, page };
+}
+
 export function searchParams(query, info, measured) {
   const { cpu, gpu } = resolveHardware(query);
   const ram = Number(query.get("ram"));
-  const genre = query.get("genre") || "";
-  const budget = query.get("budget") || "any";
   const view = query.get("view") || "actionable";
-  const title = (query.get("title") || "").trim().normalize("NFKC");
-  const page = Number(query.get("page") || 1);
   const dx = query.get("modernDirectX") ?? "0";
   if ((!hardware.cpu.has(cpu) && !measured?.cpu.has(cpu)) ||
       (!hardware.gpu.has(gpu) && !measured?.gpu.has(gpu)) || !Number.isInteger(ram) || ram < 1 || ram > 1024) {
     throw new RangeError("Choose a processor, graphics card, and memory amount from the lists.");
   }
-  if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) || !["0", "1"].includes(dx) ||
-      !["best", "actionable", "all", "estimated", ...EVIDENCE].includes(view) ||
-      title.length > 100 || !Number.isSafeInteger(page) || page < 1) {
-    throw new RangeError("Check the genre, budget, evidence, or page selection.");
+  if (!["0", "1"].includes(dx) || !["best", "actionable", "all", "estimated", ...EVIDENCE].includes(view)) {
+    throw new RangeError("Check the compatibility filter or DirectX setting.");
   }
-  return { cpu, gpu, ram, genre, budget, view, page, title, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
+  return { cpu, gpu, ram, ...catalogueFilters(query, info), view, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
 }
 
 export function evidenceFor(row, profile, compareModels) {

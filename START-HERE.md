@@ -6,11 +6,11 @@
 4. Open Terminal → New Terminal. Run `npm run dev`.
 5. Visit http://127.0.0.1:3000/ in your browser. Press Ctrl+C in the terminal to stop it.
 
-Select **Try an example** to browse real Steam games using sample hardware.
-The included release needs no npm dependencies or Python. For full-catalogue
-search with the rebuilt private catalogue, use `npm run dev:private` and open
-http://127.0.0.1:3030/. See the [deployment guide](docs/deployment.md) for the
-private build commands.
+Browse games immediately or select **Try an example** to see how matching works.
+The included release needs no npm dependencies or Python. For private
+evaluation, prepare the pinned catalogue with `npm run prepare:release`,
+then use `npm run dev:private` and open http://127.0.0.1:3030/.
+[Release and deployment guide](docs/deployment.md)
 
 Use `npm test` for the Node tests. For browser tests, run `npm ci`,
 `npx playwright install chromium`, and `npm run test:e2e`.

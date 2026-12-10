@@ -35,4 +35,11 @@ Help people discover interesting games their computers are reasonably likely to 
 
 ## Delivery constraints
 
+Every product improvement must reach the shared production implementation. A private preview is a testing environment, not an independent product. Completion requires production parity and, when authorised, verified deployment.
+
+The shared frontend, catalogue queries, ranking, compatibility checks and
+game pages define product behaviour across environments. Release preparation
+verifies equivalent results for the approved snapshot. Environment-specific
+storage, authorised evidence fields, and available write services can differ.
+
 Keep additional infrastructure spend at zero unless explicitly authorised. Respect technical limits, data rights and source terms. Publish only cleared material. The scope of a clearance follows the corresponding release and fields. Keep restricted catalogue data and raw publisher material in private evaluation.

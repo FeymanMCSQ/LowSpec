@@ -4,9 +4,15 @@ import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import worker from "../web/worker.mjs";
 import { parseDxDiag } from "../prototype/public/dxdiag.mjs";
-import vercelOptions from "../api/options.mjs";
-import vercelGames from "../api/games.mjs";
-import vercelGame from "../api/game.mjs";
+import defaultOptions from "../api/options.mjs";
+import defaultGames from "../api/games.mjs";
+import defaultGame from "../api/game.mjs";
+import { catalogueHandler } from "../web/vercel-catalogue.mjs";
+
+const candidate = process.env.LOWSPEC_RELEASE_DIR;
+const vercelOptions = candidate ? catalogueHandler(false, candidate) : defaultOptions;
+const vercelGames = candidate ? catalogueHandler(false, candidate) : defaultGames;
+const vercelGame = candidate ? catalogueHandler(true, candidate) : defaultGame;
 
 test("DxDiag import reads hardware fields only and supports UTF-16 reports", () => {
   const report = [

@@ -127,7 +127,7 @@ likely matches and from 8,227 to 13,067 Worth trying. The private gameplay
 holdout above now applies to both builds.
 [Public export procedure](deployment.md#public-vercel-site)
 
-See [private build commands](deployment.md#build-the-repaired-recommendation-catalogue).
+See the [release workflow](deployment.md#release-workflow).
 Run `validation/recommendation-audit.mjs` with the previous serving database
 followed by one or more repaired serving databases to reproduce the stage
 counts, the per-game verdicts, and the overlapping exclusion details.

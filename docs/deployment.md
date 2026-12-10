@@ -3,6 +3,62 @@
 This guide describes the available builds and release procedures. Intended
 recommendation behaviour is defined in the [product specification](PRODUCT_SPEC.md).
 
+Every product improvement must reach the shared production implementation. A private preview is a testing environment, not an independent product. Completion requires production parity and, when authorised, verified deployment.
+
+## Release workflow
+
+Use Node.js 24, Python 3.12+, and `npm ci`. On Windows the release
+command uses a standard Chrome install when it can find one. For other
+installations set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` or run
+`npx playwright install chromium`.
+
+```sh
+npm run prepare:release
+```
+
+The command checks the approved snapshot, input approvals, preparation
+source fingerprint, and all three SQLite file hashes. It checks the
+private catalogue against the approval records and runs the Python, Node,
+browser regression, and production parity suites. Frontend or runtime-only
+changes reuse a verified bundle. Missing or stale bundle files trigger a
+rebuild using the recorded approvals. It copies a tested public candidate
+into place and writes the bundle manifest last. A failed step reports its
+working directory under `.dist`.
+
+The local parity suite compares actual artwork URLs and verifies their
+rendering with a test image response. Live verification checks images from
+the actual Steam CDN.
+
+To exercise a full data rebuild from the pinned local inputs, use the
+same command with an explicit rebuild argument:
+
+```sh
+npm run prepare:release -- --rebuild
+```
+
+The rebuild runs the existing requirements parser, metadata enrichment,
+catalogue export and media packaging. The source snapshot and discovery
+index are under `dist/<snapshot>` and `data/discovery/<snapshot>.sqlite`.
+The requirements and FronkonGames source files come from `data/raw` and
+the snapshot lock. Those inputs stay in the local workspace. Updated
+catalogue inputs need approval records for the new exact compatibility
+and media projections before promotion. The command also creates the
+private evaluation database when it is missing.
+
+Commit the shared code and any changed approved release files. Push to
+the connected GitHub production branch when release is authorised.
+Vercel runs the bundle check and publishes `/release.json`, which records
+the deployed Git SHA, data snapshot, bundle fingerprint, and frontend
+fingerprint. Verify the production alias from the same commit:
+
+```sh
+npm run prepare:release -- --live
+```
+
+That check waits for the expected marker and runs the same API and browser
+parity suite against the public site and local private catalogue. It saves
+actual production screenshots under `.dist/production-release/<commit>`.
+
 ## Open the site locally
 
 Use Node.js 24 LTS, then run `npm run dev` and open
@@ -20,53 +76,17 @@ npm run dev
 The homepage at http://127.0.0.1:3001/ still returns HTTP 200.
 The catalogue APIs return HTTP 503 and the interface offers Retry.
 
-To browse the bundled Steam snapshot locally in PowerShell, use Python 3.12+
-and run:
+Run the private evaluation environment with the same app code:
 
-```powershell
-python -m web.export_catalogue .dist/lowspec-local.sqlite
-$env:LOWSPEC_DB = ".dist/lowspec-local.sqlite"
-npm run dev
-```
-
-The exporter checks that the snapshot and discovery index have the same
-revision. Use a new output filename when rebuilding. The Node process binds
-to loopback by default. Keep this local catalogue on loopback.
-
-### Prepare the private artwork and review index
-
-With the pinned FronkonGames CSV in `data/raw` or its checksum subdirectory,
-copy the existing discovery index and build a separate SQLite catalogue.
-Use the snapshot ID reported in `dist/current.json`.
-
-```powershell
-$snapshot = (Get-Content dist/current.json -Raw | ConvertFrom-Json).snapshot_id
-python -m prototype.prepare_metadata --enrich "data/discovery/$snapshot.sqlite" --output .dist/private-game-metadata.sqlite
-```
-
-The enriched index is stored under the ignored `.dist` directory. It is
-private evaluation data. Images load from Steam CDN URLs in the preview.
-To recreate the earlier artwork preview for a comparison, export this
-index to `.dist/private-visual-catalogue.sqlite` with `--expand-profiles`.
-
-### Build the repaired recommendation catalogue
-
-Use the pinned Windows requirements sources from the snapshot lock and the
-private game metadata index from the preceding section.
-
-```powershell
-python -m steam_pipeline.reparse_requirements "dist/$snapshot" .dist/private-requirements.sqlite
-python -m web.export_catalogue .dist/private-recommendations.sqlite --requirements-db .dist/private-requirements.sqlite --metadata .dist/private-game-metadata.sqlite
+```sh
 npm run dev:private
 ```
 
 Open http://127.0.0.1:3030/. The private startup command binds to loopback
-and prefers the repaired catalogue. When it is absent, startup uses the
-older private artwork catalogue if that file is present.
-The rebuilt requirements database preserves the original text and unresolved
-fields by AppID, platform, requirement tier and source. The serving database
-groups identical requirements and indexes the complete Windows title list.
-It supports title lookup and full-catalogue **All evidence** pagination.
+and opens `.dist/private-recommendations.sqlite`. If the file is absent,
+the page opens and the catalogue reports unavailable. Run the release
+preparation command to build the pinned private database. The public and
+private builds both use full-catalogue search and the same artwork UI.
 
 ## Import Windows hardware
 
@@ -180,22 +200,17 @@ The game detail function also loads the two detail databases. Vercel bundles
 them outside the static site directory. Images load from Steam's CDN.
 Feedback and visit analytics require the writable Cloudflare D1 deployment.
 
-To reproduce the bundled public export, build the repaired private catalogue
-as described above, then run the public export with the original approved
-snapshot and discovery index. The release record also pins the approved
-normalized compatibility fields and CPU release-era buckets by AppID.
+### Parity audit
 
-```powershell
-$snapshot = '921589ebd591759d3b42c295'
-python -m web.export_catalogue .dist/lowspec-release.sqlite --snapshot "dist/$snapshot" --metadata "data/discovery/$snapshot.sqlite" --approval "web/releases/$snapshot-compatibility.json" --compatibility-catalogue .dist/private-recommendations.sqlite
-python -m web.export_game_media .dist/public-game-release --catalogue .dist/lowspec-release.sqlite --metadata .dist/private-recommendations.sqlite --approval "web/releases/$snapshot-media.json"
-```
-
-Verify cleared mode, catalogue size, and matching compatibility inputs, then
-copy all three SQLite files from `.dist/public-game-release` to
-`web/releases` together. Run the tests and push the release commit to the
-GitHub branch connected to Vercel. Check `/api/options` for `gameMetadata:
-true` and open a populated game page in a desktop and mobile browser.
+| Area | Shared behavior and environment boundary |
+| --- | --- |
+| Frontend | One static tree in `prototype/public`. The locally served assets include the same fonts, markup and scripts that Vercel uses. The redesign, unprofiled browsing, collections, compact mobile setup, title search and revised game pages go out with the production commit. |
+| Catalogue and ranking | One Worker, runtime assessment, search query, hardware resolver and page size. The full production export and private preview use the approved AppIDs, normalized requirements, release-era buckets, review order and media fields. Demo and legacy exports remain explicit test inputs. |
+| Metadata | Vercel uses read-only cards and compressed detail batches. Private evaluation uses ordinary SQLite metadata and can show the verbatim publisher requirements. Both feed the same game page and card UI. |
+| Writes | Private SQLite and configured Cloudflare staging can collect feedback and visit counts. Vercel serves a read-only bundle. Enabling production writes requires a configured writable backend. The parity tests check this capability difference. |
+| Hardware | Manual selection and local DxDiag import use the same resolver. The optional Windows protocol helper is offered only for the URLs its executable supports, including the public hostname and development port 3000. |
+| Runtime and security | Node loopback permits the private catalogue. Vercel and the Worker accept approved or fixture modes. The Cloudflare configuration is access-controlled staging with a separate D1 binding, and its fixture omits game media. |
+| Caching and revisions | Vercel and Node use no-store API responses. Cloudflare can cache result payloads for five minutes, keyed by snapshot, deployment cache version and query. A same-snapshot D1 promotion must bump `CACHE_VERSION`. The public marker and live parity check detect a deployment lagging behind Git. |
 
 ## Traffic and data handling
 
