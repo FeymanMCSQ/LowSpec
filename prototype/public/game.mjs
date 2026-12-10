@@ -1,5 +1,5 @@
 import { details } from "./evidence.mjs";
-import { artwork, create, number, priceText, readProfile, reviewLine, tagList, verdictLabel } from "./game-ui.mjs";
+import { artwork, create, hardwareCoverageNote, number, priceText, readProfile, reviewLine, tagList, verdictLabel } from "./game-ui.mjs";
 
 const status = document.getElementById("game-status");
 const container = document.getElementById("game");
@@ -17,6 +17,8 @@ function compatibility(game, sample) {
   }
   section.append(create("p", verdictLabel(game), `evidence-badge ${game.type}`),
     create("p", `${game.profile.cpu} · ${game.profile.gpu} · ${game.profile.ram} GiB RAM`, "game-specs"));
+  const coverage = hardwareCoverageNote(game.profile);
+  if (coverage) section.append(create("p", coverage, "form-note"));
   const evidence = create("details", null, "technical-evidence");
   evidence.append(create("summary", "Technical evidence"), details(game));
   section.append(evidence);

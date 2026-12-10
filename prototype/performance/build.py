@@ -128,6 +128,7 @@ def build():
     parts = {}
     calibration = {}
     anchors = {}
+    supplemental = json.loads((DIRECTORY / "specifications.json").read_text(encoding="utf-8"))
     for name, raw_score, sponsor, result, split in rows("cpu-anchors.tsv"):
         score = float(raw_score)
         anchor = {"value": score, "metric": "SPECint_rate_base2006", "retired": True,
@@ -153,6 +154,9 @@ def build():
             capacity = cores * width / shared
             clock = math.sqrt(base * boost) / 1000
             calibration.setdefault(arch, []).append((model, anchor["value"] / (capacity * clock)))
+    for model, part in supplemental["cpu"].items():
+        if model not in parts and part.get("architecture") in CPU_ARCHITECTURES and part.get("baseMHz") and part.get("maxMHz"):
+            parts[model] = {**part, "status": "manufacturer_or_reference_specification"}
     # Reuse relative per-cycle rate information, never combine SPEC scores
     # with another workload. Extrapolation uncertainty comes from the complete
     # spread of trained architecture medians. A one-SKU group uses pooled spread.
@@ -218,6 +222,28 @@ def build():
         gpus.setdefault(model, {"status": "experimental_derived", "measured": {},
                                  "missing": ["measuredGaming", "systemSustainedClocks"], "variants": []})
         gpus[model]["variants"].append(variant)
+    architectures = {
+        "kepler": "kepler", "maxwell": "maxwell", "pascal": "pascal", "turing": "turing",
+        "ampere": "ampere", "ada lovelace": "ada", "blackwell": "blackwell", "polaris": "polaris",
+        "vega": "vega", "rdna": "rdna1", "rdna 2": "rdna2", "rdna 3": "rdna3",
+        "rdna 3.5": "rdna3.5", "rdna 4": "rdna4", "rdna2": "rdna2",
+    }
+    for model, options in supplemental["gpu"].items():
+        if model in gpus:
+            continue
+        variants = []
+        for part in options:
+            architecture = architectures.get(part["architecture"])
+            if architecture is None:
+                continue
+            shared = part["memory"] == "shared"
+            bandwidth = part["memoryMTps" if shared else "memoryGBps"]
+            variants.append({**part, "architecture": architecture, "featureLevel": None,
+                             "derived": gpu_resources(part["lanes"], None, None, part["clockMHz"], bandwidth,
+                                                      shared=shared)})
+        if variants:
+            gpus[model] = {"status": "experimental_derived", "measured": {},
+                           "missing": ["measuredGaming", "systemSustainedClocks", "featureLevel"], "variants": variants}
     for name, alternatives in GPU_FAMILIES.items():
         gpus[gpu_id(name)] = {"status": "experimental_derived", "variantsOf": list(map(gpu_id, alternatives)),
                              "measured": {}, "missing": ["exactRetailVariant", "measuredGaming", "systemSustainedClocks"]}
@@ -231,14 +257,15 @@ def build():
                                      variant["pixelUnits"], [clock_base, clock_boost], memory, shared=True),
         }
     return {
-        "version": "lowspec-hardware-1.0.0", "licensing": {
+        "version": "lowspec-hardware-1.1.0", "licensing": {
             "specificationTableAdaptations": {"license": CC, "modified": True,
                                                 "sources": {key: source(key) for key in REVISIONS}},
+            "supplementalSpecifications": supplemental["provenance"],
             "cpuMeasurements": {"terms": SPEC_POLICY, "retired": True,
                                 "notice": "SPEC and SPECint are trademarks of the Standard Performance Evaluation Corporation."},
         },
         "inputSHA256": {name: hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest()
-                        for name in ("cpu.tsv", "gpu.tsv", "cpu-anchors.tsv")},
+                        for name in ("cpu.tsv", "gpu.tsv", "cpu-anchors.tsv", "specifications.json")},
         "cpu": parts, "gpu": gpus,
         "multithreadCalibration": {"normalizer": rounded(norm), "architectureSpread": list(map(rounded, pooled)),
                                    "counts": {key: len(values) for key, values in calibration.items()}},

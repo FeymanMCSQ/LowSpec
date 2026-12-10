@@ -29,6 +29,17 @@ The local parity suite compares actual artwork URLs and verifies their
 rendering with a test image response. Live verification checks images from
 the actual Steam CDN.
 
+When only the classifier changes, refresh its index from the approved
+catalogue and media with the existing local private evaluation database:
+
+```sh
+npm run prepare:release -- --genres
+```
+
+This workflow checks the base preparation fingerprint, archive hashes and
+approved metadata before regenerating the public index and running the full
+release checks. The game detail shards carry the same approved media.
+
 To exercise a full data rebuild from the pinned local inputs, use the
 same command with an explicit rebuild argument:
 

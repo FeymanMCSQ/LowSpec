@@ -146,6 +146,10 @@ test("Vercel serves the complete catalogue with repaired compatibility and enric
   assert.equal(snapshot, "921589ebd591759d3b42c295");
   assert.equal(cpus.find(({ id }) => id === "intel core i5-1240p")?.integratedGpu, "intel iris xe 80 eu");
   assert.equal(cpus.find(({ id }) => id === "intel core i7-1260p")?.integratedGpu, "intel iris xe 96 eu");
+  assert.equal(cpus.find(({ id }) => id === "intel n100")?.integratedGpu, "intel uhd graphics 24eu");
+  assert.equal(cpus.find(({ id }) => id === "amd ryzen 7 7840hs")?.integratedGpu, "amd radeon 780m");
+  assert.ok(gpus.some(({ id, aliases }) => id === "amd custom gpu 0932" && aliases.includes("AMD Custom GPU 0932")));
+  assert.ok(gpus.some(({ id }) => id === "nvidia rtx 4060 laptop gpu"));
   const query = new URLSearchParams({ ...defaults, modernDirectX: "1" });
   const games = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${query}`));
   assert.equal(games.status, 200);
@@ -165,7 +169,7 @@ test("Vercel serves the complete catalogue with repaired compatibility and enric
   assert.equal(best.pageSize, 24);
   assert.equal(best.items.length, 24);
   assert.equal(best.shown, best.actionable + best.counts.borderline);
-  assert.equal(best.counts.borderline, 13_067);
+  assert.equal(best.counts.borderline, 13_211);
   assert.ok(best.items.every(({ actionable, type }) => actionable || type === "borderline"));
   iris.set("page", "13");
   const next = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();

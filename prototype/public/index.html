@@ -75,7 +75,13 @@
       </div>
 
       <section id="genre-collections" class="genre-collections" aria-labelledby="genre-title" hidden>
-        <h2 id="genre-title">Browse by genre</h2>
+        <div class="genre-heading">
+          <h2 id="genre-title">Browse by genre</h2>
+          <details id="more-genres" hidden>
+            <summary>More genres</summary>
+            <div id="genre-list" class="genre-list"></div>
+          </details>
+        </div>
         <div id="genre-tiles" class="genre-tiles"></div>
       </section>
 
@@ -133,6 +139,7 @@
         <p id="evidence-notice" class="evidence-notice" role="status" hidden></p>
         <p id="borderline-note" class="form-note" hidden></p>
         <div id="result-context" class="result-context" hidden></div>
+        <p id="hardware-coverage" class="form-note hardware-coverage" role="status" hidden></p>
         <div class="cards" id="game-list"></div>
         <div class="empty" id="empty" hidden>
           <h3 id="empty-title"></h3>

@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import { releaseDirectory } from "../web/release-database.mjs";
-import { approvals, bundleFiles, bundleMarker, createManifest, fileSha, frontendDigest, readJson, root, verifyBundle } from "./release-bundle.mjs";
+import { approvals, bundleFiles, bundleMarker, createManifest, fileSha, frontendDigest, preparationDigest, readJson, root, verifyBundle } from "./release-bundle.mjs";
 
 const workRoot = join(root, ".dist");
 const privatePath = join(workRoot, "private-recommendations.sqlite");
@@ -65,6 +65,7 @@ async function buildPublic(snapshot, work, privateDatabase, approval) {
     "--approval", approval.compatibilityPath, "--compatibility-catalogue", privateDatabase]);
   run(python, ["-m", "web.export_game_media", directory, "--catalogue", catalogue,
     "--metadata", privateDatabase, "--approval", approval.mediaPath]);
+  run(python, ["-m", "web.genre_index", join(directory, "catalogue.sqlite"), "--metadata", privateDatabase]);
   const manifest = await createManifest(snapshot, directory);
   await writeFile(join(directory, bundleMarker), `${JSON.stringify(manifest, null, 2)}\n`);
   return directory;
@@ -112,10 +113,10 @@ async function installBundle(directory, work) {
   }
 }
 
-async function prepare(rebuild) {
-  const { snapshot } = await readJson(join(releaseDirectory, bundleMarker));
+async function prepare(rebuild, genresOnly = false) {
+  const { snapshot, files, preparation } = await readJson(join(releaseDirectory, bundleMarker));
   const approval = await approvals(snapshot);
-  if (!rebuild) {
+  if (!rebuild && !genresOnly) {
     try { await verifyBundle(); }
     catch (error) {
       console.log(`Rebuilding the approved bundle because verification failed. ${error.message}`);
@@ -127,7 +128,23 @@ async function prepare(rebuild) {
   try {
     const missingPrivate = !existsSync(privatePath);
     const privateDatabase = rebuild || missingPrivate ? buildPrivate(snapshot, work) : privatePath;
-    const directory = rebuild ? await buildPublic(snapshot, work, privateDatabase, approval) : releaseDirectory;
+    run(python, ["-m", "web.genre_index", privateDatabase]);
+    if (rebuild && !missingPrivate) run(python, ["-m", "web.genre_index", privatePath]);
+    let directory = rebuild ? await buildPublic(snapshot, work, privateDatabase, approval) : releaseDirectory;
+    if (genresOnly) {
+      if (await preparationDigest() !== preparation) throw new Error("Base catalogue preparation changed. Use --rebuild.");
+      verifyInputs(releaseDirectory, privateDatabase, approval);
+      directory = join(work, "public");
+      await mkdir(directory);
+      for (const name of bundleFiles) {
+        const source = join(releaseDirectory, name);
+        if (await fileSha(source) !== files[name]) throw new Error(`Release file changed: ${name}`);
+        await copyFile(source, join(directory, name), constants.COPYFILE_EXCL);
+      }
+      run(python, ["-m", "web.genre_index", join(directory, "catalogue.sqlite"), "--metadata", privateDatabase]);
+      const manifest = await createManifest(snapshot, directory);
+      await writeFile(join(directory, bundleMarker), `${JSON.stringify(manifest, null, 2)}\n`);
+    }
     const bundle = await verifyBundle(directory);
     verifyInputs(directory, privateDatabase, approval);
     if (rebuild && !missingPrivate) verifyInputs(directory, privatePath, approval);
@@ -136,7 +153,7 @@ async function prepare(rebuild) {
     run(process.execPath, [playwright, "test"], browserEnv());
     parity(directory, privateDatabase);
 
-    if (rebuild) await installBundle(directory, work);
+    if (rebuild || genresOnly) await installBundle(directory, work);
     if (missingPrivate) await copyFile(privateDatabase, privatePath, constants.COPYFILE_EXCL);
     console.log(`Release prepared for ${bundle.games.toLocaleString("en-US")} games (${bundle.snapshot}).`);
     if (dirname(work) === workRoot) await rm(work, { recursive: true, force: true });
@@ -171,8 +188,8 @@ async function verifyLive() {
 async function main() {
   const args = process.argv.slice(2);
   const flag = args[0];
-  if (args.length > 1 || (flag && !["--rebuild", "--build", "--live"].includes(flag))) {
-    throw new Error("Usage: npm run prepare:release [-- --rebuild|--live]");
+  if (args.length > 1 || (flag && !["--rebuild", "--genres", "--build", "--live"].includes(flag))) {
+    throw new Error("Usage: npm run prepare:release [-- --rebuild|--genres|--live]");
   }
   if (flag === "--build") {
     const info = await releaseInfo(await verifyBundle());
@@ -181,7 +198,7 @@ async function main() {
   } else if (flag === "--live") {
     await verifyLive();
   } else {
-    await prepare(flag === "--rebuild");
+    await prepare(flag === "--rebuild", flag === "--genres");
   }
 }
 

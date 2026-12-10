@@ -30,9 +30,13 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
   expect(publicOptions).toMatchObject({ completeCatalogue: true, gameMetadata: true, readOnly: true, privatePreview: false });
   expect(privateOptions).toMatchObject({ completeCatalogue: true, gameMetadata: true, readOnly: false, privatePreview: true });
   expect(publicOptions).toEqual({ ...privateOptions, privatePreview: false, readOnly: true });
-  expect(publicOptions.genreCollections.map(({ genre }) => genre)).toEqual(featuredGenres);
+  const featured = publicOptions.genreCollections.filter(({ featured }) => featured);
+  expect(featured.map(({ genre }) => genre)).toEqual(featuredGenres);
   expect(publicOptions.genres).toEqual(expect.arrayContaining(featuredGenres));
-  const covers = publicOptions.genreCollections.map(({ headerImage }) => headerImage);
+  expect(publicOptions.genres).toEqual(expect.arrayContaining(["Cooking", "Farming", "Tower Defence", "Visual Novel", "Crafting"]));
+  expect(publicOptions.cpus.length).toBeGreaterThan(1000);
+  expect(publicOptions.gpus.length).toBeGreaterThan(500);
+  const covers = featured.map(({ headerImage }) => headerImage);
   expect(new Set(covers).size).toBe(featuredGenres.length);
   for (const cover of covers) expect(cover).toMatch(/^https:\/\/[^/]+\.steamstatic\.com\//);
 
@@ -40,7 +44,11 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
     { browse: "1" },
     { browse: "1", budget: "free", genre: "Indie", page: "2" },
     { browse: "1", genre: "Puzzle" },
+    { browse: "1", genre: "Horror", title: "1454400" },
+    { browse: "1", genre: "Horror", title: "698780" },
+    { browse: "1", genre: "Visual Novel", title: "698780" },
     { ...profile, genre: "Horror", view: "best" },
+    { ...profile, cpu: "Intel Processor N100", gpu: "Unlisted Example Graphics", view: "all", title: "413150" },
     { ...profile, view: "best" },
     { ...profile, view: "borderline", budget: "10", genre: "Indie", page: "2" },
     { ...profile, view: "all", page: "999999" },
@@ -53,7 +61,7 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
       expect(publicGames.counts.likely).toBeGreaterThan(0);
       expect(publicGames.counts.borderline).toBeGreaterThan(0);
     }
-    if (query.title) expect(publicGames.items[0].appid).toBe(413150);
+    if (query.title === "Stardew Valley") expect(publicGames.items[0].appid).toBe(413150);
     if (query.page === "999999") expect(publicGames.page).toBe(publicGames.pages);
     if (query.browse && query.budget === "free") {
       expect(publicGames.page).toBe(2);
@@ -62,16 +70,23 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
     if (query.genre === "Puzzle") {
       const items = publicGames.items;
       expect(items.length).toBeGreaterThan(0);
-      expect(items.every(({ tags }) => tags.includes("Puzzle"))).toBe(true);
+      expect(items.every(({ tags, genres }) => genres.includes("Puzzle") ||
+        tags.some((tag) => ["Puzzle", "Puzzle-Platformer", "Logic", "Sokoban"].includes(tag)))).toBe(true);
       const quality = items.map(({ reviews }) => (reviews.positive + 30) / (reviews.total + 50));
       expect(quality).toEqual([...quality].sort((a, b) => b - a));
     }
-    if (query.genre === "Horror") {
+    if (query.genre === "Horror" && !query.title) {
       const items = publicGames.items;
       expect(items.some(({ actionable }) => actionable)).toBe(true);
-      expect(items.every(({ tags }) => tags.includes("Horror"))).toBe(true);
+      expect(items.every(({ tags }) => tags.some((tag) => /horror/i.test(tag)))).toBe(true);
       const grades = items.map(({ type }) => ["tested", "minimum", "likely", "borderline"].indexOf(type));
       expect(grades).toEqual([...grades].sort((a, b) => a - b));
+    }
+    if (query.title === "1454400") expect(publicGames.total).toBe(0);
+    if (query.title === "698780") expect(publicGames.items[0]?.appid).toBe(698780);
+    if (query.cpu === "Intel Processor N100") {
+      expect(publicGames.profile.hardwareCoverage).toEqual({ cpu: "incomplete", gpu: "unrecognised" });
+      expect(publicGames.items[0]?.appid).toBe(413150);
     }
   }
 
@@ -135,7 +150,13 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       await expect(page.getByRole("navigation", { name: "Browse collections" })).toBeVisible();
       const genreShelf = page.getByRole("region", { name: "Browse by genre" });
       await expect(genreShelf.locator(".genre-label")).toHaveText(featuredGenres);
-      await expect(genreShelf.getByRole("button")).toHaveCount(featuredGenres.length);
+      await expect(genreShelf.locator(".genre-tiles").getByRole("button")).toHaveCount(featuredGenres.length);
+      const moreGenres = genreShelf.getByText("More genres", { exact: true });
+      await moreGenres.click();
+      await genreShelf.getByRole("button", { name: "Cooking", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "Cooking games" })).toBeVisible();
+      await page.getByRole("navigation", { name: "Browse collections" }).getByRole("button", { name: "All games" }).click();
+      await expect(cards.locator("h3")).toHaveText(anonymousTitles);
       await confirmArtwork(genreShelf.getByRole("button", { name: "Horror" }).locator("img"));
       if (testInfo.project.name === "desktop") {
         const spotlight = page.locator("#spotlight");
@@ -157,6 +178,10 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       }
       const setup = page.locator("#hardware-options");
       if (viewport.width <= 850) await setup.locator("summary").first().click();
+      await page.getByRole("combobox", { name: "Processor" }).fill("n100");
+      await expect(page.getByRole("option", { name: "Intel N100", exact: true })).toBeVisible();
+      await page.getByRole("combobox", { name: "Graphics card" }).fill("4060 laptop");
+      await expect(page.getByRole("option", { name: /RTX 4060 Laptop GPU/i }).first()).toBeVisible();
       await page.getByRole("combobox", { name: "Processor" }).fill("1240p");
       await page.getByRole("option", { name: "Intel Core i5-1240P", exact: true }).click();
       await page.getByRole("combobox", { name: "Graphics card" }).fill("iris xe");

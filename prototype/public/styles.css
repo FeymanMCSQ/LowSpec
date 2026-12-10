@@ -108,6 +108,7 @@ select, .combobox > input, #page-number, .title-search input { appearance: none;
 .windows-settings { margin-block-start: 6px; color: var(--muted); font-size: 12px; }
 .windows-settings summary { width: fit-content; min-height: 24px; padding-block: 3px; cursor: pointer; }
 .form-note { color: var(--muted); font-size: 13px; margin-top: 7px; }
+.hardware-coverage { margin-block: 0 10px; }
 .detected-gpus { margin: 6px 0; }
 #hardware-report { margin: 0 0 8px; overflow-wrap: anywhere; }
 .import-steps { padding-inline-start: 22px; }
@@ -117,7 +118,14 @@ select, .combobox > input, #page-number, .title-search input { appearance: none;
 #native-helper summary { cursor: pointer; }
 
 .genre-collections { margin-block-start: 17px; }
-.genre-collections h2 { font-size: 21px; margin-block-end: 7px; }
+.genre-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-block-end: 7px; position: relative; z-index: 2; }
+.genre-collections h2 { font-size: 21px; }
+#more-genres summary { color: var(--accent); cursor: pointer; font-size: 13px; }
+.genre-list { position: absolute; right: 0; top: calc(100% + 5px); width: min(100%, 460px); max-height: min(50vh, 420px); overflow: auto; display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 10px 24px #0005; }
+.genre-group { display: flex; flex-wrap: wrap; gap: 5px; }
+.genre-group h3 { flex-basis: 100%; font-size: 15px; }
+.genre-group button { min-height: 31px; font-size: 12px; }
+.genre-group button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .genre-tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
 .genre-tile { display: grid; align-items: end; height: 66px; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-align: start; }
 .genre-tile .artwork { grid-area: 1 / 1; align-self: stretch; aspect-ratio: auto; background: transparent; }

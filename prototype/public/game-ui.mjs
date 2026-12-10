@@ -52,6 +52,15 @@ export function saveProfile(hardware, isSample) {
   }
 }
 
+export function hardwareCoverageNote(profile) {
+  return [["cpu", "Processor"], ["gpu", "Graphics card"]].map(([kind, label]) => {
+    const status = profile?.hardwareCoverage?.[kind];
+    if (status === "unrecognised") return `${label} name isn’t recognised. Available checks still apply.`;
+    if (status === "incomplete") return `${label} identified, with incomplete performance data.`;
+    return "";
+  }).filter(Boolean).join(" ");
+}
+
 export function priceText(cents) {
   return cents == null ? "Price unavailable" : cents === 0 ? "Free to play" : dollars.format(cents / 100);
 }

@@ -9,8 +9,8 @@ const baseEnv = { LOWSPEC_HOST: "127.0.0.1", LOWSPEC_DB: "", LOWSPEC_EMPTY: "0",
 export default defineConfig({
   testDir: "./prototype/parity",
   workers: 1,
-  timeout: 90000,
-  expect: { timeout: 25000 },
+  timeout: 180000,
+  expect: { timeout: 45000 },
   reporter: "list",
   use: { baseURL: publicURL, launchOptions: executablePath ? { executablePath } : {} },
   projects: [

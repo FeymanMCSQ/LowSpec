@@ -10,7 +10,7 @@ export const bundleFiles = ["catalogue.sqlite", "game-details-0.sqlite", "game-d
 export const bundleMarker = "bundle.json";
 const allowedTables = new Set([
   "catalogue", "titles", "pools", "measurements", "profile_matches", "daily_events", "feedback",
-  "requirement_groups", "discovery_titles", "game_cards",
+  "requirement_groups", "discovery_titles", "game_cards", "discovery_genre_cards", "discovery_genre_members",
 ]);
 
 export const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -83,11 +83,12 @@ async function hashFiles(directory) {
 
 export async function createManifest(snapshot, directory) {
   const { compatibilityPath, mediaPath } = await approvals(snapshot);
-  const [compatibility, media, preparation, files] = await Promise.all([
-    readFile(compatibilityPath, "utf8"), readFile(mediaPath, "utf8"), preparationDigest(), hashFiles(directory),
+  const [compatibility, media, preparation, genreIndex, files] = await Promise.all([
+    readFile(compatibilityPath, "utf8"), readFile(mediaPath, "utf8"), preparationDigest(),
+    treeDigest(root, ["web/genre_index.py"], [".py"]), hashFiles(directory),
   ]);
   return {
-    format: 1, snapshot, preparation,
+    format: 1, snapshot, preparation, genreIndex,
     approvals: { compatibility: sha(compatibility.replaceAll("\r\n", "\n")), media: sha(media.replaceAll("\r\n", "\n")) },
     files,
   };
@@ -112,6 +113,11 @@ export async function verifyBundle(directory = releaseDirectory) {
     if (!games || countRows("discovery_titles") !== games || countRows("game_cards") !== games) {
       throw new Error("The bundle does not cover the same titles for search and artwork.");
     }
+    if (!countRows("discovery_genre_cards") || !countRows("discovery_genre_members") || db.prepare(`
+      SELECT 1 FROM discovery_genre_cards c
+      LEFT JOIN discovery_genre_members m ON m.appid = c.cover_appid
+      WHERE c.members <= 0 OR (c.cover_appid IS NOT NULL AND COALESCE(m.mask & c.bit, 0) = 0)
+    `).get()) throw new Error("The genre collection index is inconsistent.");
     const batches = new Set();
     for (const part of [0, 1]) {
       const layout = db.prepare(`SELECT name FROM details_${part}.sqlite_schema WHERE type='table'`).all();

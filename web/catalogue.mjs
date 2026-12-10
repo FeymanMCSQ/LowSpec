@@ -1,7 +1,7 @@
 import { decodeTier, scoreTier } from "../runtime/compatibility.mjs";
-import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, discoveryProfile, hardwareLabel } from "../prototype/hardware.mjs";
+import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, discoveryProfile, hardwareLabel, linkedGraphics } from "../prototype/hardware.mjs";
 import { HARDWARE_REFERENCE, MODEL_VERSION, modelComparator } from "../prototype/performance/model.mjs";
-import { normalizeModel } from "../runtime/hardware.mjs";
+import { HARDWARE_IDENTITIES, normalizeModel, readHardwareName } from "../runtime/hardware.mjs";
 
 export const LOCAL_CATALOGUE = Symbol("local-only catalogue access");
 
@@ -14,21 +14,24 @@ export const BUDGET = new Map([["any", null], ["free", 0], ["5", 500], ["10", 10
 const EVIDENCE = ["tested", "minimum", "likely", "borderline", "below", "unknown"];
 const ORDER = ["tested", "minimum", "likely", "borderline", "unknown", "below"];
 const IRIS_XE_BROWSE_MODELS = ["intel hd graphics 4000", "amd radeon hd 4650"];
+const modelOrder = new Intl.Collator("en", { numeric: true });
 const hardware = {};
 for (const [kind, specs] of [["cpu", CPU_SPECS], ["gpu", GPU_SPECS]]) {
-  hardware[kind] = new Set([...specs.keys(), ...Object.keys(HARDWARE_REFERENCE[kind])]);
+  hardware[kind] = new Set([...specs.keys(), ...Object.keys(HARDWARE_REFERENCE[kind]), ...Object.keys(HARDWARE_IDENTITIES[kind])]);
 }
 const optionList = (kind, extra = []) => [...new Set([...hardware[kind], ...extra])].map((id) => {
   const part = HARDWARE_REFERENCE[kind][id];
   const requiresVariant = kind === "gpu" && (part?.variantsOf?.length > 0 || part?.variants?.length > 1);
-  const integratedGpu = kind === "cpu" ? CPU_SPECS.get(id)?.integratedGpu : undefined;
+  const integratedGpu = kind === "cpu" ? linkedGraphics(id) : undefined;
+  const aliases = HARDWARE_IDENTITIES[kind][id]?.aliases;
   return {
     id, label: hardwareLabel(id, kind),
     ...(requiresVariant ? { requiresVariant: true } : {}),
     ...(integratedGpu ? { integratedGpu } : {}),
+    ...(aliases?.length ? { aliases } : {}),
   };
 })
-  .sort((a, b) => a.label.localeCompare(b.label, "en", { numeric: true }));
+  .sort((a, b) => modelOrder.compare(a.label, b.label));
 const OPTIONS = {
   ram: RAM,
   defaults: { ...LOW_END_CONFIGS[1], modernDirectX: true }, performanceModel: MODEL_VERSION,
@@ -104,10 +107,14 @@ function resolveHardware(query) {
   const cpu = resolve("cpu");
   const gpu = resolve("gpu");
   const reportedGpu = query.get("gpu");
-  const genericXe = typeof reportedGpu === "string" && /^intelirisxe(?:graphics)?$/.test(
-    reportedGpu.toLowerCase().replace(/\((?:r|tm)\)|[^a-z0-9]/g, ""),
+  const reportedKey = reportedGpu?.toLowerCase().replace(/\((?:r|tm)\)|[^a-z0-9]/g, "");
+  const linked = cpu && linkedGraphics(cpu);
+  const matchesHost = linked && (
+    (/^intelirisxe(?:graphics)?$/.test(reportedKey) && linked.startsWith("intel iris xe ")) ||
+    (/^inteluhdgraphics(?:24eu)?$/.test(reportedKey) && linked.startsWith("intel uhd graphics ")) ||
+    (/^(?:amd)?radeon(?:rx)?graphics$/.test(reportedKey) && linked.startsWith("amd radeon "))
   );
-  return { cpu, gpu: genericXe ? CPU_SPECS.get(cpu)?.integratedGpu ?? gpu : gpu };
+  return { cpu, gpu: matchesHost ? linked : gpu };
 }
 
 export function catalogueFilters(query, info) {
@@ -123,18 +130,21 @@ export function catalogueFilters(query, info) {
 }
 
 export function searchParams(query, info, measured) {
-  const { cpu, gpu } = resolveHardware(query);
+  const reported = { cpu: readHardwareName(query.get("cpu")), gpu: readHardwareName(query.get("gpu")) };
   const ram = Number(query.get("ram"));
   const view = query.get("view") || "actionable";
   const dx = query.get("modernDirectX") ?? "0";
-  if ((!hardware.cpu.has(cpu) && !measured?.cpu.has(cpu)) ||
-      (!hardware.gpu.has(gpu) && !measured?.gpu.has(gpu)) || !Number.isInteger(ram) || ram < 1 || ram > 1024) {
-    throw new RangeError("Choose a processor, graphics card, and memory amount from the lists.");
+  if (!reported.cpu || !reported.gpu || !Number.isInteger(ram) || ram < 1 || ram > 1024) {
+    throw new RangeError("Enter a processor and graphics card name, and choose a memory amount.");
   }
   if (!["0", "1"].includes(dx) || !["best", "actionable", "all", "estimated", ...EVIDENCE].includes(view)) {
     throw new RangeError("Check the compatibility filter or DirectX setting.");
   }
-  return { cpu, gpu, ram, ...catalogueFilters(query, info), view, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
+  const resolved = resolveHardware(query);
+  const identify = (kind) => hardware[kind].has(resolved[kind]) || measured?.[kind].has(resolved[kind])
+    ? resolved[kind] : `unlisted:${reported[kind]}`;
+  return { cpu: identify("cpu"), gpu: identify("gpu"), ram, ...catalogueFilters(query, info),
+    view, modernDirectX: dx === "1", browseFallback: query.get("fallback") === "1" };
 }
 
 export function evidenceFor(row, profile, compareModels) {
@@ -152,7 +162,12 @@ export function evidenceFor(row, profile, compareModels) {
 }
 
 export function presentProfile({ cpu, gpu, ram }) {
-  return { cpu: hardwareLabel(cpu, "cpu"), gpu: hardwareLabel(gpu, "gpu"), ram };
+  const coverage = (id, kind) => id.startsWith("unlisted:") ? "unrecognised"
+    : Object.hasOwn(HARDWARE_REFERENCE[kind], id) ? "estimated" : "incomplete";
+  return {
+    cpu: hardwareLabel(cpu, "cpu"), gpu: hardwareLabel(gpu, "gpu"), ram,
+    hardwareCoverage: { cpu: coverage(cpu, "cpu"), gpu: coverage(gpu, "gpu") },
+  };
 }
 
 export function gamePresenter(info, config) {

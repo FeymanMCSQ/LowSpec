@@ -1,6 +1,6 @@
 import { parseDxDiag } from "./dxdiag.mjs";
 import {
-  artwork, create, number, option, post, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel,
+  artwork, create, hardwareCoverageNote, number, option, post, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel,
 } from "./game-ui.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -30,6 +30,21 @@ let result;
 let pending;
 function makeCombobox(input, list, models) {
   const byId = new Map(models.map((model) => [model.id, model]));
+  const searchIndex = models.map((model) => {
+    const names = [model.label, model.id, ...(model.aliases ?? [])];
+    return { model, keys: names.map(modelKey), text: names.join(" ").toLowerCase() };
+  });
+  const byName = new Map();
+  for (const { model, keys } of searchIndex) {
+    for (const key of keys) {
+      const previous = byName.get(key);
+      byName.set(key, previous === undefined || previous === model ? model : null);
+    }
+  }
+  const matchExactName = (value) => {
+    const model = byName.get(modelKey(value));
+    return model?.requiresVariant ? null : model;
+  };
   let candidates = [];
   let selected = null;
   let focused = -1;
@@ -47,11 +62,10 @@ function makeCombobox(input, list, models) {
     const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const compact = (text) => text.replace(/[^a-z0-9]/g, "");
     const alias = modelKey(query);
-    candidates = models.filter((model) => (alias && [model.label, model.id].some((value) => modelKey(value).includes(alias))) ||
+    candidates = searchIndex.filter(({ keys, text }) => (alias && keys.some((key) => key.includes(alias))) ||
       tokens.every((token) => {
-      const haystack = `${model.label.toLowerCase()} ${model.id}`;
-      return haystack.includes(token) || (compact(token).length >= 3 && compact(haystack).includes(compact(token)));
-    })).slice(0, 45);
+        return text.includes(token) || (compact(token).length >= 3 && compact(text).includes(compact(token)));
+    })).slice(0, 45).map(({ model }) => model);
     focused = -1;
     list.replaceChildren();
     candidates.forEach((model, i) => {
@@ -65,7 +79,7 @@ function makeCombobox(input, list, models) {
       });
       list.append(item);
     });
-    if (!candidates.length) list.append(create("li", "No models match this search.", "no-option"));
+    if (!candidates.length) list.append(create("li", "You can search with the name you entered.", "no-option"));
     list.hidden = false;
     input.setAttribute("aria-expanded", "true");
     input.removeAttribute("aria-activedescendant");
@@ -86,8 +100,10 @@ function makeCombobox(input, list, models) {
   });
   input.addEventListener("click", () => { if (list.hidden) show(selected ? "" : input.value); });
   input.addEventListener("input", () => {
-    selected = null;
-    show(input.value);
+    const exact = matchExactName(input.value);
+    selected = exact?.id ?? null;
+    if (exact) close();
+    else show(input.value);
   });
   input.addEventListener("blur", close);
   input.addEventListener("keydown", (event) => {
@@ -103,7 +119,10 @@ function makeCombobox(input, list, models) {
     }
   });
   return {
-    set(id) { if (byId.has(id)) choose(byId.get(id)); },
+    set(id) {
+      if (byId.has(id)) choose(byId.get(id));
+      else this.prefill(id);
+    },
     prefill(value) {
       selected = null;
       input.value = value;
@@ -113,7 +132,7 @@ function makeCombobox(input, list, models) {
       if (selected) return selected;
       const query = input.value.trim().toLowerCase();
       return models.find((model) => model.id === query || model.label.toLowerCase() === query)?.id
-        ?? findReportedModel(query, models)?.id ?? null;
+        ?? matchExactName(query)?.id ?? null;
     },
   };
 }
@@ -130,8 +149,17 @@ function modelKey(name) {
 function findReportedModel(name, models) {
   const key = modelKey(name);
   if (!key) return null;
-  const matches = models.filter(({ id, label }) => [id, label].some((part) => modelKey(part) === key));
+  const matches = models.filter(({ id, label, aliases = [] }) => [id, label, ...aliases].some((part) => modelKey(part) === key));
   return matches.length === 1 && !matches[0].requiresVariant ? matches[0] : null;
+}
+
+function hostGraphics(name, cpu) {
+  const key = modelKey(name);
+  const gpu = cpu?.integratedGpu;
+  if (gpu && (key === "intelirisxe" && gpu.startsWith("intel iris xe ") ||
+      /^inteluhd(?:24eu)?$/.test(key) && gpu.startsWith("intel uhd graphics ") ||
+      /^(?:amd)?radeon(?:rx)?$/.test(key) && gpu.startsWith("amd radeon "))) return gpu;
+  return null;
 }
 
 function readHardwareReport() {
@@ -172,9 +200,9 @@ function applyHardwareReport(report) {
 
   const gpus = new Map();
   const irisXeReported = report.gpus.some((name) => modelKey(name) === "intelirisxe");
-  const pairedGraphics = irisXeReported && options.gpus.find((model) => model.id === cpu?.integratedGpu);
   for (const name of report.gpus) {
-    const model = (modelKey(name) === "intelirisxe" && pairedGraphics) || findReportedModel(name, options.gpus);
+    const linked = hostGraphics(name, cpu);
+    const model = (linked && options.gpus.find(({ id }) => id === linked)) || findReportedModel(name, options.gpus);
     if (model) gpus.set(model.id, model);
   }
   const choices = $("detected-gpus");
@@ -211,7 +239,7 @@ function applyHardwareReport(report) {
   ].filter(Boolean);
   const message = $("hardware-report");
   const reportedGraphics = report.gpus.length > 1 ? ` Windows reported: ${report.gpus.join(", ")}.` : "";
-  const variantHint = irisXeReported && !pairedGraphics
+  const variantHint = irisXeReported && !hostGraphics("Intel Iris Xe Graphics", cpu)
     ? " Windows reported Iris Xe without the variant. Search for Iris Xe to see the 80 EU and 96 EU choices."
     : "";
   message.textContent = missing.length
@@ -304,29 +332,47 @@ function showCollection(view) {
     : genre ? `${genre} games` : headings[collection] ?? (active && view !== "all" ? "Game recommendations" : "Browse games");
   const canBrowse = options.completeCatalogue || Boolean(active);
   $("collections").hidden = !canBrowse;
-  $("genre-collections").hidden = !canBrowse || !$("genre-tiles").childElementCount;
+  $("genre-collections").hidden = !canBrowse || !options.genreCollections?.length;
   for (const button of collectionButtons) {
     const name = button.dataset.collection;
     button.hidden = (name === "indie" && !options.genres.includes("Indie")) ||
       (!active && (name === "best" || name === "borderline"));
     button.setAttribute("aria-pressed", String(name === collection));
   }
-  for (const tile of $("genre-tiles").children) {
+  for (const tile of $("genre-collections").querySelectorAll("button[data-genre]")) {
     tile.setAttribute("aria-pressed", String(!titleQuery && genre === tile.dataset.genre));
   }
 }
 
 function populateGenreTiles(collections) {
-  const tiles = collections.map(({ genre, headerImage }) => {
-    const tile = create("button", null, "genre-tile");
-    tile.type = "button";
-    tile.dataset.genre = genre;
+  const tiles = collections.filter(({ featured }) => featured).map(({ genre, headerImage }) => {
+    const tile = genreButton(genre, "genre-tile");
     const cover = artwork(headerImage, genre);
     cover.setAttribute("aria-hidden", "true");
     tile.append(cover, create("span", genre, "genre-label"));
     return tile;
   });
   $("genre-tiles").replaceChildren(...tiles);
+  const groups = new Map();
+  for (const { genre, kind, featured, members } of collections) {
+    if (featured || members < 40) continue;
+    if (!groups.has(kind)) groups.set(kind, []);
+    groups.get(kind).push(genreButton(genre, "secondary"));
+  }
+  $("genre-list").replaceChildren(...[["Genre", "Genres"], ["Subgenre", "Subgenres"], ["Mechanic", "Mechanics"]]
+    .filter(([kind]) => groups.has(kind)).map(([kind, label]) => {
+      const group = create("div", null, "genre-group");
+      group.append(create("h3", label), ...groups.get(kind));
+      return group;
+    }));
+  $("more-genres").hidden = !groups.size;
+}
+
+function genreButton(genre, className) {
+  const button = create("button", className === "genre-tile" ? null : genre, className);
+  button.type = "button";
+  button.dataset.genre = genre;
+  return button;
 }
 
 function empty(title, message, error = false) {
@@ -386,6 +432,9 @@ function render(data, returning) {
     editHardware,
   ] : []));
   context.hidden = !data.profile;
+  const coverage = hardwareCoverageNote(data.profile);
+  $("hardware-coverage").textContent = coverage;
+  $("hardware-coverage").hidden = !coverage;
   $("hardware-hint").textContent = active ? "Edit your specs" : "Add your specs";
   setSpotlight(data.items, returning);
   $("game-list").replaceChildren(...data.items.map(card));
@@ -425,6 +474,7 @@ async function search(page = 1, scroll = false, returning = null) {
   $("game-list").replaceChildren();
   $("borderline-note").hidden = true;
   $("evidence-notice").hidden = true;
+  $("hardware-coverage").hidden = true;
   const query = new URLSearchParams({
     ...(active ? { ...active, modernDirectX: active.modernDirectX ? "1" : "0", view: $("view").value, fallback: "1" }
       : { browse: "1" }),
@@ -509,11 +559,11 @@ function useSample() {
 $("profile-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!options) return;
-  const cpu = selector.cpu.value();
-  const gpu = selector.gpu.value() ?? (/^intelirisxe$/.test(modelKey($("gpu").value))
-    ? options.cpus.find(({ id }) => id === cpu)?.integratedGpu : null);
+  const cpu = selector.cpu.value() ?? $("cpu").value.trim();
+  const gpu = selector.gpu.value() ?? hostGraphics($("gpu").value, options.cpus.find(({ id }) => id === cpu))
+    ?? $("gpu").value.trim();
   if (!cpu || !gpu) {
-    $("field-error").textContent = "Choose a processor and graphics card from the search results.";
+    $("field-error").textContent = "Enter a processor and graphics card.";
     $("field-error").hidden = false;
     $(cpu ? "gpu" : "cpu").focus();
     return;
@@ -557,9 +607,12 @@ for (const button of collectionButtons) {
     });
   });
 }
-$("genre-tiles").addEventListener("click", (event) => {
+$("genre-collections").addEventListener("click", (event) => {
   const tile = event.target.closest("button[data-genre]");
-  if (tile) openCollection({ genre: tile.dataset.genre, budget: $("budget").value }, true);
+  if (tile) {
+    $("more-genres").open = false;
+    openCollection({ genre: tile.dataset.genre, budget: $("budget").value }, true);
+  }
 });
 $("filters").addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || !$("filters").open) return;
@@ -677,10 +730,10 @@ async function initialize() {
     } else {
       const saved = readProfile();
       const profile = saved?.hardware;
-      if (profile && options.cpus.some(({ id }) => id === profile.cpu) &&
-          options.gpus.some(({ id }) => id === profile.gpu) && options.ram.includes(profile.ram)) {
+      if (profile && profile.ram >= 1 && profile.ram <= 1024) {
         selector.cpu.set(profile.cpu);
         selector.gpu.set(profile.gpu);
+        if (!options.ram.includes(profile.ram)) option($("ram"), String(profile.ram), `${profile.ram} GiB`);
         $("ram").value = String(profile.ram);
         $("directx").checked = profile.modernDirectX;
         active = profile;

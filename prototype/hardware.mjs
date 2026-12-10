@@ -1,5 +1,7 @@
 import { makeProfile } from "../runtime/compatibility.mjs";
 import { gpuCapabilities, HARDWARE_REFERENCE } from "./performance/model.mjs";
+import { HARDWARE_IDENTITIES } from "../runtime/hardware.mjs";
+import additionalSpecs from "./performance/specifications.json" with { type: "json" };
 
 const intel = (sku) => `https://www.intel.com/content/www/us/en/products/sku/${sku}/specifications.html`;
 
@@ -76,6 +78,10 @@ export const LOW_END_CONFIGS = [
   { cpu: "intel core i5-6500", gpu: "nvidia gtx 1050", ram: 8 },
 ];
 
+export function linkedGraphics(cpu) {
+  return CPU_SPECS.get(cpu)?.integratedGpu ?? HARDWARE_IDENTITIES.cpu[cpu]?.integratedGpu;
+}
+
 export function compareSpecifications(kind, actual, required) {
   if (kind !== "cpu") return null;
   const part = CPU_SPECS.get(actual);
@@ -114,7 +120,8 @@ export function discoveryProfile({ cpu, gpu, ram, modernDirectX, memoryChannels 
   const video = GPU_SPECS.get(gpu);
   const capabilities = legacy ? {} : gpuCapabilities(gpu, { cpu });
   return makeProfile({
-    cpu: { ...part, ...specs, ...instructionSets(cpu, legacy ? null : (part ?? specs)), model: cpu },
+    cpu: { ...(extended ? additionalSpecs.cpu[cpu] : null), ...part, ...specs,
+      ...instructionSets(cpu, legacy ? null : (part ?? specs)), model: cpu },
     gpu: { ...capabilities, ...video, model: gpu },
     ramMiB: ram * 1024,
     memoryChannels,
@@ -125,8 +132,10 @@ export function discoveryProfile({ cpu, gpu, ram, modernDirectX, memoryChannels 
 }
 
 export function hardwareLabel(model, kind) {
+  if (model.startsWith("unlisted:")) return model.slice("unlisted:".length);
   const known = (kind === "cpu" ? CPU_SPECS : GPU_SPECS).get(model);
   if (known) return known.label;
+  if (HARDWARE_IDENTITIES[kind][model]) return HARDWARE_IDENTITIES[kind][model].label;
   return model.split(" ").map((word) => {
     if (/^(?:amd|nvidia|rtx|gtx|gts|gt|mx|rx|hd|uhd|gpu|fx|ti|xt|xtx|gre|eu|gb|\d+gb)$/.test(word)) {
       return word[0] === "n" ? "NVIDIA" : word.toUpperCase().replace("TI", "Ti");

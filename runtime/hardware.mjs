@@ -1,11 +1,35 @@
 import hardwareRules from "./hardware-rules.json" with { type: "json" };
+import identities from "./device-identities.json" with { type: "json" };
+
+export const HARDWARE_IDENTITIES = { cpu: identities.cpu, gpu: identities.gpu };
 
 const rules = Object.fromEntries(Object.entries(hardwareRules).map(([kind, entries]) => [
   kind, entries.map(([pattern, replacement]) => [new RegExp(`^(?:${pattern})$`), replacement]),
 ]));
 
+const aliasKey = (name) => name.normalize("NFKC").toLowerCase()
+  .replace(/\((?:r|tm)\)|[®™]/g, "").replace(/[^a-z0-9+]/g, "");
+const aliases = { cpu: new Map(), gpu: new Map() };
+for (const kind of ["cpu", "gpu"]) {
+  for (const [id, entry] of Object.entries(HARDWARE_IDENTITIES[kind])) {
+    for (const name of [id, entry.label, ...(entry.aliases ?? [])]) {
+      const key = aliasKey(name);
+      const prior = aliases[kind].get(key);
+      aliases[kind].set(key, prior === undefined || prior === id ? id : null);
+    }
+  }
+}
+
+export function readHardwareName(value) {
+  if (typeof value !== "string") return null;
+  const clean = value.trim().normalize("NFKC");
+  return clean.length <= 100 && /[\p{L}\p{N}]/u.test(clean)
+    && /^[\p{L}\p{N}\p{M} ._()@+&/™®:·–-]+$/u.test(clean) ? clean : null;
+}
+
 export function normalizeModel(name, kind) {
   if (typeof name !== "string" || !Object.hasOwn(rules, kind)) return null;
+  if (name.startsWith("unlisted:")) return null;
   let value = name.replace(/[®™]/g, "").normalize("NFKC").toLowerCase()
     .replace(/\((?:r|tm)\)|[®™]/g, "").replace(/[–‑]/g, "-").replace(/\s+/g, " ").trim();
   if (kind === "cpu") {
@@ -23,5 +47,5 @@ export function normalizeModel(name, kind) {
   for (const [pattern, replacement] of rules[kind]) {
     if (pattern.test(value)) return value.replace(pattern, replacement).replace(/\s+/g, " ").trim();
   }
-  return null;
+  return aliases[kind].get(aliasKey(value)) ?? aliases[kind].get(aliasKey(name)) ?? null;
 }

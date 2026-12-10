@@ -8,6 +8,19 @@ async function openExample(page) {
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
 }
 
+test("typed hardware can browse with the available checks", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("combobox", { name: "Processor" }).fill("Unlisted Example CPU");
+  await page.getByRole("combobox", { name: "Graphics card" }).fill("Intel UHD Graphics 610");
+  const memory = page.getByLabel("System memory");
+  await memory.focus();
+  await memory.selectOption("8");
+  await page.getByRole("button", { name: "Find games" }).click();
+  await expect(page.locator("#hardware-coverage")).toContainText("Processor name isn’t recognised");
+  await expect(page.locator("#hardware-coverage")).toContainText("Graphics card identified, with incomplete performance data");
+  await expect(page.locator(".game-card").first()).toBeVisible();
+});
+
 test("homepage, hardware selection, evidence and paging", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find Steam games for your PC");
@@ -17,7 +30,7 @@ test("homepage, hardware selection, evidence and paging", async ({ page }) => {
   await page.getByRole("option", { name: "Intel Core i5-8250U" }).click();
   const gpu = page.getByRole("combobox", { name: "Graphics card" });
   await gpu.fill("uhd 620");
-  await page.getByRole("option", { name: "Intel UHD Graphics 620" }).click();
+  await page.getByRole("option", { name: "Intel UHD Graphics 620", exact: true }).click();
   await page.getByLabel("System memory").selectOption("8");
   await page.getByRole("button", { name: "Find games" }).click();
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();

@@ -44,9 +44,10 @@ Use the same queries for their corresponding filters and preserve the
 selected query when a user returns from a game.
 
 Use a shallow **Browse by genre** shelf above the results. Each tile takes
-its cover from a game in that genre. Puzzle and Horror also use matching
-Steam tags. Selecting a tile applies the genre dropdown, keeps the current
-hardware and budget, and opens that collection's results.
+its cover from an offline classification of Steam genres, leading gameplay
+tags and the store description. **More genres** opens a compact list of
+additional genres, subgenres, and mechanics. Selecting a collection applies
+the genre dropdown, keeps the current hardware and budget, and opens its results.
 
 Use approximately six columns on wide desktop, three on tablet, and two
 on the phone. Put price, Steam reviews, and a short verdict immediately

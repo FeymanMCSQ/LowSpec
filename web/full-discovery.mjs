@@ -9,10 +9,11 @@ export async function discoveryFeatures(db) {
   const cached = schemas.get(db);
   if (cached) return cached;
   const query = Promise.resolve().then(() => db.prepare(`SELECT name FROM sqlite_master
-    WHERE type='table' AND name IN ('discovery_titles', 'publisher_minimum')`).all())
+    WHERE type='table' AND name IN ('discovery_titles', 'publisher_minimum', 'discovery_genre_cards')`).all())
     .then(({ results }) => ({
       complete: results.some(({ name }) => name === "discovery_titles"),
       publisherText: results.some(({ name }) => name === "publisher_minimum"),
+      indexedGenres: results.some(({ name }) => name === "discovery_genre_cards"),
     }));
   schemas.set(db, query);
   try {
@@ -23,7 +24,12 @@ export async function discoveryFeatures(db) {
   }
 }
 
-const SELECT_PAGE = `
+function genrePredicate(genreBit) {
+  return genreBit ? "d.appid IN (SELECT appid FROM discovery_genre_members WHERE mask & ? <> 0)"
+    : "(i.genre = '' OR EXISTS (SELECT 1 FROM json_each(d.genres) WHERE value = i.genre))";
+}
+
+const selectPage = (genreBit) => `
 WITH input AS (
   SELECT ? AS cpu, ? AS gpu, ? AS ram_mib, ? AS genre, ? AS budget, ? AS cap,
     ? AS requested_view, ? AS requested_page, ? AS fallback, CAST(? AS INTEGER) AS page_size, ? AS title
@@ -39,8 +45,7 @@ WITH input AS (
   FROM grades JOIN discovery_titles d USING (group_id)
   CROSS JOIN input i
   LEFT JOIN measurements m ON m.appid = d.appid AND m.cpu = i.cpu AND m.gpu = i.gpu AND m.ram_mib = i.ram_mib
-  WHERE (i.genre = '' OR d.appid IN (SELECT value FROM json_each(?))
-         OR EXISTS (SELECT 1 FROM json_each(d.genres) WHERE value = i.genre))
+  WHERE ${genrePredicate(genreBit)}
     AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
     AND (i.title = '' OR instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)
 ), filtered AS MATERIALIZED (
@@ -144,7 +149,7 @@ export function presentAssessment(row, info, assess) {
   return { ...presentTitle(row), ...assess(row), requirementsSource: row.source_id };
 }
 
-export async function browseCatalogue(db, { genre, budget, title, page }, taggedAppIds = null) {
+export async function browseCatalogue(db, { genre, budget, title, page }, genreBit) {
   // Catalogue position is already ranked using the pinned review snapshot.
   const { results } = await db.prepare(`
     WITH input AS (SELECT ? AS genre, ? AS budget, ? AS cap, ? AS title, ? AS requested_page, CAST(? AS INTEGER) AS page_size),
@@ -152,8 +157,7 @@ export async function browseCatalogue(db, { genre, budget, title, page }, tagged
       SELECT d.appid, d.position,
         CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END AS exact_match
       FROM discovery_titles d CROSS JOIN input i
-      WHERE (i.genre = '' OR d.appid IN (SELECT value FROM json_each(?))
-             OR EXISTS (SELECT 1 FROM json_each(d.genres) WHERE value = i.genre))
+      WHERE ${genrePredicate(genreBit)}
         AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
         AND (i.title = '' OR instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)
     ), totals AS (
@@ -168,7 +172,7 @@ export async function browseCatalogue(db, { genre, budget, title, page }, tagged
     SELECT nav.*, t.appid, t.name, t.genres, t.price_cents
     FROM nav LEFT JOIN visible ON 1=1 LEFT JOIN titles t ON t.appid = visible.appid
     ORDER BY visible.exact_match, visible.position, visible.appid
-  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, PAGE_SIZE, taggedAppIds).all();
+  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, PAGE_SIZE, ...(genreBit ? [genreBit] : [])).all();
   const summary = results[0];
   return {
     total: summary.total, shown: summary.total, page: summary.page, pages: summary.pages, pageSize: PAGE_SIZE,
@@ -177,12 +181,12 @@ export async function browseCatalogue(db, { genre, budget, title, page }, tagged
   };
 }
 
-export async function searchCatalogue(db, info, config, taggedAppIds = null) {
+export async function searchCatalogue(db, info, config, genreBit) {
   const assess = assessmentFor(config);
   const grades = await groupGrades(db, info, config, assess);
   const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
-  const { results } = await db.prepare(SELECT_PAGE).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
-    view, page, Number(browseFallback), PAGE_SIZE, title.toLowerCase(), grades, taggedAppIds).all();
+  const { results } = await db.prepare(selectPage(genreBit)).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
+    view, page, Number(browseFallback), PAGE_SIZE, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : [])).all();
   const summary = results[0];
   return {
     counts: Object.fromEntries(ASSESSED_TYPES.map((type) => [type, summary[type]])),
