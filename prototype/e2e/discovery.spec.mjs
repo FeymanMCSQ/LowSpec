@@ -22,6 +22,8 @@ test("homepage, hardware selection, evidence and paging", async ({ page }) => {
   await page.getByRole("button", { name: "Find games" }).click();
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
   await expect(page.getByText("Page 1 of 2")).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Browse collections" })
+    .getByRole("button", { name: "All shortlist games" })).toBeVisible();
   await page.getByRole("link", { name: "Paper Harbor" }).click();
   await expect(page).toHaveURL(/\/game\/\d+$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Paper Harbor");
@@ -61,7 +63,7 @@ test("budget and genre filters plus borderline results", async ({ page }) => {
   await page.getByLabel("Budget").selectOption("free");
   await page.getByRole("button", { name: "Find games" }).click();
   await expect(page.locator(".game-card")).toHaveCount(2);
-  await expect(page.getByText("Free to play", { exact: true }).filter({ visible: true })).toHaveCount(2);
+  await expect(page.locator(".game-card .price")).toHaveText(["Free to play", "Free to play"]);
 });
 
 test("a shortlist with no recommendations still shows evidence and filter counts", async ({ page }) => {

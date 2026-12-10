@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 
 const privateURL = "http://127.0.0.1:3041";
+const featuredGenres = ["Action", "RPG", "Strategy", "Simulation", "Adventure", "Puzzle", "Racing", "Horror"];
 const profile = {
   cpu: "12th Gen Intel(R) Core(TM) i5-1240P",
   gpu: "Intel(R) Iris(R) Xe Graphics",
@@ -29,10 +30,17 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
   expect(publicOptions).toMatchObject({ completeCatalogue: true, gameMetadata: true, readOnly: true, privatePreview: false });
   expect(privateOptions).toMatchObject({ completeCatalogue: true, gameMetadata: true, readOnly: false, privatePreview: true });
   expect(publicOptions).toEqual({ ...privateOptions, privatePreview: false, readOnly: true });
+  expect(publicOptions.genreCollections.map(({ genre }) => genre)).toEqual(featuredGenres);
+  expect(publicOptions.genres).toEqual(expect.arrayContaining(featuredGenres));
+  const covers = publicOptions.genreCollections.map(({ headerImage }) => headerImage);
+  expect(new Set(covers).size).toBe(featuredGenres.length);
+  for (const cover of covers) expect(cover).toMatch(/^https:\/\/[^/]+\.steamstatic\.com\//);
 
   for (const query of [
     { browse: "1" },
     { browse: "1", budget: "free", genre: "Indie", page: "2" },
+    { browse: "1", genre: "Puzzle" },
+    { ...profile, genre: "Horror", view: "best" },
     { ...profile, view: "best" },
     { ...profile, view: "borderline", budget: "10", genre: "Indie", page: "2" },
     { ...profile, view: "all", page: "999999" },
@@ -50,6 +58,20 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
     if (query.browse && query.budget === "free") {
       expect(publicGames.page).toBe(2);
       expect(publicGames.items.every(({ priceCents, genres }) => priceCents === 0 && genres.includes("Indie"))).toBe(true);
+    }
+    if (query.genre === "Puzzle") {
+      const items = publicGames.items;
+      expect(items.length).toBeGreaterThan(0);
+      expect(items.every(({ tags }) => tags.includes("Puzzle"))).toBe(true);
+      const quality = items.map(({ reviews }) => (reviews.positive + 30) / (reviews.total + 50));
+      expect(quality).toEqual([...quality].sort((a, b) => b - a));
+    }
+    if (query.genre === "Horror") {
+      const items = publicGames.items;
+      expect(items.some(({ actionable }) => actionable)).toBe(true);
+      expect(items.every(({ tags }) => tags.includes("Horror"))).toBe(true);
+      const grades = items.map(({ type }) => ["tested", "minimum", "likely", "borderline"].indexOf(type));
+      expect(grades).toEqual([...grades].sort((a, b) => a - b));
     }
   }
 
@@ -111,6 +133,10 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       const anonymousTitles = await cards.locator("h3").allTextContents();
       await confirmArtwork(cards.first().locator("img"));
       await expect(page.getByRole("navigation", { name: "Browse collections" })).toBeVisible();
+      const genreShelf = page.getByRole("region", { name: "Browse by genre" });
+      await expect(genreShelf.locator(".genre-label")).toHaveText(featuredGenres);
+      await expect(genreShelf.getByRole("button")).toHaveCount(featuredGenres.length);
+      await confirmArtwork(genreShelf.getByRole("button", { name: "Horror" }).locator("img"));
       if (testInfo.project.name === "desktop") {
         const spotlight = page.locator("#spotlight");
         await expect(spotlight).toBeVisible();
@@ -158,6 +184,25 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
         await decodeVisible(page);
         await page.screenshot({ path: join(screenshotDir, `${testInfo.project.name}-catalogue.png`), animations: "disabled" });
       }
+
+      const horror = genreShelf.getByRole("button", { name: "Horror" });
+      const horrorSearch = page.waitForResponse((response) => {
+        const url = new URL(response.url());
+        return url.pathname === "/api/games" && url.searchParams.get("genre") === "Horror";
+      });
+      await horror.click();
+      const horrorGames = await (await horrorSearch).json();
+      await expect(page.getByRole("heading", { name: "Horror games" })).toBeVisible();
+      await expect(horror).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#result-context")).toContainText("Intel Core i5-1240P");
+      await expect(page.locator("#result-context")).toContainText("Intel Iris Xe · 80 EU");
+      await expect(cards.locator("h3")).toHaveText(horrorGames.items.map(({ name }) => name));
+      const horrorGame = cards.first().getByRole("link");
+      await horrorGame.click();
+      await expect(page.locator(".game-compatibility .evidence-badge")).toBeVisible();
+      await page.getByRole("link", { name: /Browse games/ }).click();
+      await expect(horror).toHaveAttribute("aria-pressed", "true");
+      await expect(horrorGame).toBeFocused();
 
       await page.getByRole("navigation", { name: "Browse collections" }).getByRole("button", { name: "Indie", exact: true }).click();
       await expect(page.getByRole("heading", { name: "Indie games" })).toBeVisible();

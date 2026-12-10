@@ -299,14 +299,34 @@ function selectedCollection(view) {
 function showCollection(view) {
   const collection = selectedCollection(view);
   const headings = { best: "Best for your PC", free: "Free to play", indie: "Indie games", borderline: "Worth trying" };
+  const { genre } = activeFilters;
   $("results-title").textContent = titleQuery ? "Search results"
-    : headings[collection] ?? (active && view !== "all" ? "Game recommendations" : "Browse games");
+    : genre ? `${genre} games` : headings[collection] ?? (active && view !== "all" ? "Game recommendations" : "Browse games");
+  const canBrowse = options.completeCatalogue || Boolean(active);
+  $("collections").hidden = !canBrowse;
+  $("genre-collections").hidden = !canBrowse || !$("genre-tiles").childElementCount;
   for (const button of collectionButtons) {
     const name = button.dataset.collection;
     button.hidden = (name === "indie" && !options.genres.includes("Indie")) ||
       (!active && (name === "best" || name === "borderline"));
     button.setAttribute("aria-pressed", String(name === collection));
   }
+  for (const tile of $("genre-tiles").children) {
+    tile.setAttribute("aria-pressed", String(!titleQuery && genre === tile.dataset.genre));
+  }
+}
+
+function populateGenreTiles(collections) {
+  const tiles = collections.map(({ genre, headerImage }) => {
+    const tile = create("button", null, "genre-tile");
+    tile.type = "button";
+    tile.dataset.genre = genre;
+    const cover = artwork(headerImage, genre);
+    cover.setAttribute("aria-hidden", "true");
+    tile.append(cover, create("span", genre, "genre-label"));
+    return tile;
+  });
+  $("genre-tiles").replaceChildren(...tiles);
 }
 
 function empty(title, message, error = false) {
@@ -515,18 +535,32 @@ for (const id of ["genre", "budget"]) {
     if (options) search();
   });
 }
+
+function openCollection({ genre = "", budget = "any", view = active ? "best" : "all" }, fromGenre = false) {
+  $("genre").value = genre;
+  $("budget").value = budget;
+  activeFilters = { genre: $("genre").value, budget: $("budget").value };
+  titleQuery = $("title-query").value = "";
+  $("view").value = view;
+  $("filters").open = false;
+  if (fromGenre) $("results-title").focus({ preventScroll: true });
+  search(1, fromGenre);
+}
+
 for (const button of collectionButtons) {
   button.addEventListener("click", () => {
     const collection = button.dataset.collection;
-    $("genre").value = collection === "indie" ? "Indie" : "";
-    $("budget").value = collection === "free" ? "free" : "any";
-    activeFilters = { genre: $("genre").value, budget: $("budget").value };
-    titleQuery = $("title-query").value = "";
-    $("view").value = collection === "borderline" ? "borderline" : collection === "all" || !active ? "all" : "best";
-    $("filters").open = false;
-    search();
+    openCollection({
+      genre: collection === "indie" ? "Indie" : "",
+      budget: collection === "free" ? "free" : "any",
+      view: collection === "borderline" || collection === "all" ? collection : undefined,
+    });
   });
 }
+$("genre-tiles").addEventListener("click", (event) => {
+  const tile = event.target.closest("button[data-genre]");
+  if (tile) openCollection({ genre: tile.dataset.genre, budget: $("budget").value }, true);
+});
 $("filters").addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || !$("filters").open) return;
   $("filters").open = false;
@@ -609,7 +643,8 @@ async function initialize() {
   try {
     options = await readJson("/api/options");
     $("title-search").hidden = !options.completeCatalogue;
-    $("collections").hidden = !options.completeCatalogue;
+    if (!options.completeCatalogue) $("collections").querySelector('[data-collection="all"]').textContent = "All shortlist games";
+    populateGenreTiles(options.demo ? [] : options.genreCollections ?? []);
     if (options.completeCatalogue && !location.hash && matchMedia("(max-width: 850px)").matches) {
       $("hardware-options").open = false;
     }
@@ -618,6 +653,7 @@ async function initialize() {
     option($("ram"), "", "Choose RAM");
     for (const ram of options.ram) option($("ram"), String(ram), `${ram} GiB`);
     for (const genre of options.genres) option($("genre"), genre, genre);
+    showCollection("all");
     for (const id of ["cpu", "gpu", "ram", "find", "sample", "open-helper"]) $(id).disabled = false;
     document.querySelector(".results").setAttribute("aria-busy", "false");
     $("empty").hidden = true;

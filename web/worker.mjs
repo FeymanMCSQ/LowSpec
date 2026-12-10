@@ -5,7 +5,7 @@ import {
 import { searchIndexed } from "./indexed-search.mjs";
 import { browseCatalogue, discoveryFeatures, searchCatalogue } from "./full-discovery.mjs";
 import { ASSESSMENT_VERSION } from "../prototype/performance/assessment.mjs";
-import { enrichPage, gameDetails, hasGameMetadata } from "./game-metadata.mjs";
+import { enrichPage, gameDetails, genreCollections, hasGameMetadata, TAG_GENRES } from "./game-metadata.mjs";
 
 const UNAVAILABLE = "Game recommendations are temporarily unavailable. Please try again shortly.";
 const OUTCOMES = new Set(["played", "performance_issues", "would_not_launch"]);
@@ -125,10 +125,14 @@ export default {
       const info = await catalogueInfo(env.DB, env[LOCAL_CATALOGUE]);
       if (!info) return json(request, 503, { error: UNAVAILABLE });
       if (pathname === "/api/options") {
-        const measured = await measuredHardware(env.DB, info.revision);
+        const { complete } = await discoveryFeatures(env.DB);
+        const [measured, gameMetadata, { collections, tagged }] = await Promise.all([
+          measuredHardware(env.DB, info.revision), hasGameMetadata(env.DB, info), genreCollections(env.DB, info, complete),
+        ]);
         return json(request, 200, {
-          ...options(info, measured), gameMetadata: await hasGameMetadata(env.DB, info), readOnly: env.READ_ONLY === true,
-          completeCatalogue: (await discoveryFeatures(env.DB)).complete,
+          ...options(info, measured), gameMetadata, readOnly: env.READ_ONLY === true, completeCatalogue: complete,
+          genres: [...new Set([...info.genres, ...tagged.keys()])].sort((a, b) => a.localeCompare(b, "en")),
+          genreCollections: collections,
         });
       }
       const detail = pathname === "/api/game";
@@ -147,6 +151,10 @@ export default {
       }
       const { complete } = await discoveryFeatures(env.DB);
       if (browse && !complete) return json(request, 400, { error: "This catalogue requires a hardware setup." });
+      const genre = url.searchParams.get("genre");
+      const taggedAppIds = complete && TAG_GENRES.has(genre)
+        ? (await genreCollections(env.DB, info, complete)).tagged.get(genre) : null;
+      if (taggedAppIds && !info.genres.includes(genre)) info.genres.push(genre);
       const config = browse ? { ...catalogueFilters(url.searchParams, info), browse }
         : searchParams(url.searchParams, info, measured);
       const cacheURL = new URL("/api/games", url);
@@ -156,8 +164,8 @@ export default {
       const cache = info.mode === "private" ? undefined : globalThis.caches?.default;
       const hit = await cache?.match(edgeKey).catch(() => null);
       const data = hit ? await hit.json() : (
-        browse ? await browseCatalogue(env.DB, config)
-          : complete ? await searchCatalogue(env.DB, info, config)
+        browse ? await browseCatalogue(env.DB, config, taggedAppIds)
+          : complete ? await searchCatalogue(env.DB, info, config, taggedAppIds)
           : await searchIndexed(env.DB, info, config) ?? pageOf(await cachedRanks(env.DB, info, config), config, pageSize(info))
       );
       if (cache && !hit) {

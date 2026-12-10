@@ -3,6 +3,9 @@ import { discoveryFeatures, presentAssessment } from "./full-discovery.mjs";
 import { assessmentFor } from "../prototype/performance/assessment.mjs";
 
 const metadataTables = new WeakMap();
+const genreIndexes = new WeakMap();
+const FEATURED_GENRES = ["Action", "RPG", "Strategy", "Simulation", "Adventure", "Puzzle", "Racing", "Horror"];
+export const TAG_GENRES = new Set(["Puzzle", "Horror"]);
 
 function cardTable(info) {
   return info.mode === "private" ? "game_metadata" : "game_cards";
@@ -17,6 +20,67 @@ export async function hasGameMetadata(db, info) {
   ).bind(cardTable(info)).first());
   metadataTables.set(db, { revision: info.revision, present });
   return present;
+}
+
+async function loadGenreCollections(db, info, complete) {
+  const genres = FEATURED_GENRES.filter((genre) => info.genres.includes(genre));
+  const tagged = new Map();
+  if (!await hasGameMetadata(db, info)) {
+    return { collections: genres.map((genre) => ({ genre, headerImage: null })), tagged };
+  }
+
+  const table = cardTable(info);
+  const { results: nativeCovers } = await db.prepare(`
+    SELECT json_extract(p.scope, '$[1]') AS genre, p.appid, m.header_image AS headerImage,
+      EXISTS (SELECT 1 FROM json_each(m.tags)
+              WHERE value = json_extract(p.scope, '$[1]') AND CAST(key AS INTEGER) < 5) AS featured
+    FROM pools p JOIN ${table} m USING (appid)
+    WHERE p.scope IN (SELECT value FROM json_each(?)) AND m.header_image IS NOT NULL
+    ORDER BY featured DESC, p.position, p.appid
+  `).bind(JSON.stringify(genres.map((genre) => JSON.stringify(["browse", genre, "any"])))).all();
+
+  const tagCovers = [];
+  if (complete) {
+    // Steam exposes these genres as tags. Build their membership once per catalogue
+    // revision so genre searches can match AppIDs without scanning each game's tags.
+    const { results } = await db.prepare(`
+      SELECT tag.value AS genre, d.appid, m.header_image AS headerImage,
+             CAST(tag.key AS INTEGER) < 5 AS featured
+      FROM ${table} m JOIN discovery_titles d USING (appid)
+      CROSS JOIN json_each(m.tags) tag
+      WHERE (instr(m.tags, '"Puzzle"') > 0 OR instr(m.tags, '"Horror"') > 0)
+        AND tag.value IN ('Puzzle', 'Horror')
+      ORDER BY featured DESC, d.position, d.appid
+    `).all();
+    for (const genre of TAG_GENRES) {
+      const members = results.filter((row) => row.genre === genre);
+      if (!members.length) continue;
+      tagged.set(genre, JSON.stringify(members.map(({ appid }) => appid)));
+      tagCovers.push(...members.filter(({ headerImage }) => headerImage));
+    }
+  }
+
+  const used = new Set();
+  const collections = FEATURED_GENRES.filter((genre) => genres.includes(genre) || tagged.has(genre)).map((genre) => {
+    const candidates = [...nativeCovers, ...tagCovers].filter((cover) => cover.genre === genre);
+    const cover = candidates.find(({ appid }) => !used.has(appid)) ?? candidates[0];
+    if (cover) used.add(cover.appid);
+    return { genre, headerImage: cover?.headerImage ?? null };
+  });
+  return { collections, tagged };
+}
+
+export async function genreCollections(db, info, complete) {
+  const cached = genreIndexes.get(db);
+  if (cached?.revision === info.revision) return cached.value;
+  const value = loadGenreCollections(db, info, complete);
+  genreIndexes.set(db, { revision: info.revision, value });
+  try {
+    return await value;
+  } catch (error) {
+    if (genreIndexes.get(db)?.value === value) genreIndexes.delete(db);
+    throw error;
+  }
 }
 
 function summary(row) {

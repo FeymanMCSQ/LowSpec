@@ -116,6 +116,15 @@ select, .combobox > input, #page-number, .title-search input { appearance: none;
 .helper-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
 #native-helper summary { cursor: pointer; }
 
+.genre-collections { margin-block-start: 17px; }
+.genre-collections h2 { font-size: 21px; margin-block-end: 7px; }
+.genre-tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.genre-tile { display: grid; align-items: end; height: 66px; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-align: start; }
+.genre-tile .artwork { grid-area: 1 / 1; align-self: stretch; aspect-ratio: auto; background: transparent; }
+.genre-tile .artwork-fallback { display: none; }
+.genre-label { grid-area: 1 / 1; z-index: 1; padding: 11px 8px 4px; font: 700 17px/1.15 var(--heading); background: linear-gradient(transparent, var(--shade) 72%); }
+.genre-tile:hover, .genre-tile[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
 .results { margin-block-start: 17px; min-width: 0; scroll-margin-block-start: 12px; }
 .collections { display: flex; flex-wrap: wrap; gap: 0 17px; border-block-end: 1px solid var(--line); }
 .collections button { color: var(--muted); background: transparent; padding: 8px 1px 6px; min-height: 38px; border: 0; border-block-end: 3px solid transparent; font-weight: 650; }
@@ -253,6 +262,8 @@ dialog::backdrop { background: var(--shade); }
   .spotlight { max-width: 255px; }
   .shop-copy h1 { max-width: 16ch; }
   .filter-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(90px, .65fr) auto; }
+  .genre-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .genre-tile { height: 57px; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .detail-hero { gap: 13px 16px; }
   .game-overview { padding: 12px; }
@@ -277,6 +288,11 @@ dialog::backdrop { background: var(--shade); }
   .panel-heading h2 { font-size: 18px; }
   .hardware-helper { gap: 0 10px; }
   .filter-fields { gap: 6px 8px; }
+  .genre-collections { margin-block-start: 12px; }
+  .genre-collections h2 { font-size: 19px; }
+  .genre-tiles { gap: 6px; }
+  .genre-tile { height: 48px; }
+  .genre-label { padding-inline: 5px; font-size: 15px; }
   .results { margin-top: 11px; }
   .collections { column-gap: 8px; }
   .collections button { min-height: 34px; padding: 6px 0 4px; font-size: 12px; }
