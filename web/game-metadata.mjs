@@ -4,14 +4,17 @@ import { assessmentFor } from "../prototype/performance/assessment.mjs";
 
 const metadataTables = new WeakMap();
 
+function cardTable(info) {
+  return info.mode === "private" ? "game_metadata" : "game_cards";
+}
+
 export async function hasGameMetadata(db, info) {
-  // The enriched metadata export is intentionally available only on localhost.
-  if (info.mode !== "private") return false;
+  if (info.mode === "demo") return false;
   const cached = metadataTables.get(db);
   if (cached?.revision === info.revision) return cached.present;
   const present = Boolean(await db.prepare(
-    "SELECT 1 AS present FROM sqlite_master WHERE type = 'table' AND name = 'game_metadata'",
-  ).first());
+    "SELECT 1 AS present FROM sqlite_master WHERE type = 'table' AND name = ?",
+  ).bind(cardTable(info)).first());
   metadataTables.set(db, { revision: info.revision, present });
   return present;
 }
@@ -34,11 +37,30 @@ export async function enrichPage(db, info, data) {
   if (!data.items.length || !await hasGameMetadata(db, info)) return data;
   const ids = data.items.map(({ appid }) => appid);
   const { results } = await db.prepare(`
-    SELECT appid, header_image, positive, negative, tags FROM game_metadata
+    SELECT appid, header_image, positive, negative, tags FROM ${cardTable(info)}
     WHERE appid IN (${ids.map(() => "?").join(",")})
   `).bind(...ids).all();
   const metadata = new Map(results.map((row) => [row.appid, summary(row)]));
   return { ...data, items: data.items.map((item) => ({ ...item, ...metadata.get(item.appid) })) };
+}
+
+async function readGameMetadata(db, info, appid) {
+  if (info.mode === "private") {
+    const row = await db.prepare("SELECT * FROM game_metadata WHERE appid = ?").bind(appid).first();
+    return row ? {
+      ...summary(row), screenshots: JSON.parse(row.screenshots), description: row.description,
+      releaseDate: row.release_date, developers: row.developers, publishers: row.publishers,
+    } : null;
+  }
+
+  const row = await db.prepare("SELECT * FROM game_cards WHERE appid = ?").bind(appid).first();
+  if (!row) return null;
+  const { payload } = await db.prepare("SELECT payload FROM game_detail_batches WHERE id = ?")
+    .bind(row.detail_batch).first();
+  const stream = new Blob([payload]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const batch = await new Response(stream).json();
+  const [screenshots, description, releaseDate, developers, publishers] = batch[appid];
+  return { ...summary(row), screenshots, description, releaseDate, developers, publishers };
 }
 
 export async function gameDetails(db, info, appid, config, readOnly) {
@@ -56,18 +78,13 @@ export async function gameDetails(db, info, appid, config, readOnly) {
     storeUrl: info.mode === "demo" ? null : `https://store.steampowered.com/app/${appid}/`,
   };
   const gameMetadata = await hasGameMetadata(db, info);
-  const details = gameMetadata
-    ? await db.prepare("SELECT * FROM game_metadata WHERE appid = ?").bind(appid).first()
-    : null;
+  const details = gameMetadata ? await readGameMetadata(db, info, appid) : null;
   const publisher = publisherText && info.mode === "private" ? await db.prepare(
     "SELECT display_text, unresolved_fields FROM publisher_minimum WHERE appid = ?",
   ).bind(appid).first() : null;
   return {
     ...game, profile: config ? presentProfile(config) : null, readOnly, gameMetadata,
     ...(publisher ? { publisherMinimum: publisher.display_text, unresolvedFields: JSON.parse(publisher.unresolved_fields) } : {}),
-    ...(details ? {
-      ...summary(details), screenshots: JSON.parse(details.screenshots), description: details.description,
-      releaseDate: details.release_date, developers: details.developers, publishers: details.publishers,
-    } : {}),
+    ...details,
   };
 }

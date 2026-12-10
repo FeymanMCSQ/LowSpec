@@ -1,1 +1,3 @@
-export { default } from "../web/vercel-catalogue.mjs";
+import { catalogueHandler } from "../web/vercel-catalogue.mjs";
+
+export default catalogueHandler(true);

@@ -64,7 +64,8 @@ test("full catalogue pages include unassessed games and title search returns an 
   assert.equal(all.scope, "catalogue");
   assert.equal(all.total, 38);
   assert.equal(all.counts.unknown, 37);
-  assert.equal(all.items.length, 6);
+  assert.equal(all.page, 2);
+  assert.equal(all.items.length, 14);
   assert.ok(all.items.every((game) => game.type === "unknown"));
   const exact = await run({ view: "all", title: "stardew valley" });
   assert.equal(exact.total, 1);

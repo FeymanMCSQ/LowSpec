@@ -4,9 +4,10 @@ The project owner confirmed permission for public use of snapshot
 `921589ebd591759d3b42c295` on December 9, 2026. The
 [release record](../web/releases/921589ebd591759d3b42c295.json) pins the inputs
 used for that release. The notes below retain the ingestion-time records.
-Clearance applies to the approved export. The separate enriched preview
-uses additional fields from the FronkonGames CSV and rebuilt publisher
-requirements in private evaluation.
+Later release records cover the normalized compatibility inputs and the
+FronkonGames fields displayed on public cards and game pages. Original
+publisher requirements text remains in the separate private evaluation.
+[Media release record](../web/releases/921589ebd591759d3b42c295-media.json)
 
 Review date is December 8, 2026. `sources.lock.json` records the acquired files, revisions, byte counts, hashes, and upstream rights status. Snapshot data is kept in the workspace. The source licenses and the upstream permissions each apply to their own material.
 

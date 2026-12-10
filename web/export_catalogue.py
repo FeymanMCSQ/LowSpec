@@ -24,8 +24,8 @@ FULL_TABLES = ("requirement_groups", "discovery_titles")
 COMPATIBILITY_INPUTS = """
     SELECT d.appid, g.source_id, g.cpu, g.gpu, g.ram_mib,
            g.gpu_vram_condition, g.extra_hardware_conditions, g.era
-    FROM compatibility.discovery_titles d
-    JOIN compatibility.requirement_groups g USING (group_id)
+    FROM {schema}.discovery_titles d
+    JOIN {schema}.requirement_groups g USING (group_id)
 """
 
 
@@ -54,9 +54,9 @@ def write_d1(db, output):
             output.write(f"INSERT INTO {table} VALUES ({values});\n")
 
 
-def compatibility_sha256(source):
+def compatibility_sha256(source, schema="compatibility"):
     digest = hashlib.sha256()
-    for row in source.execute(COMPATIBILITY_INPUTS + " ORDER BY d.appid"):
+    for row in source.execute(COMPATIBILITY_INPUTS.format(schema=schema) + " ORDER BY d.appid"):
         digest.update((json.dumps(tuple(row), separators=(",", ":")) + "\n").encode("utf-8"))
     return digest.hexdigest()
 
@@ -85,7 +85,7 @@ def build(source, dest, revision, mode, expanded_file=None, complete=False, comp
         if len(members) < POOL_SIZE:
             members.append(appid)
 
-    minimums = COMPATIBILITY_INPUTS if compatibility else """
+    minimums = COMPATIBILITY_INPUTS.format(schema="compatibility") if compatibility else """
         SELECT appid, source_id, cpu, gpu, ram_mib, gpu_vram_condition,
                extra_hardware_conditions, NULL AS era
         FROM requirements WHERE platform = 'windows' AND tier = 'minimum'

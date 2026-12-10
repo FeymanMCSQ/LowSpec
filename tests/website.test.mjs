@@ -129,14 +129,14 @@ test("an exact benchmark can surface a title outside the usual shortlist", async
   assert.equal(items[0].observation.average_fps, 42);
 });
 
-test("Vercel uses repaired compatibility for the complete cleared catalogue without private game metadata", async () => {
+test("Vercel serves the complete catalogue with repaired compatibility and enriched game pages", async () => {
   const response = await vercelOptions.fetch(new Request("https://lowspec.test/api/options"));
   assert.equal(response.status, 200);
   const { demo, readOnly, completeCatalogue, gameMetadata, defaults, snapshot, cpus, gpus } = await response.json();
   assert.equal(demo, false);
   assert.equal(readOnly, true);
   assert.equal(completeCatalogue, true);
-  assert.equal(gameMetadata, false);
+  assert.equal(gameMetadata, true);
   assert.equal(snapshot, "921589ebd591759d3b42c295");
   assert.equal(cpus.find(({ id }) => id === "intel core i5-1240p")?.integratedGpu, "intel iris xe 80 eu");
   assert.equal(cpus.find(({ id }) => id === "intel core i7-1260p")?.integratedGpu, "intel iris xe 96 eu");
@@ -156,13 +156,15 @@ test("Vercel uses repaired compatibility for the complete cleared catalogue with
   iris.set("view", "best");
   const best = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
   assert.equal(best.scope, "catalogue");
+  assert.equal(best.pageSize, 24);
+  assert.equal(best.items.length, 24);
   assert.equal(best.shown, best.actionable + best.counts.borderline);
   assert.equal(best.counts.borderline, 13_067);
   assert.ok(best.items.every(({ actionable, type }) => actionable || type === "borderline"));
   iris.set("page", "13");
   const next = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
   assert.equal(next.page, 13);
-  assert.equal(next.items.length, 8);
+  assert.equal(next.items.length, 24);
   assert.ok(next.items.every(({ appid }) => !best.items.some((game) => game.appid === appid)));
   iris.set("view", "all");
   iris.set("page", "999999");
@@ -177,13 +179,29 @@ test("Vercel uses repaired compatibility for the complete cleared catalogue with
   const search = await (await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${iris}`))).json();
   assert.equal(search.items[0].appid, 413150);
   assert.equal(search.items[0].type, "likely");
+  assert.match(search.items[0].headerImage, /^https:\/\/[^/]+\.steamstatic\.com\//);
+  assert.ok(search.items[0].reviews.total > 0);
+  assert.ok(search.items[0].tags.length > 0);
   const detail = await (await vercelGame.fetch(new Request(`https://lowspec.test/api/game?appid=413150&${iris}`))).json();
   assert.equal(detail.type, search.items[0].type);
   assert.equal(detail.tier.components.cpu.evidence, "legacy_cpu_clock_estimate");
   assert.equal(detail.tier.components.gpu.evidence, "shared_graphics_memory_estimate");
-  for (const key of ["headerImage", "reviews", "description", "screenshots", "publisherMinimum"]) {
-    assert.equal(Object.hasOwn(detail, key), false);
-  }
+  assert.equal(detail.headerImage, search.items[0].headerImage);
+  assert.deepEqual(detail.reviews, search.items[0].reviews);
+  assert.match(detail.description, /Stardew Valley/i);
+  assert.ok(detail.screenshots.length > 0);
+  assert.equal(detail.developers, "ConcernedApe");
+  assert.equal(detail.publishers, "ConcernedApe");
+  assert.match(detail.releaseDate, /2016/);
+  assert.equal(Object.hasOwn(detail, "publisherMinimum"), false);
+
+  const missing = await vercelGame.fetch(new Request("https://lowspec.test/api/game?appid=773620"));
+  assert.equal(missing.status, 200);
+  const missingMedia = await missing.json();
+  assert.equal(missingMedia.gameMetadata, true);
+  assert.equal(missingMedia.headerImage, null);
+  assert.equal(missingMedia.description, null);
+  assert.deepEqual(missingMedia.screenshots, []);
   iris.delete("title");
   iris.set("genre", "Strategy");
   iris.set("budget", "10");

@@ -1,8 +1,9 @@
 import { ASSESSED_TYPES, assessmentFor } from "../prototype/performance/assessment.mjs";
-import { BUDGET, pageSize, presentProfile } from "./catalogue.mjs";
+import { BUDGET, presentProfile } from "./catalogue.mjs";
 
 const schemas = new WeakMap();
 const ranks = new WeakMap();
+const PAGE_SIZE = 24;
 
 export async function discoveryFeatures(db) {
   const cached = schemas.get(db);
@@ -143,7 +144,7 @@ export async function searchCatalogue(db, info, config) {
   const grades = await groupGrades(db, info, config, assess);
   const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
   const { results } = await db.prepare(SELECT_PAGE).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
-    view, page, Number(browseFallback), pageSize(info), title.toLowerCase(), grades).all();
+    view, page, Number(browseFallback), PAGE_SIZE, title.toLowerCase(), grades).all();
   const summary = results[0];
   return {
     counts: Object.fromEntries(ASSESSED_TYPES.map((type) => [type, summary[type]])),

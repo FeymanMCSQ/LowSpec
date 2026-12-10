@@ -175,9 +175,10 @@ search returns fictional titles, and feedback can be submitted. Leave
 
 `vercel.json` serves the homepage from `prototype/public`. The functions in
 `api/` open the approved serving export `web/releases/catalogue.sqlite` as
-read-only SQLite on Node.js 24. Vercel bundles it into the functions outside
-the static site directory. Feedback and visit analytics use the Cloudflare
-D1 deployment.
+read-only SQLite on Node.js 24. The catalogue contains game card metadata.
+The game detail function also loads the two detail databases. Vercel bundles
+them outside the static site directory. Images load from Steam's CDN.
+Feedback and visit analytics require the writable Cloudflare D1 deployment.
 
 To reproduce the bundled public export, build the repaired private catalogue
 as described above, then run the public export with the original approved
@@ -187,10 +188,14 @@ normalized compatibility fields and CPU release-era buckets by AppID.
 ```powershell
 $snapshot = '921589ebd591759d3b42c295'
 python -m web.export_catalogue .dist/lowspec-release.sqlite --snapshot "dist/$snapshot" --metadata "data/discovery/$snapshot.sqlite" --approval "web/releases/$snapshot-compatibility.json" --compatibility-catalogue .dist/private-recommendations.sqlite
+python -m web.export_game_media .dist/public-game-release --catalogue .dist/lowspec-release.sqlite --metadata .dist/private-recommendations.sqlite --approval "web/releases/$snapshot-media.json"
 ```
 
-Build to a new file. Verify cleared mode, catalogue size, and matching
-compatibility inputs before replacing `web/releases/catalogue.sqlite`.
+Verify cleared mode, catalogue size, and matching compatibility inputs, then
+copy all three SQLite files from `.dist/public-game-release` to
+`web/releases` together. Run the tests and push the release commit to the
+GitHub branch connected to Vercel. Check `/api/options` for `gameMetadata:
+true` and open a populated game page in a desktop and mobile browser.
 
 ## Traffic and data handling
 
@@ -200,9 +205,9 @@ compatibility inputs before replacing `web/releases/catalogue.sqlite`.
   caching and SQLite pagination. Both cover the complete applicable Windows
   catalogue for title search and **All evidence**. Older serving files and the
   demo use the legacy shortlist path.
-- The current public release and private evaluation use the same normalized
-  requirements and CPU release-era buckets. The private catalogue also includes
-  publisher text, artwork and reviews.
+- The public release and private evaluation share the game catalogue, artwork,
+  reviews, and compatibility inputs. Game detail metadata is stored in
+  compressed groups and retrieved by AppID.
 - Cards show the verdict. Game details show underlying checks, available ranges
   and assumptions. Measured gameplay and modeled estimates are reported separately.
 - Legacy ranking caches and eligible Cloudflare edge responses expire.
@@ -234,9 +239,10 @@ scope explicit. Additional infrastructure expenditure requires authorisation.
 
 The project owner approved public use of snapshot
 `921589ebd591759d3b42c295` and requested promotion of the normalized
-compatibility inputs. The release record pins the Steam database, discovery
-index and the per-AppID compatibility projection. Artwork, review details,
-exact release dates and raw publisher text are scoped to private evaluation.
+compatibility and FronkonGames game display fields. The release records pin
+the source data, per-AppID compatibility inputs and media fields. The
+public export stores image URLs. Raw publisher requirements text and the
+underlying private databases remain scoped to private evaluation.
 Other snapshots retain their recorded clearance status.
 
 To reproduce the complete serving format on Cloudflare with the approved data, use a fresh D1 database

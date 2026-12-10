@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { LOCAL_CATALOGUE } from "../web/catalogue.mjs";
 import { sqliteBinding } from "../web/sqlite-binding.mjs";
+import { openReleaseDatabase } from "../web/release-database.mjs";
 import worker from "../web/worker.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -45,8 +46,8 @@ if (privatePreview && !existsSync(path)) {
   process.exit(1);
 }
 async function openDatabase() {
+  if (useRelease) return openReleaseDatabase(true);
   const { DatabaseSync } = await import("node:sqlite");
-  if (useRelease) return new DatabaseSync(fileURLToPath(releaseFile), { readOnly: true });
   const db = new DatabaseSync(path || ":memory:");
   try {
     db.exec(await readFile(new URL("web/schema.sql", root), "utf8"));

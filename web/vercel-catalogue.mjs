@@ -1,17 +1,14 @@
-import { fileURLToPath } from "node:url";
+import { openReleaseDatabase } from "./release-database.mjs";
 import { sqliteBinding } from "./sqlite-binding.mjs";
 import worker from "./worker.mjs";
 
-const env = {
-  READ_ONLY: true,
-  DB: sqliteBinding(async () => {
-    const { DatabaseSync } = await import("node:sqlite");
-    return new DatabaseSync(fileURLToPath(new URL("./releases/catalogue.sqlite", import.meta.url)), { readOnly: true });
-  }),
-};
+export function catalogueHandler(includeDetails = false) {
+  const env = { READ_ONLY: true, DB: sqliteBinding(() => openReleaseDatabase(includeDetails)) };
+  return {
+    fetch(request) {
+      return worker.fetch(request, env, { waitUntil() {} });
+    },
+  };
+}
 
-export default {
-  fetch(request) {
-    return worker.fetch(request, env, { waitUntil() {} });
-  },
-};
+export default catalogueHandler();

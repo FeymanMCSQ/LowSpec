@@ -1,0 +1,8 @@
+{
+  "snapshot_id": "921589ebd591759d3b42c295",
+  "redistribution": "approved",
+  "approval_source": "The LowSpec project owner confirmed public use of the Steam catalogue and requested that the public release include the enriched game catalogue from the private preview.",
+  "media_scope": "FronkonGames header and screenshot URLs, game descriptions, Steam review counts, release dates, developers, publishers, and gameplay tags for the public Windows catalogue.",
+  "compatibility_sha256": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e",
+  "game_media_sha256": "5df59d5e71fb8b2c2045402c258c3abb784255b0d48a4ba11052f03bc9eeeacc"
+}
