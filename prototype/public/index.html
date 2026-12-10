@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#14201f">
+  <meta name="theme-color" content="#271d30">
   <title>LowSpec — Steam games for your PC</title>
   <link rel="icon" href="/assets/icon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
@@ -22,10 +22,18 @@
       <div class="shopfront">
       <section class="shop-intro" aria-labelledby="intro-title">
         <div class="shop-copy">
-          <h1 id="intro-title">Find Steam games for your PC</h1>
-          <a class="browse-link" href="#results-title">Browse games <span class="down-arrow" aria-hidden="true"></span></a>
+          <h1 id="intro-title">Find Steam games <span>for your PC</span></h1>
+          <p class="intro-copy">Explore by genre or add your PC specs to check compatibility.</p>
+          <div class="intro-actions">
+            <a class="primary browse-link" href="#results-title">Browse games <span class="down-arrow" aria-hidden="true"></span></a>
+            <a id="hero-hardware" class="secondary" href="#hardware">Add your specs</a>
+          </div>
         </div>
-        <a id="spotlight" class="spotlight" hidden></a>
+        <div class="feature-frame" id="feature-frame" hidden>
+          <a id="spotlight" class="spotlight" hidden></a>
+          <button id="next-feature" class="text-button feature-next" type="button" hidden>Another game</button>
+          <span id="feature-status" class="visually-hidden" role="status"></span>
+        </div>
       </section>
       <aside id="hardware" class="controls" aria-labelledby="controls-title" tabindex="-1">
         <details id="hardware-options" open>
@@ -74,25 +82,7 @@
       </aside>
       </div>
 
-      <section id="genre-collections" class="genre-collections" aria-labelledby="genre-title" hidden>
-        <div class="genre-heading">
-          <h2 id="genre-title">Browse by genre</h2>
-          <details id="more-genres" hidden>
-            <summary>More genres</summary>
-            <div id="genre-list" class="genre-list"></div>
-          </details>
-        </div>
-        <div id="genre-tiles" class="genre-tiles"></div>
-      </section>
-
       <section class="results" aria-labelledby="results-title" aria-busy="true">
-        <nav id="collections" class="collections" aria-label="Browse collections" hidden>
-          <button type="button" data-collection="best" hidden>Best matches</button>
-          <button type="button" data-collection="all" aria-pressed="true">All games</button>
-          <button type="button" data-collection="free">Free to play</button>
-          <button type="button" data-collection="indie">Indie</button>
-          <button type="button" data-collection="borderline" hidden>Worth trying</button>
-        </nav>
         <div class="results-heading">
           <div>
             <h2 id="results-title" tabindex="-1">Browse games</h2>
@@ -136,6 +126,23 @@
             </details>
           </div>
         </div>
+        <nav id="collections" class="collections" aria-label="Browse collections" hidden>
+          <button type="button" data-collection="best" hidden>Best matches</button>
+          <button type="button" data-collection="all" aria-pressed="true">All games</button>
+          <button type="button" data-collection="free">Free to play</button>
+          <button type="button" data-collection="indie">Indie</button>
+          <button type="button" data-collection="borderline" hidden>Worth trying</button>
+        </nav>
+        <section id="genre-collections" class="genre-collections" aria-labelledby="genre-title" hidden>
+          <div class="genre-heading">
+            <h3 id="genre-title">Browse by genre</h3>
+            <details id="more-genres" hidden>
+              <summary>More genres</summary>
+              <div id="genre-list" class="genre-list"></div>
+            </details>
+          </div>
+          <div id="genre-tiles" class="genre-tiles"></div>
+        </section>
         <p id="evidence-notice" class="evidence-notice" role="status" hidden></p>
         <p id="borderline-note" class="form-note" hidden></p>
         <div id="result-context" class="result-context" hidden></div>
@@ -151,13 +158,13 @@
           </div>
         </div>
         <nav class="pagination" id="pagination" aria-label="Result pages" hidden>
-          <button type="button" id="previous" class="secondary">‹ <span>Previous</span></button>
+          <button type="button" id="previous" class="secondary">Previous</button>
           <form id="page-jump">
             <label id="page-status" for="page-number"></label>
             <input id="page-number" aria-label="Go to page" type="number" min="1" step="1" inputmode="numeric" required>
             <button class="secondary" type="submit">Go</button>
           </form>
-          <button type="button" id="next" class="secondary"><span>Next</span> ›</button>
+          <button type="button" id="next" class="secondary">Next</button>
         </nav>
       </section>
     </div>

@@ -1,3 +1,4 @@
+import { makeCombobox, modelKey, findReportedModel, hostGraphics } from "./hardware-ui.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import {
   artwork, create, hardwareCoverageNote, number, option, post, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel,
@@ -20,6 +21,8 @@ const selector = {};
 const hardwareRequestKey = "lowspec-hardware-request";
 const browseReturnKey = "lowspec-browse-return";
 const spotlightKey = "lowspec-spotlight";
+let spotlightGames = [];
+let featuredGame;
 const collectionButtons = [...$("collections").querySelectorAll("button")];
 let options;
 let active = null;
@@ -28,140 +31,6 @@ let titleQuery = "";
 let isSample = false;
 let result;
 let pending;
-function makeCombobox(input, list, models) {
-  const byId = new Map(models.map((model) => [model.id, model]));
-  const searchIndex = models.map((model) => {
-    const names = [model.label, model.id, ...(model.aliases ?? [])];
-    return { model, keys: names.map(modelKey), text: names.join(" ").toLowerCase() };
-  });
-  const byName = new Map();
-  for (const { model, keys } of searchIndex) {
-    for (const key of keys) {
-      const previous = byName.get(key);
-      byName.set(key, previous === undefined || previous === model ? model : null);
-    }
-  }
-  const matchExactName = (value) => {
-    const model = byName.get(modelKey(value));
-    return model?.requiresVariant ? null : model;
-  };
-  let candidates = [];
-  let selected = null;
-  let focused = -1;
-  function close() {
-    list.hidden = true;
-    input.setAttribute("aria-expanded", "false");
-    input.removeAttribute("aria-activedescendant");
-  }
-  function choose(model) {
-    selected = model.id;
-    input.value = model.label;
-    close();
-  }
-  function show(query) {
-    const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const compact = (text) => text.replace(/[^a-z0-9]/g, "");
-    const alias = modelKey(query);
-    candidates = searchIndex.filter(({ keys, text }) => (alias && keys.some((key) => key.includes(alias))) ||
-      tokens.every((token) => {
-        return text.includes(token) || (compact(token).length >= 3 && compact(text).includes(compact(token)));
-    })).slice(0, 45).map(({ model }) => model);
-    focused = -1;
-    list.replaceChildren();
-    candidates.forEach((model, i) => {
-      const item = create("li", model.label);
-      item.id = `${input.id}-option-${i}`;
-      item.setAttribute("role", "option");
-      item.setAttribute("aria-selected", "false");
-      item.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-        choose(model);
-      });
-      list.append(item);
-    });
-    if (!candidates.length) list.append(create("li", "You can search with the name you entered.", "no-option"));
-    list.hidden = false;
-    input.setAttribute("aria-expanded", "true");
-    input.removeAttribute("aria-activedescendant");
-  }
-  function highlight(index) {
-    if (!candidates.length) return;
-    focused = Math.min(candidates.length - 1, Math.max(0, index));
-    for (let i = 0; i < candidates.length; i++) {
-      list.children[i].setAttribute("aria-selected", String(i === focused));
-    }
-    const item = list.children[focused];
-    input.setAttribute("aria-activedescendant", item.id);
-    item.scrollIntoView({ block: "nearest" });
-  }
-  input.addEventListener("focus", () => {
-    show(selected ? "" : input.value);
-    if (input.value) input.select();
-  });
-  input.addEventListener("click", () => { if (list.hidden) show(selected ? "" : input.value); });
-  input.addEventListener("input", () => {
-    const exact = matchExactName(input.value);
-    selected = exact?.id ?? null;
-    if (exact) close();
-    else show(input.value);
-  });
-  input.addEventListener("blur", close);
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      close();
-    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      if (list.hidden) show(selected ? "" : input.value);
-      highlight(focused + (event.key === "ArrowDown" ? 1 : -1));
-    } else if (event.key === "Enter" && !list.hidden && candidates.length) {
-      event.preventDefault();
-      choose(candidates[Math.max(0, focused)]);
-    }
-  });
-  return {
-    set(id) {
-      if (byId.has(id)) choose(byId.get(id));
-      else this.prefill(id);
-    },
-    prefill(value) {
-      selected = null;
-      input.value = value;
-      close();
-    },
-    value() {
-      if (selected) return selected;
-      const query = input.value.trim().toLowerCase();
-      return models.find((model) => model.id === query || model.label.toLowerCase() === query)?.id
-        ?? matchExactName(query)?.id ?? null;
-    },
-  };
-}
-
-function modelKey(name) {
-  return name.replace(/[®™]|\((?:r|tm)\)/gi, "").normalize("NFKC").toLowerCase()
-    .replace(/^\d{1,2}(?:st|nd|rd|th) gen /, "")
-    .replace(/ @ \d+(?:\.\d+)?\s*(?:ghz|mhz)$/, "")
-    .replace(/ (?:(?:with|w\/) (?:amd )?radeon(?: [a-z0-9]+)? graphics|\d+-core processor|processor|cpu)$/, "")
-    .replace(/\b(?:graphics|geforce)\b/g, "")
-    .replace(/[^a-z0-9]/g, "");
-}
-
-function findReportedModel(name, models) {
-  const key = modelKey(name);
-  if (!key) return null;
-  const matches = models.filter(({ id, label, aliases = [] }) => [id, label, ...aliases].some((part) => modelKey(part) === key));
-  return matches.length === 1 && !matches[0].requiresVariant ? matches[0] : null;
-}
-
-function hostGraphics(name, cpu) {
-  const key = modelKey(name);
-  const gpu = cpu?.integratedGpu;
-  if (gpu && (key === "intelirisxe" && gpu.startsWith("intel iris xe ") ||
-      /^inteluhd(?:24eu)?$/.test(key) && gpu.startsWith("intel uhd graphics ") ||
-      /^(?:amd)?radeon(?:rx)?$/.test(key) && gpu.startsWith("amd radeon "))) return gpu;
-  return null;
-}
-
 function readHardwareReport() {
   const prefix = "#lowspec-hardware?";
   if (!location.hash.startsWith(prefix)) return null;
@@ -283,8 +152,14 @@ function card(game) {
 }
 
 function setSpotlight(items, returning) {
-  const spotlight = $("spotlight");
-  if (!spotlight.hidden || !options.gameMetadata) return;
+  if (!options.gameMetadata) return;
+  const hasCover = ({ headerImage }) => Boolean(headerImage);
+  const laterCovers = items.slice(6).filter(hasCover);
+  spotlightGames = laterCovers.length ? laterCovers : items.filter(hasCover);
+  if (featuredGame) {
+    $("next-feature").hidden = !spotlightGames.some(({ appid }) => appid !== featuredGame.appid);
+    return;
+  }
 
   let previous;
   try {
@@ -295,19 +170,29 @@ function setSpotlight(items, returning) {
     // The spotlight still works if tab storage is unavailable.
   }
 
-  const hasCover = ({ headerImage }) => Boolean(headerImage);
-  const laterCovers = items.slice(6).filter(hasCover);
-  const pool = laterCovers.length ? laterCovers : items.filter(hasCover);
-  const alternatives = pool.filter(({ appid }) => appid !== previous?.appid);
-  const choices = alternatives.length ? alternatives : pool;
+  const alternatives = spotlightGames.filter(({ appid }) => appid !== previous?.appid);
+  const choices = alternatives.length ? alternatives : spotlightGames;
   const game = (returning && previous) || choices[Math.floor(Math.random() * choices.length)];
-  if (!game) return;
+  if (game) displaySpotlight(game);
+}
 
+function displaySpotlight(game, announce = false) {
+  featuredGame = game;
+  const spotlight = $("spotlight");
+  const caption = create("span", null, "spotlight-caption");
+  caption.append(create("span", game.name, "spotlight-title"));
   spotlight.href = `/game/${game.appid}`;
   spotlight.setAttribute("aria-label", `Explore ${game.name}`);
-  spotlight.append(artwork(game.headerImage, game.name, { eager: true }),
-    create("span", game.name, "spotlight-title"));
+  spotlight.replaceChildren(artwork(game.headerImage, game.name, { eager: true }), caption);
   spotlight.hidden = false;
+  $("feature-frame").hidden = false;
+  $("next-feature").hidden = !spotlightGames.some(({ appid }) => appid !== game.appid);
+  if (announce) {
+    $("feature-status").textContent = `Now featuring ${game.name}`;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      spotlight.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+    }
+  }
   try {
     const { appid, name, headerImage } = game;
     sessionStorage.setItem(spotlightKey, JSON.stringify({ snapshot: options.snapshot, appid, name, headerImage }));
@@ -315,6 +200,13 @@ function setSpotlight(items, returning) {
     // A tab without storage can still pick a game on each load.
   }
 }
+
+$("next-feature").addEventListener("click", () => {
+  const choices = spotlightGames.filter(({ appid }) => appid !== featuredGame?.appid);
+  if (!choices.length) return;
+  displaySpotlight(choices[Math.floor(Math.random() * choices.length)], true);
+  if ($("next-feature").hidden) $("spotlight").focus({ preventScroll: true });
+});
 
 function selectedCollection(view) {
   if (titleQuery) return null;
@@ -436,6 +328,7 @@ function render(data, returning) {
   $("hardware-coverage").textContent = coverage;
   $("hardware-coverage").hidden = !coverage;
   $("hardware-hint").textContent = active ? "Edit your specs" : "Add your specs";
+  $("hero-hardware").textContent = active ? "Edit your specs" : "Add your specs";
   setSpotlight(data.items, returning);
   $("game-list").replaceChildren(...data.items.map(card));
   $("empty").hidden = true;
@@ -505,7 +398,7 @@ function restoreBrowse() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(browseReturnKey));
     sessionStorage.removeItem(browseReturnKey);
-    if (saved?.snapshot !== options.snapshot || saved.profile !== JSON.stringify(active)) return null;
+    if (saved?.snapshot !== options.snapshot) return null;
     if (saved.genre && options.genres.includes(saved.genre)) $("genre").value = saved.genre;
     if ([...$("budget").options].some(({ value }) => value === saved.budget)) $("budget").value = saved.budget;
     activeFilters = { genre: $("genre").value, budget: $("budget").value };
@@ -522,8 +415,14 @@ function restoreBrowse() {
 }
 
 document.querySelector(".workspace").addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (event.target.closest('a[href="#hardware"]')) {
+    $("hardware-options").open = true;
+    $("hardware").focus({ preventScroll: true });
+    return;
+  }
   const card = event.target.closest(".card-link, #spotlight");
-  if (!card || !result || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!card || !result) return;
   try {
     sessionStorage.setItem(browseReturnKey, JSON.stringify({
       snapshot: options.snapshot, profile: JSON.stringify(active), ...activeFilters, title: titleQuery,
@@ -692,13 +591,34 @@ $("opt-out").addEventListener("change", () => {
   catch { $("opt-out").checked = true; }
 });
 
+function applySavedProfile(saved) {
+  const profile = saved.hardware;
+  selector.cpu.set(profile.cpu);
+  selector.gpu.set(profile.gpu);
+  if (![...$("ram").options].some(({ value }) => value === String(profile.ram))) {
+    option($("ram"), String(profile.ram), `${profile.ram} GiB`);
+  }
+  $("ram").value = String(profile.ram);
+  $("directx").checked = profile.modernDirectX;
+  active = profile;
+  isSample = saved.isSample === true;
+}
+
+window.addEventListener("storage", (event) => {
+  if (event.key !== "lowspec-selected-profile" || !options) return;
+  const saved = readProfile();
+  if (!saved) return;
+  applySavedProfile(saved);
+  search();
+});
+
 async function initialize() {
   try {
     options = await readJson("/api/options");
     $("title-search").hidden = !options.completeCatalogue;
     if (!options.completeCatalogue) $("collections").querySelector('[data-collection="all"]').textContent = "All shortlist games";
     populateGenreTiles(options.demo ? [] : options.genreCollections ?? []);
-    if (options.completeCatalogue && !location.hash && matchMedia("(max-width: 850px)").matches) {
+    if (options.completeCatalogue && location.hash !== "#hardware") {
       $("hardware-options").open = false;
     }
     selector.cpu = makeCombobox($("cpu"), $("cpu-list"), options.cpus);
@@ -731,13 +651,7 @@ async function initialize() {
       const saved = readProfile();
       const profile = saved?.hardware;
       if (profile && profile.ram >= 1 && profile.ram <= 1024) {
-        selector.cpu.set(profile.cpu);
-        selector.gpu.set(profile.gpu);
-        if (!options.ram.includes(profile.ram)) option($("ram"), String(profile.ram), `${profile.ram} GiB`);
-        $("ram").value = String(profile.ram);
-        $("directx").checked = profile.modernDirectX;
-        active = profile;
-        isSample = saved.isSample === true;
+        applySavedProfile(saved);
         $("view").value = options.demo ? "actionable" : "best";
         const returning = restoreBrowse();
         search(returning?.page ?? 1, false, returning);

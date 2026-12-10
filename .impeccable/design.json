@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T08:13:01.222Z",
+  "title": "Design System: LowSpec",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Coral",
+        "tonalRamp": [
+          "oklch(15% 0.043 31.6)",
+          "oklch(26% 0.073 31.6)",
+          "oklch(38% 0.100 31.6)",
+          "oklch(49% 0.120 31.6)",
+          "oklch(61% 0.122 31.6)",
+          "oklch(72% 0.106 31.6)",
+          "oklch(84% 0.077 31.6)",
+          "oklch(95% 0.034 31.6)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Soft Coral",
+        "tonalRamp": [
+          "oklch(15% 0.032 33.4)",
+          "oklch(26% 0.054 33.4)",
+          "oklch(38% 0.074 33.4)",
+          "oklch(49% 0.088 33.4)",
+          "oklch(61% 0.090 33.4)",
+          "oklch(72% 0.078 33.4)",
+          "oklch(84% 0.057 33.4)",
+          "oklch(95% 0.025 33.4)"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "Plum Ink",
+        "tonalRamp": [
+          "oklch(15% 0.010 329.0)",
+          "oklch(26% 0.018 329.0)",
+          "oklch(38% 0.024 329.0)",
+          "oklch(49% 0.029 329.0)",
+          "oklch(61% 0.029 329.0)",
+          "oklch(72% 0.026 329.0)",
+          "oklch(84% 0.019 329.0)",
+          "oklch(95% 0.008 329.0)"
+        ]
+      },
+      "positive": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "tonalRamp": [
+          "oklch(15% 0.024 150.0)",
+          "oklch(26% 0.041 150.0)",
+          "oklch(38% 0.056 150.0)",
+          "oklch(49% 0.067 150.0)",
+          "oklch(61% 0.069 150.0)",
+          "oklch(72% 0.060 150.0)",
+          "oklch(84% 0.043 150.0)",
+          "oklch(95% 0.019 150.0)"
+        ]
+      },
+      "caution": {
+        "role": "secondary",
+        "displayName": "Apricot",
+        "tonalRamp": [
+          "oklch(15% 0.028 70.1)",
+          "oklch(26% 0.048 70.1)",
+          "oklch(38% 0.066 70.1)",
+          "oklch(49% 0.079 70.1)",
+          "oklch(61% 0.080 70.1)",
+          "oklch(72% 0.070 70.1)",
+          "oklch(84% 0.051 70.1)",
+          "oklch(95% 0.022 70.1)"
+        ]
+      },
+      "negative": {
+        "role": "secondary",
+        "displayName": "Rose",
+        "tonalRamp": [
+          "oklch(15% 0.033 8.5)",
+          "oklch(26% 0.056 8.5)",
+          "oklch(38% 0.077 8.5)",
+          "oklch(49% 0.092 8.5)",
+          "oklch(61% 0.094 8.5)",
+          "oklch(72% 0.081 8.5)",
+          "oklch(84% 0.059 8.5)",
+          "oklch(95% 0.026 8.5)"
+        ]
+      },
+      "measured": {
+        "role": "secondary",
+        "displayName": "Pale Blue",
+        "tonalRamp": [
+          "oklch(15% 0.019 238.5)",
+          "oklch(26% 0.033 238.5)",
+          "oklch(38% 0.045 238.5)",
+          "oklch(49% 0.054 238.5)",
+          "oklch(61% 0.055 238.5)",
+          "oklch(72% 0.048 238.5)",
+          "oklch(84% 0.035 238.5)",
+          "oklch(95% 0.016 238.5)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Midnight Plum",
+        "tonalRamp": [
+          "oklch(15% 0.007 298.3)",
+          "oklch(26% 0.012 298.3)",
+          "oklch(38% 0.017 298.3)",
+          "oklch(49% 0.020 298.3)",
+          "oklch(61% 0.020 298.3)",
+          "oklch(72% 0.018 298.3)",
+          "oklch(84% 0.013 298.3)",
+          "oklch(95% 0.006 298.3)"
+        ]
+      },
+      "header": {
+        "role": "neutral",
+        "displayName": "Tinted Plum",
+        "tonalRamp": [
+          "oklch(15% 0.013 308.0)",
+          "oklch(26% 0.023 308.0)",
+          "oklch(38% 0.031 308.0)",
+          "oklch(49% 0.037 308.0)",
+          "oklch(61% 0.038 308.0)",
+          "oklch(72% 0.033 308.0)",
+          "oklch(84% 0.024 308.0)",
+          "oklch(95% 0.011 308.0)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel Plum",
+        "tonalRamp": [
+          "oklch(15% 0.010 302.5)",
+          "oklch(26% 0.018 302.5)",
+          "oklch(38% 0.024 302.5)",
+          "oklch(49% 0.029 302.5)",
+          "oklch(61% 0.029 302.5)",
+          "oklch(72% 0.026 302.5)",
+          "oklch(84% 0.019 302.5)",
+          "oklch(95% 0.008 302.5)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised Plum",
+        "tonalRamp": [
+          "oklch(15% 0.012 309.5)",
+          "oklch(26% 0.021 309.5)",
+          "oklch(38% 0.029 309.5)",
+          "oklch(49% 0.034 309.5)",
+          "oklch(61% 0.035 309.5)",
+          "oklch(72% 0.030 309.5)",
+          "oklch(84% 0.022 309.5)",
+          "oklch(95% 0.010 309.5)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Plum",
+        "tonalRamp": [
+          "oklch(15% 0.009 301.8)",
+          "oklch(26% 0.016 301.8)",
+          "oklch(38% 0.021 301.8)",
+          "oklch(49% 0.026 301.8)",
+          "oklch(61% 0.026 301.8)",
+          "oklch(72% 0.023 301.8)",
+          "oklch(84% 0.016 301.8)",
+          "oklch(95% 0.007 301.8)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Shelf Line",
+        "tonalRamp": [
+          "oklch(15% 0.015 313.0)",
+          "oklch(26% 0.025 313.0)",
+          "oklch(38% 0.034 313.0)",
+          "oklch(49% 0.041 313.0)",
+          "oklch(61% 0.041 313.0)",
+          "oklch(72% 0.036 313.0)",
+          "oklch(84% 0.026 313.0)",
+          "oklch(95% 0.012 313.0)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "tonalRamp": [
+          "oklch(15% 0.018 314.4)",
+          "oklch(26% 0.030 314.4)",
+          "oklch(38% 0.041 314.4)",
+          "oklch(49% 0.049 314.4)",
+          "oklch(61% 0.050 314.4)",
+          "oklch(72% 0.044 314.4)",
+          "oklch(84% 0.032 314.4)",
+          "oklch(95% 0.014 314.4)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warm White",
+        "tonalRamp": [
+          "oklch(15% 0.004 17.3)",
+          "oklch(26% 0.006 17.3)",
+          "oklch(38% 0.009 17.3)",
+          "oklch(49% 0.011 17.3)",
+          "oklch(61% 0.011 17.3)",
+          "oklch(72% 0.009 17.3)",
+          "oklch(84% 0.007 17.3)",
+          "oklch(95% 0.003 17.3)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.011 320.9)",
+          "oklch(26% 0.019 320.9)",
+          "oklch(38% 0.026 320.9)",
+          "oklch(49% 0.031 320.9)",
+          "oklch(61% 0.032 320.9)",
+          "oklch(72% 0.028 320.9)",
+          "oklch(84% 0.020 320.9)",
+          "oklch(95% 0.009 320.9)"
+        ]
+      },
+      "shade": {
+        "role": "neutral",
+        "displayName": "Modal Shade",
+        "tonalRamp": [
+          "oklch(15% 0.007 304.6)",
+          "oklch(26% 0.012 304.6)",
+          "oklch(38% 0.016 304.6)",
+          "oklch(49% 0.019 304.6)",
+          "oklch(61% 0.020 304.6)",
+          "oklch(72% 0.017 304.6)",
+          "oklch(84% 0.012 304.6)",
+          "oklch(95% 0.005 304.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Featured catalogue heading."
+      },
+      "game-display": {
+        "displayName": "Game title",
+        "purpose": "Game overview page heading."
+      },
+      "headline": {
+        "displayName": "Catalogue heading",
+        "purpose": "Results section heading."
+      },
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "Dialogs, galleries and compatibility sections."
+      },
+      "title": {
+        "displayName": "Card title",
+        "purpose": "Game titles beneath cover art."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Game descriptions and interface copy."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "Labels for hardware and catalogue filters."
+      }
+    },
+    "shadows": [
+      {
+        "name": "genre-menu",
+        "value": "0 10px 24px #0005",
+        "purpose": "Soft lift beneath the floating genre list."
+      }
+    ],
+    "motion": [
+      {
+        "name": "cover-hover-duration",
+        "value": "210ms",
+        "purpose": "Duration of the featured-cover hover and focus zoom."
+      },
+      {
+        "name": "cover-hover-easing",
+        "value": "cubic-bezier(.2, .8, .3, 1)",
+        "purpose": "Easing of the featured-cover hover and focus zoom."
+      },
+      {
+        "name": "feature-rotation-duration",
+        "value": "220ms",
+        "purpose": "Duration of the fade after a manual feature rotation."
+      },
+      {
+        "name": "feature-rotation-easing",
+        "value": "ease-out",
+        "purpose": "Easing of the manual feature rotation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-pagination",
+        "value": "350px"
+      },
+      {
+        "name": "two-column-catalogue",
+        "value": "570px"
+      },
+      {
+        "name": "stacked-details",
+        "value": "650px"
+      },
+      {
+        "name": "three-column-catalogue",
+        "value": "850px"
+      },
+      {
+        "name": "four-column-catalogue",
+        "value": "1050px"
+      },
+      {
+        "name": "five-column-catalogue",
+        "value": "1240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Coral action for starting a primary task.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\">Browse games</button>",
+      "css": ".ds-button-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 5px 13px; border: 1px solid var(--accent, #ff9c89); border-radius: var(--control-radius, 8px); background: var(--accent, #ff9c89); color: var(--on-accent, #281b27); font: 15px/1.5 system-ui, sans-serif; font-weight: 650; cursor: pointer; text-decoration: none; white-space: nowrap; } .ds-button-primary:hover { background: var(--accent-hover, #ffb5a4); } .ds-button-primary:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bordered plum action for PC setup and adjacent controls.",
+      "html": "<button type=\"button\" class=\"ds-button-secondary\">Add your specs</button>",
+      "css": ".ds-button-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 5px 13px; border: 1px solid var(--field-line, #8b7795); border-radius: var(--control-radius, 8px); background: var(--raised, #302638); color: var(--text, #fbf1f1); font: 15px/1.5 system-ui, sans-serif; font-weight: 650; cursor: pointer; text-decoration: none; white-space: nowrap; } .ds-button-secondary:hover { border-color: var(--accent, #ff9c89); } .ds-button-secondary:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; }"
+    },
+    {
+      "name": "Title search",
+      "kind": "input",
+      "refersTo": "title-search",
+      "description": "A recessed field with a distinct search action.",
+      "html": "<div class=\"ds-title-search\" role=\"search\"><input class=\"ds-query\" aria-label=\"Find a game by title\" placeholder=\"Find a game by title\"><button class=\"ds-query-submit\" type=\"button\" aria-label=\"Search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" fill=\"none\"><circle cx=\"6\" cy=\"6\" r=\"5.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"m10 10 4 4\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></button></div>",
+      "css": ".ds-title-search { display: flex; align-items: center; gap: 8px; } .ds-query { appearance: none; box-sizing: border-box; min-width: 0; width: clamp(180px, 21vw, 320px); min-height: 44px; border: 1px solid var(--field-line, #8b7795); border-radius: var(--control-radius, 8px); color: var(--text, #fbf1f1); background: var(--field, #1b1623); padding: 6px 11px; caret-color: var(--accent, #ff9c89); font: 15px/1.5 system-ui, sans-serif; } .ds-query::placeholder { color: var(--muted, #c9b9cc); } .ds-query:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; } .ds-query-submit { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 5px 13px; border: 1px solid var(--field-line, #8b7795); border-radius: var(--control-radius, 8px); background: var(--raised, #302638); color: var(--text, #fbf1f1); font: 15px/1.5 system-ui, sans-serif; font-weight: 650; cursor: pointer; text-decoration: none; white-space: nowrap; } .ds-query-submit:hover { border-color: var(--accent, #ff9c89); } .ds-query-submit:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; } .ds-query-submit { flex: none; width: 44px; padding: 0; }"
+    },
+    {
+      "name": "Site header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "LowSpec's tinted navigation band with its outlined monitor mark.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"/\" aria-label=\"LowSpec home\"><svg width=\"28\" height=\"25\" viewBox=\"0 0 28 25\" aria-hidden=\"true\" fill=\"none\"><rect x=\"1\" y=\"1\" width=\"26\" height=\"19\" rx=\"4\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"6.5\" y=\"6.5\" width=\"15\" height=\"8\" stroke=\"currentColor\"/><path d=\"M9 10h4m-5.5 14h13\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>LowSpec</a><button class=\"ds-help\" type=\"button\">How it works</button></header>",
+      "css": ".ds-header { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: 10px; padding: 0 15px; background: var(--header, #271d30); border-bottom: 1px solid var(--line, #44364c); } .ds-brand { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: var(--text, #fbf1f1); text-decoration: none; font: 750 25px/1 var(--heading, Archivo, system-ui, sans-serif); letter-spacing: -.035em; } .ds-brand svg { color: var(--accent, #ff9c89); } .ds-help { padding: 4px 0; min-height: 44px; border: 0; background: transparent; color: var(--text, #fbf1f1); font: 650 13px/1.5 system-ui, sans-serif; cursor: pointer; } .ds-help:hover { text-decoration: underline; text-underline-offset: 4px; } .ds-brand:focus-visible, .ds-help:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; }"
+    },
+    {
+      "name": "Collection tabs",
+      "kind": "nav",
+      "refersTo": "collection-selected",
+      "description": "Coral text and a low underline indicate the active collection.",
+      "html": "<nav class=\"ds-collections\" aria-label=\"Browse collections\"><button class=\"ds-collection\" type=\"button\" aria-pressed=\"true\">All games</button><button class=\"ds-collection\" type=\"button\" aria-pressed=\"false\">Free to play</button><button class=\"ds-collection\" type=\"button\" aria-pressed=\"false\">Indie</button></nav>",
+      "css": ".ds-collections { display: flex; flex-wrap: wrap; gap: 4px 21px; border-bottom: 1px solid var(--line, #44364c); background: var(--background, #17141e); } .ds-collection { font: 15px/1.5 system-ui, sans-serif; font-weight: 650; min-height: 42px; padding: 4px 1px 2px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted, #c9b9cc); cursor: pointer; } .ds-collection:hover { color: var(--text, #fbf1f1); } .ds-collection[aria-pressed=\"true\"] { color: var(--accent, #ff9c89); border-bottom-color: currentColor; } .ds-collection:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; }"
+    },
+    {
+      "name": "Genre shortcut",
+      "kind": "chip",
+      "refersTo": "genre-tile",
+      "description": "A compact genre label with a crop from an approved cover.",
+      "html": "<button type=\"button\" class=\"ds-genre\" aria-pressed=\"false\"><span class=\"ds-genre-art\"><img src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361320/header.jpg?t=1646758366\" alt=\"\"></span>Puzzle</button>",
+      "css": ".ds-genre { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 44px; padding: 4px 7px 4px 5px; border: 1px solid var(--line, #44364c); border-radius: var(--control-radius, 8px); background: var(--surface, #211b2a); color: var(--text, #fbf1f1); text-align: start; font: 670 13px/1.5 system-ui, sans-serif; cursor: pointer; } .ds-genre-art { display: block; align-self: stretch; position: relative; overflow: hidden; border-radius: 4px; background: var(--raised, #302638); } .ds-genre-art img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; } .ds-genre:hover { border-color: var(--field-line, #8b7795); } .ds-genre[aria-pressed=\"true\"] { border-color: var(--accent, #ff9c89); background: var(--raised, #302638); color: var(--accent, #ff9c89); } .ds-genre:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; }"
+    },
+    {
+      "name": "Catalogue card",
+      "kind": "card",
+      "refersTo": "game-cover",
+      "description": "A Steam cover over open title, review, price and tag rows.",
+      "html": "<article class=\"ds-card\"><a class=\"ds-card-link\" href=\"/game/2795000\" aria-label=\"The WereCleaner\"><span class=\"ds-card-art\"><img src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2795000/header.jpg?t=1743640867\" width=\"460\" height=\"215\" alt=\"\"></span><span class=\"ds-card-content\"><strong class=\"ds-card-title\">The WereCleaner</strong><span class=\"ds-card-facts\"><span><b>99%</b> (10,119)</span><span class=\"ds-price\">Free to play</span></span><span class=\"ds-card-tags\">Stealth · Casual</span></span></a></article>",
+      "css": ".ds-card { background: var(--background, #17141e); border-bottom: 1px solid var(--line, #44364c); } .ds-card-link { display: block; text-decoration: none; color: var(--text, #fbf1f1); border-radius: var(--radius, 12px); } .ds-card-art { display: block; position: relative; overflow: hidden; aspect-ratio: 460 / 215; background: var(--raised, #302638); border-radius: var(--radius, 12px); } .ds-card-art img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; } .ds-card-content { display: grid; gap: 4px; padding: 9px 0 11px; } .ds-card-title { min-block-size: 2.28em; font: 750 16px/1.14 var(--heading, Archivo, system-ui, sans-serif); } .ds-card-link:hover .ds-card-title, .ds-card-link:focus-visible .ds-card-title { color: var(--accent, #ff9c89); text-decoration: underline; text-underline-offset: 3px; } .ds-card-facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 7px; color: var(--muted, #c9b9cc); font: 12px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-card-facts b { color: var(--text, #fbf1f1); font-weight: 750; } .ds-price { color: var(--accent, #ff9c89); font-weight: 700; } .ds-card-tags { color: var(--muted, #c9b9cc); font: 12px/1.5 system-ui, sans-serif; } .ds-card-link:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; }"
+    },
+    {
+      "name": "Featured game",
+      "kind": "custom",
+      "refersTo": "feature",
+      "description": "A framed Steam cover, clickable title and separate manual rotation action.",
+      "html": "<div class=\"ds-feature\"><a class=\"ds-feature-link\" href=\"/game/1361320\"><span class=\"ds-feature-art\"><img src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361320/header.jpg?t=1646758366\" width=\"460\" height=\"215\" alt=\"\"></span><span class=\"ds-feature-caption\"><strong class=\"ds-feature-title\">The Room 4: Old Sins</strong></span></a><button class=\"ds-feature-next\" type=\"button\">Another game</button></div>",
+      "css": ".ds-feature { position: relative; background: var(--header, #271d30); border-radius: var(--radius, 12px); } .ds-feature-link { display: block; min-width: 0; overflow: hidden; border-radius: inherit; text-decoration: none; color: var(--text, #fbf1f1); } .ds-feature-art { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 2.55; max-height: 245px; background: var(--raised, #302638); } .ds-feature-art img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; } .ds-feature-caption { box-sizing: border-box; display: grid; gap: 3px; min-height: 61px; align-content: center; padding: 8px 128px 8px 16px; } .ds-feature-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 750 19px/1.2 var(--heading, Archivo, system-ui, sans-serif); } .ds-feature-link:hover .ds-feature-title, .ds-feature-link:focus-visible .ds-feature-title { text-decoration: underline; text-underline-offset: 3px; } .ds-feature-next { position: absolute; inset-inline-end: 16px; inset-block-end: 9px; border: 0; padding: 4px 0; min-height: 44px; background: transparent; color: var(--accent, #ff9c89); cursor: pointer; font: 650 13px/1.5 system-ui, sans-serif; } .ds-feature-next:hover { text-decoration: underline; text-underline-offset: 4px; } .ds-feature-link:focus-visible, .ds-feature-next:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; } @media (max-width: 850px) { .ds-feature-title { font-size: 16px; } .ds-feature-caption { padding-inline: 12px 104px; } .ds-feature-next { inset-inline-end: 10px; font-size: 12px; } } @media (max-width: 650px) { .ds-feature-link { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); } .ds-feature-art { aspect-ratio: 2.13; align-self: stretch; } .ds-feature-caption { min-height: 76px; padding: 9px 10px 34px; align-content: start; } .ds-feature-title { font-size: 15px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .ds-feature-next { min-height: 34px; inset-inline: auto 9px; inset-block-end: 0; padding-inline: 2px; } } @media (prefers-reduced-motion: no-preference) { .ds-feature-art img { transition: transform 210ms cubic-bezier(.2, .8, .3, 1); } .ds-feature-link:hover img, .ds-feature-link:focus-visible img { transform: scale(1.035); } }"
+    },
+    {
+      "name": "Hardware disclosure",
+      "kind": "custom",
+      "refersTo": "hardware-disclosure",
+      "description": "A compact expandable setup entry on the catalogue.",
+      "html": "<details class=\"ds-hardware\"><summary class=\"ds-hardware-summary\"><span class=\"ds-hardware-icon\" aria-hidden=\"true\"></span><strong>Your hardware</strong><span class=\"ds-hardware-hint\">Add your specs</span><svg width=\"9\" height=\"7\" viewBox=\"0 0 9 7\" aria-hidden=\"true\" fill=\"none\"><path d=\"m1 1 3.5 3.5L8 1\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></summary></details>",
+      "css": ".ds-hardware { padding: 0 16px; border: 1px solid var(--line, #44364c); border-radius: var(--radius, 12px); background: var(--surface, #211b2a); color: var(--text, #fbf1f1); } .ds-hardware-summary { display: flex; gap: 11px; align-items: center; min-height: 51px; list-style: none; cursor: pointer; font: 750 15px/1.2 var(--heading, Archivo, system-ui, sans-serif); } .ds-hardware-summary::-webkit-details-marker { display: none; } .ds-hardware-icon { box-sizing: border-box; flex: 0 0 17px; height: 13px; border: 1.5px solid var(--muted, #c9b9cc); border-radius: 3px; box-shadow: 0 5px 0 -4px var(--muted, #c9b9cc); } .ds-hardware-summary svg { color: var(--accent, #ff9c89); } .ds-hardware-hint { margin-inline-start: auto; color: var(--accent, #ff9c89); font: 13px/1.5 system-ui, sans-serif; } .ds-hardware[open] .ds-hardware-hint { display: none; } .ds-hardware[open] svg { margin-inline-start: auto; transform: rotate(180deg); } .ds-hardware-summary:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; }"
+    },
+    {
+      "name": "Game overview",
+      "kind": "card",
+      "refersTo": "game-overview",
+      "description": "A decision panel that keeps compatibility, price and the Steam action together.",
+      "html": "<section class=\"ds-overview\"><h2 class=\"ds-game-heading\">Stardew Valley</h2><p class=\"ds-game-tags\">Farming Sim · Pixel Graphics · Multiplayer</p><div class=\"ds-compatibility\"><h3>Your PC</h3><p>Add your PC specs to check this game.</p><button class=\"ds-choose\" type=\"button\">Check my PC</button></div><div class=\"ds-purchase\"><strong>$8.99</strong><a href=\"https://store.steampowered.com/app/413150/\" class=\"ds-steam\">View on Steam</a></div></section>",
+      "css": ".ds-overview { display: flex; flex-direction: column; gap: 13px; padding: 20px 22px; border: 1px solid var(--line, #44364c); border-radius: var(--radius, 12px); background: var(--surface, #211b2a); color: var(--text, #fbf1f1); font: 15px/1.5 system-ui, sans-serif; } .ds-game-heading { margin: 0; font: 750 clamp(30px, 3.6vw, 54px)/1.03 var(--heading, Archivo, system-ui, sans-serif); letter-spacing: -.035em; } .ds-game-tags { margin: 0; color: var(--muted, #c9b9cc); font-size: 12px; } .ds-compatibility { border-block: 1px solid var(--line, #44364c); padding: 10px 0; } .ds-compatibility h3 { margin: 0; font: 750 21px/1.14 var(--heading, Archivo, system-ui, sans-serif); letter-spacing: -.025em; } .ds-compatibility p { margin: 6px 0 0; } .ds-choose { margin-top: 6px; } .ds-choose { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 5px 13px; border: 1px solid var(--field-line, #8b7795); border-radius: var(--control-radius, 8px); background: var(--raised, #302638); color: var(--text, #fbf1f1); font: 15px/1.5 system-ui, sans-serif; font-weight: 650; cursor: pointer; text-decoration: none; white-space: nowrap; } .ds-choose:hover { border-color: var(--accent, #ff9c89); } .ds-choose:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; } .ds-purchase { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; padding-top: 7px; } .ds-purchase strong { font: 750 25px/1.2 var(--heading, Archivo, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-steam { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 5px 13px; border: 1px solid var(--accent, #ff9c89); border-radius: var(--control-radius, 8px); background: var(--accent, #ff9c89); color: var(--on-accent, #281b27); font: 15px/1.5 system-ui, sans-serif; font-weight: 650; cursor: pointer; text-decoration: none; white-space: nowrap; } .ds-steam:hover { background: var(--accent-hover, #ffb5a4); } .ds-steam:focus-visible { outline: 2px solid var(--accent, #ff9c89); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Midnight Screening",
+    "overview": "LowSpec takes its visual cues from an independent cinema programme. Matte plum grounds the interface, the coral monitor mark identifies LowSpec, and full-colour Steam artwork gives individual games their character.\n\nPlayers can start browsing immediately and find PC setup beside the primary action. Compact controls and quiet metadata leave room to compare games. A distinct compatibility area on the game page gives a verdict and its evidence a clear place in the decision.",
+    "keyCharacteristics": [
+      "Full-colour game artwork on matte plum surfaces.",
+      "Bold Archivo headings and compact, legible game metadata.",
+      "Coral actions, visible keyboard focus and labelled compatibility states."
+    ],
+    "rules": [
+      {
+        "name": "The Verdict Label Rule",
+        "body": "Give each compatibility state a text label wherever its colour appears.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shelf Rule",
+        "body": "Leave the catalogue card body on the page canvas and use its cover and bottom divider to define the item.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Steam cover and screenshot URLs from the approved catalogue. The LowSpec wordmark draws its own monitor outline and the site uses the existing LowSpec favicon.",
+      "Do verify browsing, hardware setup and return-to-results with real covers at desktop, tablet and mobile widths."
+    ],
+    "donts": [
+      "Don't apply colour grading to game artwork.",
+      "Don't use status colour as the sole compatibility cue."
+    ]
+  }
+}

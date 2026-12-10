@@ -106,8 +106,59 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
       expect(publicGame.screenshots).toEqual([]);
     }
   }
+  const catalogue = (await compare("/api/games", { browse: "1" }))[0];
+  for (const item of catalogue.items.slice(0, 20)) {
+    const [publicGame, privateGame] = await compare("/api/game", { appid: item.appid });
+    const { publisherMinimum, unresolvedFields, ...shared } = privateGame;
+    expect(publicGame).toEqual({ ...shared, readOnly: true });
+    expect(publicGame.headerImage).toBe(item.headerImage);
+    expect(publicGame.reviews).toEqual(item.reviews);
+    expect(publicGame.name).toBe(item.name);
+  }
+  const [cyberpunk, privateCyberpunk] = await compare("/api/game", { appid: 1091500 });
+  expect(cyberpunk.description).toContain("Night City");
+  expect(cyberpunk.descriptionSource).toContain("store.steampowered.com");
+  expect(privateCyberpunk.description).toBe(cyberpunk.description);
   expect((await request.get(`${baseURL}/api/feedback`)).status()).toBe(404);
   expect((await request.get(`${privateURL}/api/feedback`)).status()).toBe(405);
+});
+
+test("game-page hardware setup persists through new tabs and return navigation", async ({ page, context, baseURL }) => {
+  await page.goto("/game/1091500");
+  await expect(page.locator(".game-description")).toContainText("Night City");
+  await page.getByRole("button", { name: "Check my PC", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Check this game on your PC" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("combobox", { name: "Processor", exact: true })).toBeEnabled();
+  await dialog.getByRole("combobox", { name: "Processor", exact: true }).fill("Intel Core i7-13700K");
+  await dialog.getByRole("combobox", { name: "Graphics card", exact: true }).fill("GeForce RTX 4060");
+  await dialog.getByLabel("System memory", { exact: true }).selectOption("32");
+  await dialog.getByRole("button", { name: "Check compatibility" }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator(".game-specs")).toContainText("13700K");
+  await expect(page.locator(".game-specs")).toContainText("32 GiB");
+  await expect(page.locator(".game-compatibility .evidence-badge")).toBeVisible();
+  const other = await context.newPage();
+  await other.goto(new URL("/game/413150", baseURL).href);
+  await expect(other.locator(".game-specs")).toContainText("13700K");
+  await other.getByRole("link", { name: "Browse games", exact: true }).click();
+  await expect(other.locator("#result-context")).toContainText("13700K");
+  await expect(other.locator("#result-context")).toContainText("32 GiB");
+  await other.reload();
+  await expect(other.locator("#result-context")).toContainText("13700K");
+  const titleSearch = other.getByRole("searchbox", { name: "Check a game" });
+  await titleSearch.fill("Cyberpunk 2077");
+  await titleSearch.press("Enter");
+  await other.locator(".game-card").getByRole("link", { name: "Cyberpunk 2077", exact: true }).click();
+  await other.getByRole("button", { name: "Change specs", exact: true }).click();
+  await other.getByRole("dialog").getByLabel("System memory", { exact: true }).selectOption("16");
+  await other.getByRole("button", { name: "Check compatibility", exact: true }).click();
+  await expect(other.getByRole("dialog")).not.toBeVisible();
+  await expect(page.locator(".game-specs")).toContainText("16 GiB");
+  await other.getByRole("link", { name: "Browse games", exact: true }).click();
+  await expect(titleSearch).toHaveValue("Cyberpunk 2077");
+  await expect(other.locator("#result-context")).toContainText("16 GiB");
+  await other.close();
 });
 
 async function decodeVisible(page) {
@@ -147,6 +198,15 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       await expect(page.locator(".game-card .evidence-badge")).toHaveCount(0);
       const anonymousTitles = await cards.locator("h3").allTextContents();
       await confirmArtwork(cards.first().locator("img"));
+      const screenshotDir = environment === "public" && process.env.LOWSPEC_PARITY_SCREENSHOTS;
+      if (screenshotDir) {
+        await mkdir(screenshotDir, { recursive: true });
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await decodeVisible(page);
+        await page.screenshot({ path: join(screenshotDir, `${testInfo.project.name}-home.png`), animations: "disabled" });
+      }
+      await page.getByRole("link", { name: "Browse games", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "Browse games", exact: true })).toBeInViewport();
       await expect(page.getByRole("navigation", { name: "Browse collections" })).toBeVisible();
       const genreShelf = page.getByRole("region", { name: "Browse by genre" });
       await expect(genreShelf.locator(".genre-label")).toHaveText(featuredGenres);
@@ -175,9 +235,15 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
         await page.getByRole("link", { name: /Browse games/ }).click();
         await expect(spotlight).toHaveAttribute("href", secondPick);
         await expect(spotlight).toBeFocused();
+        const nextFeature = page.getByRole("button", { name: "Another game", exact: true });
+        await nextFeature.click();
+        await expect(spotlight).not.toHaveAttribute("href", secondPick);
+        await expect(nextFeature).toBeFocused();
       }
       const setup = page.locator("#hardware-options");
-      if (viewport.width <= 850) await setup.locator("summary").first().click();
+      await expect(setup).not.toHaveAttribute("open", "");
+      await page.getByRole("link", { name: "Add your specs", exact: true }).click();
+      await expect(setup).toHaveAttribute("open", "");
       await page.getByRole("combobox", { name: "Processor" }).fill("n100");
       await expect(page.getByRole("option", { name: "Intel N100", exact: true })).toBeVisible();
       await page.getByRole("combobox", { name: "Graphics card" }).fill("4060 laptop");
@@ -201,10 +267,8 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       expect(columns).toBe(viewport.width <= 570 ? 2 : 6);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
 
-      const screenshotDir = environment === "public" && process.env.LOWSPEC_PARITY_SCREENSHOTS;
       if (screenshotDir) {
-        await mkdir(screenshotDir, { recursive: true });
-        if (viewport.width <= 850 && await setup.getAttribute("open") !== null) await setup.locator("summary").first().click();
+        if (await setup.getAttribute("open") !== null) await setup.locator("summary").first().click();
         await page.evaluate(() => window.scrollTo(0, 0));
         await decodeVisible(page);
         await page.screenshot({ path: join(screenshotDir, `${testInfo.project.name}-catalogue.png`), animations: "disabled" });

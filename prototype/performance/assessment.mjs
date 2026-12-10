@@ -2,7 +2,7 @@ import { checkHardware, decodeTier } from "../../runtime/compatibility.mjs";
 import { discoveryProfile } from "../hardware.mjs";
 import { compareHardware, HARDWARE_REFERENCE, modelComparator } from "./model.mjs";
 
-export const ASSESSMENT_VERSION = 1;
+export const ASSESSMENT_VERSION = 2;
 export const ASSESSED_TYPES = ["tested", "minimum", "likely", "borderline", "unknown", "estimated", "below"];
 const CLASSIFICATION = {
   minimum: "documented_minimum", likely: "strong_estimated", borderline: "worth_trying",
@@ -19,6 +19,7 @@ const NO_RENDERING_BENCHMARKS = new Map();
 
 const meets = (evidence, details = {}) => ({ state: "meets", evidence, ratio: 1, ...details });
 const unknown = (evidence) => ({ state: "unknown", evidence });
+const incompleteCheck = (check) => check.state === "unknown" || check.incomplete || check.checks?.some(incompleteCheck);
 
 function estimated(evidence, lower, central, upper, details) {
   return {
@@ -110,7 +111,7 @@ function graphicsChecks(requirement, adapter) {
     const documented = level >= 12 ? 5.1 : level >= 11 ? 5 : level >= 10 ? 4 : 0;
     const evidence = { required, actual: documented, sources: [MS_FEATURE_LEVELS], capabilityOnly: true };
     if (documented >= required) checks.push(meets("inferred_shader_model", evidence));
-    else if (level >= 10 && level < 11 && required >= 5) checks.push({
+    else if (!adapter.feature_level_is_floor && level >= 10 && level < 11 && required >= 5) checks.push({
       ...evidence, state: "below", evidence: "insufficient_shader_model",
     });
     else checks.push(unknown("unassessed_shader_model"));
@@ -167,8 +168,10 @@ function assess(row, profile, compare, memo) {
   });
   const { cpu, gpu, ram } = components;
   const checks = Object.values(components);
-  const incomplete = checks.filter((check) => check.state === "unknown" || check.incomplete).length
+  const incomplete = checks.filter(incompleteCheck).length
     + Number(Boolean(requirements.extra_hardware_conditions));
+  const unresolved = checks.some((check) => check.state === "unknown" || check.incomplete)
+    || Boolean(requirements.extra_hardware_conditions);
   const useful = checks.filter((check) => check.state !== "unknown");
   const bands = useful.map((check) => check.comparison?.ratio).filter(Boolean);
   const hardFailure = ram.state === "below" ? ram : !requirements.extra_hardware_conditions
@@ -187,8 +190,12 @@ function assess(row, profile, compare, memo) {
   const lowVideoMemory = capacity?.comparison.requiredMiB <= 512 && capacity.state === "meets";
   const oldGraphicsApi = gpuChecks.some((item) => ["listed_opengl_support", "legacy_graphics_capability"].includes(item.evidence)
     && item.state === "meets" && Number(item.required) < 9);
+  const legacyDirectX = gpuChecks.some((item) => item.evidence === "inferred_gpu_api" &&
+    item.state === "meets" && Number.parseFloat(item.required) <= 10);
+  const lowDedicatedMemory = gpuChecks.some((item) => item.evidence === "listed_video_memory" &&
+    item.state === "meets" && item.required <= 1024);
   const integratedListed = gpuChecks.some((item) => item.evidence === "integrated_graphics_listed");
-  const lowRequirements = lowVideoMemory || oldGraphicsApi || integratedListed;
+  const lowRequirements = lowVideoMemory || oldGraphicsApi || integratedListed || legacyDirectX || lowDedicatedMemory;
   const twoParts = performance(cpu) && (namedGraphics || lowVideoMemory);
   const partialLightweight = ram.state === "meets" && ram.required_mib <= 4096 && lowRequirements
     && (performance(cpu) || !requirements.cpu) && gpu.state !== "unknown";
@@ -197,7 +204,7 @@ function assess(row, profile, compare, memo) {
   const status = hardFailure ? "below"
     : checks.some((check) => check.state === "estimated_below") || (twoParts && hasEstimate && suitability.central < 0.75) ? "estimated"
     : !hasEstimate && !incomplete && twoParts ? "minimum"
-    : twoParts && !incomplete && (!hasEstimate || (suitability.central >= 1.2 && suitability.lower >= 0.65)) ? "likely"
+    : twoParts && !unresolved && (!hasEstimate || (suitability.central >= 1.2 && suitability.lower >= 0.65)) ? "likely"
     : (twoParts || partialLightweight || partialNamedGraphics) &&
       (!hasEstimate || suitability.central >= 0.85) ? "borderline" : "unknown";
   return grade(status, {

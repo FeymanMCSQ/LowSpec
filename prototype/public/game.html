@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#14201f">
+  <meta name="theme-color" content="#271d30">
   <title>Game details | LowSpec</title>
   <link rel="icon" href="/assets/icon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
@@ -14,12 +14,13 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="LowSpec home"><span class="brand-mark" aria-hidden="true"><i></i></span>LowSpec</a>
-      <a class="header-link" href="/#hardware">Edit hardware</a>
+      <button class="header-link" id="edit-hardware" type="button">Edit hardware</button>
     </div>
   </header>
   <main class="shell detail-shell">
-    <a class="back-link" href="/">&#8592; Browse games</a>
+    <a class="back-link" href="/">Browse games</a>
     <p id="game-status" role="status">Loading game details&hellip;</p>
+    <button id="retry-game" class="secondary" type="button" hidden>Retry</button>
     <article id="game" hidden></article>
     <footer class="site-footer">
       <p>Prices and reviews reflect the indexed Steam snapshot.</p>
@@ -28,6 +29,45 @@
   <dialog id="image-viewer" aria-label="Gameplay screenshot">
     <form method="dialog"><button class="secondary" aria-label="Close screenshot">Close</button></form>
     <div id="image-viewer-content"></div>
+  </dialog>
+  <dialog id="hardware-picker" aria-labelledby="picker-title">
+    <div class="dialog-inner">
+      <div class="panel-heading">
+        <h2 id="picker-title">Check this game on your PC</h2>
+        <button id="close-picker" class="secondary" type="button">Close</button>
+      </div>
+      <p class="form-note">Your specs are saved in this browser for other games.</p>
+      <p id="picker-status" class="form-note" role="status"></p>
+      <form id="game-profile-form">
+        <div class="picker-fields">
+          <div>
+            <label for="game-cpu">Processor</label>
+            <div class="combobox">
+              <input id="game-cpu" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="game-cpu-list" placeholder="Search CPU models" required disabled>
+              <ul id="game-cpu-list" class="options" role="listbox" aria-label="Processor models" hidden></ul>
+            </div>
+          </div>
+          <div>
+            <label for="game-gpu">Graphics card</label>
+            <div class="combobox">
+              <input id="game-gpu" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="game-gpu-list" placeholder="Search graphics cards" required disabled>
+              <ul id="game-gpu-list" class="options" role="listbox" aria-label="Graphics card models" hidden></ul>
+            </div>
+          </div>
+          <div>
+            <label for="game-ram">System memory</label>
+            <select id="game-ram" required disabled></select>
+          </div>
+        </div>
+        <label class="check"><input id="game-directx" type="checkbox" checked>Windows 10/11 DirectX runtime</label>
+        <label class="report-file-label" for="game-dxdiag">Or import a DxDiag text report</label>
+        <input id="game-dxdiag" type="file" accept=".txt,text/plain" disabled>
+        <div id="picker-gpus" class="detected-gpus" hidden></div>
+        <details class="windows-settings"><summary>How to get a report</summary><p>Press Windows + R, enter dxdiag, choose Save All Information, then select that text file here. The report stays in your browser.</p></details>
+        <p id="picker-error" class="field-error" role="alert" hidden></p>
+        <div class="helper-actions"><button id="check-game" class="primary" type="submit" disabled>Check compatibility</button></div>
+      </form>
+    </div>
   </dialog>
 </body>
 </html>

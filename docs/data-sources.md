@@ -9,6 +9,15 @@ FronkonGames fields displayed on public cards and game pages. Original
 publisher requirements text remains in the separate private evaluation.
 [Media release record](../web/releases/921589ebd591759d3b42c295-media.json)
 
+Missing descriptions can use the official Steam Store's English
+`appdetails` response. Some store About sections contain only media, so the
+fallback checks readable short, About and detailed description fields.
+The checked-in supplement records each AppID's source URL and retrieval
+time. It currently covers 86 gaps among the first 100 requested entries.
+Other missing descriptions use a cached lookup with a three-second timeout
+and a per-process concurrency cap. An unavailable Store response leaves
+the game page and Steam link usable. [Description supplement](../web/game-description-supplements.json)
+
 Review date is December 8, 2026. `sources.lock.json` records the acquired files, revisions, byte counts, hashes, and upstream rights status. Snapshot data is kept in the workspace. The source licenses and the upstream permissions each apply to their own material.
 
 The follow-up audit covers FPSHQ, Calculate Bottleneck, Open GPU Benchmarks, and a direct publisher route for commercial display. [Benchmark and Steam rights](benchmark-and-steam-rights.md)
@@ -52,6 +61,14 @@ The generated files record source URLs and the SHA-256 of each downloaded
 input. Hardware names and specifications remain distinct from derived
 performance ranges and measured gameplay. [Identity data](../runtime/device-identities.json),
 [specification data](../prototype/performance/specifications.json)
+
+The customer reliability update retains video-memory capacities from the
+existing Video Card Review input and expands CPU architecture mapping and
+verified graphics specifications from the existing TechAPI input.
+Intel Core generation proxies are marked in the specification records.
+Hybrid CPU estimates retain performance-core counts. GPU feature-level
+floors reuse the sourced architecture tables. Notebook graphics estimates
+retain advertised clocks and expose a wider lower-power clock scenario.
 
 ## Other sources evaluated
 

@@ -29,6 +29,18 @@ The local parity suite compares actual artwork URLs and verifies their
 rendering with a test image response. Live verification checks images from
 the actual Steam CDN.
 
+Game descriptions use the approved snapshot first. Missing descriptions use
+the checked-in official Steam supplement and a bounded, cached Store lookup.
+Refresh the supplement from the existing catalogue with the free endpoint.
+
+```sh
+python -m scripts.fill-description-gaps --limit 100
+```
+
+The command requests descriptions for missing AppIDs, records the source
+and retrieval time, and retains prior successful entries. Commit the updated
+`web/game-description-supplements.json` with the shared application.
+
 When only the classifier changes, refresh its index from the approved
 catalogue and media with the existing local private evaluation database:
 
@@ -100,6 +112,11 @@ preparation command to build the pinned private database. The public and
 private builds both use full-catalogue search and the same artwork UI.
 
 ## Import Windows hardware
+
+Game pages offer model search and report import in **Check my PC** or
+**Change specs**. Confirmed hardware is stored locally in the browser and
+reused across pages, tabs and visits. Existing tab-only profiles migrate on
+their next read. The report file stays in the browser.
 
 The **Import Windows specs** button accepts a text report from the Windows
 DirectX Diagnostic Tool. Run `dxdiag`, select **Save All Information**, and

@@ -19,6 +19,31 @@ export function verdictLabel(game) {
   }[game.type]) || evidenceLabels[game.type];
 }
 
+export function compatibilityReason(game) {
+  if (game.type === "tested" && game.observation) {
+    return `A recorded run on matching hardware averaged ${number.format(game.observation.average_fps)} FPS. Its settings are listed in the evidence.`;
+  }
+  const components = game.tier?.components;
+  if (!components) return "The catalogue has no usable PC requirements for this game.";
+  if (components.ram?.state === "below") {
+    return `The listed minimum needs ${number.format(components.ram.required_mib / 1024)} GiB of system memory.`;
+  }
+  const graphics = components.gpu?.checks ?? [components.gpu];
+  if (graphics.some((check) => check?.evidence === "requires_dedicated_video_memory")) {
+    return "The listed minimum explicitly requires dedicated graphics memory.";
+  }
+  if (game.type === "below") return "A required hardware capability falls below the listed minimum. Open the evidence for the affected component.";
+  if (game.type === "estimated") return "The hardware estimate falls below the listed minimum. See the component comparison before choosing settings.";
+  if (game.type === "unknown") {
+    const missing = [["cpu", "processor"], ["gpu", "graphics"], ["ram", "memory"]]
+      .filter(([key]) => components[key]?.state === "unknown").map(([, name]) => name);
+    return missing.length ? `The listed ${missing.join(" and ")} requirement could not be assessed for this setup.`
+      : "Some requirements are only partially specified. The available checks are shown in the evidence.";
+  }
+  if (game.type === "borderline") return "The available checks support trying this game. An estimate or a partially specified requirement lowers confidence.";
+  return "Your selected hardware passes the available requirement checks.";
+}
+
 export function create(tag, value, className) {
   const node = document.createElement(tag);
   if (value != null) node.textContent = value;
@@ -33,22 +58,29 @@ export function option(select, value, label) {
 }
 
 export function readProfile() {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(profileKey));
-    const { cpu, gpu, ram, modernDirectX } = saved?.hardware ?? {};
-    if (typeof cpu === "string" && typeof gpu === "string" && Number.isInteger(ram) &&
-        typeof modernDirectX === "boolean") return saved;
-  } catch {
-    // Browsing still works if session storage is unavailable.
+  for (const storageName of ["localStorage", "sessionStorage"]) {
+    try {
+      const saved = JSON.parse(globalThis[storageName].getItem(profileKey));
+      const { cpu, gpu, ram, modernDirectX } = saved?.hardware ?? {};
+      if (typeof cpu === "string" && cpu.trim() && typeof gpu === "string" && gpu.trim() && Number.isInteger(ram) &&
+          ram >= 1 && ram <= 1024 && typeof modernDirectX === "boolean") {
+        if (storageName === "sessionStorage") saveProfile(saved.hardware, saved.isSample);
+        return saved;
+      }
+    } catch {
+      // Try the other browser store when one is blocked.
+    }
   }
   return null;
 }
 
 export function saveProfile(hardware, isSample) {
-  try {
-    sessionStorage.setItem(profileKey, JSON.stringify({ hardware, isSample }));
-  } catch {
-    // The current search can still run.
+  for (const storageName of ["localStorage", "sessionStorage"]) {
+    try {
+      globalThis[storageName].setItem(profileKey, JSON.stringify({ hardware, isSample }));
+    } catch {
+      // The current search can still run when storage is blocked.
+    }
   }
 }
 

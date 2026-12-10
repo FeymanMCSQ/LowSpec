@@ -4,6 +4,15 @@ from web.genre_index import classify
 
 
 class GenreClassificationTests(unittest.TestCase):
+    def test_primary_tags_fill_missing_broad_genres(self):
+        labels = classify(["Indie"], ["Action RPG", "RPG", "Dungeon Crawler"], "")
+        self.assertTrue({"RPG", "Action RPG", "Dungeon Crawler"} <= labels.keys())
+        self.assertNotIn("Simulation", labels)
+
+    def test_tail_mood_does_not_establish_a_broad_genre(self):
+        labels = classify(["Simulation"], ["Cooking", "Cute", "Singleplayer", "Funny", "Colorful", "Action"], "")
+        self.assertNotIn("Action", labels)
+
     def test_halloween_cooking_remains_cooking(self):
         labels = classify(["Simulation"], ["Cooking", "Halloween", "Horror", "Cute", "Singleplayer"],
                           "Cook and serve meals at a Halloween restaurant.")

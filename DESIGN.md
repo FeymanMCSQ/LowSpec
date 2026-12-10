@@ -1,89 +1,214 @@
-# LowSpec visual direction
+---
+name: LowSpec
+description: A browse-first Steam catalogue with PC compatibility evidence.
+colors:
+  accent: "#ff9c89"
+  accent-hover: "#ffb5a4"
+  on-accent: "#281b27"
+  positive: "#b8e5c0"
+  caution: "#f5ca99"
+  negative: "#ffb0bd"
+  measured: "#b8dffa"
+  background: "#17141e"
+  header: "#271d30"
+  surface: "#211b2a"
+  raised: "#302638"
+  field: "#1b1623"
+  line: "#44364c"
+  field-line: "#8b7795"
+  text: "#fbf1f1"
+  muted: "#c9b9cc"
+  shade: "#100c15de"
+typography:
+  display:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(36px, 4.75vw, 72px)"
+    fontWeight: 750
+    lineHeight: 1
+    letterSpacing: "-.04em"
+  game-display:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(30px, 3.6vw, 54px)"
+    fontWeight: 750
+    lineHeight: 1.03
+    letterSpacing: "-.035em"
+  headline:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(25px, 2.7vw, 37px)"
+    fontWeight: 750
+    lineHeight: 1.14
+    letterSpacing: "-.02em"
+  section-title:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 750
+    lineHeight: 1.14
+    letterSpacing: "-.025em"
+  title:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 750
+    lineHeight: 1.14
+  body:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "15px"
+    lineHeight: 1.5
+  label:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 650
+    lineHeight: 1.5
+rounded:
+  inset: "4px"
+  control: "8px"
+  panel: "12px"
+spacing:
+  fact: "4px"
+  control-gap: "8px"
+  menu-inset: "12px"
+  shelf-column: "16px"
+  panel-inset: "20px"
+  shelf-row: "22px"
+components:
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.control}"
+    height: "44px"
+    padding: "5px 13px"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-hover}"
+  button-secondary:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    height: "44px"
+    padding: "5px 13px"
+  title-search:
+    backgroundColor: "{colors.field}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    height: "44px"
+    padding: "6px 11px"
+  site-header:
+    backgroundColor: "{colors.header}"
+    textColor: "{colors.text}"
+    height: "64px"
+  collection-selected:
+    textColor: "{colors.accent}"
+    height: "42px"
+    padding: "4px 1px 2px"
+  genre-tile:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    height: "44px"
+  game-cover:
+    backgroundColor: "{colors.raised}"
+    rounded: "{rounded.panel}"
+  feature:
+    backgroundColor: "{colors.header}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.panel}"
+  hardware-disclosure:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.panel}"
+  game-overview:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.panel}"
+    padding: "20px 22px"
+---
 
-LowSpec should feel like browsing an independent games shop. Show players
-what makes a game interesting, then help them judge whether it will play on
-the hardware they already have. The [product specification](docs/PRODUCT_SPEC.md)
-owns compatibility, evidence, and catalogue rules.
+# Design System: LowSpec
 
-## Visual identity
+## Overview
 
-- **Surfaces.** Deep spruce `#14201f` is the catalogue canvas,
-  `#101917` is the masthead, and `#20302c` gives hardware and purchase
-  controls a defined home. Warm paper text `#faf3e3` reads comfortably
-  against all three.
-- **Signage.** Use warm gold `#ffd684` for the wordmark's monitor glyph,
-  primary actions, purchase prices, and the active collection. The small
-  CRT mark is the recurring piece of brand decoration. Its proportions
-  come from the desktop computers LowSpec helps people keep using.
-- **Type.** Use self-hosted Barlow Semi Condensed for the wordmark, headings,
-  and game titles. Its compact lettering borrows from printed shelf signage.
-  Use system text for forms, metadata, and long descriptions.
-  Keep statistics tabular and descriptive copy around 65–70 characters wide.
-- **Artwork.** Use available Steam covers and screenshots in their native
-  wide ratios. The masthead picks a cover at random from farther along the
-  shelf, avoids repeating the previous pick in the same tab when possible,
-  and keeps that pick when the visitor returns from a game. Stable artwork
-  frames reserve space before an image arrives. Missing artwork has one
-  subdued text fallback.
-- **Spacing and shape.** Use 4–8px within related facts and 12–24px between
-  interactive groups and shelves. Let artwork carry each game card.
-  Use a thin shelf divider, unboxed card text, and a modest radius on covers
-  and controls. Reserve filled panels for forms, dialogs, and the decision
-  area on a game page.
+**Creative North Star: "Midnight Screening"**
 
-## Catalogue and game pages
+LowSpec takes its visual cues from an independent cinema programme. Matte plum grounds the interface, the coral monitor mark identifies LowSpec, and full-colour Steam artwork gives individual games their character.
 
-Start with the catalogue even when the visitor has not entered hardware.
-Keep the hardware panel prominent and small. Start with it folded on a
-phone or tablet so the game shelf is visible immediately. Place title search and
-collections next to the results. **All games** uses the catalogue's pinned
-review order. **Free to play** uses the recorded zero price, and **Indie**
-uses the catalogue genre. Once a hardware setup is selected, **Best for
-your PC** and **Worth trying** use the existing compatibility views.
-Use the same queries for their corresponding filters and preserve the
-selected query when a user returns from a game.
+Players can start browsing immediately and find PC setup beside the primary action. Compact controls and quiet metadata leave room to compare games. A distinct compatibility area on the game page gives a verdict and its evidence a clear place in the decision.
 
-Use a shallow **Browse by genre** shelf above the results. Each tile takes
-its cover from an offline classification of Steam genres, leading gameplay
-tags and the store description. **More genres** opens a compact list of
-additional genres, subgenres, and mechanics. Selecting a collection applies
-the genre dropdown, keeps the current hardware and budget, and opens its results.
+**Key Characteristics**
 
-Use approximately six columns on wide desktop, three on tablet, and two
-on the phone. Put price, Steam reviews, and a short verdict immediately
-under the artwork. Tags are quiet text. On game pages keep the screenshot
-strip directly under the cover on wide screens and beside a single
-purchase-and-compatibility area. On a phone keep the cover, the decision
-area, and screenshots in reading order. Defer component checks and source
-details to an expandable disclosure.
+- Full-colour game artwork on matte plum surfaces.
+- Bold Archivo headings and compact, legible game metadata.
+- Coral actions, visible keyboard focus and labelled compatibility states.
 
-Use mint for likely playable, soft apricot for uncertain estimates worth
-trying, teal for tested results, and salmon for known shortfalls. Every
-verdict also has text. An unprofiled catalogue item carries no verdict.
-Use a visible gold focus ring and actionable link states. Keep motion tied
-to an interaction, such as the cover's slight zoom on hover or the gallery
-advancing. Honour reduced-motion settings.
+The product specification governs catalogue eligibility, recommendation and evidence. The surface brief records the catalogue and game-page direction. [Product specification](docs/PRODUCT_SPEC.md) · [Surface brief](.impeccable/surfaces/prototype-public-index-html.md)
 
-## Design decisions
+## Colors
 
-A retro magazine offered strong typography and art, with more editorial
-space and content than this catalogue needs. A dense PC storefront offered
-familiar navigation and speed, with a risk of repeating LowSpec's generic
-dark interface. The shop direction keeps the density and gives the site
-character through its signage, covers, and plain-language shelves.
+### Primary
 
-Deku Deals demonstrates scannable cover rows and price hierarchy. Steam makes
-artwork an entry point to the store. Backloggd puts the game and its reviews
-at the centre of discovery. itch.io exposes genres and prices as useful
-directions to browse. LowSpec uses these patterns with its own layout and
-identity. [Deku Deals](https://www.dekudeals.com/) · [Steam](https://store.steampowered.com/) ·
-[Backloggd](https://backloggd.com/) · [itch.io](https://itch.io/)
+- **Coral** fills primary actions and marks keyboard focus, active collections, links and catalogue prices. Use **Soft Coral** for the primary-button hover and **Plum Ink** for text on the coral fill.
 
-## Review standard
+### Secondary
 
-Use the project brief and rendered page to judge whether a visual detail
-supports the games or the decision. Generic detector rules catch problems
-such as unreadable labels, accidental overflow, and repeated decoration.
-Keep visual character when it has a role. Review with real covers at
-desktop, tablet, and mobile sizes and test the return from a game page with
-hardware, filters, and scroll position intact.
+- **Mint** signals a positive compatibility assessment. **Apricot** indicates a qualified or estimated result, **Rose** a shortfall and **Pale Blue** tested evidence. Use **Lavender** for unknowns. Each state has a plain-language label.
+
+### Neutral
+
+- **Midnight Plum** is the page canvas. **Tinted Plum** frames navigation and the featured-game caption.
+- **Panel Plum** holds disclosures and decision content. **Raised Plum** fills secondary controls and artwork frames. **Field Plum** provides a recessed fill for inputs.
+- **Warm White** carries titles and primary text. **Lavender** supports metadata and secondary copy. **Shelf Line** divides rows and panels. **Field Line** gives controls a stronger edge.
+- **Modal Shade** dims the page behind a dialog.
+
+**The Verdict Label Rule.** Give each compatibility state a text label wherever its colour appears.
+
+## Typography
+
+Use self-hosted Archivo at weight 750 for the wordmark, display headings and game titles. The display and game-title roles use tighter tracking and fluid sizing. The section and card roles step down while keeping the same weight.
+
+System UI carries body copy, form labels, catalogue prices and metadata. Use tabular numerals for catalogue reviews and prices. Keep game descriptions within a 70ch measure. Give cards a two-line title area so review counts and price remain easy to scan across a row.
+
+## Layout
+
+The header and catalogue share a centred shell capped at 1320px with 32px side gutters. The detail shell caps at 1220px. At 650px and below, the side gutters tighten to 15px, the featured game becomes a horizontal preview, and the detail page stacks cover, overview, screenshots and description in that order.
+
+The catalogue steps from six columns through five, four, three and two at 1240px, 1050px, 850px and 570px. Genre shortcuts form an eight-item row on wide screens and a horizontal scrolling strip at 1050px and below. The results heading, title search, filters, collection tabs and genre shelf stay together. On phones the search and filters move below the heading.
+
+Keep the hardware setup disclosure close to browsing and fold it in the initial catalogue view. The open form fits the hardware fields in one row on wide screens and two columns on narrow screens. Keep the gallery below the cover and beside the overview on wide game pages.
+
+## Elevation & Depth
+
+Use tonal layers and one-pixel dividers to distinguish the canvas, navigation, controls and panels. Game cards sit on the canvas with a shelf divider below the metadata. The floating genre list has a soft shadow, and dialogs use a darker translucent backdrop.
+
+**The Shelf Rule.** Leave the catalogue card body on the page canvas and use its cover and bottom divider to define the item.
+
+## Shapes
+
+Use the control radius for buttons, fields and genre tiles. Use the wider panel radius for cover frames, disclosures and dialogs. Use the tighter inset radius for small genre artwork and the outlined monitor in the LowSpec wordmark.
+
+Reserve the Steam cover ratio (460:215) for ordinary card and detail artwork. Feature frames can crop wider on desktop. Use 16:9 screenshot frames and show the full image in the viewer. Reserve each frame's dimensions while its artwork loads and use a subdued text fallback when artwork is unavailable.
+
+## Components
+
+### Actions and fields
+
+Use a coral primary action to start browsing or continue from the game decision to Steam. Pair it with a bordered plum secondary action for PC specs, filters and pagination. Give links and actions visible underlines or colour changes on hover. Use the coral keyboard outline (2px with a 3px offset) for all interactive elements. Search uses a dark field with a clear edge and an adjacent labelled submit control.
+
+### Navigation and collections
+
+Keep the LowSpec wordmark and monitor mark at the start of the tinted header, with a single contextual action at the end. Collection tabs share a fine divider and indicate selection with coral text and a 2px underline. Genre tiles pair a small approved cover with a readable text label and use a coral border for selection. Game tags use subdued text and compact separators.
+
+### Featured game and catalogue cards
+
+Place a clickable featured cover with its title and a separate **Another game** action. On phones, the title can wrap to two lines above the action. Rotate the selection on request, announce the new game and retain the pick when the visitor returns from a game. Fade on manual rotation and allow a small cover zoom on hover or focus when motion is allowed. Preserve the same controls and content in reduced-motion mode.
+
+Place the title, Steam review figures, price, available compatibility verdict and quiet tags immediately under each cover. The card is one link and its title underlines on hover and focus. Keep missing prices subdued. An unconfigured catalogue card can show its game facts without a verdict.
+
+### Hardware disclosure and game overview
+
+Use a bordered panel and a compact hardware summary to keep setup available from the catalogue. Group the game title, key facts, compatibility and the Steam action in the overview panel. Place component checks and provenance behind **Technical evidence**. [Product specification](docs/PRODUCT_SPEC.md)
+
+On the game page, **Check my PC** or **Change specs** opens a dialog with labelled hardware fields, a DxDiag report input and the primary **Check compatibility** action. Use the shared panel, field and button styles. Keep gallery arrows and thumbnail opening available with or without motion.
+
+## Do's and Don'ts
+
+- **Do** use Steam cover and screenshot URLs from the approved catalogue. The LowSpec wordmark draws its own monitor outline and the site uses the existing LowSpec favicon.
+- **Do** verify browsing, hardware setup and return-to-results with real covers at desktop, tablet and mobile widths.
+- **Don't** apply colour grading to game artwork.
+- **Don't** use status colour as the sole compatibility cue.

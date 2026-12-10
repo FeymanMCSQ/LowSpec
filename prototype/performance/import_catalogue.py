@@ -24,7 +24,24 @@ ARCH = {
     "coffee lake": "skylake", "whiskey lake": "skylake", "comet lake": "skylake", "rocket lake": "willow",
     "k10": "k10", "bulldozer": "bulldozer", "piledriver": "piledriver", "steamroller": "steamroller",
     "zen": "zen", "zen+": "zen+", "zen 2": "zen2", "zen 3": "zen3", "zen 3+": "zen3+", "zen 4": "zen4",
+    "core 2": "core2", "coffee lake refresh": "skylake",
+    "alder lake": "golden-cove", "raptor lake": "golden-cove", "raptor lake refresh": "golden-cove",
 }
+
+def intel_core_architecture(model):
+    """Resolve the established Core generation naming convention only."""
+    match = re.fullmatch(r"intel core i[3579]-(\d{3,5})([a-z]*\d*)", model)
+    if not match:
+        return None
+    sku, suffix = match.groups()
+    if len(sku) == 3:
+        return "nehalem"
+    generation = int(sku[:2] if len(sku) == 5 else sku[0])
+    if suffix.startswith("g") and sku.startswith(("10", "11")):
+        return "willow"
+    return {2: "sandy", 3: "ivy", 4: "haswell", 5: "broadwell", 6: "skylake",
+            7: "skylake", 8: "skylake", 9: "skylake", 10: "skylake", 11: "willow",
+            12: "golden-cove", 13: "golden-cove", 14: "golden-cove"}.get(generation)
 
 
 def canonical(name, brand, kind):
@@ -96,8 +113,16 @@ def import_cpu(devices, specs, archive):
             if arch is None:
                 arch = next((ARCH[value] for value in sorted(ARCH, key=len, reverse=True)
                              if arch_text.startswith(value + " (") or f"({value})" in arch_text), None)
+            inferred = arch is None
+            if arch is None:
+                arch = intel_core_architecture(key)
+            if arch == "golden-cove" and row.get("p_cores") is None:
+                arch = None
             part = {"cores": cores, "threads": threads, "sources": urls[:3],
                     "mobile": row["segment"] == "laptop"}
+            performance_cores = row.get("p_cores")
+            if performance_cores and 0 < performance_cores <= cores:
+                part["performanceCores"] = performance_cores
             if base and 0.2 <= base <= 7:
                 part["baseMHz"] = round(base * 1000)
             if boost and (base or 0) <= boost <= 7:
@@ -106,6 +131,8 @@ def import_cpu(devices, specs, archive):
                 part["maxMHz"] = part.get("baseMHz")
             if arch:
                 part["architecture"] = arch
+                if inferred:
+                    part["architectureBasis"] = "Intel Core generation specification proxy"
             if key not in specs["cpu"] or len(part) > len(specs["cpu"][key]):
                 specs["cpu"][key] = part
     return adapters
@@ -146,8 +173,42 @@ def import_gpus(devices, specs, reference_path, video_path):
             continue
         spec = {"architecture": architecture.casefold(), "lanes": lanes, "clockMHz": [base, boost or base],
                 "memory": "dedicated", "memoryGBps": [bus, bus], "sources": [VIDEO]}
+        memory_gb = row.get("memory_size_gb")
+        if isinstance(memory_gb, (int, float)) and memory_gb >= 1 and memory_gb * 1024 == int(memory_gb * 1024):
+            spec["vramMiB"] = int(memory_gb * 1024)
         if spec not in specs["gpu"].setdefault(key, []):
             specs["gpu"][key].append(spec)
+
+def import_tech_gpus(devices, specs, archive):
+    with ZipFile(archive) as source:
+        for name in sorted(source.namelist()):
+            if not re.search(r"/data/gpu/(intel|amd|nvidia)/20\d\d/consumer/[^/]+\.json$", name):
+                continue
+            row = json.loads(source.read(name))
+            if not row.get("verified") or not row.get("release_date") or int(row["release_date"][:4]) < 2006:
+                continue
+            key = add_identity(devices, "gpu", row["manufacturer"], row["name"], "techapi", int(row["release_date"][:4]))
+            if key in specs["gpu"]:
+                continue
+            architecture = row.get("architecture")
+            lanes = row.get("stream_processors") or row.get("cuda_cores")
+            base, boost, bandwidth, capacity = (row.get(field) for field in (
+                "base_clock_mhz", "boost_clock_mhz", "memory_bandwidth_gbps", "memory_gb"))
+            if not (architecture and lanes and base and boost and bandwidth and capacity and
+                    1 <= lanes <= 30000 and 100 <= base <= boost <= 4000 and
+                    1 <= bandwidth <= 4000 and 0 < capacity <= 64):
+                continue
+            if not re.fullmatch(r"GDDR[34567]X?|DDR[2345]|HBM[23]E?", row.get("memory_type") or "", re.I):
+                continue
+            mobile = bool(re.search(r"mobile|laptop|\d[mMsS]\b", row["name"], re.I))
+            lower = min(base, boost * .55) if mobile else base
+            part = {"architecture": architecture.casefold(), "lanes": lanes,
+                    "clockMHz": [lower, boost], "advertisedClockMHz": [base, boost],
+                    "memory": "dedicated", "memoryGBps": [bandwidth, bandwidth],
+                    "vramMiB": round(capacity * 1024), "sources": [TECH], "mobile": mobile}
+            if mobile:
+                part["powerScenario"] = "Unknown notebook power limit; widened lower clock scenario"
+            specs["gpu"][key] = [part]
 
 
 def add_handheld(devices, specs):
@@ -186,6 +247,7 @@ def main():
     specs = {"cpu": {}, "gpu": {}}
     adapters = import_cpu(devices, specs, args.techapi)
     import_gpus(devices, specs, args.bottleneck, args.video)
+    import_tech_gpus(devices, specs, args.techapi)
     legacy = json.loads((ROOT / "prototype/performance/reference.v1.json").read_text(encoding="utf-8"))["gpu"]
     for cpu, values in adapters.items():
         if len(values) == 1:

@@ -40,6 +40,15 @@ TAGS = {
     "City Building": ("city builder",),
     "Stealth": ("stealth",),
     "Sandbox": ("sandbox",),
+    "Fighting": ("fighting", "2d fighter", "3d fighter", "traditional fighting"),
+    "Beat 'em up": ("beat 'em up",),
+    "Action RPG": ("action rpg",),
+    "Turn-Based RPG": ("turn-based rpg", "jrpg", "party-based rpg"),
+    "Real-Time Strategy": ("rts", "real-time strategy"),
+    "Grand Strategy": ("grand strategy", "4x"),
+    "Bullet Hell": ("bullet hell",),
+    "Dungeon Crawler": ("dungeon crawler",),
+    "Automation": ("automation", "factory"),
 }
 MECHANICS = {"Crafting", "Stealth"}
 BROAD_SIGNALS = {
@@ -84,6 +93,10 @@ def classify(genres, tags, description, ordered=True):
         name: 6 + max([0, *(5 - positions.get(tag, 99) for tag in BROAD_SIGNALS.get(name, ()))])
         for name in BROAD if name in genres
     }
+    for name, signals in BROAD_SIGNALS.items():
+        leading = [positions[tag] for tag in signals if tag in positions and positions[tag] < 5]
+        if leading and ordered:
+            labels[name] = max(labels.get(name, 0), 9 - min(leading))
     for name, signals in TAGS.items():
         ranks = sorted(positions[tag] for tag in signals if tag in positions)
         if not ranks:

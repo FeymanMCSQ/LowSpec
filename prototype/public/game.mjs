@@ -1,24 +1,44 @@
 import { details } from "./evidence.mjs";
-import { artwork, create, hardwareCoverageNote, number, priceText, readProfile, reviewLine, tagList, verdictLabel } from "./game-ui.mjs";
+import { artwork, compatibilityReason, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
+import { makeCombobox, findReportedModel, hostGraphics } from "./hardware-ui.mjs";
+import { parseDxDiag } from "./dxdiag.mjs";
 
 const status = document.getElementById("game-status");
 const container = document.getElementById("game");
 const viewer = document.getElementById("image-viewer");
 const viewerContent = document.getElementById("image-viewer-content");
+const picker = document.getElementById("hardware-picker");
+const pickerStatus = document.getElementById("picker-status");
+const pickerError = document.getElementById("picker-error");
+const cpuInput = document.getElementById("game-cpu");
+const gpuInput = document.getElementById("game-gpu");
+const memory = document.getElementById("game-ram");
+const directx = document.getElementById("game-directx");
+let hardwareOptions;
+let optionsRequest;
+let selectors;
+let pending;
+let galleryObserver;
 
 function compatibility(game, sample) {
   const section = create("section", null, "game-compatibility");
   section.append(create("h2", sample ? "Example PC" : "Your PC"));
   if (!game.profile) {
-    const link = create("a", "Choose your hardware");
-    link.href = "/#hardware";
+    const link = create("button", "Check my PC", "secondary");
+    link.type = "button";
+    link.addEventListener("click", openPicker);
     section.append(create("p", "Add your PC specs to check this game."), link);
     return section;
   }
   section.append(create("p", verdictLabel(game), `evidence-badge ${game.type}`),
     create("p", `${game.profile.cpu} · ${game.profile.gpu} · ${game.profile.ram} GiB RAM`, "game-specs"));
+  section.append(create("p", compatibilityReason(game), "form-note"));
   const coverage = hardwareCoverageNote(game.profile);
   if (coverage) section.append(create("p", coverage, "form-note"));
+  const edit = create("button", "Change specs", "text-button");
+  edit.type = "button";
+  edit.addEventListener("click", openPicker);
+  section.append(edit);
   const evidence = create("details", null, "technical-evidence");
   evidence.append(create("summary", "Technical evidence"), details(game));
   section.append(evidence);
@@ -70,7 +90,8 @@ function gallery(game) {
       buttons[1].disabled = strip.scrollLeft >= end - 1;
     };
     strip.addEventListener("scroll", update, { passive: true });
-    new ResizeObserver(update).observe(strip);
+    galleryObserver = new ResizeObserver(update);
+    galleryObserver.observe(strip);
     heading.append(controls);
   }
   section.append(strip);
@@ -78,6 +99,7 @@ function gallery(game) {
 }
 
 function present(game, sample) {
+  galleryObserver?.disconnect();
   document.title = `${game.name} | LowSpec`;
   const hero = create("div", null, game.gameMetadata ? "detail-hero" : "detail-hero compact-detail");
   const sidebar = create("section", null, "game-overview");
@@ -101,7 +123,7 @@ function present(game, sample) {
   const purchase = create("div", null, "game-purchase");
   purchase.append(create("strong", priceText(game.priceCents)));
   if (game.storeUrl) {
-    const steam = create("a", "View on Steam ↗", "primary");
+    const steam = create("a", "View on Steam", "primary");
     steam.href = game.storeUrl;
     steam.target = "_blank";
     steam.rel = "noopener noreferrer";
@@ -109,7 +131,7 @@ function present(game, sample) {
   }
   sidebar.append(purchase);
   hero.append(sidebar);
-  container.append(hero);
+  container.replaceChildren(hero);
   if (game.gameMetadata) {
     const description = create("section", null, "game-section about-game");
     description.append(create("h2", "About the game"),
@@ -118,9 +140,12 @@ function present(game, sample) {
   }
   container.hidden = false;
   status.hidden = true;
+  document.getElementById("retry-game").hidden = true;
 }
 
 async function loadGame() {
+  pending?.abort();
+  const request = pending = new AbortController();
   const id = location.pathname.match(/^\/game\/([1-9]\d*)$/)?.[1];
   if (!id) throw new Error("Game not found in this catalogue.");
   const query = new URLSearchParams({ appid: id });
@@ -131,13 +156,128 @@ async function loadGame() {
       query.set(key, value);
     }
   }
-  let response = await fetch(`/api/game?${query}`);
-  if (saved && response.status === 400) response = await fetch(`/api/game?appid=${id}`);
+  let response = await fetch(`/api/game?${query}`, { signal: request.signal });
+  if (saved && response.status === 400) response = await fetch(`/api/game?appid=${id}`, { signal: request.signal });
   const game = await response.json();
   if (!response.ok) throw new Error(game.error);
+  if (pending !== request) return;
   present(game, saved?.isSample);
 }
 
-loadGame().catch((error) => {
+function showFailure(error) {
+  if (error.name === "AbortError") return;
   status.textContent = error.message || "Game details are temporarily unavailable.";
+  status.hidden = false;
+  document.getElementById("retry-game").hidden = false;
+}
+
+async function openPicker() {
+  picker.showModal();
+  pickerError.hidden = true;
+  document.getElementById("picker-gpus").hidden = true;
+  try {
+    if (!selectors) {
+      pickerStatus.textContent = "Loading hardware options…";
+      optionsRequest ??= fetch("/api/options").then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error);
+        return data;
+      }).catch((error) => { optionsRequest = null; throw error; });
+      hardwareOptions = await optionsRequest;
+      selectors = {
+        cpu: makeCombobox(cpuInput, document.getElementById("game-cpu-list"), hardwareOptions.cpus),
+        gpu: makeCombobox(gpuInput, document.getElementById("game-gpu-list"), hardwareOptions.gpus),
+      };
+      option(memory, "", "Choose RAM");
+      for (const ram of hardwareOptions.ram) option(memory, String(ram), `${ram} GiB`);
+      for (const id of ["game-cpu", "game-gpu", "game-ram", "game-dxdiag", "check-game"]) document.getElementById(id).disabled = false;
+    }
+    const saved = readProfile()?.hardware;
+    if (saved) {
+      selectors.cpu.set(saved.cpu);
+      selectors.gpu.set(saved.gpu);
+      setMemory(saved.ram);
+      directx.checked = saved.modernDirectX;
+    }
+    pickerStatus.textContent = "";
+    if (picker.open) cpuInput.focus();
+  } catch (error) {
+    pickerStatus.textContent = "Hardware options could not load. Close and try again.";
+  }
+}
+
+function setMemory(ram) {
+  if (![...memory.options].some(({ value }) => value === String(ram))) option(memory, String(ram), `${ram} GiB`);
+  memory.value = String(ram);
+}
+
+document.getElementById("edit-hardware").addEventListener("click", openPicker);
+document.getElementById("close-picker").addEventListener("click", () => picker.close());
+document.getElementById("game-profile-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const cpu = selectors.cpu.value() ?? cpuInput.value.trim();
+  const gpu = selectors.gpu.value() ?? hostGraphics(gpuInput.value, hardwareOptions.cpus.find(({ id }) => id === cpu)) ?? gpuInput.value.trim();
+  const hardware = { cpu, gpu, ram: Number(memory.value), modernDirectX: directx.checked };
+  if (!cpu || !gpu || !Number.isInteger(hardware.ram) || hardware.ram < 1) return;
+  saveProfile(hardware, false);
+  const submit = document.getElementById("check-game");
+  submit.disabled = true;
+  submit.textContent = "Checking…";
+  pickerError.hidden = true;
+  try {
+    await loadGame();
+    picker.close();
+    document.getElementById("retry-game").hidden = true;
+    const result = container.querySelector(".game-compatibility");
+    result.tabIndex = -1;
+    result.focus();
+  } catch (error) {
+    pickerError.textContent = error.message || "The check failed. Please try again.";
+    pickerError.hidden = false;
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "Check compatibility";
+  }
 });
+document.getElementById("game-dxdiag").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  pickerError.hidden = true;
+  const choices = document.getElementById("picker-gpus");
+  choices.hidden = true;
+  choices.replaceChildren();
+  try {
+    if (file.size > 5 * 1024 * 1024) throw new Error("Choose a DxDiag text report under 5 MB.");
+    const report = parseDxDiag(await file.arrayBuffer());
+    if (!report) throw new Error("Choose an English DxDiag text report or enter your specs.");
+    const cpu = findReportedModel(report.cpu, hardwareOptions.cpus);
+    selectors.cpu.set(cpu?.id ?? report.cpu);
+    if (report.gpus.length === 1) {
+      selectors.gpu.set(hostGraphics(report.gpus[0], cpu) ?? findReportedModel(report.gpus[0], hardwareOptions.gpus)?.id ?? report.gpus[0]);
+    } else {
+      selectors.gpu.prefill("");
+      for (const name of report.gpus) {
+        const model = hostGraphics(name, cpu) ?? findReportedModel(name, hardwareOptions.gpus)?.id ?? name;
+        const button = create("button", name, "secondary");
+        button.type = "button";
+        button.addEventListener("click", () => { selectors.gpu.set(model); gpuInput.focus(); });
+        choices.append(button);
+      }
+      choices.hidden = false;
+    }
+    if (report.ram) setMemory(report.ram);
+    else memory.value = "";
+    pickerStatus.textContent = report.gpus.length > 1
+      ? `Choose the graphics card used for games. Your report lists ${report.gpus.join(" and ")}.`
+      : "Review your specs, then select Check compatibility.";
+  } catch (error) {
+    pickerError.textContent = error.message;
+    pickerError.hidden = false;
+  }
+});
+document.getElementById("retry-game").addEventListener("click", () => loadGame().catch(showFailure));
+window.addEventListener("storage", (event) => {
+  if (event.key === "lowspec-selected-profile") loadGame().catch(showFailure);
+});
+loadGame().catch(showFailure);

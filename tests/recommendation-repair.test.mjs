@@ -35,6 +35,17 @@ test("preserves mandatory shortfalls and keeps different graphics alternatives i
   assert.equal(assess({ ...stardew, source_id: null }).tier.confidence.level, "unassessed");
 });
 
+test("a lightweight resource-only requirement can support a qualified recommendation", () => {
+  const config = { cpu: "intel core i7-13700k", gpu: "nvidia rtx 4060", ram: 32, modernDirectX: true };
+  const game = { ...stardew, cpu: json({ options: [{ clock_mhz: 2000, cores: 2 }] }),
+    gpu: json({ options: [{ gpu_api: "9.0c" }], runtime_api: "9.0c" }) };
+  const result = assessmentFor(config)(game);
+  assert.equal(result.type, "borderline");
+  assert.equal(result.tier.confidence.level, "limited");
+  assert.equal(assessmentFor({ ...config, ram: 1 })(game).type, "below");
+  assert.equal(assessmentFor(config)({ ...game, gpu: null }).type, "unknown");
+});
+
 test("full catalogue pages include unassessed games and title search returns an exact title", async (t) => {
   const db = new DatabaseSync(":memory:");
   t.after(() => db.close());

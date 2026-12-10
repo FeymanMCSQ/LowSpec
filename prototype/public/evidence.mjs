@@ -43,7 +43,7 @@ function componentMessage(check) {
     legacy_graphics_capability: "The GPU has newer graphics features. Support for the legacy runtime still depends on Windows and the driver.",
     hardware_estimate: check.comparison
       ? (check.comparison.ratio
-          ? `Estimated capability is ${number.format(check.comparison.ratio.lower)}–${number.format(check.comparison.ratio.upper)}× the listed part. ${check.comparison.sharedMemoryAssumption ? "Your memory configuration affects this range." : ""}`
+          ? `Estimated capability is ${number.format(check.comparison.ratio.lower)}–${number.format(check.comparison.ratio.upper)}× the listed part. ${check.comparison.sharedMemoryAssumption ? "Your memory configuration affects this range." : check.comparison.laptopPowerAssumption ?? ""}`
           : `${check.comparison.actual} compares favorably with ${check.comparison.required} within ${check.comparison.group}.`)
       : "Supported by a conservative hardware estimate.",
     missing_or_unrecognized_hardware: "Hardware identity is unresolved.",

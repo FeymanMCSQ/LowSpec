@@ -2,13 +2,13 @@
   "format": 1,
   "snapshot": "921589ebd591759d3b42c295",
   "preparation": "a75fd79c920e71114d78dd3e807a8737d86d7f7394882d449e08f73580fba938",
-  "genreIndex": "0c2ec698a0ec09d6358737b00ce27065a17ac896ee566ac7978c1dcf4b9792e5",
+  "genreIndex": "058c92cdba948da8af02fb56c1f58443dd1ed5274f2bb77ddc2c234f73dacc6e",
   "approvals": {
     "compatibility": "c9a2547ed9c1ab92156ebde7f707842ea5871b046ad16702b8153f6fb9c22e69",
     "media": "f99018b4bb9dcb822550e9e5303db219c2ae97f71593023918370045a8367205"
   },
   "files": {
-    "catalogue.sqlite": "3d946009633d5e026ab8709b482986adb73e367a05c9349d64262ccde6bcbe52",
+    "catalogue.sqlite": "d871cbf27a157402771106c561fdd8e07c04cc208555e0d7c424a5fa2e563e22",
     "game-details-0.sqlite": "45a735e642a85da71fc034da846f6fcaf3d2de41f5e7630bc7dd83fd7989138e",
     "game-details-1.sqlite": "50f57be047e40feccbeeb7c4f5290096cf9c7920d7bbf15f3c64952075650b6e"
   }

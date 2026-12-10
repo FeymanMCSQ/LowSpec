@@ -58,8 +58,10 @@ export function makeProfile(input) {
     return {
       model: normalizeModel(gpu.model, "gpu"),
       vram_mib: optionalInteger(gpu.vramMiB, "vramMiB"),
+      vram_is_floor: gpu.vramMiBIsFloor === true,
       shared_memory_mib: optionalInteger(gpu.sharedVideoMemoryMiB, "sharedVideoMemoryMiB"),
       feature_level: featureLevel(gpu.featureLevel),
+      feature_level_is_floor: gpu.featureLevelIsFloor === true,
       apis: directxVersions(gpu.directxVersions, "GPU directxVersions"),
     };
   });
@@ -170,10 +172,15 @@ function gpuChecks(requirement, adapter, benchmarks, compareModels, estimates, p
   if (requirement.vram_mib != null) {
     const memory = requirement.shared_memory_allowed && adapter.shared_memory_mib != null
       ? Math.max(adapter.vram_mib ?? 0, adapter.shared_memory_mib) : adapter.vram_mib;
-    checks.push(estimates?.memory(requirement, adapter, memory) ?? threshold(memory, requirement.vram_mib, "video_memory"));
+    checks.push(estimates?.memory(requirement, adapter, memory) ?? (
+      adapter.vram_is_floor && memory < requirement.vram_mib ? unknown("unassessed_video_memory")
+        : threshold(memory, requirement.vram_mib, "video_memory")));
   }
   if (requirement.feature_level) {
-    checks.push(threshold(levelNumber(adapter.feature_level), levelNumber(requirement.feature_level), "directx_feature_level"));
+    const actual = levelNumber(adapter.feature_level);
+    const required = levelNumber(requirement.feature_level);
+    checks.push(adapter.feature_level_is_floor && actual < required ? unknown("unassessed_directx_feature_level")
+      : threshold(actual, required, "directx_feature_level"));
   }
   if (requirement.gpu_api) {
     checks.push(estimates?.api(requirement.gpu_api, adapter) ?? (supportsVersion(adapter.apis, requirement.gpu_api)

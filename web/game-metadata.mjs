@@ -1,6 +1,7 @@
 import { gamePresenter, presentProfile } from "./catalogue.mjs";
 import { discoveryFeatures, presentAssessment } from "./full-discovery.mjs";
 import { assessmentFor } from "../prototype/performance/assessment.mjs";
+import { descriptionSupplement } from "./steam-description.mjs";
 
 const metadataTables = new WeakMap();
 const genreIndexes = new WeakMap();
@@ -103,6 +104,13 @@ export async function gameDetails(db, info, appid, config, readOnly) {
   };
   const gameMetadata = await hasGameMetadata(db, info);
   const details = gameMetadata ? await readGameMetadata(db, info, appid) : null;
+  if (details && !details.description?.trim()) {
+    const supplement = await descriptionSupplement(appid);
+    if (supplement) {
+      details.description = supplement.description;
+      details.descriptionSource = supplement.source;
+    }
+  }
   const publisher = publisherText && info.mode === "private" ? await db.prepare(
     "SELECT display_text, unresolved_fields FROM publisher_minimum WHERE appid = ?",
   ).bind(appid).first() : null;

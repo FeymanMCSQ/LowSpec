@@ -44,6 +44,31 @@ test("cross-architecture CPU estimates separate single-thread and multithread an
   assert.equal(compareHardware("cpu", "intel core i5-6500", "intel core i9-14900ks"), null);
 });
 
+test("modern desktop resources retain hybrid cores, video memory and capability floors", () => {
+  const profile = discoveryProfile({ cpu: "intel core i7-13700k", gpu: "nvidia rtx 4060", ram: 32 }, { extended: true });
+  assert.equal(reference.cpu[profile.cpu].performanceCores, 8);
+  assert.equal(profile.gpuAdapters[0].vram_mib, 8192);
+  assert.equal(profile.gpuAdapters[0].feature_level, "12_0");
+  assert.equal(profile.gpuAdapters[0].feature_level_is_floor, true);
+  assert.ok(compareHardware("cpu", profile.cpu, "intel core i5-6500", profile, { extended: true }).ratio.central > 1);
+  assert.ok(compareHardware("gpu", profile.gpus[0], "nvidia gtx 970", profile, { extended: true }).ratio.central > 1);
+  const laptop = discoveryProfile({ cpu: "amd ryzen 7 5800h", gpu: "nvidia rtx 3060 laptop gpu", ram: 16 }, { extended: true });
+  assert.equal(laptop.gpuAdapters[0].vram_mib, 6144);
+  assert.match(compareHardware("gpu", laptop.gpus[0], "nvidia gtx 970", laptop, { extended: true }).laptopPowerAssumption, /power limit/);
+});
+
+test("a known capability floor never becomes a claimed mandatory shortfall", () => {
+  const hardware = { cpu: "intel core i5-8250u", ramMiB: 16384,
+    gpu: { model: "nvidia rtx 4060", featureLevel: "12_0", featureLevelIsFloor: true,
+      vramMiB: 8192, vramMiBIsFloor: true } };
+  const profile = makeProfile(hardware);
+  const required = { cpu: [profile.cpu], ram_mib: 2048,
+    gpu: { options: [{ model: profile.gpus[0], feature_level: "12_1", vram_mib: 10240 }] } };
+  assert.equal(scoreTier(required, profile).status, "unknown");
+  const exact = makeProfile({ ...hardware, gpu: { ...hardware.gpu, featureLevelIsFloor: false, vramMiBIsFloor: false } });
+  assert.equal(scoreTier(required, exact).status, "incompatible");
+});
+
 test("GT 1030 memory SKUs are separate and ambiguous bare names retain both", () => {
   const gddr5 = "nvidia gt 1030 gddr5";
   const ddr4 = "nvidia gt 1030 ddr4";

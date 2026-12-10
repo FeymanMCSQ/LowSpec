@@ -227,23 +227,44 @@ def build():
         "ampere": "ampere", "ada lovelace": "ada", "blackwell": "blackwell", "polaris": "polaris",
         "vega": "vega", "rdna": "rdna1", "rdna 2": "rdna2", "rdna 3": "rdna3",
         "rdna 3.5": "rdna3.5", "rdna 4": "rdna4", "rdna2": "rdna2",
+        "rdna3": "rdna3", "rdna4": "rdna4",
     }
+    # Reuse the feature-level floor from the sourced architecture tables.
+    feature_floors = {}
+    for gpu in gpus.values():
+        for variant in gpu["variants"]:
+            arch = variant["architecture"]
+            feature_floors[arch] = min(feature_floors.get(arch, variant["featureLevel"]), variant["featureLevel"])
+    feature_floors.update({"maxwell": "11_0", "ada": "12_0", "blackwell": "12_0", "rdna4": "12_0"})
     for model, options in supplemental["gpu"].items():
         if model in gpus:
+            capacities = [part["vramMiB"] for part in options if part.get("vramMiB")]
+            if len(capacities) == len(options):
+                for variant in gpus[model]["variants"]:
+                    variant["vramMiB"] = min(capacities)
+                    suffix_capacities = [entry["vramMiB"]
+                        for identifier, entries in supplemental["gpu"].items()
+                        if re.fullmatch(re.escape(model) + r" \d+gb", identifier)
+                        for entry in entries if entry.get("vramMiB")]
+                    variant["vramMiBIsFloor"] = any(value != min(capacities) for value in suffix_capacities)
             continue
         variants = []
         for part in options:
             architecture = architectures.get(part["architecture"])
             if architecture is None:
+                match = re.match(r"^(gcn [123]|terascale [12]|fermi|tesla|kepler|vega)\b", part["architecture"])
+                architecture = match[1].replace(" ", "") if match else None
+            if architecture is None:
                 continue
             shared = part["memory"] == "shared"
             bandwidth = part["memoryMTps" if shared else "memoryGBps"]
-            variants.append({**part, "architecture": architecture, "featureLevel": None,
+            variants.append({**part, "architecture": architecture, "featureLevel": feature_floors.get(architecture),
+                             "featureLevelIsFloor": True,
                              "derived": gpu_resources(part["lanes"], None, None, part["clockMHz"], bandwidth,
                                                       shared=shared)})
         if variants:
             gpus[model] = {"status": "experimental_derived", "measured": {},
-                           "missing": ["measuredGaming", "systemSustainedClocks", "featureLevel"], "variants": variants}
+                           "missing": ["measuredGaming", "systemSustainedClocks"], "variants": variants}
     for name, alternatives in GPU_FAMILIES.items():
         gpus[gpu_id(name)] = {"status": "experimental_derived", "variantsOf": list(map(gpu_id, alternatives)),
                              "measured": {}, "missing": ["exactRetailVariant", "measuredGaming", "systemSustainedClocks"]}
@@ -257,7 +278,7 @@ def build():
                                      variant["pixelUnits"], [clock_base, clock_boost], memory, shared=True),
         }
     return {
-        "version": "lowspec-hardware-1.1.0", "licensing": {
+        "version": "lowspec-hardware-1.2.0", "licensing": {
             "specificationTableAdaptations": {"license": CC, "modified": True,
                                                 "sources": {key: source(key) for key in REVISIONS}},
             "supplementalSpecifications": supplemental["provenance"],

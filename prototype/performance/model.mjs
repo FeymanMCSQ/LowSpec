@@ -26,6 +26,11 @@ export function gpuCapabilities(id, profile) {
   return {
     memory: parts[0].memory,
     featureLevel: parts.map((part) => part.featureLevel).sort()[0],
+    featureLevelIsFloor: parts.some((part) => part.featureLevelIsFloor),
+    ...(parts.every((part) => part.vramMiB) ? {
+      vramMiB: Math.min(...parts.map((part) => part.vramMiB)),
+      vramMiBIsFloor: parts.some((part) => part.vramMiBIsFloor) || new Set(parts.map((part) => part.vramMiB)).size > 1,
+    } : {}),
   };
 }
 
@@ -63,7 +68,7 @@ function cpuComparison(actual, required, mode) {
     // Correlated dispatch and clocks in like-for-like comparisons.
     single.low = Math.min(actual.baseMHz / required.baseMHz, actual.maxMHz / required.maxMHz);
     single.high = Math.max(actual.baseMHz / required.baseMHz, actual.maxMHz / required.maxMHz);
-    const mtRates = [actual.cores / required.cores, actual.threads / required.threads];
+    const mtRates = [(actual.performanceCores ?? actual.cores) / required.cores, actual.threads / required.threads];
     multi.low = single.low * Math.min(...mtRates);
     multi.high = single.high * Math.max(...mtRates);
   }
@@ -152,6 +157,8 @@ export function compareHardware(kind, actualId, requiredId, profile, options = {
     sharedMemoryAssumption: pairs.some((pair) => pair.assumed)
       ? (profile?.memoryChannels ? `${profile.memoryChannels}-channel scenario` : "unknown channels, one-channel lower scenario")
       : null,
+    laptopPowerAssumption: actual.some((part) => part.mobile)
+      ? "Notebook power limit is unknown; the estimate spans a lower-power clock scenario." : null,
     sources: [...new Set([...actual, ...required].flatMap((part) => part.sources))],
   });
 }

@@ -30,6 +30,8 @@ export function readHardwareName(value) {
 export function normalizeModel(name, kind) {
   if (typeof name !== "string" || !Object.hasOwn(rules, kind)) return null;
   if (name.startsWith("unlisted:")) return null;
+  const canonical = name.normalize("NFKC").toLowerCase().trim();
+  if (Object.hasOwn(HARDWARE_IDENTITIES[kind], canonical)) return canonical;
   let value = name.replace(/[®™]/g, "").normalize("NFKC").toLowerCase()
     .replace(/\((?:r|tm)\)|[®™]/g, "").replace(/[–‑]/g, "-").replace(/\s+/g, " ").trim();
   if (kind === "cpu") {
