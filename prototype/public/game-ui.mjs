@@ -104,7 +104,8 @@ export function reviewLine(reviews, detailed = false) {
     return line;
   }
   line.title = `${number.format(reviews.positive)} positive, ${number.format(reviews.negative)} negative Steam reviews`;
-  line.append(create("strong", `${reviews.percent}%`), detailed ? " positive" : ` (${number.format(reviews.total)})`);
+  line.append(create("strong", `${reviews.percent}%`), " positive");
+  if (!detailed) line.append(create("span", `${number.format(reviews.total)} reviews`, "review-count"));
   return line;
 }
 

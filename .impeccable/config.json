@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototype/public/index.html"
+        ],
+        "createdAt": "2026-12-10T13:44:13.565Z",
+        "reason": "Agent and finish reviewer: this frame intentionally displays edge-to-edge Steam artwork. Rendered captions have 16px desktop and 10px mobile insets, and the rotation control is inset separately."
+      }
+    ]
+  }
+}

@@ -123,13 +123,24 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
   expect((await request.get(`${privateURL}/api/feedback`)).status()).toBe(405);
 });
 
-test("game-page hardware setup persists through new tabs and return navigation", async ({ page, context, baseURL }) => {
+test("game-page hardware setup persists through new tabs and return navigation", async ({ page, context, baseURL, isMobile }) => {
   await page.goto("/game/1091500");
   await expect(page.locator(".game-description")).toContainText("Night City");
   await page.getByRole("button", { name: "Check my PC", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Check this game on your PC" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("combobox", { name: "Processor", exact: true })).toBeEnabled();
+  const processor = dialog.getByRole("combobox", { name: "Processor", exact: true });
+  await processor.fill("Intel Core");
+  const firstOption = dialog.getByRole("listbox", { name: "Processor models", exact: true }).getByRole("option").first();
+  await firstOption.dispatchEvent("pointerdown", { pointerType: "touch" });
+  await expect(processor).toHaveValue("Intel Core");
+  await firstOption.dispatchEvent("pointercancel", { pointerType: "touch" });
+  await expect(processor).toHaveValue("Intel Core");
+  const optionName = await firstOption.textContent();
+  if (isMobile) await firstOption.tap();
+  else await firstOption.click();
+  await expect(processor).toHaveValue(optionName);
   await dialog.getByRole("combobox", { name: "Processor", exact: true }).fill("Intel Core i7-13700K");
   await dialog.getByRole("combobox", { name: "Graphics card", exact: true }).fill("GeForce RTX 4060");
   await dialog.getByLabel("System memory", { exact: true }).selectOption("32");

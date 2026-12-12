@@ -47,8 +47,8 @@ export function makeCombobox(input, list, models) {
       item.setAttribute("aria-selected", "false");
       item.addEventListener("pointerdown", (event) => {
         event.preventDefault();
-        choose(model);
       });
+      item.addEventListener("click", () => choose(model));
       list.append(item);
     });
     if (!candidates.length) list.append(create("li", "You can search with the name you entered.", "no-option"));

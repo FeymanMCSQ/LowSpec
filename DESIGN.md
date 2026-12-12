@@ -22,7 +22,7 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(36px, 4.75vw, 72px)"
+    fontSize: "clamp(36px, 3.8vw, 54px)"
     fontWeight: 750
     lineHeight: 1
     letterSpacing: "-.04em"
@@ -164,6 +164,8 @@ Use self-hosted Archivo at weight 750 for the wordmark, display headings and gam
 
 System UI carries body copy, form labels, catalogue prices and metadata. Use tabular numerals for catalogue reviews and prices. Keep game descriptions within a 70ch measure. Give cards a two-line title area so review counts and price remain easy to scan across a row.
 
+Catalogue metadata uses 12px text, with an 11px secondary review-count line. Label the percentage as positive reviews so it stays distinct from the compatibility verdict. Compact controls use 13px text. Component-specific sizes and responsive endpoints support this hierarchy rather than introducing additional global type roles.
+
 ## Layout
 
 The header and catalogue share a centred shell capped at 1320px with 32px side gutters. The detail shell caps at 1220px. At 650px and below, the side gutters tighten to 15px, the featured game becomes a horizontal preview, and the detail page stacks cover, overview, screenshots and description in that order.
@@ -171,6 +173,8 @@ The header and catalogue share a centred shell capped at 1320px with 32px side g
 The catalogue steps from six columns through five, four, three and two at 1240px, 1050px, 850px and 570px. Genre shortcuts form an eight-item row on wide screens and a horizontal scrolling strip at 1050px and below. The results heading, title search, filters, collection tabs and genre shelf stay together. On phones the search and filters move below the heading.
 
 Keep the hardware setup disclosure close to browsing and fold it in the initial catalogue view. The open form fits the hardware fields in one row on wide screens and two columns on narrow screens. Keep the gallery below the cover and beside the overview on wide game pages.
+
+On desktop viewports at most 800px high, tighten the intro and section spacing and cap featured artwork at 160px high. This keeps the first catalogue row's titles visible at 1366×768. Taller desktops use a 180px featured-artwork cap.
 
 ## Elevation & Depth
 
@@ -181,6 +185,8 @@ Use tonal layers and one-pixel dividers to distinguish the canvas, navigation, c
 ## Shapes
 
 Use the control radius for buttons, fields and genre tiles. Use the wider panel radius for cover frames, disclosures and dialogs. Use the tighter inset radius for small genre artwork and the outlined monitor in the LowSpec wordmark.
+
+The 17×13px hardware-summary monitor glyph uses a 3px corner radius to preserve its proportions at icon size.
 
 Reserve the Steam cover ratio (460:215) for ordinary card and detail artwork. Feature frames can crop wider on desktop. Use 16:9 screenshot frames and show the full image in the viewer. Reserve each frame's dimensions while its artwork loads and use a subdued text fallback when artwork is unavailable.
 
