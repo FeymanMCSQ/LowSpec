@@ -170,11 +170,11 @@ Catalogue metadata uses 12px text, with an 11px secondary review-count line. Lab
 
 The header and catalogue share a centred shell capped at 1320px with 32px side gutters. The detail shell caps at 1220px. At 650px and below, the side gutters tighten to 15px, the featured game becomes a horizontal preview, and the detail page stacks cover, overview, screenshots and description in that order.
 
-The catalogue steps from six columns through five, four, three and two at 1240px, 1050px, 850px and 570px. Genre shortcuts form an eight-item row on wide screens and a horizontal scrolling strip at 1050px and below. The results heading, title search, filters, collection tabs and genre shelf stay together. On phones the search and filters move below the heading.
+The catalogue uses four columns on desktop, three at 1050px and below, and two at 700px and below. The larger covers make individual games easier to recognise while preserving the Steam artwork ratio. Genre shortcuts form an eight-item row on wide screens and a horizontal scrolling strip at 1050px and below. The results heading, title search, filters, collection tabs and genre shelf stay together. On phones the search and filters move below the heading.
 
 Keep the hardware setup disclosure close to browsing and fold it in the initial catalogue view. The open form fits the hardware fields in one row on wide screens and two columns on narrow screens. Keep the gallery below the cover and beside the overview on wide game pages.
 
-On desktop viewports at most 800px high, tighten the intro and section spacing and cap featured artwork at 160px high. This keeps the first catalogue row's titles visible at 1366×768. Taller desktops use a 180px featured-artwork cap.
+On desktop viewports at most 800px high, tighten the intro and section spacing and cap featured artwork at 160px high. This keeps the first catalogue row's artwork visible at 1366×768. Taller desktops use a 180px featured-artwork cap.
 
 ## Elevation & Depth
 

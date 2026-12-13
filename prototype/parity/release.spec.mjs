@@ -275,7 +275,7 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
         const tokens = getComputedStyle(document.documentElement);
         return ["--background", "--accent", "--heading"].map((name) => tokens.getPropertyValue(name).trim());
       });
-      expect(columns).toBe(viewport.width <= 570 ? 2 : 6);
+      expect(columns).toBe(viewport.width <= 700 ? 2 : viewport.width <= 1050 ? 3 : 4);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
 
       if (screenshotDir) {
