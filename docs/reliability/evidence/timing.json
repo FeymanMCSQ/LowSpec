@@ -1,0 +1,19 @@
+{
+  "version": "g0-dev-1",
+  "node": "v24.24.0",
+  "platform": "win32",
+  "profile": "xe16",
+  "unit": "ms",
+  "firstUnfiltered": 72705,
+  "repeatUnfiltered": 1388,
+  "warmQueriesInFixtureOrder": [
+    369,
+    311,
+    283,
+    264,
+    210,
+    488,
+    2204,
+    348
+  ]
+}

@@ -1,0 +1,57 @@
+# G0 decisions and architectural investigation
+
+2026-12-14 · Implementer assessment for review. No new serving policy, threshold or infrastructure. The [product specification](../PRODUCT_SPEC.md) governs the trade-offs.
+
+## 1. Keep the shared serving path and isolate measurement
+
+Freeze `13984c39a024fa756dcd559a1f8a3b920aa7ba94` and the [approved bundle](../../web/releases/bundle.json). The [release preparation script](../../scripts/prepare-release.mjs) verifies data, approvals, tests and parity. Its public build checks a bundle and writes the marker. Production functions open read-only SQLite and call the [Worker](../../web/worker.mjs). Local private evaluation has extra fields and writes. It shares the full discovery and game-page assessor. Older CLI, demo shortlist and archived private experiments have different semantics. Keep them as controls.
+
+The full index compresses 154,152 named Windows titles into 56,406 distinct requirement/era groups. Caching by profile and joining back to all titles before paging is useful. Keep title lookup, alternative-specific constraints, explicit uncertainty, read-only data boundaries and the existing SQLite infrastructure. Isolate new traces under [scripts/reliability](../../scripts/reliability). No user data endpoint or new dependency is necessary.
+
+## 2. Recover source evidence before widening the model
+
+Of 1,553 CPU identities without references, 1,310 already have supplemental rows. Of 1,159 unclassified rows, only 566 have both clock fields. Across all 1,310, the raw joins also lack the missing maximum in 734/734 and base in 13/13. All 211 of the 243 absent supplements that join TechAPI lack threads. Investigate the 69 exact Zen 5 labels and identifiable low-end cohorts first. A broad label like Celeron cannot establish microarchitecture by itself.
+
+The GPU problem differs. Of 522 unmodelled identities without supplements, 201 join TechAPI, 137 Video Card Review, 60 both and 244 neither. Capacity is missing or zero on 98/201 TechAPI joins. The [importer](../../prototype/performance/import_catalogue.py#L155) excludes shared memory in one path and requires dedicated-oriented fields in another. Generic graphics names and host-dependent memory require separate evidence. Keep verified names and usable fields even when a comparison is unsupported.
+
+The [hardware audit](evidence/hardware.json) found source fields on all 1,842 model parts including host overrides and all 3,173 supplemental parts. It found valid stored clock and memory ranges but inconsistent comparison bounds in H4. Source field presence alone cannot verify truth. Repair model integrity before using increased coverage as a selection criterion.
+
+## 3. Simpler comparisons deserve testing. None earns replacement on this evidence
+
+The [model](../../prototype/performance/model.mjs) compares CPU single and multi-thread resources and GPU compute, bandwidth and additional axes across variants. The [assessor](../../prototype/performance/assessment.mjs#L157) adds branch, capability, shared-memory and legacy-clock checks, thresholds and partial exceptions. Complexity enters both the resource model and the decision policy. Changing both together obscures why outcomes change.
+
+[Exposed gameplay replay](evidence/gameplay.json) · 13 observations across five games and ten machines · seven playable and six below threshold · same selectable inputs and approved minimums.
+
+| Policy | TP | FP | TN | FN | A+ | A− | Precision | Recall | Decided |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Current actionable | 0 | 0 | 3 | 2 | 5 | 3 | undefined (0/0) | 0/7 | 5/13 |
+| Current including Worth trying | 3 | 2 | 3 | 2 | 2 | 1 | 3/5 | 3/7 | 10/13 |
+| RAM only | 6 | 5 | 0 | 0 | 1 | 1 | 6/11 | 6/7 | 11/13 |
+| Exact plus narrow same-group substitutions | 0 | 0 | 0 | 0 | 7 | 6 | undefined (0/0) | 0/7 | 0/13 |
+| Point comparison plus strict clauses | 1 | 0 | 2 | 3 | 3 | 4 | 1/1 | 1/7 | 6/13 |
+
+The last two rows share the older clause policy. The point version uses existing multithread and compute/bandwidth central estimates at parity. It still depends on LowSpec inputs. One correct positive and no false positives give a very wide illustrative 95% interval of 0.21–1.00. It misses all five playable integrated observations. Inclusive serving recovers 2/5 in that subgroup with 2/4 precision. RAM-only cannot protect non-RAM constraints. The older public input comparison recovered 1/7 inclusive with 0/1 false positives among recommendations. Changing inputs mattered. No method demonstrates reliable generalisation.
+
+Two of 11 distinct inputs have opposite outcomes, one across UHD 620 laptops and one across resolutions on the GT 1030. A deterministic function of those inputs can recover at most 5/7 at zero false positives. One false positive allows at best 7/8 precision. Thus 80% recall and 90% precision cannot both hold on this development fixture. Preserve the hard cases and targets. Collect scenario-specific independent data before fixing a release threshold.
+
+[Historical comparator replay](evidence/sources.json) uses correlated pairwise checks. On 45 integer throughput pairs, multithread alone gets 44 directions correct vs 42 for the combined method, but contains 39 measured ratios vs 45. On 292 GPU game pairs, roofline gets 250 directions vs 247 for selected and 238 for compute/bandwidth. A wider envelope contains 280 ratios vs 266 for selected. The GPU charts informed previous selection. Integer throughput is workload-specific. Neither comparison settles gameplay utility.
+
+A benchmark-only replacement lacks representative matched data. Zero of 13 observations and zero of 20 panel profiles match a served run. Of 224 imported gaming rows only 135 meet export conditions, yielding three distinct AppID/profile keys. [Existing provenance](../benchmark-and-steam-rights.md) documents the absent controlled cross-device comparison. Do not transfer Blender scores or adopt synthetic third-party scores. In G2 compare a simpler specification policy with the same mandatory constraints and uncertainty, then add only scenario-matched measurements and test the incremental gain. Defer model expansion until it beats the simpler alternative on new cases.
+
+## 4. Separate evidence eligibility from preference ranking in experiments
+
+The [metadata preparation](../../prototype/prepare_metadata.py#L163) computes (positive + 30)/(total + 50). [Export](../../web/export_catalogue.py#L93) orders by that value, review volume then AppID. Reconstruction matched 154,152/154,152 positions. With zero reviews the smoothed value is 0.6 on 70,951 titles. [Discovery](../../web/full-discovery.mjs#L78) puts exact match, grade, actionable flag and hardware rank before this position. The classifier's tag weights determine membership, with no graded preference score in the serving query.
+
+[Eight prompts](../../scripts/reliability/cases.json) on i5-1240P, Iris Xe 80 EU, 16 GiB use the closest supported genre and budget. All three orders draw from each complete Best pool. Results count repeated games across queries as separate slots.
+
+| Order | Top 10 median reviews · 80 slots | Top 20 median reviews · 160 slots | Median positive share among rated top 20 | Strict among top 20 | Overlap with current top 20 |
+|---|---:|---:|---:|---:|---:|
+| Current Worker | 583.5 | 295 | 88% across 156 | 143/160 | 160/160 |
+| Catalogue sentiment order | 9,831 | 6,213 | 97% across 160 | 15/160 | 18/160 |
+| Review volume then position | 128,246.5 | 61,700.5 | 92% across 160 | 13/160 | 14/160 |
+
+Current order includes 56/160 slots with fewer than 100 reviews. Either shortcut drastically changes the strict vs Worth trying mix. No independent grades exist for the 391 pooled query-title pairs. Neither high volume nor strong verdicts prove relevance. Next compare within fixed tiers first, then test end-to-end trade-offs under the [protocol](../RECOMMENDATION_EVALUATION.md). There is no evidence here for adding an ML or hosted recommendation system.
+
+## 5. Preserve governance and cost boundaries
+
+G0 measures the existing release and records the missing signals. All product corrections await explicit approval. Prioritise host and component evidence, then extraction and prediction, then retrieval/ranking and workflow. Keep irreducible uncertainty visible. No new service, acquisition, deployment or spend. Proposed review splits and criteria are in the [roadmap](ROADMAP.md).

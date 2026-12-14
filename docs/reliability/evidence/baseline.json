@@ -1,0 +1,106 @@
+{
+  "baseline": "13984c39a024fa756dcd559a1f8a3b920aa7ba94",
+  "version": "g0-dev-1",
+  "sha256TextLF": {
+    "validation/low-end.json": "bdac28fb68935538e318759f94d0b94a72ae4b23ea0e64df0af7869a356de218",
+    "validation/gpu-performance-holdout.json": "a45811e648e58e5e02d2a1e66034110617b97eb401bafc4244863986f9f8adc6",
+    "validation/recommendation-cases.json": "c4236c8b8c5f0214538f244511510f98a77e5f7e6b3d0133eaa0839e8e3eb030",
+    "tests/hardware-cases.json": "fefd1581a77437c1f5e0af1adba2e02cd16180e2bde44db5c8c746496884d544",
+    "scripts/reliability/cases.json": "6a8cc5176ec313cd84b55674925a9535c95b324962b05bd7414013df4bbefee2",
+    "web/releases/bundle.json": "ed0a3a18fc37dbef095ea456c7215fbcbfa41a9b6ece75ef2987e7325eca8d87",
+    "sources.lock.json": "61c72d028c1c4af8b99572a638b601dc2b7fe4f3e07cb5c9beca31fae30feca6",
+    "runtime/device-identities.json": "f09e49c62c74fffe5fe59e070afdccd014b3e0fb8bf3d1ef1372be5468c45789",
+    "prototype/performance/specifications.json": "440247852bf6d37dee9022bbe642b1c3fe56ca7a22ba34be39ca601275be6ab2",
+    "prototype/performance/reference.v1.json": "659162763f56ef2414be9ea235f59278cea3d48a2067b98f6cfb5129cf88d404",
+    "docs/reliability/evidence/discovery.json": "738d9e5341b066f34417b8350a2d9477b724376f6102d24c73e64d3be79563bf",
+    "docs/reliability/evidence/gameplay.json": "e30239f7216027e05dded7e2c960399b3eded517e32377df777b2ec66ecee926",
+    "docs/reliability/evidence/hardware.json": "f94e71e069d4f66fd0631271a68664752088c80f293b3e0eeef86a1b5d32566a",
+    "docs/reliability/evidence/hardware-ingestion.json": "2b67abcb59f2bab68b552881252246ed2a1fccceb7d23538d4112cf660ba0546",
+    "docs/reliability/evidence/sources.json": "c040b8f54325dc61cc481519eb606cd21f7ea9918103d7a099cb1ad689dc88ef",
+    "docs/reliability/evidence/matrix.json": "3cd7e8f1bb89a52544ce514188b1949476c86945c1d1c7a1c5b0b459efc3ce50",
+    "docs/reliability/evidence/timing.json": "76f218b22bec7d6939bfa4ca99ff96fc908fe76887d1b21174b1159c6aaa07e1",
+    "docs/reliability/evidence/runs.json": "89bf3c7b68e3bdb2f65f51392eb9a804f27cfbff5e0ecce6c846d3ef42588078"
+  },
+  "binaryBundleHashes": "web/releases/bundle.json",
+  "profiles": 20,
+  "bothReferences": 18,
+  "zeroInclusive": 2,
+  "titleProfilePairs": 3083040,
+  "partialDecision": 492789,
+  "partialPositive": 344307,
+  "queries": 8,
+  "queryProfile": "xe16",
+  "pooledQueryAppIds": 391,
+  "independentGrades": 0,
+  "rankings": {
+    "current": {
+      "top10": {
+        "requested": 80,
+        "returned": 80,
+        "withReviewCounts": 80,
+        "under100Reviews": 22,
+        "medianReviews": 583.5,
+        "withSentiment": 79,
+        "medianRoundedPositivePct": 90,
+        "overlapWithCurrent": 80
+      },
+      "top20": {
+        "requested": 160,
+        "returned": 160,
+        "withReviewCounts": 160,
+        "under100Reviews": 56,
+        "medianReviews": 295.0,
+        "withSentiment": 156,
+        "medianRoundedPositivePct": 88.0,
+        "overlapWithCurrent": 160
+      },
+      "strictInTop20": 143
+    },
+    "sentiment": {
+      "top10": {
+        "requested": 80,
+        "returned": 80,
+        "withReviewCounts": 80,
+        "under100Reviews": 0,
+        "medianReviews": 9831.0,
+        "withSentiment": 80,
+        "medianRoundedPositivePct": 97.0,
+        "overlapWithCurrent": 7
+      },
+      "top20": {
+        "requested": 160,
+        "returned": 160,
+        "withReviewCounts": 160,
+        "under100Reviews": 0,
+        "medianReviews": 6213.0,
+        "withSentiment": 160,
+        "medianRoundedPositivePct": 97.0,
+        "overlapWithCurrent": 18
+      },
+      "strictInTop20": 15
+    },
+    "volume": {
+      "top10": {
+        "requested": 80,
+        "returned": 80,
+        "withReviewCounts": 80,
+        "under100Reviews": 0,
+        "medianReviews": 128246.5,
+        "withSentiment": 80,
+        "medianRoundedPositivePct": 92.0,
+        "overlapWithCurrent": 7
+      },
+      "top20": {
+        "requested": 160,
+        "returned": 160,
+        "withReviewCounts": 160,
+        "under100Reviews": 0,
+        "medianReviews": 61700.5,
+        "withSentiment": 160,
+        "medianRoundedPositivePct": 92.0,
+        "overlapWithCurrent": 14
+      },
+      "strictInTop20": 13
+    }
+  }
+}

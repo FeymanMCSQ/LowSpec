@@ -1,0 +1,597 @@
+{
+  "cpu": {
+    "byFirstMatchingIdPrefix": {
+      "amd athlon": {
+        "identities": 183,
+        "withReference": 10,
+        "withSupplement": 115
+      },
+      "amd phenom": {
+        "identities": 88,
+        "withReference": 3,
+        "withSupplement": 43
+      },
+      "amd ryzen": {
+        "identities": 436,
+        "withReference": 310,
+        "withSupplement": 422
+      },
+      "intel atom": {
+        "identities": 134,
+        "withReference": 0,
+        "withSupplement": 134
+      },
+      "intel celeron": {
+        "identities": 215,
+        "withReference": 2,
+        "withSupplement": 201
+      },
+      "intel core": {
+        "identities": 970,
+        "withReference": 698,
+        "withSupplement": 933
+      },
+      "intel core 2": {
+        "identities": 60,
+        "withReference": 14,
+        "withSupplement": 48
+      },
+      "intel core ultra": {
+        "identities": 85,
+        "withReference": 0,
+        "withSupplement": 42
+      },
+      "intel pentium": {
+        "identities": 187,
+        "withReference": 9,
+        "withSupplement": 181
+      },
+      "other": {
+        "identities": 260,
+        "withReference": 19,
+        "withSupplement": 256
+      }
+    },
+    "identities": 2618,
+    "identityLinks": {
+      "gpuWithReference": 466,
+      "linked": 612
+    },
+    "missingByFirstBlocker": {
+      "architecture": 1159,
+      "baseMHz": 4,
+      "maxMHz": 147,
+      "other": 0
+    },
+    "missingFieldsTogether": {
+      "architecture": 566,
+      "architecture+baseMHz": 6,
+      "architecture+baseMHz+maxMHz": 3,
+      "architecture+maxMHz": 584,
+      "baseMHz": 4,
+      "maxMHz": 147
+    },
+    "missingReference": 1553,
+    "missingWithSupplement": 1310,
+    "missingWithoutSupplement": 243,
+    "missingWithoutSupplementByIdentitySource": {
+      "amd": 1,
+      "calculatebottleneck": 31,
+      "techapi": 211
+    },
+    "referenceOnlyIds": [
+      "amd fx-4350",
+      "amd fx-6350",
+      "amd fx-8300",
+      "amd fx-8310",
+      "amd phenom ii x4 940",
+      "amd phenom ii x4 965",
+      "amd phenom ii x6 1090t"
+    ],
+    "referencesIncludingNonIdentities": 1072,
+    "supplementsOutsideIdentities": 0,
+    "withReference": 1065,
+    "withSupplement": 2375,
+    "zen5Builder": false,
+    "zen5Importer": false
+  },
+  "customer": {
+    "cpu": {
+      "id": "amd ryzen 5 9600x",
+      "identitySource": "techapi",
+      "linkedGpu": null,
+      "reference": false,
+      "supplement": true
+    },
+    "gpu": {
+      "id": "amd radeon graphics 128sp",
+      "identitySource": "calculatebottleneck",
+      "reference": false,
+      "supplement": false
+    }
+  },
+  "gpu": {
+    "byFirstMatchingIdPrefix": {
+      "amd radeon": {
+        "identities": 267,
+        "withReference": 63,
+        "withSupplement": 64
+      },
+      "amd radeon hd": {
+        "identities": 195,
+        "withReference": 104,
+        "withSupplement": 97
+      },
+      "amd radeon rx": {
+        "identities": 125,
+        "withReference": 50,
+        "withSupplement": 98
+      },
+      "amd radeon vega": {
+        "identities": 8,
+        "withReference": 5,
+        "withSupplement": 0
+      },
+      "intel arc": {
+        "identities": 33,
+        "withReference": 1,
+        "withSupplement": 20
+      },
+      "intel hd": {
+        "identities": 18,
+        "withReference": 5,
+        "withSupplement": 0
+      },
+      "intel iris": {
+        "identities": 17,
+        "withReference": 2,
+        "withSupplement": 0
+      },
+      "intel uhd": {
+        "identities": 19,
+        "withReference": 2,
+        "withSupplement": 0
+      },
+      "nvidia geforce": {
+        "identities": 402,
+        "withReference": 278,
+        "withSupplement": 281
+      },
+      "nvidia gt": {
+        "identities": 61,
+        "withReference": 55,
+        "withSupplement": 55
+      },
+      "nvidia gtx": {
+        "identities": 89,
+        "withReference": 80,
+        "withSupplement": 80
+      },
+      "nvidia rtx": {
+        "identities": 71,
+        "withReference": 68,
+        "withSupplement": 69
+      },
+      "other": {
+        "identities": 48,
+        "withReference": 32,
+        "withSupplement": 34
+      }
+    },
+    "identities": 1353,
+    "missingReference": 608,
+    "missingWithSupplement": 86,
+    "missingWithoutSupplement": 522,
+    "missingWithoutSupplementByIdentitySource": {
+      "amd": 7,
+      "calculatebottleneck": 264,
+      "techapi": 118,
+      "video-card-review": 133
+    },
+    "referenceOnlyIds": [
+      "amd radeon vega 7",
+      "intel hd graphics 2000",
+      "intel hd graphics 2500",
+      "intel hd graphics 3000",
+      "intel hd graphics 4000",
+      "intel hd graphics 4400",
+      "intel hd graphics 4600",
+      "intel hd graphics 5000",
+      "nvidia geforce 9800 gtx+",
+      "nvidia gt 1030 gddr5",
+      "nvidia gt 210",
+      "nvidia gtx 1050 2gb"
+    ],
+    "referencesIncludingNonIdentities": 757,
+    "supplementsOutsideIdentities": 0,
+    "unmodelledByArchitectureSet": {
+      "alchemist": 6,
+      "battlemage": 2,
+      "blackwell 2.0": 1,
+      "gcn 4": 1,
+      "gcn 4 glofo 14lpp": 8,
+      "gcn 4.0": 18,
+      "gcn 5 glofo 14lpp": 3,
+      "maxwell 2.0": 3,
+      "rdna 1.0": 5,
+      "rdna 2.0": 13,
+      "rdna 3.0": 6,
+      "rdna 4.0": 3,
+      "terascale 3 40 nm": 4,
+      "ultra-threaded se": 1,
+      "volta": 1,
+      "xe-hpg": 9,
+      "xe2-hpg": 2
+    },
+    "withReference": 745,
+    "withSupplement": 798
+  },
+  "integrity": {
+    "builderMatchesExceptInputHashes": true,
+    "cpuCalibration": {
+      "heldOutIds": 10,
+      "sharedIds": 0,
+      "trainingIds": 31
+    },
+    "cpuInvalidClockPairs": 0,
+    "cpuModelStatus": {
+      "experimental_derived": 566,
+      "experimental_extrapolated": 506
+    },
+    "cpuReferenceCount": 1072,
+    "cpuWithoutArchitectureAnchors": 316,
+    "gpuInvalidClockOrMemoryRangesIncludingHosts": 0,
+    "gpuVariantCount": 764,
+    "gpuVariantMemory": {
+      "dedicated": 732,
+      "shared": 32
+    },
+    "hostOverrideCount": 6,
+    "inputShaMatchesLFOrCRLF": {
+      "cpu-anchors.tsv": true,
+      "cpu.tsv": true,
+      "gpu.tsv": true,
+      "specifications.json": true
+    },
+    "partsIncludingHosts": 1842,
+    "supplementalParts": 3173,
+    "supplementalWithoutSources": 0,
+    "withoutSources": 0
+  },
+  "model": "lowspec-hardware-1.2.0",
+  "provenance": {
+    "amd": "https://www.amd.com/en/products/processors/handhelds/ryzen-z-series.html",
+    "calculatebottleneck": "https://calculatebottleneck.com/dataset",
+    "inputs": {
+      "bottleneck": "066ba89539d28b85704a063ff65314e95a3c2adb1994d72267d8d728b24fc3a2",
+      "techapi": "50197080db06df59448781d8b8f77463e0a288158183fe8b39b1f7f1b64c333b",
+      "video": "a98c2d1d9bfdac66c8d04f924bd9b076dee2a006ed79408594c21d59a9640d56"
+    },
+    "license": "CC BY-SA 4.0",
+    "techapi": "https://github.com/GetTechAPI/TechAPI/tree/cbaa97f431417e44a9146547d8689aad1ab52455/data",
+    "valve": "https://www.steamdeck.com/en/tech",
+    "video-card-review": "https://videocard.review/data"
+  },
+  "resolution": {
+    "cpuBounds": {
+      "goldenCoveOutside": 56,
+      "goldenCovePairs": 5282,
+      "largestGap": {
+        "actual": "intel core i5-12450h",
+        "ratio": {
+          "central": 1.40177,
+          "lower": 0.37447,
+          "upper": 1.17647
+        },
+        "required": "intel core i7-1255u"
+      },
+      "outside": 56,
+      "pairs": 57174,
+      "scope": "Ordered distinct CPU references with equal architecture and mobile flag, extended mode"
+    },
+    "customerExtendedProfile": {
+      "cpu": {
+        "base_mhz": 3900,
+        "cores": 6,
+        "instruction_sets": [],
+        "known_absent_instruction_sets": [],
+        "max_mhz": 5400,
+        "model": "amd ryzen 5 9600x",
+        "threads": 12
+      },
+      "gpu": {
+        "apis": [],
+        "feature_level": null,
+        "feature_level_is_floor": false,
+        "model": "amd radeon graphics 128sp",
+        "shared_memory_mib": null,
+        "vram_is_floor": false,
+        "vram_mib": null
+      }
+    },
+    "normalization": {
+      "cpu": {
+        "aliasRows": {
+          "matching": 96,
+          "total": 96
+        },
+        "canonical": {
+          "matching": 2618,
+          "total": 2618
+        },
+        "label": {
+          "matching": 2618,
+          "total": 2618
+        },
+        "mismatches": [],
+        "normalizationFixture": {
+          "matching": 16,
+          "total": 16
+        }
+      },
+      "gpu": {
+        "aliasRows": {
+          "matching": 1393,
+          "total": 1399
+        },
+        "canonical": {
+          "matching": 1353,
+          "total": 1353
+        },
+        "label": {
+          "matching": 1353,
+          "total": 1353
+        },
+        "mismatches": [
+          {
+            "alias": "GeForce 8400 GS PCI Rev. 2",
+            "id": "nvidia geforce 8400 gs pci rev. 2",
+            "resolved": null
+          },
+          {
+            "alias": "GeForce 8400 GS PCI Rev.2",
+            "id": "nvidia geforce 8400 gs pci rev.2",
+            "resolved": null
+          },
+          {
+            "alias": "GeForce G 100 OEM",
+            "id": "nvidia geforce g 100 oem",
+            "resolved": null
+          },
+          {
+            "alias": "GeForce G100 OEM",
+            "id": "nvidia geforce g100 oem",
+            "resolved": null
+          },
+          {
+            "alias": "GeForce GTX 460 V2 E.S.",
+            "id": "nvidia geforce gtx 460 v2 e.s.",
+            "resolved": null
+          },
+          {
+            "alias": "GeForce GTX 460 v2 ES",
+            "id": "nvidia geforce gtx 460 v2 es",
+            "resolved": null
+          }
+        ],
+        "normalizationFixture": {
+          "matching": 26,
+          "total": 26
+        }
+      }
+    },
+    "scope": "Base selector excluding measured extras. Regression controls use imported labels and mappings, not independent user accuracy.",
+    "selector": {
+      "cpu": 2625,
+      "gpu": 1365,
+      "gpuRequiresVariant": 13,
+      "linkedCpu": 621,
+      "linkedGpuInReference": 475,
+      "linkedGpuInSelector": 621,
+      "linkedHostSpecific": 6
+    },
+    "syntheticReports": {
+      "api": {
+        "expectedIdentity": {
+          "matching": 7,
+          "total": 7
+        },
+        "expectedNonResolution": {
+          "matching": 3,
+          "total": 3
+        }
+      },
+      "cases": [
+        {
+          "api": [
+            "amd ryzen 5 9600x",
+            "amd radeon graphics 128sp"
+          ],
+          "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+          "dxDiag": [
+            "amd ryzen 5 9600x",
+            "amd radeon graphics 128sp"
+          ],
+          "expected": [
+            "amd ryzen 5 9600x",
+            "amd radeon graphics 128sp"
+          ],
+          "gpu": "AMD Radeon Graphics 128SP",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            "amd ryzen 5 9600x",
+            null
+          ],
+          "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+          "dxDiag": [
+            "amd ryzen 5 9600x",
+            null
+          ],
+          "expected": [
+            "amd ryzen 5 9600x",
+            null
+          ],
+          "gpu": "AMD Radeon(TM) Graphics",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            "amd ryzen 7 5700u",
+            "amd radeon vega 8"
+          ],
+          "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+          "dxDiag": [
+            "amd ryzen 7 5700u",
+            "amd radeon vega 8"
+          ],
+          "expected": [
+            "amd ryzen 7 5700u",
+            "amd radeon vega 8"
+          ],
+          "gpu": "AMD Radeon(TM) Graphics",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            "intel core i5-8250u",
+            "intel uhd graphics 620"
+          ],
+          "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+          "dxDiag": [
+            "intel core i5-8250u",
+            "intel uhd graphics 620"
+          ],
+          "expected": [
+            "intel core i5-8250u",
+            "intel uhd graphics 620"
+          ],
+          "gpu": "Intel(R) UHD Graphics",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            "intel core i5-1240p",
+            "intel iris xe 80 eu"
+          ],
+          "cpu": "Intel(R) Core(TM) i5-1240P",
+          "dxDiag": [
+            "intel core i5-1240p",
+            "intel iris xe 80 eu"
+          ],
+          "expected": [
+            "intel core i5-1240p",
+            "intel iris xe 80 eu"
+          ],
+          "gpu": "Intel(R) Iris(R) Xe Graphics",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            "intel n100",
+            "intel uhd graphics 24eu"
+          ],
+          "cpu": "Intel Processor N100",
+          "dxDiag": [
+            "intel n100",
+            "intel uhd graphics 24eu"
+          ],
+          "expected": [
+            "intel n100",
+            "intel uhd graphics 24eu"
+          ],
+          "gpu": "Intel(R) UHD Graphics",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            "amd ryzen 5 5600x",
+            "nvidia rtx 3050 laptop gpu"
+          ],
+          "cpu": "AMD Ryzen 5 5600X",
+          "dxDiag": [
+            "amd ryzen 5 5600x",
+            "nvidia rtx 3050 laptop gpu"
+          ],
+          "expected": [
+            "amd ryzen 5 5600x",
+            "nvidia rtx 3050 laptop gpu"
+          ],
+          "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            "amd ryzen 5 5600x",
+            "nvidia rtx 3050"
+          ],
+          "cpu": "AMD Ryzen 5 5600X",
+          "dxDiag": [
+            "amd ryzen 5 5600x",
+            "nvidia rtx 3050"
+          ],
+          "expected": [
+            "amd ryzen 5 5600x",
+            "nvidia rtx 3050"
+          ],
+          "gpu": "NVIDIA GeForce RTX 3050",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            null,
+            null
+          ],
+          "cpu": "Intel Core i5",
+          "dxDiag": [
+            null,
+            null
+          ],
+          "expected": [
+            null,
+            null
+          ],
+          "gpu": "Intel(R) UHD Graphics",
+          "ramGiB": 32
+        },
+        {
+          "api": [
+            null,
+            null
+          ],
+          "cpu": "Unlisted Processor One",
+          "dxDiag": [
+            null,
+            null
+          ],
+          "expected": [
+            null,
+            null
+          ],
+          "gpu": "Unlisted Graphics One",
+          "ramGiB": 32
+        }
+      ],
+      "dxDiagHelpers": {
+        "expectedIdentity": {
+          "matching": 7,
+          "total": 7
+        },
+        "expectedNonResolution": {
+          "matching": 3,
+          "total": 3
+        }
+      }
+    }
+  },
+  "sameProvenance": true,
+  "schema": "G0-hardware-v1",
+  "scope": "Exact identity IDs, unweighted. Supplemental coverage excludes hand tables. Families are ID prefixes.",
+  "sha256LF": {
+    "prototype/performance/reference.v1.json": "659162763f56ef2414be9ea235f59278cea3d48a2067b98f6cfb5129cf88d404",
+    "prototype/performance/specifications.json": "440247852bf6d37dee9022bbe642b1c3fe56ca7a22ba34be39ca601275be6ab2",
+    "runtime/device-identities.json": "f09e49c62c74fffe5fe59e070afdccd014b3e0fb8bf3d1ef1372be5468c45789",
+    "tests/hardware-cases.json": "fefd1581a77437c1f5e0af1adba2e02cd16180e2bde44db5c8c746496884d544"
+  }
+}

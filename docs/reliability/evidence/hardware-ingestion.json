@@ -1,0 +1,99 @@
+{
+  "cpu": {
+    "joinedWithoutCores": 178,
+    "joinedWithoutThreads": 211,
+    "ofWhichTechApiJoined": 211,
+    "otherArchitectureSetsIds": 319,
+    "rawArchitectureSetsAtLeastTenIds": {
+      "\" Silverthorne \" (45 nm)": 11,
+      "A-Series": 155,
+      "Alder Lake-N": 10,
+      "Arrow Lake": 12,
+      "Athlon": 86,
+      "Atom": 37,
+      "Bartlett Lake": 13,
+      "Celeron": 178,
+      "Core": 30,
+      "FX": 32,
+      "Intel CPU": 30,
+      "Pentium": 137,
+      "Phenom": 29,
+      "Ryzen": 11,
+      "Zen 5": 69
+    },
+    "techApiJoinedIds": 2583,
+    "unclassifiedWithoutReference": 1159,
+    "unmodelledClockGaps": {
+      "baseMHz": {
+        "alsoAbsentOrZeroInAllJoinedRows": 13,
+        "missingAmongJoined": 13
+      },
+      "maxMHz": {
+        "alsoAbsentOrZeroInAllJoinedRows": 734,
+        "missingAmongJoined": 734
+      }
+    },
+    "unmodelledSupplementsJoined": 1310,
+    "withGraphicsText": 1039,
+    "withGraphicsTextButNoIdentityLink": 436,
+    "withoutReferenceOrSupplement": 243
+  },
+  "customer": {
+    "cpu": "amd ryzen 5 9600x",
+    "gpu": "amd radeon graphics 128sp",
+    "gpuNeitherSpecSource": true,
+    "techApi": [
+      {
+        "architecture": "Zen 5",
+        "integrated_graphics": "AMD Radeon Graphics (2CU)"
+      }
+    ]
+  },
+  "gpu": {
+    "both": 60,
+    "neither": 244,
+    "techApi": {
+      "joinedIds": 201,
+      "noneOfTheseSignals": 0,
+      "signals": {
+        "memoryTypeOutsideAllowlist": 59,
+        "missingOrZeroLanes": 105,
+        "missingOrZero_architecture": 120,
+        "missingOrZero_base_clock_mhz": 49,
+        "missingOrZero_boost_clock_mhz": 125,
+        "missingOrZero_memory_bandwidth_gbps": 69,
+        "missingOrZero_memory_gb": 98
+      }
+    },
+    "videoCardReview": {
+      "joinedIds": 137,
+      "noneOfTheseSignals": 0,
+      "signals": {
+        "missingOrZero_architecture": 104,
+        "missingOrZero_memory_bandwidth_gbps": 33
+      }
+    },
+    "videoExplicitShared": 0,
+    "withoutReferenceOrSupplement": 522
+  },
+  "provenance": {
+    "amd": "https://www.amd.com/en/products/processors/handhelds/ryzen-z-series.html",
+    "calculatebottleneck": "https://calculatebottleneck.com/dataset",
+    "inputs": {
+      "bottleneck": "066ba89539d28b85704a063ff65314e95a3c2adb1994d72267d8d728b24fc3a2",
+      "techapi": "50197080db06df59448781d8b8f77463e0a288158183fe8b39b1f7f1b64c333b",
+      "video": "a98c2d1d9bfdac66c8d04f924bd9b076dee2a006ed79408594c21d59a9640d56"
+    },
+    "license": "CC BY-SA 4.0",
+    "techapi": "https://github.com/GetTechAPI/TechAPI/tree/cbaa97f431417e44a9146547d8689aad1ab52455/data",
+    "valve": "https://www.steamdeck.com/en/tech",
+    "video-card-review": "https://videocard.review/data"
+  },
+  "schema": "G0-ingestion-v1",
+  "scope": "Pinned consumer records since 2006, verified for TechAPI with allowlisted CPU URLs. Canonical joins to identity IDs. Signals overlap across sources, fields and variants. Nonempty graphics text does not prove a supported iGPU. No mapping or new estimate inferred.",
+  "verifiedSha256": {
+    "bottleneck": "066ba89539d28b85704a063ff65314e95a3c2adb1994d72267d8d728b24fc3a2",
+    "techapi": "50197080db06df59448781d8b8f77463e0a288158183fe8b39b1f7f1b64c333b",
+    "video": "a98c2d1d9bfdac66c8d04f924bd9b076dee2a006ed79408594c21d59a9640d56"
+  }
+}

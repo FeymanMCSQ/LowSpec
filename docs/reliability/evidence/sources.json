@@ -1,0 +1,220 @@
+{
+  "snapshot": "921589ebd591759d3b42c295",
+  "steamSha256": "becc45f0dd47e8515c6180815d7241b7f6632e940f7b78b93ccc6a436e9a9665",
+  "sourceLockSha256LF": "61c72d028c1c4af8b99572a638b601dc2b7fe4f3e07cb5c9beca31fae30feca6",
+  "compatibilitySha256": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e",
+  "requirements": {
+    "selectedWindowsMinimum": 126586,
+    "namedWindows": 154152,
+    "selectedNamedWindowsMinimum": 126572,
+    "selectedOutsideNamedWindows": 14,
+    "missingNamedWindowsMinimum": 27580,
+    "bySource": {
+      "steam-full-market": {
+        "candidates": 125980,
+        "secondary": 0
+      },
+      "pc-game-benchmarks": {
+        "candidates": 14482,
+        "secondary": 14127
+      },
+      "nik-davis": {
+        "candidates": 24375,
+        "secondary": 24138
+      }
+    },
+    "multiSourceAppIds": 30275,
+    "additionalLabelAppIds": 391,
+    "byFieldOverlapping": {
+      "cpu": 130,
+      "gpu": 335,
+      "ram": 138
+    }
+  },
+  "observations": {
+    "imported": 224,
+    "appIds": 3,
+    "eligibleRuns": 135,
+    "servedProfileAppIds": 3,
+    "groupsWithMultipleRuns": 3,
+    "groupsCrossing30": 2,
+    "fastestSelected": 3
+  },
+  "historicalModel": "lowspec-hardware-1.2.0",
+  "integerThroughput": {
+    "old": {
+      "pairs": 45,
+      "covered": 0,
+      "correctDirection": 0,
+      "inBand": 0
+    },
+    "structuralCrossAxis": {
+      "pairs": 45,
+      "covered": 45,
+      "correctDirection": 42,
+      "inBand": 45
+    },
+    "multithread": {
+      "pairs": 45,
+      "covered": 45,
+      "correctDirection": 44,
+      "inBand": 39
+    }
+  },
+  "gpuGamePairs": {
+    "prior": {
+      "pairs": 292,
+      "covered": 0,
+      "correctDirection": 0,
+      "inBand": 0
+    },
+    "selected": {
+      "pairs": 292,
+      "covered": 292,
+      "correctDirection": 247,
+      "inBand": 266
+    },
+    "envelope": {
+      "pairs": 292,
+      "covered": 292,
+      "correctDirection": 247,
+      "inBand": 280
+    },
+    "computeBandwidth": {
+      "pairs": 292,
+      "covered": 292,
+      "correctDirection": 238,
+      "inBand": 266
+    },
+    "roofline": {
+      "pairs": 292,
+      "covered": 292,
+      "correctDirection": 250,
+      "inBand": 266
+    },
+    "rooflineStress1_5": {
+      "pairs": 292,
+      "covered": 292,
+      "correctDirection": 250,
+      "inBand": 243
+    }
+  },
+  "legacyGameplay": {
+    "tp": 0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 0,
+    "abstain_positive": 7,
+    "abstain_negative": 6,
+    "n": 13,
+    "coverage": 0,
+    "abstention": 1,
+    "precision": null,
+    "recallOnDecisions": null,
+    "recallIncludingAbstentions": 0,
+    "fprOnDecisions": null,
+    "fnrOnDecisions": null,
+    "fprAllNegatives": 0,
+    "fnrAllPositives": 0
+  },
+  "publicPrivateCaseAgreement": 13,
+  "serving": {
+    ".dist/public-complete.sqlite": {
+      "recommended": {
+        "tp": 0,
+        "tn": 3,
+        "fp": 0,
+        "fn": 2,
+        "abstainPositive": 5,
+        "abstainNegative": 3,
+        "recall": 0,
+        "coverage": 0.38461538461538464
+      },
+      "includesWorthTrying": {
+        "tp": 1,
+        "tn": 3,
+        "fp": 0,
+        "fn": 2,
+        "abstainPositive": 4,
+        "abstainNegative": 3,
+        "recall": 0.14285714285714285,
+        "coverage": 0.46153846153846156
+      },
+      "ramOnly": {
+        "tp": 6,
+        "tn": 0,
+        "fp": 5,
+        "fn": 0,
+        "abstainPositive": 1,
+        "abstainNegative": 1,
+        "recall": 0.8571428571428571,
+        "coverage": 0.8461538461538461
+      }
+    },
+    "web/releases/catalogue.sqlite": {
+      "recommended": {
+        "tp": 0,
+        "tn": 3,
+        "fp": 0,
+        "fn": 2,
+        "abstainPositive": 5,
+        "abstainNegative": 3,
+        "recall": 0,
+        "coverage": 0.38461538461538464
+      },
+      "includesWorthTrying": {
+        "tp": 3,
+        "tn": 3,
+        "fp": 2,
+        "fn": 2,
+        "abstainPositive": 2,
+        "abstainNegative": 1,
+        "recall": 0.42857142857142855,
+        "coverage": 0.7692307692307693
+      },
+      "ramOnly": {
+        "tp": 6,
+        "tn": 0,
+        "fp": 5,
+        "fn": 0,
+        "abstainPositive": 1,
+        "abstainNegative": 1,
+        "recall": 0.8571428571428571,
+        "coverage": 0.8461538461538461
+      }
+    },
+    ".dist/private-recommendations.sqlite": {
+      "recommended": {
+        "tp": 0,
+        "tn": 3,
+        "fp": 0,
+        "fn": 2,
+        "abstainPositive": 5,
+        "abstainNegative": 3,
+        "recall": 0,
+        "coverage": 0.38461538461538464
+      },
+      "includesWorthTrying": {
+        "tp": 3,
+        "tn": 3,
+        "fp": 2,
+        "fn": 2,
+        "abstainPositive": 2,
+        "abstainNegative": 1,
+        "recall": 0.42857142857142855,
+        "coverage": 0.7692307692307693
+      },
+      "ramOnly": {
+        "tp": 6,
+        "tn": 0,
+        "fp": 5,
+        "fn": 0,
+        "abstainPositive": 1,
+        "abstainNegative": 1,
+        "recall": 0.8571428571428571,
+        "coverage": 0.8461538461538461
+      }
+    }
+  },
+  "originalServingSha256": "681eee48c51eb5725c0195ccfeef58a005db2f2c6a7588276e3784ea0d622ac6"
+}

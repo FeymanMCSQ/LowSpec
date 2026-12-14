@@ -1,0 +1,1560 @@
+{
+  "caseId": "C001",
+  "version": 1,
+  "split": "development",
+  "bundle": {
+    "snapshot": "921589ebd591759d3b42c295",
+    "games": 154152,
+    "bundle": "fe3b2e7730b31f414c2864721860e4b2253543ab66723907e5ecd59ef0e509ab"
+  },
+  "assessmentVersion": 2,
+  "provenance": "Local replay of the cleared snapshot. The original customer result list was not supplied.",
+  "input": {
+    "cpu": "AMD Ryzen 5 9600X",
+    "gpu": "AMD Radeon Graphics 128SP",
+    "ram": 32,
+    "modernDirectX": "1"
+  },
+  "assumptions": "32 GB DDR5 entered as 32 GiB. Windows 10/11 runtime default on. DDR type and channels are not input fields.",
+  "hardware": {
+    "profile": {
+      "platform": "windows",
+      "ramMiB": 32768,
+      "memoryChannels": null,
+      "cpu": "amd ryzen 5 9600x",
+      "cpuDetails": {
+        "model": "amd ryzen 5 9600x",
+        "cores": 6,
+        "threads": 12,
+        "base_mhz": 3900,
+        "max_mhz": 5400,
+        "instruction_sets": [],
+        "known_absent_instruction_sets": []
+      },
+      "gpuAdapters": [
+        {
+          "model": "amd radeon graphics 128sp",
+          "vram_mib": null,
+          "vram_is_floor": false,
+          "shared_memory_mib": null,
+          "feature_level": null,
+          "feature_level_is_floor": false,
+          "apis": []
+        }
+      ],
+      "gpus": [
+        "amd radeon graphics 128sp"
+      ],
+      "runtimeApis": [
+        "9",
+        "10",
+        "10.1",
+        "11",
+        "11.1",
+        "12"
+      ],
+      "preferences": []
+    },
+    "cpuReference": false,
+    "gpuReference": false,
+    "linkedGraphics": null,
+    "genericGpuResolution": "unlisted:AMD Radeon Graphics"
+  },
+  "preferences": {
+    "wanted": [
+      "Sandbox",
+      "RPG",
+      "Exploration",
+      "Looting and item collection",
+      "Relatively modern"
+    ],
+    "favourite": {
+      "appid": 1086940,
+      "name": "Baldur's Gate 3"
+    },
+    "method": "One collection per request. Exact tag positions, date and favourite overlap are descriptive only. No independent relevance labels.",
+    "checkedTags": [
+      "RPG",
+      "Sandbox",
+      "Exploration",
+      "Loot",
+      "Looting",
+      "Item Collection",
+      "Collectathon",
+      "Open World",
+      "Crafting",
+      "CRPG"
+    ],
+    "selectable": [
+      "RPG",
+      "Sandbox",
+      "Crafting"
+    ],
+    "repeatedGenre": {
+      "requested": [
+        "Sandbox",
+        "RPG"
+      ],
+      "parsed": "Sandbox",
+      "total": 1764,
+      "sameFirstPageAsSandbox": true
+    }
+  },
+  "firstPageFields": [
+    "appid",
+    "name",
+    "type",
+    "reconstructedRankCode",
+    "reviewCount"
+  ],
+  "discoveryKeyFields": [
+    "nonExact",
+    "grade",
+    "actionableDescending",
+    "reconstructedRankCode",
+    "cataloguePosition",
+    "appid"
+  ],
+  "aheadBy": "Number of preceding results by first differing sort field. Complete returned order checked against reconstructed keys.",
+  "ranking": "Catalogue position uses (positive + 30) / (total + 50) descending, then total descending and AppID. Ranks and pages are one-based within the returned view.",
+  "conditions": "Parsed Windows minimum only. Alternative branches and unresolved flags are preserved. No separate optional-condition annotation is available. Runtime support alone does not establish graphics performance.",
+  "queries": {
+    "unfiltered": {
+      "counts": {
+        "tested": 0,
+        "minimum": 0,
+        "likely": 0,
+        "borderline": 0,
+        "unknown": 154038,
+        "estimated": 0,
+        "below": 114
+      },
+      "actionable": 0,
+      "total": 154152,
+      "shown": 154152,
+      "page": 1,
+      "pages": 6423,
+      "pageSize": 24,
+      "view": "all",
+      "requestedView": "best",
+      "scope": "catalogue",
+      "withoutFallback": {
+        "shown": 0,
+        "view": "best"
+      },
+      "firstPage": [
+        [
+          1970460,
+          "Garden Galaxy",
+          "unknown",
+          41,
+          2391
+        ],
+        [
+          1604000,
+          "Milk outside a bag of milk outside a bag of milk",
+          "unknown",
+          41,
+          18723
+        ],
+        [
+          813230,
+          "ANIMAL WELL",
+          "unknown",
+          41,
+          20790
+        ],
+        [
+          1262040,
+          "Super Mombo Quest",
+          "unknown",
+          41,
+          726
+        ],
+        [
+          2486740,
+          "Sledders",
+          "unknown",
+          41,
+          3615
+        ],
+        [
+          848480,
+          "Creeper World 4",
+          "unknown",
+          41,
+          4365
+        ],
+        [
+          758990,
+          "Ancient Warfare 3",
+          "unknown",
+          41,
+          2620
+        ],
+        [
+          2674590,
+          "Beltmatic",
+          "unknown",
+          41,
+          1430
+        ],
+        [
+          1278360,
+          "Clam Man 2: Open Mic",
+          "unknown",
+          41,
+          440
+        ],
+        [
+          1866880,
+          "Cultivation Story: Reincarnation",
+          "unknown",
+          41,
+          1930
+        ],
+        [
+          656350,
+          "UnderMine",
+          "unknown",
+          41,
+          9058
+        ],
+        [
+          304930,
+          "Unturned",
+          "unknown",
+          41,
+          555368
+        ],
+        [
+          2444470,
+          "Terminal 81",
+          "unknown",
+          41,
+          249
+        ],
+        [
+          1494560,
+          "Rogue Voltage",
+          "unknown",
+          41,
+          407
+        ],
+        [
+          570490,
+          "SHENZHEN SOLITAIRE",
+          "unknown",
+          41,
+          208
+        ],
+        [
+          433000,
+          "Lost Lands: The Golden Curse Collector's Edition",
+          "unknown",
+          41,
+          483
+        ],
+        [
+          2207490,
+          "Factory Town Idle",
+          "unknown",
+          41,
+          1085
+        ],
+        [
+          1005400,
+          "Star Drift Evolution",
+          "unknown",
+          41,
+          249
+        ],
+        [
+          340520,
+          "Tallowmere",
+          "unknown",
+          41,
+          837
+        ],
+        [
+          2824310,
+          "Lucky Hunter",
+          "unknown",
+          41,
+          424
+        ],
+        [
+          664830,
+          "Zombotron",
+          "unknown",
+          41,
+          3254
+        ],
+        [
+          2292060,
+          "Spell Disk",
+          "unknown",
+          41,
+          901
+        ],
+        [
+          2630080,
+          "They Are Coming",
+          "unknown",
+          41,
+          409
+        ],
+        [
+          372930,
+          "New York Mysteries: Secrets of the Mafia Collector's Edition",
+          "unknown",
+          41,
+          322
+        ]
+      ]
+    },
+    "Sandbox": {
+      "counts": {
+        "tested": 0,
+        "minimum": 0,
+        "likely": 0,
+        "borderline": 0,
+        "unknown": 1762,
+        "estimated": 0,
+        "below": 2
+      },
+      "actionable": 0,
+      "total": 1764,
+      "shown": 1764,
+      "page": 1,
+      "pages": 74,
+      "pageSize": 24,
+      "view": "all",
+      "requestedView": "best",
+      "scope": "catalogue",
+      "withoutFallback": {
+        "shown": 0,
+        "view": "best"
+      },
+      "firstPage": [
+        [
+          1970460,
+          "Garden Galaxy",
+          "unknown",
+          41,
+          2391
+        ],
+        [
+          758990,
+          "Ancient Warfare 3",
+          "unknown",
+          41,
+          2620
+        ],
+        [
+          2674590,
+          "Beltmatic",
+          "unknown",
+          41,
+          1430
+        ],
+        [
+          2051420,
+          "Beltex",
+          "unknown",
+          41,
+          202
+        ],
+        [
+          3282520,
+          "GARDEN&BIRD",
+          "unknown",
+          41,
+          32
+        ],
+        [
+          1199830,
+          "How To Hack In?",
+          "unknown",
+          41,
+          32
+        ],
+        [
+          1118200,
+          "People Playground",
+          "unknown",
+          43,
+          281763
+        ],
+        [
+          105600,
+          "Terraria",
+          "unknown",
+          43,
+          1409473
+        ],
+        [
+          2441700,
+          "UNDERDOGS",
+          "unknown",
+          43,
+          2227
+        ],
+        [
+          427520,
+          "Factorio",
+          "unknown",
+          43,
+          215209
+        ],
+        [
+          4000,
+          "Garry's Mod",
+          "unknown",
+          43,
+          1159707
+        ],
+        [
+          629730,
+          "Blade and Sorcery",
+          "unknown",
+          43,
+          57485
+        ],
+        [
+          1318690,
+          "shapez",
+          "unknown",
+          43,
+          13681
+        ],
+        [
+          1062090,
+          "Timberborn",
+          "unknown",
+          43,
+          40534
+        ],
+        [
+          1718870,
+          "Spaceflight Simulator",
+          "unknown",
+          43,
+          6318
+        ],
+        [
+          1291340,
+          "Townscaper",
+          "unknown",
+          43,
+          21028
+        ],
+        [
+          346010,
+          "Besiege",
+          "unknown",
+          43,
+          49754
+        ],
+        [
+          1206560,
+          "WorldBox - God Simulator",
+          "unknown",
+          43,
+          44062
+        ],
+        [
+          1372320,
+          "Cloud Gardens",
+          "unknown",
+          43,
+          2214
+        ],
+        [
+          285310,
+          "RollerCoaster Tycoon®: Deluxe",
+          "unknown",
+          43,
+          7709
+        ],
+        [
+          351920,
+          "Crazy Machines 3",
+          "unknown",
+          43,
+          9904
+        ],
+        [
+          329130,
+          "Reassembly",
+          "unknown",
+          43,
+          3960
+        ],
+        [
+          1674170,
+          "Sprocket",
+          "unknown",
+          43,
+          10645
+        ],
+        [
+          3111080,
+          "Secret Agent Wizard Boy and the International Crime Syndicate",
+          "unknown",
+          43,
+          551
+        ]
+      ],
+      "orderedAppidsSha256": "64587c812331d26fa96a3a973b2cb09f7e777be7390e61ebf2a66e4399a6ef45"
+    },
+    "RPG": {
+      "counts": {
+        "tested": 0,
+        "minimum": 0,
+        "likely": 0,
+        "borderline": 0,
+        "unknown": 27074,
+        "estimated": 0,
+        "below": 33
+      },
+      "actionable": 0,
+      "total": 27107,
+      "shown": 27107,
+      "page": 1,
+      "pages": 1130,
+      "pageSize": 24,
+      "view": "all",
+      "requestedView": "best",
+      "scope": "catalogue",
+      "withoutFallback": {
+        "shown": 0,
+        "view": "best"
+      },
+      "firstPage": [
+        [
+          1278360,
+          "Clam Man 2: Open Mic",
+          "unknown",
+          41,
+          440
+        ],
+        [
+          1866880,
+          "Cultivation Story: Reincarnation",
+          "unknown",
+          41,
+          1930
+        ],
+        [
+          656350,
+          "UnderMine",
+          "unknown",
+          41,
+          9058
+        ],
+        [
+          1494560,
+          "Rogue Voltage",
+          "unknown",
+          41,
+          407
+        ],
+        [
+          2824310,
+          "Lucky Hunter",
+          "unknown",
+          41,
+          424
+        ],
+        [
+          2564880,
+          "Departed Away",
+          "unknown",
+          41,
+          361
+        ],
+        [
+          1939940,
+          "Roll Player - The Board Game",
+          "unknown",
+          41,
+          147
+        ],
+        [
+          698050,
+          "All Our Asias",
+          "unknown",
+          41,
+          191
+        ],
+        [
+          1613580,
+          "ARRIVAL: ZERO EARTH",
+          "unknown",
+          41,
+          159
+        ],
+        [
+          1857550,
+          "Bad Credit",
+          "unknown",
+          41,
+          37
+        ],
+        [
+          1955490,
+          "CaveFiction",
+          "unknown",
+          41,
+          59
+        ],
+        [
+          915320,
+          "Pixel Strike 3D",
+          "unknown",
+          41,
+          12603
+        ],
+        [
+          1681970,
+          "神都不良探 Underdog Detective",
+          "unknown",
+          41,
+          2788
+        ],
+        [
+          2540810,
+          "Nyran Survivors",
+          "unknown",
+          41,
+          49
+        ],
+        [
+          1907140,
+          "Dungeon: Faster & Deadlier",
+          "unknown",
+          41,
+          85
+        ],
+        [
+          1661360,
+          "Leman",
+          "unknown",
+          41,
+          53
+        ],
+        [
+          1733050,
+          "Stardander School for Witches",
+          "unknown",
+          41,
+          17
+        ],
+        [
+          1063960,
+          "Ritual: Spellcasting RPG",
+          "unknown",
+          41,
+          30
+        ],
+        [
+          2241510,
+          "Fernageddon",
+          "unknown",
+          41,
+          16
+        ],
+        [
+          1282510,
+          "Cards & Crystals",
+          "unknown",
+          41,
+          15
+        ],
+        [
+          1162480,
+          "DIMENSION REIGN - ROGUELIKE DECKBUILDER",
+          "unknown",
+          41,
+          227
+        ],
+        [
+          1488070,
+          "Vesper: Ether Saga - Episode 1",
+          "unknown",
+          41,
+          10
+        ],
+        [
+          2237070,
+          "Deathtide",
+          "unknown",
+          41,
+          77
+        ],
+        [
+          436400,
+          "Heroes of the Seven Seas VR",
+          "unknown",
+          41,
+          46
+        ]
+      ],
+      "orderedAppidsSha256": "e8b608a2742d0af2422f091f15191f3678d5070975fa84017e263ecf6bec2eda"
+    }
+  },
+  "candidates": [
+    {
+      "appid": 105600,
+      "name": "Terraria",
+      "present": true,
+      "exactTitleFirstAndDetailTierEqual": true,
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2000
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "vram_mib": 128,
+              "shader_model": "2.0"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "9.0c"
+        },
+        "ram_mib": 2560,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "cpuEraBucket": 1,
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "tier": {
+        "status": "unknown",
+        "score": null,
+        "evidence": "uncertain",
+        "components": {
+          "cpu": {
+            "state": "meets",
+            "evidence": "listed_clock_threshold",
+            "ratio": 1,
+            "actual": 3900,
+            "required": 2000
+          },
+          "gpu": {
+            "state": "meets",
+            "evidence": "inferred_legacy_directx_runtime",
+            "ratio": 1,
+            "required": "9.0c",
+            "capabilityOnly": true,
+            "incomplete": true,
+            "checks": [
+              {
+                "state": "unknown",
+                "evidence": "unassessed_video_memory"
+              },
+              {
+                "state": "unknown",
+                "evidence": "unassessed_shader_model"
+              },
+              {
+                "state": "meets",
+                "evidence": "inferred_legacy_directx_runtime",
+                "ratio": 1,
+                "required": "9.0c",
+                "capabilityOnly": true,
+                "incomplete": true
+              }
+            ]
+          },
+          "ram": {
+            "state": "meets",
+            "evidence": "listed_ram",
+            "required_mib": 2560,
+            "ratio": 12.8
+          }
+        },
+        "suitability": {
+          "central": null,
+          "lower": null,
+          "upper": null,
+          "assessment": "partial_or_estimated"
+        },
+        "confidence": {
+          "level": "limited",
+          "assessedComponents": 3,
+          "incompleteComponents": 1
+        }
+      },
+      "preferenceEvidence": {
+        "releaseDate": "May 16, 2011",
+        "genres": [
+          "Action",
+          "Adventure",
+          "Indie",
+          "RPG"
+        ],
+        "memberships": [
+          "Action",
+          "Adventure",
+          "Crafting",
+          "Indie",
+          "RPG",
+          "Sandbox",
+          "Survival"
+        ],
+        "tagCount": 20,
+        "exactTagPositions": {
+          "RPG": 16,
+          "Sandbox": 2,
+          "Exploration": 10,
+          "Open World": 12,
+          "Crafting": 8
+        },
+        "tagsAlsoOnFavourite": [
+          "Multiplayer",
+          "Adventure",
+          "Online Co-Op",
+          "RPG",
+          "Singleplayer"
+        ]
+      },
+      "reviews": {
+        "positive": 1373979,
+        "negative": 35494,
+        "total": 1409473,
+        "percent": 97
+      },
+      "smoothedSentiment": 0.9748042422862202,
+      "discoveryKey": [
+        1,
+        4,
+        0,
+        43,
+        163,
+        105600
+      ],
+      "outcomes": {
+        "Sandbox": {
+          "reason": "fallback_only",
+          "rank": 8,
+          "page": 1,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 6,
+            "cataloguePosition": 1,
+            "appid": 0
+          }
+        },
+        "RPG": {
+          "reason": "fallback_only",
+          "rank": 69,
+          "page": 3,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 56,
+            "cataloguePosition": 12,
+            "appid": 0
+          }
+        }
+      }
+    },
+    {
+      "appid": 413150,
+      "name": "Stardew Valley",
+      "present": true,
+      "exactTitleFirstAndDetailTierEqual": true,
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2000
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "vram_mib": 256,
+              "shader_model": "3.0"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "10"
+        },
+        "ram_mib": 2048,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "cpuEraBucket": 2,
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "tier": {
+        "status": "unknown",
+        "score": null,
+        "evidence": "uncertain",
+        "components": {
+          "cpu": {
+            "state": "meets",
+            "evidence": "listed_clock_threshold",
+            "ratio": 1,
+            "actual": 3900,
+            "required": 2000
+          },
+          "gpu": {
+            "state": "meets",
+            "evidence": "listed_directx_runtime",
+            "ratio": 1,
+            "required": "10",
+            "capabilityOnly": true,
+            "incomplete": true,
+            "checks": [
+              {
+                "state": "unknown",
+                "evidence": "unassessed_video_memory"
+              },
+              {
+                "state": "unknown",
+                "evidence": "unassessed_shader_model"
+              },
+              {
+                "state": "meets",
+                "evidence": "listed_directx_runtime",
+                "ratio": 1,
+                "required": "10",
+                "capabilityOnly": true
+              }
+            ]
+          },
+          "ram": {
+            "state": "meets",
+            "evidence": "listed_ram",
+            "required_mib": 2048,
+            "ratio": 16
+          }
+        },
+        "suitability": {
+          "central": null,
+          "lower": null,
+          "upper": null,
+          "assessment": "partial_or_estimated"
+        },
+        "confidence": {
+          "level": "limited",
+          "assessedComponents": 3,
+          "incompleteComponents": 1
+        }
+      },
+      "preferenceEvidence": {
+        "releaseDate": "Feb 26, 2016",
+        "genres": [
+          "Indie",
+          "RPG",
+          "Simulation"
+        ],
+        "memberships": [
+          "Farming",
+          "Indie",
+          "RPG",
+          "Simulation"
+        ],
+        "tagCount": 20,
+        "exactTagPositions": {
+          "RPG": 5,
+          "Sandbox": 10,
+          "Open World": 15,
+          "Crafting": 9
+        },
+        "tagsAlsoOnFavourite": [
+          "Multiplayer",
+          "RPG",
+          "Singleplayer"
+        ]
+      },
+      "reviews": {
+        "positive": 872384,
+        "negative": 13811,
+        "total": 886195,
+        "percent": 98
+      },
+      "smoothedSentiment": 0.9843937060293712,
+      "discoveryKey": [
+        1,
+        4,
+        0,
+        43,
+        29,
+        413150
+      ],
+      "outcomes": {
+        "Sandbox": {
+          "reason": "outside_collection",
+          "rank": null,
+          "page": null,
+          "aheadBy": null
+        },
+        "RPG": {
+          "reason": "fallback_only",
+          "rank": 57,
+          "page": 3,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 56,
+            "cataloguePosition": 0,
+            "appid": 0
+          }
+        }
+      }
+    },
+    {
+      "appid": 1169040,
+      "name": "Necesse",
+      "present": true,
+      "exactTitleFirstAndDetailTierEqual": true,
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": {
+          "options": [
+            {
+              "cores": 2,
+              "unparsed": true
+            },
+            {
+              "cores": 4,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gt 440",
+              "vram_mib": 1024
+            },
+            {
+              "model": "amd radeon hd 6570",
+              "vram_mib": 1024
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "ram_mib": 4096,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": true
+      },
+      "cpuEraBucket": 0,
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "tier": {
+        "status": "unknown",
+        "score": null,
+        "evidence": "uncertain",
+        "components": {
+          "cpu": {
+            "state": "meets",
+            "evidence": "listed_cores",
+            "ratio": 1,
+            "actual": 6,
+            "required": 2,
+            "incomplete": true,
+            "checks": [
+              {
+                "state": "meets",
+                "evidence": "listed_cores",
+                "ratio": 1,
+                "actual": 6,
+                "required": 2
+              },
+              {
+                "state": "unknown",
+                "evidence": "unparsed_cpu_clause"
+              }
+            ]
+          },
+          "gpu": {
+            "state": "unknown",
+            "evidence": "no_shared_gaming_benchmark"
+          },
+          "ram": {
+            "state": "meets",
+            "evidence": "listed_ram",
+            "required_mib": 4096,
+            "ratio": 8
+          }
+        },
+        "suitability": {
+          "central": null,
+          "lower": null,
+          "upper": null,
+          "assessment": "partial_or_estimated"
+        },
+        "confidence": {
+          "level": "limited",
+          "assessedComponents": 2,
+          "incompleteComponents": 3
+        }
+      },
+      "preferenceEvidence": {
+        "releaseDate": "Oct 16, 2025",
+        "genres": [
+          "Action",
+          "Adventure",
+          "Indie",
+          "RPG"
+        ],
+        "memberships": [
+          "Action",
+          "Adventure",
+          "Crafting",
+          "Indie",
+          "RPG",
+          "Sandbox",
+          "Survival"
+        ],
+        "tagCount": 20,
+        "exactTagPositions": {
+          "RPG": 11,
+          "Sandbox": 4,
+          "Exploration": 15,
+          "Open World": 3,
+          "Crafting": 9
+        },
+        "tagsAlsoOnFavourite": [
+          "Multiplayer",
+          "Adventure",
+          "RPG",
+          "Online Co-Op"
+        ]
+      },
+      "reviews": {
+        "positive": 15988,
+        "negative": 1083,
+        "total": 17071,
+        "percent": 94
+      },
+      "smoothedSentiment": 0.935576192979382,
+      "discoveryKey": [
+        1,
+        4,
+        0,
+        47,
+        1580,
+        1169040
+      ],
+      "outcomes": {
+        "Sandbox": {
+          "reason": "fallback_only",
+          "rank": 1611,
+          "page": 68,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 1606,
+            "cataloguePosition": 4,
+            "appid": 0
+          }
+        },
+        "RPG": {
+          "reason": "fallback_only",
+          "rank": 22010,
+          "page": 918,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 21982,
+            "cataloguePosition": 27,
+            "appid": 0
+          }
+        }
+      }
+    },
+    {
+      "appid": 2373630,
+      "name": "Moonring",
+      "present": true,
+      "exactTitleFirstAndDetailTierEqual": true,
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": null,
+        "gpu": null,
+        "ram_mib": 4096,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "cpuEraBucket": 0,
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "tier": {
+        "status": "unknown",
+        "score": null,
+        "evidence": "uncertain",
+        "components": {
+          "cpu": {
+            "state": "unknown",
+            "evidence": "unresolved_alternative"
+          },
+          "gpu": {
+            "state": "unknown",
+            "evidence": "unresolved_alternative"
+          },
+          "ram": {
+            "state": "meets",
+            "evidence": "listed_ram",
+            "required_mib": 4096,
+            "ratio": 8
+          }
+        },
+        "suitability": {
+          "central": null,
+          "lower": null,
+          "upper": null,
+          "assessment": "partial_or_estimated"
+        },
+        "confidence": {
+          "level": "limited",
+          "assessedComponents": 1,
+          "incompleteComponents": 2
+        }
+      },
+      "preferenceEvidence": {
+        "releaseDate": "Sep 28, 2023",
+        "genres": [
+          "RPG"
+        ],
+        "memberships": [
+          "RPG"
+        ],
+        "tagCount": 0,
+        "exactTagPositions": {},
+        "tagsAlsoOnFavourite": []
+      },
+      "reviews": {
+        "positive": 0,
+        "negative": 0,
+        "total": 0,
+        "percent": null
+      },
+      "smoothedSentiment": 0.6,
+      "discoveryKey": [
+        1,
+        4,
+        0,
+        45,
+        79435,
+        2373630
+      ],
+      "outcomes": {
+        "Sandbox": {
+          "reason": "outside_collection",
+          "rank": null,
+          "page": null,
+          "aheadBy": null
+        },
+        "RPG": {
+          "reason": "fallback_only",
+          "rank": 14910,
+          "page": 622,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 4920,
+            "cataloguePosition": 9989,
+            "appid": 0
+          }
+        }
+      }
+    },
+    {
+      "appid": 333640,
+      "name": "Caves of Qud",
+      "present": true,
+      "exactTitleFirstAndDetailTierEqual": true,
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 1000
+            },
+            {
+              "instruction_sets": [
+                "sse2"
+              ],
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": null,
+        "ram_mib": 4096,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "cpuEraBucket": 0,
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "tier": {
+        "status": "unknown",
+        "score": null,
+        "evidence": "uncertain",
+        "components": {
+          "cpu": {
+            "state": "meets",
+            "evidence": "listed_clock_threshold",
+            "ratio": 1,
+            "actual": 3900,
+            "required": 1000
+          },
+          "gpu": {
+            "state": "unknown",
+            "evidence": "unresolved_alternative"
+          },
+          "ram": {
+            "state": "meets",
+            "evidence": "listed_ram",
+            "required_mib": 4096,
+            "ratio": 8
+          }
+        },
+        "suitability": {
+          "central": null,
+          "lower": null,
+          "upper": null,
+          "assessment": "partial_or_estimated"
+        },
+        "confidence": {
+          "level": "limited",
+          "assessedComponents": 2,
+          "incompleteComponents": 1
+        }
+      },
+      "preferenceEvidence": {
+        "releaseDate": "Dec 5, 2024",
+        "genres": [
+          "Adventure",
+          "Indie",
+          "RPG",
+          "Strategy"
+        ],
+        "memberships": [
+          "Adventure",
+          "Indie",
+          "RPG",
+          "Roguelike",
+          "Strategy"
+        ],
+        "tagCount": 20,
+        "exactTagPositions": {
+          "RPG": 11,
+          "Open World": 3,
+          "CRPG": 16
+        },
+        "tagsAlsoOnFavourite": [
+          "Turn-Based Combat",
+          "Story Rich",
+          "RPG",
+          "Character Customization",
+          "CRPG",
+          "Singleplayer",
+          "Choices Matter"
+        ]
+      },
+      "reviews": {
+        "positive": 9912,
+        "negative": 498,
+        "total": 10410,
+        "percent": 95
+      },
+      "smoothedSentiment": 0.9504780114722753,
+      "discoveryKey": [
+        1,
+        4,
+        0,
+        43,
+        891,
+        333640
+      ],
+      "outcomes": {
+        "Sandbox": {
+          "reason": "outside_collection",
+          "rank": null,
+          "page": null,
+          "aheadBy": null
+        },
+        "RPG": {
+          "reason": "fallback_only",
+          "rank": 100,
+          "page": 5,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 56,
+            "cataloguePosition": 43,
+            "appid": 0
+          }
+        }
+      }
+    },
+    {
+      "appid": 1621690,
+      "name": "Core Keeper",
+      "present": true,
+      "exactTitleFirstAndDetailTierEqual": true,
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": [
+          "amd ryzen 3 1200",
+          "intel core i5-2300"
+        ],
+        "gpu": [
+          "amd radeon hd 5850",
+          "nvidia gtx 460"
+        ],
+        "ram_mib": 8192,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "cpuEraBucket": 0,
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "tier": {
+        "status": "unknown",
+        "score": null,
+        "evidence": "uncertain",
+        "components": {
+          "cpu": {
+            "state": "unknown",
+            "evidence": "no_shared_gaming_benchmark"
+          },
+          "gpu": {
+            "state": "unknown",
+            "evidence": "no_shared_gaming_benchmark"
+          },
+          "ram": {
+            "state": "meets",
+            "evidence": "listed_ram",
+            "required_mib": 8192,
+            "ratio": 4
+          }
+        },
+        "suitability": {
+          "central": null,
+          "lower": null,
+          "upper": null,
+          "assessment": "partial_or_estimated"
+        },
+        "confidence": {
+          "level": "limited",
+          "assessedComponents": 1,
+          "incompleteComponents": 2
+        }
+      },
+      "preferenceEvidence": {
+        "releaseDate": "Aug 27, 2024",
+        "genres": [
+          "Action",
+          "Adventure",
+          "Indie",
+          "RPG",
+          "Simulation"
+        ],
+        "memberships": [
+          "Action",
+          "Adventure",
+          "Crafting",
+          "Indie",
+          "RPG",
+          "Sandbox",
+          "Simulation",
+          "Survival"
+        ],
+        "tagCount": 20,
+        "exactTagPositions": {
+          "Sandbox": 4,
+          "Exploration": 8,
+          "Crafting": 7
+        },
+        "tagsAlsoOnFavourite": [
+          "Online Co-Op",
+          "Adventure"
+        ]
+      },
+      "reviews": {
+        "positive": 51042,
+        "negative": 3937,
+        "total": 54979,
+        "percent": 93
+      },
+      "smoothedSentiment": 0.928092460339094,
+      "discoveryKey": [
+        1,
+        4,
+        0,
+        45,
+        1977,
+        1621690
+      ],
+      "outcomes": {
+        "Sandbox": {
+          "reason": "fallback_only",
+          "rank": 447,
+          "page": 19,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 405,
+            "cataloguePosition": 41,
+            "appid": 0
+          }
+        },
+        "RPG": {
+          "reason": "fallback_only",
+          "rank": 5196,
+          "page": 217,
+          "aheadBy": {
+            "nonExact": 0,
+            "grade": 0,
+            "actionableDescending": 0,
+            "reconstructedRankCode": 4920,
+            "cataloguePosition": 275,
+            "appid": 0
+          }
+        }
+      }
+    }
+  ]
+}

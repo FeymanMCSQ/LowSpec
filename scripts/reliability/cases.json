@@ -1,0 +1,178 @@
+{
+  "version": "g0-dev-1",
+  "modernDirectX": true,
+  "profiles": [
+    {
+      "id": "hd4",
+      "cpu": "intel core i5-3317u",
+      "gpu": "intel hd graphics 4000",
+      "ram": 4
+    },
+    {
+      "id": "uhd8",
+      "cpu": "intel core i5-8250u",
+      "gpu": "intel uhd graphics 620",
+      "ram": 8
+    },
+    {
+      "id": "xe8",
+      "cpu": "intel core i7-1165g7",
+      "gpu": "intel iris xe 96 eu",
+      "ram": 8
+    },
+    {
+      "id": "vega8",
+      "cpu": "amd ryzen 7 5800h",
+      "gpu": "amd radeon vega 8",
+      "ram": 8
+    },
+    {
+      "id": "gt8",
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 gddr5",
+      "ram": 8
+    },
+    {
+      "id": "gtx8",
+      "cpu": "intel core i5-6500",
+      "gpu": "nvidia gtx 1050",
+      "ram": 8
+    },
+    {
+      "id": "xe16",
+      "cpu": "intel core i5-1240p",
+      "gpu": "intel iris xe 80 eu",
+      "ram": 16
+    },
+    {
+      "id": "C001",
+      "cpu": "amd ryzen 5 9600x",
+      "gpu": "amd radeon graphics 128sp",
+      "ram": 32
+    },
+    {
+      "id": "n100",
+      "cpu": "intel n100",
+      "gpu": "intel uhd graphics 24eu",
+      "ram": 8
+    },
+    {
+      "id": "uhd630",
+      "cpu": "intel core i3-8100",
+      "gpu": "intel uhd graphics 630",
+      "ram": 8
+    },
+    {
+      "id": "apu",
+      "cpu": "amd ryzen 5 5600g",
+      "gpu": "amd radeon vega 7",
+      "ram": 16
+    },
+    {
+      "id": "vega16",
+      "cpu": "amd ryzen 7 5700u",
+      "gpu": "amd radeon vega 8",
+      "ram": 16
+    },
+    {
+      "id": "rdna2",
+      "cpu": "amd ryzen 7 6800u",
+      "gpu": "amd radeon 680m",
+      "ram": 16
+    },
+    {
+      "id": "rdna3",
+      "cpu": "amd ryzen 7 7840hs",
+      "gpu": "amd radeon 780m",
+      "ram": 16
+    },
+    {
+      "id": "gt-ddr4",
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 ddr4",
+      "ram": 8
+    },
+    {
+      "id": "mobile",
+      "cpu": "intel core i5-9300h",
+      "gpu": "nvidia gtx 1650 laptop gpu",
+      "ram": 8
+    },
+    {
+      "id": "polaris",
+      "cpu": "amd ryzen 5 2600",
+      "gpu": "amd radeon rx 580 8gb",
+      "ram": 16
+    },
+    {
+      "id": "entry",
+      "cpu": "amd ryzen 5 3600",
+      "gpu": "amd radeon rx 6600",
+      "ram": 16
+    },
+    {
+      "id": "ampere",
+      "cpu": "amd ryzen 5 5600",
+      "gpu": "nvidia rtx 3060",
+      "ram": 16
+    },
+    {
+      "id": "ada",
+      "cpu": "intel core i7-13700k",
+      "gpu": "nvidia rtx 4060",
+      "ram": 32
+    }
+  ],
+  "queries": [
+    {
+      "id": "build",
+      "genre": "Sandbox",
+      "budget": "any",
+      "request": "Build freely in a sandbox RPG with character progression."
+    },
+    {
+      "id": "match",
+      "genre": "Shooter",
+      "budget": "any",
+      "request": "Lightweight competitive multiplayer shooter with short matches."
+    },
+    {
+      "id": "scare",
+      "genre": "Horror",
+      "budget": "any",
+      "request": "Horror released since 2020 with a sustained sense of dread."
+    },
+    {
+      "id": "plan",
+      "genre": "Strategy",
+      "budget": "free",
+      "request": "Free strategy with meaningful tactical decisions."
+    },
+    {
+      "id": "farm",
+      "genre": "Farming",
+      "budget": "any",
+      "request": "Grow crops and steadily upgrade a farm."
+    },
+    {
+      "id": "collect",
+      "genre": "Adventure",
+      "budget": "any",
+      "request": "Explore a world, find hidden items and grow a collection."
+    },
+    {
+      "id": "party",
+      "genre": "RPG",
+      "budget": "any",
+      "request": "A party RPG with choices and turn-based combat like Baldur’s Gate 3."
+    },
+    {
+      "id": "craft",
+      "genre": "Crafting",
+      "budget": "any",
+      "request": "Open-world exploration with looting, crafting and survival."
+    }
+  ],
+  "queryProfile": "xe16",
+  "holdout": []
+}

@@ -4,6 +4,8 @@ Read [the product specification](docs/PRODUCT_SPEC.md) before making consequenti
 
 Read [the visual direction](DESIGN.md) when changing the interface. It governs LowSpec's product-specific design decisions.
 
+For reliability programme work, at session start and after context compaction read the product specification, [roadmap](docs/reliability/ROADMAP.md), [state](docs/reliability/STATE.md) and unresolved [audit findings](docs/reliability/AUDIT_LOG.md). Check Safi's authorised scope before resuming. Follow the [evaluation protocol](docs/RECOMMENDATION_EVALUATION.md), update state after consequential progress and before stopping, and wait for owner approval between gates.
+
 Every product improvement must reach the shared production implementation. A private preview is a testing environment, not an independent product. Completion requires production parity and, when authorised, verified deployment.
 
 - Solve engineering problems. Investigate missing data and try reasonable alternatives before reporting a blocker.
