@@ -149,7 +149,7 @@ export function presentAssessment(row, info, assess) {
   return { ...presentTitle(row), ...assess(row), requirementsSource: row.source_id };
 }
 
-export async function browseCatalogue(db, { genre, budget, title, page }, genreBit) {
+export async function browseCatalogue(db, { genre, budget, title, page }, genreBit, size = PAGE_SIZE) {
   // Catalogue position is already ranked using the pinned review snapshot.
   const { results } = await db.prepare(`
     WITH input AS (SELECT ? AS genre, ? AS budget, ? AS cap, ? AS title, ? AS requested_page, CAST(? AS INTEGER) AS page_size),
@@ -172,21 +172,21 @@ export async function browseCatalogue(db, { genre, budget, title, page }, genreB
     SELECT nav.*, t.appid, t.name, t.genres, t.price_cents
     FROM nav LEFT JOIN visible ON 1=1 LEFT JOIN titles t ON t.appid = visible.appid
     ORDER BY visible.exact_match, visible.position, visible.appid
-  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, PAGE_SIZE, ...(genreBit ? [genreBit] : [])).all();
+  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, size, ...(genreBit ? [genreBit] : [])).all();
   const summary = results[0];
   return {
-    total: summary.total, shown: summary.total, page: summary.page, pages: summary.pages, pageSize: PAGE_SIZE,
+    total: summary.total, shown: summary.total, page: summary.page, pages: summary.pages, pageSize: size,
     view: "all", requestedView: "all", scope: "catalogue", profile: null,
     items: results.filter(({ appid }) => appid != null).map(presentTitle),
   };
 }
 
-export async function searchCatalogue(db, info, config, genreBit) {
+export async function searchCatalogue(db, info, config, genreBit, size = PAGE_SIZE) {
   const assess = assessmentFor(config);
   const grades = await groupGrades(db, info, config, assess);
   const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
   const { results } = await db.prepare(selectPage(genreBit)).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
-    view, page, Number(browseFallback), PAGE_SIZE, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : [])).all();
+    view, page, Number(browseFallback), size, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : [])).all();
   const summary = results[0];
   return {
     counts: Object.fromEntries(ASSESSED_TYPES.map((type) => [type, summary[type]])),

@@ -6,6 +6,7 @@ import { searchIndexed } from "./indexed-search.mjs";
 import { browseCatalogue, discoveryFeatures, searchCatalogue } from "./full-discovery.mjs";
 import { ASSESSMENT_VERSION } from "../prototype/performance/assessment.mjs";
 import { enrichPage, gameDetails, genreCollections, hasGameMetadata } from "./game-metadata.mjs";
+import { EXPORT_PAGE_SIZE, gameCsv } from "./game-export.mjs";
 
 const UNAVAILABLE = "Game recommendations are temporarily unavailable. Please try again shortly.";
 const OUTCOMES = new Set(["played", "performance_issues", "would_not_launch"]);
@@ -136,6 +137,11 @@ export default {
         });
       }
       const detail = pathname === "/api/game";
+      const format = url.searchParams.get("format");
+      if (format && (pathname !== "/api/games" || format !== "csv")) {
+        return json(request, 400, { error: "Choose a supported export format." });
+      }
+      const exportCSV = format === "csv";
       const browse = !detail && url.searchParams.get("browse") === "1";
       const appid = Number(url.searchParams.get("appid"));
       if (detail && (!Number.isSafeInteger(appid) || appid < 1)) {
@@ -162,19 +168,30 @@ export default {
         version: env.CACHE_VERSION ?? "1", assessment: complete ? ASSESSMENT_VERSION : 0,
         genreIndex: collection?.version ?? "", ...config });
       const edgeKey = new Request(cacheURL);
-      const cache = info.mode === "private" ? undefined : globalThis.caches?.default;
+      const cache = info.mode === "private" || exportCSV ? undefined : globalThis.caches?.default;
       const hit = await cache?.match(edgeKey).catch(() => null);
       const data = hit ? await hit.json() : (
-        browse ? await browseCatalogue(env.DB, config, collection?.bit)
-          : complete ? await searchCatalogue(env.DB, info, config, collection?.bit)
-          : await searchIndexed(env.DB, info, config) ?? pageOf(await cachedRanks(env.DB, info, config), config, pageSize(info))
+        browse ? await browseCatalogue(env.DB, config, collection?.bit, exportCSV ? EXPORT_PAGE_SIZE : undefined)
+          : complete ? await searchCatalogue(env.DB, info, config, collection?.bit, exportCSV ? EXPORT_PAGE_SIZE : undefined)
+          : await searchIndexed(env.DB, info, config, exportCSV ? EXPORT_PAGE_SIZE : undefined)
+            ?? pageOf(await cachedRanks(env.DB, info, config), config, exportCSV ? EXPORT_PAGE_SIZE : pageSize(info))
       );
       if (cache && !hit) {
         context.waitUntil(cache.put(edgeKey, new Response(JSON.stringify(data), {
           headers: { "Cache-Control": "public, max-age=300" },
         })).catch(() => {}));
       }
-      return json(request, 200, await enrichPage(env.DB, info, data));
+      const enriched = await enrichPage(env.DB, info, data);
+      if (exportCSV) return new Response(request.method === "HEAD" ? null : gameCsv(enriched, info, config, ASSESSMENT_VERSION), {
+        headers: {
+          ...SECURITY, "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition": `attachment; filename="lowspec-games-part-${data.page}.csv"`,
+          "X-Export-Page": String(data.page), "X-Export-Pages": String(data.pages), "X-Export-Rows": String(data.shown),
+          "X-Export-Count": String(data.items.length),
+          "X-Catalogue-Snapshot": info.revision,
+        },
+      });
+      return json(request, 200, enriched);
     } catch (error) {
       if (error instanceof RangeError) return json(request, 400, { error: error.message });
       console.error("LowSpec database operation failed", error.name);

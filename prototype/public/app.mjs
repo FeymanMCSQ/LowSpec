@@ -1,5 +1,6 @@
 import { makeCombobox, modelKey, findReportedModel, hostGraphics } from "./hardware-ui.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
+import { collectGameCsv, saveCsv, wireHardwareExports } from "./exports.mjs";
 import {
   artwork, create, hardwareCoverageNote, number, option, post, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel,
 } from "./game-ui.mjs";
@@ -31,6 +32,35 @@ let titleQuery = "";
 let isSample = false;
 let result;
 let pending;
+let resultQuery;
+let exportRequest;
+
+$("cancel-export").addEventListener("click", () => exportRequest?.abort());
+$("export-games").addEventListener("click", async () => {
+  if (!resultQuery || !result?.shown || exportRequest) return;
+  const request = new AbortController();
+  exportRequest = request;
+  $("export-games").disabled = true;
+  $("cancel-export").hidden = false;
+  const status = $("export-status");
+  status.hidden = false;
+  status.textContent = "Preparing CSV…";
+  try {
+    const output = await collectGameCsv(resultQuery, {
+      signal: request.signal, expectedRows: result.shown,
+      onProgress: (done, total) => { status.textContent = `Exporting ${number.format(done)} of ${number.format(total)} ${total === 1 ? "game" : "games"}…`; },
+    });
+    request.signal.throwIfAborted();
+    saveCsv(output.parts, "lowspec-games.csv");
+    status.textContent = `Exported ${number.format(output.rows)} ${output.rows === 1 ? "game" : "games"} as CSV.`;
+  } catch (error) {
+    status.textContent = request.signal.aborted ? "Export cancelled." : error.message;
+  } finally {
+    exportRequest = null;
+    $("cancel-export").hidden = true;
+    $("export-games").disabled = !resultQuery || !result?.shown || document.querySelector(".results").getAttribute("aria-busy") === "true";
+  }
+});
 function readHardwareReport() {
   const prefix = "#lowspec-hardware?";
   if (!location.hash.startsWith(prefix)) return null;
@@ -305,12 +335,12 @@ function render(data, returning) {
   const notice = $("evidence-notice");
   notice.hidden = !switched;
   notice.textContent = switched ? `${noEvidence[data.requestedView]} Showing all evidence for these games instead.` : "";
-  $("result-caption").textContent = !data.profile ? `${number.format(data.total)} games`
+  $("result-caption").textContent = !data.profile ? `${number.format(data.total)} ${data.total === 1 ? "game" : "games"}`
     : data.view === "best"
     ? `${number.format(data.actionable)} recommended, ${number.format(data.counts.borderline)} ${complete ? "worth trying" : "near minimum"}`
     : data.view === "actionable"
       ? `${number.format(data.actionable)} recommended ${data.actionable === 1 ? "game" : "games"}.`
-      : `${number.format(data.shown)} games in this view.`;
+      : `${number.format(data.shown)} ${data.shown === 1 ? "game" : "games"} in this view.`;
   const borderlineNote = $("borderline-note");
   borderlineNote.hidden = data.view !== "borderline" || data.counts.borderline === 0;
   borderlineNote.textContent = complete ? "These games have some supporting evidence and unresolved hardware checks or performance estimates."
@@ -357,6 +387,9 @@ async function readJson(url, signal) {
 
 async function search(page = 1, scroll = false, returning = null) {
   if (!active && !options.completeCatalogue) return;
+  exportRequest?.abort();
+  resultQuery = null;
+  $("export-games").disabled = true;
   pending?.abort();
   const request = new AbortController();
   pending = request;
@@ -376,6 +409,7 @@ async function search(page = 1, scroll = false, returning = null) {
   try {
     const payload = await readJson(`/api/games?${query}`, request.signal);
     if (pending !== request) return;
+    resultQuery = new URLSearchParams(query);
     render(payload, returning);
     if (scroll) document.querySelector(".results").scrollIntoView({ block: "start" });
     else if (returning && !location.hash) {
@@ -390,7 +424,10 @@ async function search(page = 1, scroll = false, returning = null) {
     $("result-caption").textContent = "Unable to load recommendations.";
     empty("Game search unavailable", error.message, true);
   } finally {
-    if (pending === request) document.querySelector(".results").setAttribute("aria-busy", "false");
+    if (pending === request) {
+      document.querySelector(".results").setAttribute("aria-busy", "false");
+      $("export-games").disabled = !resultQuery || !result?.shown || Boolean(exportRequest);
+    }
   }
 }
 
@@ -615,6 +652,7 @@ window.addEventListener("storage", (event) => {
 async function initialize() {
   try {
     options = await readJson("/api/options");
+    wireHardwareExports(document, options);
     $("title-search").hidden = !options.completeCatalogue;
     if (!options.completeCatalogue) $("collections").querySelector('[data-collection="all"]').textContent = "All shortlist games";
     populateGenreTiles(options.demo ? [] : options.genreCollections ?? []);

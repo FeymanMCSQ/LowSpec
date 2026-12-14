@@ -63,8 +63,8 @@ export async function enrichPage(db, info, data) {
   const ids = data.items.map(({ appid }) => appid);
   const { results } = await db.prepare(`
     SELECT appid, header_image, positive, negative, tags FROM ${cardTable(info)}
-    WHERE appid IN (${ids.map(() => "?").join(",")})
-  `).bind(...ids).all();
+    WHERE appid IN (SELECT value FROM json_each(?))
+  `).bind(JSON.stringify(ids)).all();
   const metadata = new Map(results.map((row) => [row.appid, summary(row)]));
   return { ...data, items: data.items.map((item) => ({ ...item, ...metadata.get(item.appid) })) };
 }

@@ -50,7 +50,7 @@
           <div class="detected-gpus" id="detected-gpus" hidden></div>
           <div class="filter-fields">
           <div>
-          <label for="cpu">Processor</label>
+          <div class="field-heading"><label for="cpu">Processor</label><button type="button" class="text-button export-option" data-hardware-export="cpus" aria-label="Export CPU list as CSV" title="Download all processor models as CSV" disabled>CSV</button></div>
           <div class="combobox">
             <input id="cpu" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="cpu-list" placeholder="Search CPU models" required disabled>
             <span class="select-caret" aria-hidden="true"></span>
@@ -58,7 +58,7 @@
           </div>
           </div>
           <div>
-          <label for="gpu">Graphics card</label>
+          <div class="field-heading"><label for="gpu">Graphics card</label><button type="button" class="text-button export-option" data-hardware-export="gpus" aria-label="Export GPU list as CSV" title="Download all graphics card models as CSV" disabled>CSV</button></div>
           <div class="combobox">
             <input id="gpu" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="gpu-list" placeholder="Search GPU models" required disabled>
             <span class="select-caret" aria-hidden="true"></span>
@@ -66,7 +66,7 @@
           </div>
           </div>
           <div>
-          <label for="ram">System memory</label>
+          <div class="field-heading"><label for="ram">System memory</label><button type="button" class="text-button export-option" data-hardware-export="ram" aria-label="Export memory list as CSV" title="Download memory options as CSV" disabled>CSV</button></div>
           <div class="select-wrap"><select id="ram" required disabled></select></div>
           </div>
           <button class="primary" type="submit" id="find" disabled>Find games</button>
@@ -86,7 +86,7 @@
         <div class="results-heading">
           <div>
             <h2 id="results-title" tabindex="-1">Browse games</h2>
-            <p id="result-caption" aria-live="polite">Loading game search…</p>
+            <div class="results-meta"><p id="result-caption" aria-live="polite">Loading game search…</p><button id="export-games" class="text-button export-option" type="button" title="Download all games matching the applied filters and hardware, across every page" disabled>Export CSV</button><button id="cancel-export" class="text-button export-option" type="button" hidden>Cancel export</button></div>
           </div>
           <div class="discovery-tools">
             <form id="title-search" class="title-search" role="search" hidden>
@@ -126,6 +126,7 @@
             </details>
           </div>
         </div>
+        <p id="export-status" class="form-note export-status" role="status" hidden></p>
         <nav id="collections" class="collections" aria-label="Browse collections" hidden>
           <button type="button" data-collection="best" hidden>Best matches</button>
           <button type="button" data-collection="all" aria-pressed="true">All games</button>

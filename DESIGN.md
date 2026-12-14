@@ -196,6 +196,8 @@ Reserve the Steam cover ratio (460:215) for ordinary card and detail artwork. Fe
 
 Use a coral primary action to start browsing or continue from the game decision to Steam. Pair it with a bordered plum secondary action for PC specs, filters and pagination. Give links and actions visible underlines or colour changes on hover. Use the coral keyboard outline (2px with a 3px offset) for all interactive elements. Search uses a dark field with a clear edge and an adjacent labelled submit control.
 
+Keep CSV downloads secondary: a quiet text action beside the result count and small CSV links alongside the hardware labels. Show export progress and cancellation only while a game download is being prepared.
+
 ### Navigation and collections
 
 Keep the LowSpec wordmark and monitor mark at the start of the tinted header, with a single contextual action at the end. Collection tabs share a fine divider and indicate selection with coral text and a 2px underline. Genre tiles pair a small approved cover with a readable text label and use a coral border for selection. Game tags use subdued text and compact separators.

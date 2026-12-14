@@ -66,11 +66,11 @@ LEFT JOIN titles t ON t.appid = v.appid
 ORDER BY v.grade, v.actionable DESC, v.position, v.appid
 `;
 
-export async function searchIndexed(db, info, config) {
+export async function searchIndexed(db, info, config, size = pageSize(info)) {
   if (!config.modernDirectX) return null;
   const { cpu, gpu, ram, genre, budget, view, page, browseFallback } = config;
   const { results } = await db.prepare(INDEXED_PAGE).bind(
-    cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget), view, page, Number(browseFallback), pageSize(info),
+    cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget), view, page, Number(browseFallback), size,
   ).all();
   const summary = results[0];
   if (!summary.total) return null;

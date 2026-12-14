@@ -1,5 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
+import { readFile } from "node:fs/promises";
+import { parseCsv } from "../../tests/helpers/csv.mjs";
 import { expect, test } from "@playwright/test";
 
 const privateURL = "http://127.0.0.1:3041";
@@ -130,6 +132,12 @@ test("game-page hardware setup persists through new tabs and return navigation",
   const dialog = page.getByRole("dialog", { name: "Check this game on your PC" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("combobox", { name: "Processor", exact: true })).toBeEnabled();
+  await dialog.getByRole("combobox", { name: "Processor", exact: true }).press("Tab");
+  const [memoryDownload] = await Promise.all([
+    page.waitForEvent("download"), dialog.getByRole("button", { name: "Export memory list as CSV", exact: true }).click(),
+  ]);
+  expect(memoryDownload.suggestedFilename()).toBe("lowspec-memory.csv");
+  expect(parseCsv(await readFile(await memoryDownload.path(), "utf8")).slice(1).map(([ram]) => ram)).toContain("16");
   const processor = dialog.getByRole("combobox", { name: "Processor", exact: true });
   await processor.fill("Intel Core");
   const firstOption = dialog.getByRole("listbox", { name: "Processor models", exact: true }).getByRole("option").first();
@@ -341,7 +349,15 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       await expect(card).toBeFocused();
       await page.getByText("Filters (1)", { exact: true }).click();
       await expect(page.getByLabel("Genre", { exact: true })).toHaveValue("Indie");
-      outcomes.push({ anonymousTitles, recommendedTitles, counts, columns, design, rating });
+      const [download] = await Promise.all([
+        page.waitForEvent("download"), page.getByRole("button", { name: "Export CSV", exact: true }).click(),
+      ]);
+      const exportCsv = await readFile(await download.path(), "utf8");
+      const csvRows = parseCsv(exportCsv);
+      expect(csvRows).toHaveLength(2);
+      expect(csvRows[1][csvRows[0].indexOf("appid")]).toBe("413150");
+      expect(csvRows[1][csvRows[0].indexOf("selected_ram_gib")]).toBe("16");
+      outcomes.push({ anonymousTitles, recommendedTitles, counts, columns, design, rating, exportCsv });
     } finally {
       await page.close();
     }

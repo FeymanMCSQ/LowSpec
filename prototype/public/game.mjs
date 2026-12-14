@@ -2,6 +2,7 @@ import { details } from "./evidence.mjs";
 import { artwork, compatibilityReason, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
 import { makeCombobox, findReportedModel, hostGraphics } from "./hardware-ui.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
+import { wireHardwareExports } from "./exports.mjs";
 
 const status = document.getElementById("game-status");
 const container = document.getElementById("game");
@@ -184,6 +185,7 @@ async function openPicker() {
         return data;
       }).catch((error) => { optionsRequest = null; throw error; });
       hardwareOptions = await optionsRequest;
+      wireHardwareExports(picker, hardwareOptions);
       selectors = {
         cpu: makeCombobox(cpuInput, document.getElementById("game-cpu-list"), hardwareOptions.cpus),
         gpu: makeCombobox(gpuInput, document.getElementById("game-gpu-list"), hardwareOptions.gpus),

@@ -41,21 +41,21 @@
       <form id="game-profile-form">
         <div class="picker-fields">
           <div>
-            <label for="game-cpu">Processor</label>
+            <div class="field-heading"><label for="game-cpu">Processor</label><button type="button" class="text-button export-option" data-hardware-export="cpus" aria-label="Export CPU list as CSV" title="Download all processor models as CSV" disabled>CSV</button></div>
             <div class="combobox">
               <input id="game-cpu" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="game-cpu-list" placeholder="Search CPU models" required disabled>
               <ul id="game-cpu-list" class="options" role="listbox" aria-label="Processor models" hidden></ul>
             </div>
           </div>
           <div>
-            <label for="game-gpu">Graphics card</label>
+            <div class="field-heading"><label for="game-gpu">Graphics card</label><button type="button" class="text-button export-option" data-hardware-export="gpus" aria-label="Export GPU list as CSV" title="Download all graphics card models as CSV" disabled>CSV</button></div>
             <div class="combobox">
               <input id="game-gpu" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="game-gpu-list" placeholder="Search graphics cards" required disabled>
               <ul id="game-gpu-list" class="options" role="listbox" aria-label="Graphics card models" hidden></ul>
             </div>
           </div>
           <div>
-            <label for="game-ram">System memory</label>
+            <div class="field-heading"><label for="game-ram">System memory</label><button type="button" class="text-button export-option" data-hardware-export="ram" aria-label="Export memory list as CSV" title="Download memory options as CSV" disabled>CSV</button></div>
             <select id="game-ram" required disabled></select>
           </div>
         </div>
