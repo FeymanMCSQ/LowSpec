@@ -1,6 +1,6 @@
 import { decodeTier, scoreTier } from "../runtime/compatibility.mjs";
-import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, discoveryProfile, hardwareLabel, linkedGraphics } from "../prototype/hardware.mjs";
-import { HARDWARE_REFERENCE, MODEL_VERSION, modelComparator } from "../prototype/performance/model.mjs";
+import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, desktopBoards, discoveryProfile, hardwareLabel, linkedGraphics, resolveGraphics } from "../prototype/hardware.mjs";
+import { HARDWARE_REFERENCE, MODEL_VERSION, hasGpuEstimate, modelComparator } from "../prototype/performance/model.mjs";
 import { HARDWARE_IDENTITIES, normalizeModel, readHardwareName } from "../runtime/hardware.mjs";
 
 export const LOCAL_CATALOGUE = Symbol("local-only catalogue access");
@@ -21,7 +21,7 @@ for (const [kind, specs] of [["cpu", CPU_SPECS], ["gpu", GPU_SPECS]]) {
 }
 const optionList = (kind, extra = []) => [...new Set([...hardware[kind], ...extra])].map((id) => {
   const part = HARDWARE_REFERENCE[kind][id];
-  const requiresVariant = kind === "gpu" && (part?.variantsOf?.length > 0 || part?.variants?.length > 1);
+  const requiresVariant = kind === "gpu" && (desktopBoards.has(id) || part?.variantsOf?.length > 0 || part?.variants?.length > 1);
   const integratedGpu = kind === "cpu" ? linkedGraphics(id) : undefined;
   const aliases = HARDWARE_IDENTITIES[kind][id]?.aliases;
   return {
@@ -100,21 +100,14 @@ export function needsMeasuredHardware(query) {
 }
 
 function resolveHardware(query) {
-  const resolve = (kind) => {
-    const reported = query.get(kind);
-    return hardware[kind].has(reported) ? reported : normalizeModel(reported, kind) ?? reported;
-  };
-  const cpu = resolve("cpu");
-  const gpu = resolve("gpu");
+  if (new Set(query.getAll("cpu")).size > 1 || new Set(query.getAll("gpu")).size > 1) {
+    throw new RangeError("Choose one processor and the graphics card used for games.");
+  }
+  const reportedCpu = query.get("cpu");
   const reportedGpu = query.get("gpu");
-  const reportedKey = reportedGpu?.toLowerCase().replace(/\((?:r|tm)\)|[^a-z0-9]/g, "");
-  const linked = cpu && linkedGraphics(cpu);
-  const matchesHost = linked && (
-    (/^intelirisxe(?:graphics)?$/.test(reportedKey) && linked.startsWith("intel iris xe ")) ||
-    (/^inteluhdgraphics(?:24eu)?$/.test(reportedKey) && linked.startsWith("intel uhd graphics ")) ||
-    (/^(?:amd)?radeon(?:rx)?graphics$/.test(reportedKey) && linked.startsWith("amd radeon "))
-  );
-  return { cpu, gpu: matchesHost ? linked : gpu };
+  const cpu = hardware.cpu.has(reportedCpu) ? reportedCpu : normalizeModel(reportedCpu, "cpu") ?? reportedCpu;
+  const gpu = hardware.gpu.has(reportedGpu) ? reportedGpu : resolveGraphics(reportedGpu, cpu);
+  return { cpu, gpu };
 }
 
 export function catalogueFilters(query, info) {
@@ -130,7 +123,13 @@ export function catalogueFilters(query, info) {
 }
 
 export function searchParams(query, info, measured) {
-  const reported = { cpu: readHardwareName(query.get("cpu")), gpu: readHardwareName(query.get("gpu")) };
+  // The pinned inventory includes two CPUs with bracketed source identifiers.
+  // Only exact selector IDs bypass the free-text character restriction.
+  const name = (kind) => {
+    const value = query.get(kind);
+    return hardware[kind].has(value) ? value : readHardwareName(value);
+  };
+  const reported = { cpu: name("cpu"), gpu: name("gpu") };
   const ram = Number(query.get("ram"));
   const view = query.get("view") || "actionable";
   const dx = query.get("modernDirectX") ?? "0";
@@ -161,9 +160,12 @@ export function evidenceFor(row, profile, compareModels) {
   return { type, classification, actionable: type === "minimum" || type === "likely", tier };
 }
 
-export function presentProfile({ cpu, gpu, ram }) {
-  const coverage = (id, kind) => id.startsWith("unlisted:") ? "unrecognised"
-    : Object.hasOwn(HARDWARE_REFERENCE[kind], id) ? "estimated" : "incomplete";
+export function presentProfile({ cpu, gpu, ram, memoryChannels }) {
+  const coverage = (id, kind) => {
+    if (id.startsWith("unlisted:")) return "unrecognised";
+    const supported = kind === "gpu" ? hasGpuEstimate(id, { cpu, memoryChannels }) : Object.hasOwn(HARDWARE_REFERENCE.cpu, id);
+    return supported ? "estimated" : "incomplete";
+  };
   return {
     cpu: hardwareLabel(cpu, "cpu"), gpu: hardwareLabel(gpu, "gpu"), ram,
     hardwareCoverage: { cpu: coverage(cpu, "cpu"), gpu: coverage(gpu, "gpu") },

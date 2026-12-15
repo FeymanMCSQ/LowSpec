@@ -21,6 +21,24 @@ test("typed hardware can browse with the available checks", async ({ page }) => 
   await expect(page.locator(".game-card").first()).toBeVisible();
 });
 
+test("Enter uses the host unless a suggestion was highlighted and never guesses the board", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("combobox", { name: "Processor" }).fill("Intel Processor N100");
+  await page.getByLabel("System memory").selectOption("8");
+  const gpu = page.getByRole("combobox", { name: "Graphics card" });
+  await gpu.fill("Intel UHD Graphics");
+  const request = page.waitForRequest(r => r.url().includes("/api/games?") && r.url().includes("gpu="));
+  await gpu.press("Enter");
+  expect(new URL((await request).url()).searchParams.get("gpu")).toBe("intel uhd graphics 24eu");
+  await gpu.fill("amd radeon rx 540");
+  await gpu.press("Enter");
+  await expect(page.locator("#field-error")).toContainText("variant");
+  await gpu.press("ArrowDown");
+  const choice = await page.locator("#gpu-list [aria-selected=true]").textContent();
+  await gpu.press("Enter");
+  await expect(gpu).toHaveValue(choice);
+});
+
 test("homepage, hardware selection, evidence and paging", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find Steam games for your PC");

@@ -102,8 +102,8 @@ class RecoveryTests(unittest.TestCase):
         for key, items in SPEC["gpu"].items():
             self.assertEqual(len(items), len({json.dumps(v, sort_keys=True) for v in items}), key)
 
-    def test_every_exclusion_stays_out_of_model(self):
-        for kind, count in (("cpu", 1553), ("gpu", 608)):
+    def test_every_remaining_exclusion_stays_out_of_model(self):
+        for kind, count in (("cpu", 1476), ("gpu", 560)):
             excluded = IDS[kind].keys() - REF[kind].keys()
             self.assertEqual(len(excluded), count)
             for key in excluded & SPEC[kind].keys():

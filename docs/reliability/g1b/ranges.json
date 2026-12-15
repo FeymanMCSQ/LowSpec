@@ -1,0 +1,50 @@
+{
+  "cpu-combined": {
+    "axes": 2640402,
+    "comparisons": 1320201,
+    "invalid": 0,
+    "invalidAxes": 0
+  },
+  "cpu-like-distinct": {
+    "axes": 125464,
+    "comparisons": 62732,
+    "invalid": 0,
+    "invalidAxes": 0
+  },
+  "cpu-multi": {
+    "axes": 2640402,
+    "comparisons": 1320201,
+    "invalid": 0,
+    "invalidAxes": 0
+  },
+  "cpu-single": {
+    "axes": 2640402,
+    "comparisons": 1320201,
+    "invalid": 0,
+    "invalidAxes": 0
+  },
+  "gpu-compute-bandwidth": {
+    "axes": 1480224,
+    "comparisons": 717882,
+    "invalid": 0,
+    "invalidAxes": 0
+  },
+  "gpu-envelope": {
+    "axes": 1522974,
+    "comparisons": 717882,
+    "invalid": 0,
+    "invalidAxes": 0
+  },
+  "gpu-roofline": {
+    "axes": 1522974,
+    "comparisons": 717882,
+    "invalid": 0,
+    "invalidAxes": 0
+  },
+  "gpu-roofline-plus-resource-check": {
+    "axes": 1522974,
+    "comparisons": 717882,
+    "invalid": 0,
+    "invalidAxes": 0
+  }
+}

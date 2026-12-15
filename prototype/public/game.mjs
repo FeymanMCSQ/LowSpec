@@ -1,6 +1,6 @@
 import { details } from "./evidence.mjs";
 import { artwork, compatibilityReason, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
-import { makeCombobox, findReportedModel, hostGraphics } from "./hardware-ui.mjs";
+import { makeCombobox, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { wireHardwareExports } from "./exports.mjs";
 
@@ -217,6 +217,12 @@ document.getElementById("edit-hardware").addEventListener("click", openPicker);
 document.getElementById("close-picker").addEventListener("click", () => picker.close());
 document.getElementById("game-profile-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (selectors.gpu.needsVariant()) {
+    pickerError.textContent = "Choose your graphics card variant from the list.";
+    pickerError.hidden = false;
+    gpuInput.focus();
+    return;
+  }
   const cpu = selectors.cpu.value() ?? cpuInput.value.trim();
   const gpu = selectors.gpu.value() ?? hostGraphics(gpuInput.value, hardwareOptions.cpus.find(({ id }) => id === cpu)) ?? gpuInput.value.trim();
   const hardware = { cpu, gpu, ram: Number(memory.value), modernDirectX: directx.checked };
@@ -255,15 +261,16 @@ document.getElementById("game-dxdiag").addEventListener("change", async (event) 
     if (!report) throw new Error("Choose an English DxDiag text report or enter your specs.");
     const cpu = findReportedModel(report.cpu, hardwareOptions.cpus);
     selectors.cpu.set(cpu?.id ?? report.cpu);
-    if (report.gpus.length === 1) {
-      selectors.gpu.set(hostGraphics(report.gpus[0], cpu) ?? findReportedModel(report.gpus[0], hardwareOptions.gpus)?.id ?? report.gpus[0]);
+    const gpus = reportedAdapters(report.gpus, cpu, hardwareOptions.gpus);
+    const select = ({ name, model }) => model ? selectors.gpu.set(model.id) : selectors.gpu.prefill(name);
+    if (gpus.length === 1) {
+      select(gpus[0]);
     } else {
       selectors.gpu.prefill("");
-      for (const name of report.gpus) {
-        const model = hostGraphics(name, cpu) ?? findReportedModel(name, hardwareOptions.gpus)?.id ?? name;
-        const button = create("button", name, "secondary");
+      for (const gpu of gpus) {
+        const button = create("button", gpu.name, "secondary");
         button.type = "button";
-        button.addEventListener("click", () => { selectors.gpu.set(model); gpuInput.focus(); });
+        button.addEventListener("click", () => { select(gpu); gpuInput.focus(); });
         choices.append(button);
       }
       choices.hidden = false;

@@ -49,6 +49,8 @@ Ranks are one-based among all evidence. The six titles only surface there in the
 
 The [replay](g1a/customer-c002.json) returns uncertainty for all three despite adequate RAM and existing CPU/GPU comparisons. Outlast and Trials have unresolved graphics alternatives. Outlast 2 has only a runtime capability pass with an incomplete GPU comparison. CPU estimates are borderline on the latter two titles. No exact measurement matches. The 128 MB reported dedicated and up to 8 GB shared are distinct from installed VRAM. The form cannot represent the channel layout. [Host evidence](../../prototype/performance/host-evidence.json) records the inferred adapter association separately. This is another low-end assessment gap with a different immediate cause from C001.
 
+**C002 follow-up · 2026-12-15 · qualitative and unverified.** The same customer cited Batman Arkham, Crysis, Red Dead Redemption, Need for Speed and Dishonored 2 in questioning whether publisher minima correspond to real playability. Exact editions, per-title outcomes, builds, settings and measurements were not provided. Assign threshold interpretation to G2b. Do not infer passes, failures, frame rates or AppIDs from these names. Preserve the separate mandatory-constraint checks.
+
 G2a should examine the alternatives. G2b should assess compatibility and whether measured or defensible **720p Low** ranges are feasible for these configurations and builds. Leave unsupported estimates unknown. G3 owns popularity, rating and a separate recent-games list. G4 owns presentation. No fix or production verification yet.
 
 | Finding | G1a implementer status | Outstanding review |
@@ -58,6 +60,14 @@ G2a should examine the alternatives. G2b should assess compatibility and whether
 | G0-A03 | [13 exposed cases](g1a/gameplay-cases.json), five policies with stable IDs and paired comparison | Verify case linkage, losses and rights. Keep separate from sealed evaluation. |
 | H1–H3 | [Recovery ledger](g1a/exclusions.jsonl) and [counts](g1a/hardware-summary.json) ready | All excluded IDs still lack a comparative reference. Check platform evidence before any G1b admission. |
 | H4–H5 | [Regression](../../tests/g1a-hardware.test.mjs) pins identical 56 failures and existing alias collisions | Open. Repair bounds and review identification in G1b only after authorisation. |
+
+## G1b follow-up · 2026-12-15
+
+- **H1–H3 and H5 · partial.** [Numerical coverage](g1b/hardware.json) increased by 77 CPU and 48 GPU IDs. Two GPU estimates require exact hosts. There are still 1,476 CPU and 560 GPU identities without references. Six legacy GPU aliases remain ambiguous. Manual input now requires an explicit choice for a bare desktop/laptop name. Multiple adapters remain separate, including unknown devices. Empirical identification and comparative accuracy remain open.
+- **H4 · corrected in candidate.** [Original 56](g1b/benchmarks.json) and [full sweeps](g1b/ranges.json) now have zero invalid ranges. [Panel](g1b/panel.json) records six xe16 shortfalls that became uncertain and 14 L7 borderline positives that became uncertain. Review both groups before accepting the trade-off.
+- **C001 · partial.** [Reconstruction](g1b/C001.json) has 15,331 Best results including 3,399 actionable. Terraria, Stardew Valley and Necesse are borderline. Moonring and Caves of Qud remain uncertain. Core Keeper has an estimated shortfall. Customer usefulness and production behaviour are unverified.
+- **C002 · open.** [Replay](g1b/C002.json) still defers on all three Outlast titles with host-specific UHD 620 data. No new measured outcomes. The follow-up about publisher minima stays in G2b.
+- **G0-A01 · open.** [Identification](g1b/identification-commitment.json) and [performance](g1b/comparisons-commitment.json) inputs collected separately. Auditor agreement and independent scoring pending. G0-A02 through A04 were satisfactory on G1a inspection.
 
 ## Ongoing intake
 

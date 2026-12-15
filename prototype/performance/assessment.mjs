@@ -1,6 +1,6 @@
 import { checkHardware, decodeTier } from "../../runtime/compatibility.mjs";
 import { discoveryProfile } from "../hardware.mjs";
-import { compareHardware, HARDWARE_REFERENCE, modelComparator } from "./model.mjs";
+import { compareHardware, HARDWARE_REFERENCE, hasGpuEstimate, modelComparator } from "./model.mjs";
 
 export const ASSESSMENT_VERSION = 2;
 export const ASSESSED_TYPES = ["tested", "minimum", "likely", "borderline", "unknown", "estimated", "below"];
@@ -100,9 +100,9 @@ function gpuApi(required, adapter) {
   return unknown("unassessed_gpu_directx_api");
 }
 
-function graphicsChecks(requirement, adapter) {
+function graphicsChecks(requirement, adapter, profile) {
   const checks = [];
-  if (requirement.integrated_allowed && HARDWARE_REFERENCE.gpu[adapter.model]) {
+  if (requirement.integrated_allowed && hasGpuEstimate(adapter.model, profile)) {
     checks.push(meets("integrated_graphics_listed", { capabilityOnly: true }));
   }
   const level = familyFeature(adapter);
@@ -127,7 +127,9 @@ function graphicsChecks(requirement, adapter) {
 }
 
 function graphicsMemory(requirement, adapter, capacity, profile, ramRequired) {
-  const integrated = HARDWARE_REFERENCE.gpu[adapter.model]?.variants?.every((part) => part.memory === "shared");
+  const gpu = HARDWARE_REFERENCE.gpu[adapter.model];
+  const integrated = gpu?.hostOnly ? hasGpuEstimate(adapter.model, profile)
+    : gpu?.variants?.every((part) => part.memory === "shared");
   if (!integrated) return null;
   if (requirement.dedicated_memory) return {
     state: "below", evidence: "requires_dedicated_video_memory", required: requirement.vram_mib,
@@ -159,7 +161,7 @@ function assess(row, profile, compare, memo) {
     clock: (speed, cpu) => estimateClock(speed, cpu, row.era),
     family: (requirement, cpu) => estimateFamily(requirement, cpu, compare),
     memory: (requirement, adapter, capacity) => graphicsMemory(requirement, adapter, capacity, profile, requirements.ram_mib),
-    api: gpuApi, graphics: graphicsChecks,
+    api: gpuApi, graphics: (requirement, adapter) => graphicsChecks(requirement, adapter, profile),
     runtime: (required) => profile.runtimeApis.includes(required)
       ? meets("listed_directx_runtime", { required, capabilityOnly: true })
       : /^9\.0[abc]?$/.test(required) && profile.runtimeApis.includes("9")

@@ -1,4 +1,6 @@
 import { create } from "./game-ui.mjs";
+import { hostGraphics } from "./host-graphics.mjs";
+export { hostGraphics };
 
 export function makeCombobox(input, list, models) {
   const byId = new Map(models.map((model) => [model.id, model]));
@@ -85,9 +87,9 @@ export function makeCombobox(input, list, models) {
       event.preventDefault();
       if (list.hidden) show(selected ? "" : input.value);
       highlight(focused + (event.key === "ArrowDown" ? 1 : -1));
-    } else if (event.key === "Enter" && !list.hidden && candidates.length) {
+    } else if (event.key === "Enter" && !list.hidden && focused >= 0) {
       event.preventDefault();
-      choose(candidates[Math.max(0, focused)]);
+      choose(candidates[focused]);
     }
   });
   return {
@@ -100,10 +102,14 @@ export function makeCombobox(input, list, models) {
       input.value = value;
       close();
     },
+    needsVariant() {
+      return !selected && !this.value() && byName.get(modelKey(input.value))?.requiresVariant;
+    },
     value() {
       if (selected) return selected;
       const query = input.value.trim().toLowerCase();
-      return models.find((model) => model.id === query || model.label.toLowerCase() === query)?.id
+      return models.find((model) => (!model.requiresVariant && model.id === query)
+        || model.label.toLowerCase() === query)?.id
         ?? matchExactName(query)?.id ?? null;
     },
   };
@@ -115,7 +121,7 @@ export function modelKey(name) {
     .replace(/ @ \d+(?:\.\d+)?\s*(?:ghz|mhz)$/, "")
     .replace(/ (?:(?:with|w\/) (?:amd )?radeon(?: [a-z0-9]+)? graphics|\d+-core processor|processor|cpu)$/, "")
     .replace(/\b(?:graphics|geforce)\b/g, "")
-    .replace(/[^a-z0-9]/g, "");
+    .replace(/[^a-z0-9+]/g, "");
 }
 
 export function findReportedModel(name, models) {
@@ -125,11 +131,12 @@ export function findReportedModel(name, models) {
   return matches.length === 1 && !matches[0].requiresVariant ? matches[0] : null;
 }
 
-export function hostGraphics(name, cpu) {
-  const key = modelKey(name);
-  const gpu = cpu?.integratedGpu;
-  if (gpu && (key === "intelirisxe" && gpu.startsWith("intel iris xe ") ||
-      /^inteluhd(?:24eu)?$/.test(key) && gpu.startsWith("intel uhd graphics ") ||
-      /^(?:amd)?radeon(?:rx)?$/.test(key) && gpu.startsWith("amd radeon "))) return gpu;
-  return null;
+// Keep unrecognised adapters visible for selection. Dropping them could silently
+// pick the integrated GPU when a second, unlisted card actually runs the game.
+export function reportedAdapters(names, cpu, models) {
+  return names.map((name) => {
+    const linked = hostGraphics(name, cpu);
+    const model = linked ? models.find(({ id }) => id === linked) : findReportedModel(name, models);
+    return { name, model: model ?? null };
+  });
 }

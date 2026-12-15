@@ -105,7 +105,9 @@ def integrity(reference, specs):
         "cpuModelStatus": Counter(part["derived"]["status"] for part in cpus),
         "cpuWithoutArchitectureAnchors": sum(not part["derived"]["architectureAnchors"] for part in cpus),
         "cpuCalibration": {"trainingIds": len(anchors), "heldOutIds": len(held), "sharedIds": len(held & anchors)},
-        "cpuInvalidClockPairs": sum(not (0 < p["baseMHz"] <= p["maxMHz"]) for p in cpus),
+        "cpuInvalidClockPairs": sum(not (0 < p["baseMHz"] <= (
+            p["baseMHz"] if p.get("boostStatus") == "inapplicable" and "maxMHz" not in p
+            else p.get("maxMHz", 0))) for p in cpus),
         "gpuVariantCount": len(variants), "hostOverrideCount": len(hosts),
         "gpuVariantMemory": Counter(v["memory"] for v in variants),
         "gpuInvalidClockOrMemoryRangesIncludingHosts": sum(

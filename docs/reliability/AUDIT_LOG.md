@@ -15,3 +15,9 @@ G0-A01 stays open until independent evidence supports later quality claims. G0-A
 [Candidate cd009a1e6aa8f5fc298fb067d974faf5c7ed0c1b](https://github.com/FeymanMCSQ/LowSpec/commit/cd009a1e6aa8f5fc298fb067d974faf5c7ed0c1b) · [handoff](g1a/HANDOFF.md). Implementer results only. G0-A02 now rejects unchecked additions before scoring. G0-A03 supplies stable case decisions and paired transitions. G0-A04 records C002 and all three reproduced uncertainties. G0-A01 remains open for independently collected evidence. A blank [custody and evaluation packet](g1a/independent-evaluation.md) is available for later acceptance.
 
 All G0 exclusions accounted for. The [comparison](g1a/hardware-summary.json) shows no model expansion and the identical H4 defect set. [Local tests](g1a/runs.json) and the clean candidate replay passed with the one documented mobile duplicate skipped in release preparation. No independent G1a execution or verdict has been reported. Await Safi's decision after review.
+
+## G1a · CONDITIONAL PASS · 2026-12-15
+
+Safi relayed the auditor's verdict on [82212ac](https://github.com/FeymanMCSQ/LowSpec/commit/82212ac35c043ae6c6197eba167a00bb3294a62f). The auditor independently verified CPU supplements 2,375 → 2,577 and GPU supplements 798 → 1,083, preservation of identities and prior supplements, unchanged numerical records, all 2,161 unique exclusions, 63 additional valid graphics links without replacements, and 225 CPU and 80 GPU rows awaiting comparison validation. G0-A02, A03 and A04 were satisfactory on inspection. A01 remains open.
+
+The auditor inspected the implementation and evidence. They did not execute the complete runtime replay or reproduce the restricted archives. Safi authorised G1b only. No G2, production merge, deployment or expenditure.

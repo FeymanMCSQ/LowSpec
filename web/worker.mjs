@@ -5,6 +5,7 @@ import {
 import { searchIndexed } from "./indexed-search.mjs";
 import { browseCatalogue, discoveryFeatures, searchCatalogue } from "./full-discovery.mjs";
 import { ASSESSMENT_VERSION } from "../prototype/performance/assessment.mjs";
+import { MODEL_VERSION } from "../prototype/performance/model.mjs";
 import { enrichPage, gameDetails, genreCollections, hasGameMetadata } from "./game-metadata.mjs";
 import { EXPORT_PAGE_SIZE, gameCsv } from "./game-export.mjs";
 
@@ -165,7 +166,7 @@ export default {
         : searchParams(url.searchParams, info, measured);
       const cacheURL = new URL("/api/games", url);
       cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,
-        version: env.CACHE_VERSION ?? "1", assessment: complete ? ASSESSMENT_VERSION : 0,
+        version: env.CACHE_VERSION ?? "1", assessment: complete ? ASSESSMENT_VERSION : 0, hardwareModel: MODEL_VERSION,
         genreIndex: collection?.version ?? "", ...config });
       const edgeKey = new Request(cacheURL);
       const cache = info.mode === "private" || exportCSV ? undefined : globalThis.caches?.default;

@@ -1,0 +1,359 @@
+{
+  "gaming": {
+    "all": {
+      "bounds": {
+        "containment": 266,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "compute-bandwidth": {
+        "containment": 266,
+        "correctDirection": 238,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.222874
+      },
+      "envelope": {
+        "containment": 280,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "g0": {
+        "containment": 266,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "g1a": {
+        "containment": 266,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "g1b": {
+        "containment": 266,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "roofline": {
+        "containment": 266,
+        "correctDirection": 250,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.222291
+      }
+    },
+    "cohorts": 7,
+    "common": {
+      "bounds": {
+        "containment": 266,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "compute-bandwidth": {
+        "containment": 266,
+        "correctDirection": 238,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.222874
+      },
+      "envelope": {
+        "containment": 280,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "g0": {
+        "containment": 266,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "g1a": {
+        "containment": 266,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "g1b": {
+        "containment": 266,
+        "correctDirection": 247,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.172815
+      },
+      "roofline": {
+        "containment": 266,
+        "correctDirection": 250,
+        "covered": 292,
+        "medianAbsoluteLogRatioError": 0.222291
+      }
+    },
+    "lost": 0,
+    "newSupport": {
+      "bounds": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "compute-bandwidth": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "envelope": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "g0": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "g1a": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "g1b": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "roofline": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      }
+    },
+    "pairs": 292,
+    "recoveredDirection": 0,
+    "regressedDirection": 0
+  },
+  "h4": {
+    "bounds": {
+      "example": {
+        "central": 1.40177,
+        "lower": 0.37447,
+        "upper": 4.70588
+      },
+      "invalid": 0,
+      "pairs": 57174,
+      "sha256InvalidIds": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "g0": {
+      "example": {
+        "central": 1.40177,
+        "lower": 0.37447,
+        "upper": 1.17647
+      },
+      "invalid": 56,
+      "pairs": 57174,
+      "sha256InvalidIds": "3b31f97b82fb5dc069ec55170b6ed84fe41383d5c433a2b4d59c651af565ab6b"
+    },
+    "g1a": {
+      "example": {
+        "central": 1.40177,
+        "lower": 0.37447,
+        "upper": 1.17647
+      },
+      "invalid": 56,
+      "pairs": 57174,
+      "sha256InvalidIds": "3b31f97b82fb5dc069ec55170b6ed84fe41383d5c433a2b4d59c651af565ab6b"
+    },
+    "g1b": {
+      "example": {
+        "central": 1.40177,
+        "lower": 0.37447,
+        "upper": 4.70588
+      },
+      "invalid": 0,
+      "pairs": 57174,
+      "sha256InvalidIds": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "integerRate": {
+    "all": {
+      "bounds": {
+        "containment": 45,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      },
+      "clock": {
+        "containment": null,
+        "correctDirection": 38,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.404386
+      },
+      "clockCores": {
+        "containment": null,
+        "correctDirection": 36,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.260359
+      },
+      "clockThreads": {
+        "containment": null,
+        "correctDirection": 36,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.260359
+      },
+      "g0": {
+        "containment": 45,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      },
+      "g1a": {
+        "containment": 45,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      },
+      "g1b": {
+        "containment": 45,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      },
+      "multi": {
+        "containment": 39,
+        "correctDirection": 44,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.051354
+      },
+      "pooled": {
+        "containment": null,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      }
+    },
+    "cohorts": 1,
+    "common": {
+      "bounds": {
+        "containment": 45,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      },
+      "clock": {
+        "containment": null,
+        "correctDirection": 38,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.404386
+      },
+      "clockCores": {
+        "containment": null,
+        "correctDirection": 36,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.260359
+      },
+      "clockThreads": {
+        "containment": null,
+        "correctDirection": 36,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.260359
+      },
+      "g0": {
+        "containment": 45,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      },
+      "g1a": {
+        "containment": 45,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      },
+      "g1b": {
+        "containment": 45,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      },
+      "multi": {
+        "containment": 39,
+        "correctDirection": 44,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.051354
+      },
+      "pooled": {
+        "containment": null,
+        "correctDirection": 42,
+        "covered": 45,
+        "medianAbsoluteLogRatioError": 0.152518
+      }
+    },
+    "lost": 0,
+    "newSupport": {
+      "bounds": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "clock": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "clockCores": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "clockThreads": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "g0": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "g1a": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "g1b": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "multi": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      },
+      "pooled": {
+        "containment": null,
+        "correctDirection": 0,
+        "covered": 0,
+        "medianAbsoluteLogRatioError": null
+      }
+    },
+    "pairs": 45,
+    "recoveredDirection": 0,
+    "regressedDirection": 0
+  },
+  "split": "development"
+}

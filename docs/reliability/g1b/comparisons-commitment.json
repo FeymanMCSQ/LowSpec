@@ -1,0 +1,77 @@
+{
+  "version": "g1b-comparisons-v1",
+  "date": "2026-12-15",
+  "status": "Proposed for auditor review. No model scores or independent verdict.",
+  "sha256": "2a7984918a71b2f4224fcee6aabc388378e1904de25962ebd637fcad6cb07c23",
+  "hashScope": "Exact bytes of comparisons.json, UTF-8 with LF and final LF, held locally outside Git.",
+  "collection": "Separately tasked assistant. No candidate inspection, calibration or prediction. Public lab measurements. Shared workspace, no claim of external custody or a representative sample.",
+  "schema": {
+    "pairs": [
+      "id",
+      "kind",
+      "sourceRef",
+      "workload",
+      "workloadType",
+      "cluster",
+      "settings",
+      "metric",
+      "unit",
+      "higherIsBetter",
+      "applicable",
+      "reason",
+      "left",
+      "right"
+    ],
+    "leftAndRight": [
+      "model",
+      "hostCpu",
+      "memoryChannels",
+      "value",
+      "setup"
+    ],
+    "unknown": "null",
+    "sources": "Article links, test context and digest of selected normalised facts per series, not page bytes."
+  },
+  "counts": {
+    "outlets": 2,
+    "series": 6,
+    "total": 24,
+    "primary": 21,
+    "excluded": 3
+  },
+  "workloads": [
+    {
+      "kind": "gpu",
+      "workloadType": "gaming",
+      "series": 3,
+      "charts": 12,
+      "pairs": 12,
+      "applicable": 10
+    },
+    {
+      "kind": "cpu",
+      "workloadType": "rendering",
+      "series": 2,
+      "charts": 2,
+      "pairs": 4,
+      "applicable": 3
+    },
+    {
+      "kind": "cpu",
+      "workloadType": "transcoding",
+      "series": 2,
+      "charts": 2,
+      "pairs": 8,
+      "applicable": 8
+    }
+  ],
+  "sampling": "Purposive same-chart comparisons. Match CPU platform and stated memory, or graphics test bed and settings. One pair per controlled game chart. CPU pairings within each chart use distinct rows. Keep confounded and variant-ambiguous cases separate.",
+  "limitations": [
+    "Primary pairs come from one outlet. Chart, machine and workload correlations limit generalisation.",
+    "One low-power CPU comparison and two integrated GPU comparisons are excluded for uncontrolled host, power or variant details. No isolated iGPU accuracy claim.",
+    "No chart-wide run variances or exact game build controls. Memory channel count was not established. Shared hardware or software titles can overlap development cases.",
+    "No matching article URLs were found in the reviewed development evidence. External custody and private source deduplication still require independent review."
+  ],
+  "rights": "Selected factual measurements for private validation only. No original pages, charts, readings or source labels published. Review usage rights before disclosure. No benchmark data enters serving or calibration.",
+  "review": "Owner or authorised custodian supplies the private file separately. Verify SHA-256, article facts, overlap and eligibility before accepting. Freeze candidate and agree the set, metrics and tolerances with auditor before one replay. Compare same-case coverage, ratio direction, absolute log error and interval containment by workload. Keep exclusions visible."
+}

@@ -58,16 +58,18 @@ function roundTrips(kind) {
 }
 
 // Known controls from the customer's explicit pair and existing repository
-// mappings. A null target means safe non-resolution. No assumed iGPU for Zen 5.
+// mappings. A null target means safe non-resolution. The new link applies only to the verified 9600X host.
 const cases = [
   ["AMD Ryzen 5 9600X 6-Core Processor", "AMD Radeon Graphics 128SP", "amd ryzen 5 9600x", "amd radeon graphics 128sp"],
-  ["AMD Ryzen 5 9600X 6-Core Processor", "AMD Radeon(TM) Graphics", "amd ryzen 5 9600x", null],
+  ["AMD Ryzen 5 9600X 6-Core Processor", "AMD Radeon(TM) Graphics", "amd ryzen 5 9600x", "amd radeon graphics 128sp"],
   ["AMD Ryzen 7 5700U with Radeon Graphics", "AMD Radeon(TM) Graphics", "amd ryzen 7 5700u", "amd radeon vega 8"],
   ["Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz", "Intel(R) UHD Graphics", "intel core i5-8250u", "intel uhd graphics 620"],
   ["Intel(R) Core(TM) i5-1240P", "Intel(R) Iris(R) Xe Graphics", "intel core i5-1240p", "intel iris xe 80 eu"],
   ["Intel Processor N100", "Intel(R) UHD Graphics", "intel n100", "intel uhd graphics 24eu"],
   ["AMD Ryzen 5 5600X", "NVIDIA GeForce RTX 3050 Laptop GPU", "amd ryzen 5 5600x", "nvidia rtx 3050 laptop gpu"],
-  ["AMD Ryzen 5 5600X", "NVIDIA GeForce RTX 3050", "amd ryzen 5 5600x", "nvidia rtx 3050"],
+  // The G1a control assumed desktop for a bare label. Require an explicit
+  // platform when the inventory has a distinct laptop board.
+  ["AMD Ryzen 5 5600X", "NVIDIA GeForce RTX 3050", "amd ryzen 5 5600x", null],
   ["Intel Core i5", "Intel(R) UHD Graphics", null, null],
   ["Unlisted Processor One", "Unlisted Graphics One", null, null],
 ];

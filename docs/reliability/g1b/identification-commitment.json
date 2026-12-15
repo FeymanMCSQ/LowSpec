@@ -1,0 +1,60 @@
+{
+  "version": "g1b-identification-v1",
+  "date": "2026-12-15",
+  "status": "Proposed for auditor review. No scoring or independent verdict.",
+  "sha256": "b8e5bd2ed369a4c13b53f140adc74d3bdd1f8df19c17f03dffc7b6fdf5ab9b7a",
+  "hashScope": "Exact bytes of identification.json, UTF-8 with LF and final LF, held locally outside Git.",
+  "collection": "Separately tasked assistant using independent public report and product sources. Shared workspace, no external custody claim. Neither candidate code nor predictions used for case selection. Public commitment only until auditor agreement and candidate freeze.",
+  "caseCount": 12,
+  "clusters": 12,
+  "sources": {
+    "windows-report": 8,
+    "certification": 3,
+    "oem-option": 1
+  },
+  "groups": {
+    "integrated": 9,
+    "adapter-only": 1,
+    "mobile-discrete": 1,
+    "multiple-adapters": 1
+  },
+  "actions": {
+    "resolve": 10,
+    "clarify": 2
+  },
+  "excludedOpenedCandidates": {
+    "inaccessible": 15,
+    "otherRecordForSameHost": 3,
+    "historicalCpuOverlap": 1
+  },
+  "schema": {
+    "cases": [
+      "id",
+      "cluster",
+      "paths",
+      "input",
+      "expected",
+      "group",
+      "evidence"
+    ],
+    "input": {
+      "cpu": "string or null",
+      "adapters": "array of exact display tokens",
+      "ramGiB": "null"
+    },
+    "expected": {
+      "cpu": "canonical ID or null",
+      "adapters": "array of canonical IDs, empty on clarify",
+      "action": "resolve or clarify"
+    },
+    "paths": [
+      "manual",
+      "api"
+    ]
+  },
+  "protocol": "Verify the private digest first. Give the resolver only input. Preserve absent fields and multiple choices. Compare CPU only when supplied. Require exact device and variant for a positive identification. Score safe deferral or a request for selection separately from wrong substitutions. Where a path cannot represent the input report it as inapplicable. Do not infer a primary GPU or add memory to the input. Use the same cases across versions.",
+  "limits": "Purposive convenience set. Public hardware reports may contain reporting errors. Host-dependent labels need review against held-out hardware details and corroborating documents. Two strata have no direct evidence, unknown-device rejection and RAM identification. These are real labels for manual and API replay, not captured user interactions or DxDiag imports. Multi-adapter handling is a separate action check. No population accuracy claim.",
+  "separation": "Primary and corroborating URLs checked for exact reuse against G1a hardware inputs, tests, validation and source lock. Exact CPU overlap excluded against the 20-profile and historical gameplay fixtures. Marketing families and canonical vocabulary overlap by design. These checks cannot exclude every upstream mirror.",
+  "rights": "Limited factual metadata for private verification only. All original page content remains with its rights holders. No score, account, serial, user name, raw document or raw diagnostic retained. No grant to republish source pages or the private file is assumed.",
+  "verification": "Auditor to inspect restricted source URLs, dates, field extraction hashes, provenance and eligibility before accepting the set. Freeze the candidate and scoring rules before one paired replay. Keep source documents and individual observations private. Publish only cleared aggregates."
+}

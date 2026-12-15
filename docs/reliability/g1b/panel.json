@@ -1,0 +1,4236 @@
+{
+  "bundle": {
+    "bundle": "fe3b2e7730b31f414c2864721860e4b2253543ab66723907e5ecd59ef0e509ab",
+    "games": 154152,
+    "snapshot": "921589ebd591759d3b42c295"
+  },
+  "fixed": [
+    {
+      "cpu": "intel core i5-3317u",
+      "gpu": "intel hd graphics 4000",
+      "id": "hd4",
+      "ram": 4,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 31710,
+            "borderline": 12635,
+            "estimated": 19233,
+            "likely": 2001,
+            "minimum": 60,
+            "tested": 0,
+            "unknown": 88513
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 31710,
+            "borderline": 12635,
+            "estimated": 19233,
+            "likely": 2001,
+            "minimum": 60,
+            "tested": 0,
+            "unknown": 88513
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 31710,
+            "borderline": 12635,
+            "estimated": 19233,
+            "likely": 2001,
+            "minimum": 60,
+            "tested": 0,
+            "unknown": 88513
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 31710,
+            "borderline": 12643,
+            "estimated": 19292,
+            "likely": 2001,
+            "minimum": 60,
+            "tested": 0,
+            "unknown": 88446
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 67,
+          "gainedPositive": 8,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 67,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 8,
+              "firstAppIds": [
+                1307870,
+                2211780,
+                2724630,
+                2879750,
+                3170160,
+                3180450,
+                3807790,
+                4148410
+              ],
+              "sha256SortedIds": "afff652b186532e3ed3b3eab74f99300af126052f256834586bf401c6b845060"
+            },
+            "unknown->estimated": {
+              "count": 59,
+              "firstAppIds": [
+                251810,
+                687860,
+                690370
+              ],
+              "sha256SortedIds": "b00b070a79d6bee0fd0a3b208180abbc75838821d0ad958b2362ec13dc8c6501"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i5-8250u",
+      "gpu": "intel uhd graphics 620",
+      "id": "uhd8",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 4272,
+            "borderline": 15936,
+            "estimated": 30114,
+            "likely": 2180,
+            "minimum": 37,
+            "tested": 0,
+            "unknown": 101613
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 4272,
+            "borderline": 15936,
+            "estimated": 30114,
+            "likely": 2180,
+            "minimum": 37,
+            "tested": 0,
+            "unknown": 101613
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 4272,
+            "borderline": 15936,
+            "estimated": 30114,
+            "likely": 2180,
+            "minimum": 37,
+            "tested": 0,
+            "unknown": 101613
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 4272,
+            "borderline": 16006,
+            "estimated": 30259,
+            "likely": 2183,
+            "minimum": 37,
+            "tested": 0,
+            "unknown": 101395
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 218,
+          "gainedPositive": 73,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 218,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 70,
+              "firstAppIds": [
+                687860,
+                690370,
+                947580
+              ],
+              "sha256SortedIds": "51628c2b68ba18b444fcf3ff7fbfdd972ecbedbe6592789c6f775c86e5651259"
+            },
+            "unknown->estimated": {
+              "count": 145,
+              "firstAppIds": [
+                251810,
+                810340,
+                840420
+              ],
+              "sha256SortedIds": "088ac58ef2d6d8ea6daafc0d11554ff91892afa0b43d530f57da9651ff128b23"
+            },
+            "unknown->likely": {
+              "count": 3,
+              "firstAppIds": [
+                1307870,
+                1962030,
+                2879750
+              ],
+              "sha256SortedIds": "a537b802182f7aedeac131e9369a38fd7ae172a518d790cd94e2d6c3f927ae85"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i7-1165g7",
+      "gpu": "intel iris xe 96 eu",
+      "id": "xe8",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 3824,
+            "borderline": 19465,
+            "estimated": 19904,
+            "likely": 2216,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 108743
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 3824,
+            "borderline": 19465,
+            "estimated": 19904,
+            "likely": 2216,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 108743
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 3824,
+            "borderline": 19465,
+            "estimated": 19904,
+            "likely": 2216,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 108743
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 3824,
+            "borderline": 19548,
+            "estimated": 20053,
+            "likely": 2216,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 108511
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 232,
+          "gainedPositive": 83,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 232,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 83,
+              "firstAppIds": [
+                687860,
+                690370,
+                810340
+              ],
+              "sha256SortedIds": "a4cd810c558ff00427bf6b220c682b7ad57cd3ff6e5b395e5f97a155909b4963"
+            },
+            "unknown->estimated": {
+              "count": 149,
+              "firstAppIds": [
+                251810,
+                740730,
+                742120
+              ],
+              "sha256SortedIds": "4a41ea6b274e3cdbb2fc306a768eab9a0afd531639eda9678801e0f1c4b30b94"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 7 5800h",
+      "gpu": "amd radeon vega 8",
+      "id": "vega8",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 3716,
+            "borderline": 21857,
+            "estimated": 20443,
+            "likely": 3691,
+            "minimum": 5,
+            "tested": 0,
+            "unknown": 104440
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 3716,
+            "borderline": 21857,
+            "estimated": 20443,
+            "likely": 3691,
+            "minimum": 5,
+            "tested": 0,
+            "unknown": 104440
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 3716,
+            "borderline": 21857,
+            "estimated": 20443,
+            "likely": 3691,
+            "minimum": 5,
+            "tested": 0,
+            "unknown": 104440
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 3716,
+            "borderline": 21939,
+            "estimated": 20589,
+            "likely": 3697,
+            "minimum": 5,
+            "tested": 0,
+            "unknown": 104206
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 235,
+          "gainedPositive": 88,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 234,
+          "transitions": {
+            "borderline->likely": {
+              "count": 1,
+              "firstAppIds": [
+                4084130
+              ],
+              "sha256SortedIds": "e7fc36421135589524cd5227f9c3ce8097a283a80e6cde0fb4e256fb8e4c47fd"
+            },
+            "unknown->borderline": {
+              "count": 83,
+              "firstAppIds": [
+                687860,
+                690370,
+                810340
+              ],
+              "sha256SortedIds": "56244427fe8298cacb9ac7ffc9f03eb4b7b60572973e1c2c826245985b0c11cd"
+            },
+            "unknown->estimated": {
+              "count": 146,
+              "firstAppIds": [
+                251810,
+                740730,
+                742120
+              ],
+              "sha256SortedIds": "17617e3e2bfc07ee3ba832f0622324950193836e1fae0ba83f16f53f9b5cbcde"
+            },
+            "unknown->likely": {
+              "count": 5,
+              "firstAppIds": [
+                1141170,
+                1307870,
+                1632480,
+                1840940,
+                2879750
+              ],
+              "sha256SortedIds": "441243a7cc82022e9e3b4939843c260c833b62b9ee162ea1abeae80d274ebe74"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "gt8",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5420,
+            "borderline": 25645,
+            "estimated": 20510,
+            "likely": 3865,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98712
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 5420,
+            "borderline": 25645,
+            "estimated": 20510,
+            "likely": 3865,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98712
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 5420,
+            "borderline": 25645,
+            "estimated": 20510,
+            "likely": 3865,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98712
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 5420,
+            "borderline": 25678,
+            "estimated": 20638,
+            "likely": 3930,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98486
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 227,
+          "gainedPositive": 98,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 226,
+          "transitions": {
+            "borderline->likely": {
+              "count": 1,
+              "firstAppIds": [
+                957770
+              ],
+              "sha256SortedIds": "ecfdfea6cda73257bba17bc4d0dca2dc09c1e23c218e904888aa17bec21930e2"
+            },
+            "unknown->borderline": {
+              "count": 34,
+              "firstAppIds": [
+                792560,
+                810340,
+                846870
+              ],
+              "sha256SortedIds": "4001bbc9d58bc3a1aeb7cf70392319e0c20f4167c8f523d2014f2b14f5b30e54"
+            },
+            "unknown->estimated": {
+              "count": 128,
+              "firstAppIds": [
+                251810,
+                840420,
+                1029470
+              ],
+              "sha256SortedIds": "fe6b50dd6a5d8d4bd4286bfb87b45e6b5a29b5049a3dde96036eaf61e14da256"
+            },
+            "unknown->likely": {
+              "count": 64,
+              "firstAppIds": [
+                687860,
+                690370,
+                911050
+              ],
+              "sha256SortedIds": "e2a88fe193161fc0d3b462d1735d8a7067e92bb79c12841cc8b76137f4468587"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i5-6500",
+      "gpu": "nvidia gtx 1050",
+      "id": "gtx8",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5420,
+            "borderline": 30640,
+            "estimated": 10260,
+            "likely": 6657,
+            "minimum": 101,
+            "tested": 0,
+            "unknown": 101074
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 5420,
+            "borderline": 30640,
+            "estimated": 10260,
+            "likely": 6657,
+            "minimum": 101,
+            "tested": 0,
+            "unknown": 101074
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 5420,
+            "borderline": 30640,
+            "estimated": 10260,
+            "likely": 6657,
+            "minimum": 101,
+            "tested": 0,
+            "unknown": 101074
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 5420,
+            "borderline": 30688,
+            "estimated": 10365,
+            "likely": 6735,
+            "minimum": 101,
+            "tested": 0,
+            "unknown": 100843
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 238,
+          "gainedPositive": 126,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 231,
+          "transitions": {
+            "borderline->likely": {
+              "count": 1,
+              "firstAppIds": [
+                957770
+              ],
+              "sha256SortedIds": "ecfdfea6cda73257bba17bc4d0dca2dc09c1e23c218e904888aa17bec21930e2"
+            },
+            "likely->borderline": {
+              "count": 6,
+              "firstAppIds": [
+                200210,
+                1042550,
+                1571880,
+                1597520,
+                2458080,
+                2703290
+              ],
+              "sha256SortedIds": "a802191c557eef9ac95433fdd5606168bb071b22fcd1c1b27a255fd3fe5e5e65"
+            },
+            "unknown->borderline": {
+              "count": 43,
+              "firstAppIds": [
+                742120,
+                771690,
+                792560
+              ],
+              "sha256SortedIds": "62c1f4bc8262cc73b79f9d7a4a802fbe7fc39b0140d8ff9646bf6ff80d2e64bd"
+            },
+            "unknown->estimated": {
+              "count": 105,
+              "firstAppIds": [
+                251810,
+                740730,
+                840420
+              ],
+              "sha256SortedIds": "519491db61428a2dbfb11e9fa27c9aa356c7cadbd0f9f2e472ce04aec7396c02"
+            },
+            "unknown->likely": {
+              "count": 83,
+              "firstAppIds": [
+                687860,
+                690370,
+                810340
+              ],
+              "sha256SortedIds": "92b7e807592816ed2e13bcd2218cf3b25209750266239d0a953c3e37958c68aa"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i5-1240p",
+      "gpu": "intel iris xe 80 eu",
+      "id": "xe16",
+      "ram": 16,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 357,
+            "borderline": 20398,
+            "estimated": 23092,
+            "likely": 2472,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 107833
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 357,
+            "borderline": 20398,
+            "estimated": 23098,
+            "likely": 2472,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 107827
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 357,
+            "borderline": 20398,
+            "estimated": 23098,
+            "likely": 2472,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 107827
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 357,
+            "borderline": 20483,
+            "estimated": 23295,
+            "likely": 2472,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 107545
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 6,
+          "gainedPositive": 0,
+          "lostAssessment": 6,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {
+            "estimated->unknown": {
+              "count": 6,
+              "firstAppIds": [
+                2954240,
+                3093960,
+                3290160,
+                3332800,
+                3409720,
+                3492320
+              ],
+              "sha256SortedIds": "517ca95394ae2326073d11493512cb48ae71d1a2c41dc5c72fb7efea43d79cb7"
+            }
+          }
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 288,
+          "gainedPositive": 85,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 288,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 85,
+              "firstAppIds": [
+                687860,
+                690370,
+                863460
+              ],
+              "sha256SortedIds": "317ba27eb6bc6a8d2e0a21b6e217d0366a43f5d066ab0af18d53b217db66107c"
+            },
+            "unknown->estimated": {
+              "count": 203,
+              "firstAppIds": [
+                251810,
+                740730,
+                742120
+              ],
+              "sha256SortedIds": "46236ea290bc380f46fbb70128c21c6085a771ea25b1952a5f11436a15b5fe44"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 5 9600x",
+      "gpu": "amd radeon graphics 128sp",
+      "id": "C001",
+      "ram": 32,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 114,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 154038
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 114,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 154038
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 114,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 154038
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 278,
+            "borderline": 11932,
+            "estimated": 29998,
+            "likely": 3399,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 108545
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 45493,
+          "gainedPositive": 15331,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 45493,
+          "transitions": {
+            "unknown->below": {
+              "count": 164,
+              "firstAppIds": [
+                4000,
+                18470,
+                229560
+              ],
+              "sha256SortedIds": "37e8cbbe432a5553e0d42881f407763b3dbea0c8339962aaa0921a0fb5e36a4d"
+            },
+            "unknown->borderline": {
+              "count": 11932,
+              "firstAppIds": [
+                620,
+                3560,
+                3580
+              ],
+              "sha256SortedIds": "0ec2e7020a141ecb4c57915607c84feb040a5cf0299088b7d1ddfdc36dcf3105"
+            },
+            "unknown->estimated": {
+              "count": 29998,
+              "firstAppIds": [
+                2280,
+                16900,
+                18110
+              ],
+              "sha256SortedIds": "32ed0814b596cfccc4f7ff5c6e438f3608ac8cfb506f10a56a9723cd14ea4873"
+            },
+            "unknown->likely": {
+              "count": 3399,
+              "firstAppIds": [
+                11140,
+                41300,
+                48720
+              ],
+              "sha256SortedIds": "e083b8c3dd7f8d915e4cbb11c27b87f12dabc04d8dc5144257dcd97055ddd474"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel n100",
+      "gpu": "intel uhd graphics 24eu",
+      "id": "n100",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 4114,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 150038
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 4114,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 150038
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 4114,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 150038
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 4272,
+            "borderline": 6680,
+            "estimated": 32573,
+            "likely": 511,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 110116
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 39922,
+          "gainedPositive": 7191,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 39922,
+          "transitions": {
+            "unknown->below": {
+              "count": 158,
+              "firstAppIds": [
+                4000,
+                18470,
+                229560
+              ],
+              "sha256SortedIds": "45f6d1e1202ef6d70a14087f3cff270af2d636170fbcbebc374318b6e84223ff"
+            },
+            "unknown->borderline": {
+              "count": 6680,
+              "firstAppIds": [
+                3560,
+                3580,
+                3590
+              ],
+              "sha256SortedIds": "d921ab2da87e1300c479f946c269b9b55e2614edd2ffa16067c8c7c093cbbce8"
+            },
+            "unknown->estimated": {
+              "count": 32573,
+              "firstAppIds": [
+                620,
+                730,
+                2280
+              ],
+              "sha256SortedIds": "5ad905ad6bc21dd37b0686229f9f3fcee277c18543d54d6cf62867879d351277"
+            },
+            "unknown->likely": {
+              "count": 511,
+              "firstAppIds": [
+                62000,
+                205830,
+                212780
+              ],
+              "sha256SortedIds": "c4b82238fbe61edabf7ff19878ea706f19c6cfdd54271bc25e5afe27c877fa33"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i3-8100",
+      "gpu": "intel uhd graphics 630",
+      "id": "uhd630",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 4083,
+            "borderline": 18752,
+            "estimated": 29999,
+            "likely": 3479,
+            "minimum": 40,
+            "tested": 0,
+            "unknown": 97799
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 4083,
+            "borderline": 18752,
+            "estimated": 29999,
+            "likely": 3479,
+            "minimum": 40,
+            "tested": 0,
+            "unknown": 97799
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 4083,
+            "borderline": 18752,
+            "estimated": 29999,
+            "likely": 3479,
+            "minimum": 40,
+            "tested": 0,
+            "unknown": 97799
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 4083,
+            "borderline": 18821,
+            "estimated": 30145,
+            "likely": 3482,
+            "minimum": 40,
+            "tested": 0,
+            "unknown": 97581
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 218,
+          "gainedPositive": 72,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 218,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 69,
+              "firstAppIds": [
+                687860,
+                690370,
+                947580
+              ],
+              "sha256SortedIds": "c47aa516a20753849c5320a23bbbba7b882ef34e1f22679aee1ef7221f3700fc"
+            },
+            "unknown->estimated": {
+              "count": 146,
+              "firstAppIds": [
+                251810,
+                810340,
+                840420
+              ],
+              "sha256SortedIds": "a6b94e389aa8ddbc7ded08b4001c050652084fd1cfdcc04fac367f45f609b283"
+            },
+            "unknown->likely": {
+              "count": 3,
+              "firstAppIds": [
+                1307870,
+                2515120,
+                2879750
+              ],
+              "sha256SortedIds": "df3471c7859aae42257dd67dc56369afc2aef3bb9df040ba1b00ba1a1783c023"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 5 5600g",
+      "gpu": "amd radeon vega 7",
+      "id": "apu",
+      "ram": 16,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 406,
+            "borderline": 21497,
+            "estimated": 22086,
+            "likely": 3494,
+            "minimum": 1,
+            "tested": 0,
+            "unknown": 106668
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 406,
+            "borderline": 21497,
+            "estimated": 22086,
+            "likely": 3494,
+            "minimum": 1,
+            "tested": 0,
+            "unknown": 106668
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 406,
+            "borderline": 21497,
+            "estimated": 22086,
+            "likely": 3494,
+            "minimum": 1,
+            "tested": 0,
+            "unknown": 106668
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 406,
+            "borderline": 21585,
+            "estimated": 22276,
+            "likely": 3496,
+            "minimum": 1,
+            "tested": 0,
+            "unknown": 106388
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 280,
+          "gainedPositive": 90,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 280,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 88,
+              "firstAppIds": [
+                687860,
+                690370,
+                810340
+              ],
+              "sha256SortedIds": "2158dc3b4d15500d7e09b422ed3f733965a3fae8959bb9c7d5ccf8ce093f8adf"
+            },
+            "unknown->estimated": {
+              "count": 190,
+              "firstAppIds": [
+                251810,
+                740730,
+                742120
+              ],
+              "sha256SortedIds": "e6992d6000013ff53f56f8c8f3bb09cef3b46160eec208366eff1451c5255e02"
+            },
+            "unknown->likely": {
+              "count": 2,
+              "firstAppIds": [
+                1307870,
+                2879750
+              ],
+              "sha256SortedIds": "147586873c3ed407b38bcedaadee728e7c9bf04adda6f14f6b9561152531e00b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 7 5700u",
+      "gpu": "amd radeon vega 8",
+      "id": "vega16",
+      "ram": 16,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 366,
+            "borderline": 20031,
+            "estimated": 20106,
+            "likely": 2207,
+            "minimum": 2,
+            "tested": 0,
+            "unknown": 111440
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 366,
+            "borderline": 20031,
+            "estimated": 20106,
+            "likely": 2207,
+            "minimum": 2,
+            "tested": 0,
+            "unknown": 111440
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 366,
+            "borderline": 20031,
+            "estimated": 20106,
+            "likely": 2207,
+            "minimum": 2,
+            "tested": 0,
+            "unknown": 111440
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 366,
+            "borderline": 20119,
+            "estimated": 20289,
+            "likely": 2210,
+            "minimum": 2,
+            "tested": 0,
+            "unknown": 111166
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 275,
+          "gainedPositive": 91,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 274,
+          "transitions": {
+            "borderline->likely": {
+              "count": 1,
+              "firstAppIds": [
+                4084130
+              ],
+              "sha256SortedIds": "e7fc36421135589524cd5227f9c3ce8097a283a80e6cde0fb4e256fb8e4c47fd"
+            },
+            "unknown->borderline": {
+              "count": 89,
+              "firstAppIds": [
+                687860,
+                690370,
+                810340
+              ],
+              "sha256SortedIds": "6b978918055353f5e44dfd5e83cbc22794169fa5c4b22c2e7e9f09954bf29d67"
+            },
+            "unknown->estimated": {
+              "count": 183,
+              "firstAppIds": [
+                251810,
+                740730,
+                742120
+              ],
+              "sha256SortedIds": "3ccf1551b7134aa0feb9d81a1d826a5174446a1f7e07a6e6777e2f8c38415db3"
+            },
+            "unknown->likely": {
+              "count": 2,
+              "firstAppIds": [
+                1307870,
+                2879750
+              ],
+              "sha256SortedIds": "147586873c3ed407b38bcedaadee728e7c9bf04adda6f14f6b9561152531e00b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 7 6800u",
+      "gpu": "amd radeon 680m",
+      "id": "rdna2",
+      "ram": 16,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 357,
+            "borderline": 28263,
+            "estimated": 11844,
+            "likely": 3746,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109942
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 357,
+            "borderline": 28263,
+            "estimated": 11844,
+            "likely": 3746,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109942
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 357,
+            "borderline": 28263,
+            "estimated": 11844,
+            "likely": 3746,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109942
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 357,
+            "borderline": 28380,
+            "estimated": 11964,
+            "likely": 3751,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109700
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 242,
+          "gainedPositive": 122,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 242,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 117,
+              "firstAppIds": [
+                687860,
+                690370,
+                742120
+              ],
+              "sha256SortedIds": "f6eea4e60782de21d61307bbf6e238a22909e6b723e44576646c86e68927a5ab"
+            },
+            "unknown->estimated": {
+              "count": 120,
+              "firstAppIds": [
+                251810,
+                740730,
+                1063730
+              ],
+              "sha256SortedIds": "0b61143551d69d5fe539ef998751ef6db409497017615729b73ca7b7ba538eff"
+            },
+            "unknown->likely": {
+              "count": 5,
+              "firstAppIds": [
+                1141170,
+                1307870,
+                1632480,
+                1840940,
+                2879750
+              ],
+              "sha256SortedIds": "441243a7cc82022e9e3b4939843c260c833b62b9ee162ea1abeae80d274ebe74"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 7 7840hs",
+      "gpu": "amd radeon 780m",
+      "id": "rdna3",
+      "ram": 16,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 355,
+            "borderline": 31659,
+            "estimated": 11312,
+            "likely": 3974,
+            "minimum": 2,
+            "tested": 0,
+            "unknown": 106850
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 355,
+            "borderline": 31659,
+            "estimated": 11312,
+            "likely": 3974,
+            "minimum": 2,
+            "tested": 0,
+            "unknown": 106850
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 355,
+            "borderline": 31659,
+            "estimated": 11312,
+            "likely": 3974,
+            "minimum": 2,
+            "tested": 0,
+            "unknown": 106850
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 355,
+            "borderline": 31781,
+            "estimated": 11425,
+            "likely": 3979,
+            "minimum": 2,
+            "tested": 0,
+            "unknown": 106610
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 240,
+          "gainedPositive": 127,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 240,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 122,
+              "firstAppIds": [
+                687860,
+                690370,
+                742120
+              ],
+              "sha256SortedIds": "035a7615c46fad5f760ae9c3018a5d2f63d3251ff676ed3ca4c7d1b6d8444e82"
+            },
+            "unknown->estimated": {
+              "count": 113,
+              "firstAppIds": [
+                251810,
+                740730,
+                1063730
+              ],
+              "sha256SortedIds": "7b5fbeabb296bf0d8eda3526605527a9f58cf0db4953d7d6f26978f8eb138a20"
+            },
+            "unknown->likely": {
+              "count": 5,
+              "firstAppIds": [
+                1141170,
+                1307870,
+                1632480,
+                1840940,
+                2879750
+              ],
+              "sha256SortedIds": "441243a7cc82022e9e3b4939843c260c833b62b9ee162ea1abeae80d274ebe74"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 ddr4",
+      "id": "gt-ddr4",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5420,
+            "borderline": 25485,
+            "estimated": 24082,
+            "likely": 856,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98309
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 5420,
+            "borderline": 25485,
+            "estimated": 24082,
+            "likely": 856,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98309
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 5420,
+            "borderline": 25485,
+            "estimated": 24082,
+            "likely": 856,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98309
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 5420,
+            "borderline": 25560,
+            "estimated": 24232,
+            "likely": 861,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98079
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 230,
+          "gainedPositive": 80,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 230,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 75,
+              "firstAppIds": [
+                687860,
+                690370,
+                792560
+              ],
+              "sha256SortedIds": "8f15b3871214a0e7788d088b309d5ebaf7f32b94b65012896aca84cffb8de697"
+            },
+            "unknown->estimated": {
+              "count": 150,
+              "firstAppIds": [
+                251810,
+                742120,
+                810340
+              ],
+              "sha256SortedIds": "450218203170e0a4bb1fc431fbcdf6e67768d798316ac8aec0f475823dc106b0"
+            },
+            "unknown->likely": {
+              "count": 5,
+              "firstAppIds": [
+                1141170,
+                1307870,
+                1632480,
+                1840940,
+                2515120
+              ],
+              "sha256SortedIds": "4f0d8ed1f3b4980e99bada3901f7fbd15bf91da71eb9f292293fa6328f3916dd"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i5-9300h",
+      "gpu": "nvidia gtx 1650 laptop gpu",
+      "id": "mobile",
+      "ram": 8,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 3983,
+            "borderline": 32149,
+            "estimated": 8574,
+            "likely": 5036,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 104410
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 3983,
+            "borderline": 32149,
+            "estimated": 8574,
+            "likely": 5036,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 104410
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 3983,
+            "borderline": 32149,
+            "estimated": 8574,
+            "likely": 5036,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 104410
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 3983,
+            "borderline": 32210,
+            "estimated": 8664,
+            "likely": 5106,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 104189
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 233,
+          "gainedPositive": 131,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 221,
+          "transitions": {
+            "borderline->likely": {
+              "count": 6,
+              "firstAppIds": [
+                957770,
+                2890230,
+                3267050,
+                4084130,
+                4245760,
+                4395510
+              ],
+              "sha256SortedIds": "e80c13ae469782381d3500c6ed1c4812b4dc11e08487fea32ec63d68db9c81c7"
+            },
+            "likely->borderline": {
+              "count": 6,
+              "firstAppIds": [
+                200210,
+                1042550,
+                1571880,
+                1597520,
+                2458080,
+                3081320
+              ],
+              "sha256SortedIds": "5c17b8bbecdbb642039fecde6ea70c91e40346eaca0f335636e599bc497b5954"
+            },
+            "unknown->borderline": {
+              "count": 61,
+              "firstAppIds": [
+                742120,
+                771690,
+                792560
+              ],
+              "sha256SortedIds": "2e921c20843538cf05afd0defa387edafabfc10dbdc4b30de378b0e79b310e6e"
+            },
+            "unknown->estimated": {
+              "count": 90,
+              "firstAppIds": [
+                1063730,
+                1113120,
+                1403310
+              ],
+              "sha256SortedIds": "678d0497580fd605b1379f51883f973c818c6428ed5f70aa5a27a3adccdef408"
+            },
+            "unknown->likely": {
+              "count": 70,
+              "firstAppIds": [
+                687860,
+                690370,
+                863460
+              ],
+              "sha256SortedIds": "15ade191050ef0575ff6a1dbd3fa80e32e8f6b312b7d38a9f05f63be41167a68"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 5 2600",
+      "gpu": "amd radeon rx 580 8gb",
+      "id": "polaris",
+      "ram": 16,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 470,
+            "borderline": 42424,
+            "estimated": 1633,
+            "likely": 5414,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 104211
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 470,
+            "borderline": 42424,
+            "estimated": 1633,
+            "likely": 5414,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 104211
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 470,
+            "borderline": 42424,
+            "estimated": 1633,
+            "likely": 5414,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 104211
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 470,
+            "borderline": 42579,
+            "estimated": 1639,
+            "likely": 5506,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103958
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 258,
+          "gainedPositive": 247,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 253,
+          "transitions": {
+            "borderline->likely": {
+              "count": 4,
+              "firstAppIds": [
+                1191550,
+                2890230,
+                3267050,
+                4084130
+              ],
+              "sha256SortedIds": "642aa0a8b3cd80ccaa5a822f672432734620f4660851c69f91034e65b44c8e0c"
+            },
+            "estimated->borderline": {
+              "count": 1,
+              "firstAppIds": [
+                1457940
+              ],
+              "sha256SortedIds": "eb395e8e05a8041581451abfb7cf4bbb6931085765bfaecc12d742c707cae973"
+            },
+            "unknown->borderline": {
+              "count": 158,
+              "firstAppIds": [
+                251810,
+                561440,
+                647640
+              ],
+              "sha256SortedIds": "7cb8186a9a8915612f4a9104c32cdd20729e4dda63e48018216951ac5937dffd"
+            },
+            "unknown->estimated": {
+              "count": 7,
+              "firstAppIds": [
+                2189620,
+                2300120,
+                2382230,
+                2478450,
+                3340740,
+                3955350,
+                4141790
+              ],
+              "sha256SortedIds": "d89d040eb9341bcb229189da6284714ba5359303136f8214af8545783a0f954c"
+            },
+            "unknown->likely": {
+              "count": 88,
+              "firstAppIds": [
+                687860,
+                690370,
+                771690
+              ],
+              "sha256SortedIds": "374a39e00f8bb16cbc30486a9dde171122bd58c4cfe8761634f22a1260b3d30a"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 5 3600",
+      "gpu": "amd radeon rx 6600",
+      "id": "entry",
+      "ram": 16,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 272,
+            "borderline": 42711,
+            "estimated": 1005,
+            "likely": 5526,
+            "minimum": 11,
+            "tested": 0,
+            "unknown": 104627
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 272,
+            "borderline": 42711,
+            "estimated": 1005,
+            "likely": 5526,
+            "minimum": 11,
+            "tested": 0,
+            "unknown": 104627
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 272,
+            "borderline": 42711,
+            "estimated": 1005,
+            "likely": 5526,
+            "minimum": 11,
+            "tested": 0,
+            "unknown": 104627
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 272,
+            "borderline": 42875,
+            "estimated": 1008,
+            "likely": 5617,
+            "minimum": 11,
+            "tested": 0,
+            "unknown": 104369
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 262,
+          "gainedPositive": 255,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 258,
+          "transitions": {
+            "borderline->likely": {
+              "count": 4,
+              "firstAppIds": [
+                1191550,
+                2890230,
+                3267050,
+                4084130
+              ],
+              "sha256SortedIds": "642aa0a8b3cd80ccaa5a822f672432734620f4660851c69f91034e65b44c8e0c"
+            },
+            "unknown->borderline": {
+              "count": 168,
+              "firstAppIds": [
+                251810,
+                561440,
+                740730
+              ],
+              "sha256SortedIds": "2b52bf5bf598432e845ac0cd47cabcadc7c29484260915ea4687c4fa5547490c"
+            },
+            "unknown->estimated": {
+              "count": 3,
+              "firstAppIds": [
+                2189620,
+                3955350,
+                4141790
+              ],
+              "sha256SortedIds": "89f2402aa7895c50bc73621a5155557d9b0868e3cb50c816ccc6dd18e39f0865"
+            },
+            "unknown->likely": {
+              "count": 87,
+              "firstAppIds": [
+                687860,
+                690370,
+                771690
+              ],
+              "sha256SortedIds": "48077979ef651a94c105758eac6df9e901e70f136b1006b3ba9fc3b99f02e3f9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 5 5600",
+      "gpu": "nvidia rtx 3060",
+      "id": "ampere",
+      "ram": 16,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 265,
+            "borderline": 42824,
+            "estimated": 755,
+            "likely": 5848,
+            "minimum": 5,
+            "tested": 0,
+            "unknown": 104455
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 265,
+            "borderline": 42824,
+            "estimated": 755,
+            "likely": 5848,
+            "minimum": 5,
+            "tested": 0,
+            "unknown": 104455
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 265,
+            "borderline": 42824,
+            "estimated": 755,
+            "likely": 5848,
+            "minimum": 5,
+            "tested": 0,
+            "unknown": 104455
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 265,
+            "borderline": 42983,
+            "estimated": 759,
+            "likely": 5940,
+            "minimum": 5,
+            "tested": 0,
+            "unknown": 104200
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 261,
+          "gainedPositive": 251,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 255,
+          "transitions": {
+            "borderline->likely": {
+              "count": 4,
+              "firstAppIds": [
+                1191550,
+                2890230,
+                3267050,
+                4084130
+              ],
+              "sha256SortedIds": "642aa0a8b3cd80ccaa5a822f672432734620f4660851c69f91034e65b44c8e0c"
+            },
+            "likely->borderline": {
+              "count": 2,
+              "firstAppIds": [
+                200210,
+                1571880
+              ],
+              "sha256SortedIds": "f3374ee8178e91dbb47fe6ffe66e538fe10ca042ef4d98e23f9457d62d6ca743"
+            },
+            "unknown->borderline": {
+              "count": 161,
+              "firstAppIds": [
+                251810,
+                561440,
+                740730
+              ],
+              "sha256SortedIds": "98dbd4935b5064c7d10aaf225e79df4f6fc9c73dc8f9a037f924818149636f8d"
+            },
+            "unknown->estimated": {
+              "count": 4,
+              "firstAppIds": [
+                2189620,
+                2282010,
+                3955350,
+                4141790
+              ],
+              "sha256SortedIds": "aa09c7d2cc33884d3d650cd89e3ee7c2db7f33d09819cbc5912696c6cde563b4"
+            },
+            "unknown->likely": {
+              "count": 90,
+              "firstAppIds": [
+                687860,
+                690370,
+                771690
+              ],
+              "sha256SortedIds": "8a996a824074a0b33ad36c8508419124669902ab2fec787f328e42cf9ac8ef6d"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i7-13700k",
+      "gpu": "nvidia rtx 4060",
+      "id": "ada",
+      "ram": 32,
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 87,
+            "borderline": 37075,
+            "estimated": 85,
+            "likely": 13168,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103737
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 87,
+            "borderline": 37075,
+            "estimated": 85,
+            "likely": 13168,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103737
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 87,
+            "borderline": 37075,
+            "estimated": 85,
+            "likely": 13168,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103737
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 87,
+            "borderline": 37219,
+            "estimated": 85,
+            "likely": 13285,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103476
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 262,
+          "gainedPositive": 261,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 261,
+          "transitions": {
+            "borderline->likely": {
+              "count": 1,
+              "firstAppIds": [
+                957770
+              ],
+              "sha256SortedIds": "ecfdfea6cda73257bba17bc4d0dca2dc09c1e23c218e904888aa17bec21930e2"
+            },
+            "unknown->borderline": {
+              "count": 145,
+              "firstAppIds": [
+                251810,
+                561440,
+                792560
+              ],
+              "sha256SortedIds": "8a62d98b9bcd514d7c83383ca9dadeeb06119711aaa69cac1f7f23835ff90a8f"
+            },
+            "unknown->likely": {
+              "count": 116,
+              "firstAppIds": [
+                647640,
+                687860,
+                690370
+              ],
+              "sha256SortedIds": "8506ae63aa65623b3bec0c06b9040579828c2b5be1f1c10843afc9fa0074928a"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sampled": [
+    {
+      "cpu": "intel pentium dual-core t2350",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L1",
+      "ram": 8,
+      "stratum": "partial",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5064,
+            "borderline": 8036,
+            "estimated": 17200,
+            "likely": 192,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 123660
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 5063,
+            "borderline": 2984,
+            "estimated": 17154,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 128951
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 5064,
+            "borderline": 8036,
+            "estimated": 17200,
+            "likely": 192,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 123660
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 5064,
+            "borderline": 8036,
+            "estimated": 17319,
+            "likely": 192,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 123541
+          },
+          "paired": false
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 5293,
+          "gainedPositive": 5244,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 5291,
+          "transitions": {
+            "borderline->likely": {
+              "count": 1,
+              "firstAppIds": [
+                705620
+              ],
+              "sha256SortedIds": "91c1f28bd739ff01df93ed812fb3b22e341e5d3fecac80e2898efc49dc5ac9d4"
+            },
+            "estimated->below": {
+              "count": 1,
+              "firstAppIds": [
+                3415580
+              ],
+              "sha256SortedIds": "347242c460b6dfe2bbf8721c16ab6c85aedead4625fe2fc62b083c5e6d545d94"
+            },
+            "unknown->borderline": {
+              "count": 5053,
+              "firstAppIds": [
+                220,
+                1200,
+                1250
+              ],
+              "sha256SortedIds": "0659f56a450bf8329773f3f3629efe1b0f6c915e55091eb89f1764dd4e388168"
+            },
+            "unknown->estimated": {
+              "count": 47,
+              "firstAppIds": [
+                489100,
+                752910,
+                788490
+              ],
+              "sha256SortedIds": "0b58afc6801e8ee73f37111ae38af33a04b1739ca8a1fb0cfc0d9adec47e47e0"
+            },
+            "unknown->likely": {
+              "count": 191,
+              "firstAppIds": [
+                219680,
+                239840,
+                269630
+              ],
+              "sha256SortedIds": "21fe1a441c8864738cd675764f1f177bb8e986b0c211b6e411991992f2d9fb19"
+            }
+          }
+        },
+        "g1b": {
+          "changed": 119,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 119,
+          "transitions": {
+            "unknown->estimated": {
+              "count": 119,
+              "firstAppIds": [
+                840420,
+                1063730,
+                1113120
+              ],
+              "sha256SortedIds": "45788661596fd42496d7ee95eb328786b9159152d3c19dee638e24931bcf6f0a"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd phenom ii x3 b77",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L2",
+      "ram": 8,
+      "stratum": "partial",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5063,
+            "borderline": 19248,
+            "estimated": 18082,
+            "likely": 591,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 111168
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 5063,
+            "borderline": 2940,
+            "estimated": 17154,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 128995
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 5063,
+            "borderline": 19248,
+            "estimated": 18082,
+            "likely": 591,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 111168
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 5063,
+            "borderline": 19248,
+            "estimated": 18204,
+            "likely": 591,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 111046
+          },
+          "paired": false
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 17827,
+          "gainedPositive": 16899,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 17827,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 16308,
+              "firstAppIds": [
+                220,
+                340,
+                620
+              ],
+              "sha256SortedIds": "0f885183a0c25a592e09a096455cc410fa04a27cd53bd676c3336a444a1a8516"
+            },
+            "unknown->estimated": {
+              "count": 928,
+              "firstAppIds": [
+                222440,
+                238960,
+                288860
+              ],
+              "sha256SortedIds": "8a1df470963d60901c86b05abf791e3d93d538943b85e522444b4be08dbf38ab"
+            },
+            "unknown->likely": {
+              "count": 591,
+              "firstAppIds": [
+                200390,
+                209080,
+                219680
+              ],
+              "sha256SortedIds": "c9a5fad5fb44020ad2dbc0c9f4810e1c273f305201709e3ebeebbc1b0000edc8"
+            }
+          }
+        },
+        "g1b": {
+          "changed": 122,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 122,
+          "transitions": {
+            "unknown->estimated": {
+              "count": 122,
+              "firstAppIds": [
+                251810,
+                840420,
+                1063730
+              ],
+              "sha256SortedIds": "7bb11f2e5a1b98af2203d6ecaca4b0d7d69ccd4e3505b44f61687e041e770ab7"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd athlon x2 7550",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L3",
+      "ram": 8,
+      "stratum": "partial",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5063,
+            "borderline": 17819,
+            "estimated": 17655,
+            "likely": 573,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 113042
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 5063,
+            "borderline": 2985,
+            "estimated": 17154,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 128950
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 5063,
+            "borderline": 17819,
+            "estimated": 17655,
+            "likely": 573,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 113042
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 5063,
+            "borderline": 17819,
+            "estimated": 17775,
+            "likely": 573,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 112922
+          },
+          "paired": false
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 15908,
+          "gainedPositive": 15407,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 15908,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 14834,
+              "firstAppIds": [
+                220,
+                340,
+                1200
+              ],
+              "sha256SortedIds": "5fa892ef529214d895a3f4f76f255f4b87feed39ca3d04bbbd9cb2d61ddbefe3"
+            },
+            "unknown->estimated": {
+              "count": 501,
+              "firstAppIds": [
+                222440,
+                288860,
+                290080
+              ],
+              "sha256SortedIds": "406befa3708928d36596bf3122cc5d4528b6ed4a9c179716db5ca7343b5aacb8"
+            },
+            "unknown->likely": {
+              "count": 573,
+              "firstAppIds": [
+                200390,
+                209080,
+                219680
+              ],
+              "sha256SortedIds": "3228f48c56ed11c145bb896d746e4f8b0310a70d95fb5bbce3abaf489714dd20"
+            }
+          }
+        },
+        "g1b": {
+          "changed": 120,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 120,
+          "transitions": {
+            "unknown->estimated": {
+              "count": 120,
+              "firstAppIds": [
+                251810,
+                840420,
+                1063730
+              ],
+              "sha256SortedIds": "dbfb6a879a822b60bf24ccc85d502a7ec36d1d822430e8844ab07932c9f7fb19"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd phenom ii x6 1075t black edition",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L4",
+      "ram": 8,
+      "stratum": "partial",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5405,
+            "borderline": 19119,
+            "estimated": 17936,
+            "likely": 586,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 111106
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 5063,
+            "borderline": 2940,
+            "estimated": 17154,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 128995
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 5405,
+            "borderline": 19119,
+            "estimated": 17936,
+            "likely": 586,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 111106
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 5405,
+            "borderline": 19119,
+            "estimated": 18057,
+            "likely": 586,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 110985
+          },
+          "paired": false
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 17960,
+          "gainedPositive": 16765,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 17889,
+          "transitions": {
+            "estimated->below": {
+              "count": 71,
+              "firstAppIds": [
+                745900,
+                771810,
+                791240
+              ],
+              "sha256SortedIds": "a82bf0c832ff35f57db27ba6420ee15ef7a90e809bf0e41dd37a567b2fc5e1e9"
+            },
+            "unknown->below": {
+              "count": 271,
+              "firstAppIds": [
+                244450,
+                313780,
+                342910
+              ],
+              "sha256SortedIds": "cf87acacda59987653274d7a91572344459bac469c0b664cadc0fb1db4187660"
+            },
+            "unknown->borderline": {
+              "count": 16179,
+              "firstAppIds": [
+                220,
+                340,
+                620
+              ],
+              "sha256SortedIds": "c9a9e4e060b2e7754951cbb4bd5a9511d9d62db640b1d9e8504545d22e97cf98"
+            },
+            "unknown->estimated": {
+              "count": 853,
+              "firstAppIds": [
+                222440,
+                238960,
+                288860
+              ],
+              "sha256SortedIds": "41ba09578935a0e15843e72ad8d873a183973a260564c3b8572ab24a12347f55"
+            },
+            "unknown->likely": {
+              "count": 586,
+              "firstAppIds": [
+                200390,
+                209080,
+                219680
+              ],
+              "sha256SortedIds": "21b858b60a64d4c6331c83f7f90e2ed70a5d619daec3befceeb7b316344d0c12"
+            }
+          }
+        },
+        "g1b": {
+          "changed": 121,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 121,
+          "transitions": {
+            "unknown->estimated": {
+              "count": 121,
+              "firstAppIds": [
+                251810,
+                840420,
+                1063730
+              ],
+              "sha256SortedIds": "c4f500170df74fb4c18004c95a70dad3490835fc2892a843670059a9f225260e"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd athlon x2 5000b",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L5",
+      "ram": 8,
+      "stratum": "partial",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5063,
+            "borderline": 18109,
+            "estimated": 17759,
+            "likely": 577,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 112644
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 5063,
+            "borderline": 2985,
+            "estimated": 17154,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 128950
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 5063,
+            "borderline": 18109,
+            "estimated": 17759,
+            "likely": 577,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 112644
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 5063,
+            "borderline": 18109,
+            "estimated": 17879,
+            "likely": 577,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 112524
+          },
+          "paired": false
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 16306,
+          "gainedPositive": 15701,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 16306,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 15124,
+              "firstAppIds": [
+                220,
+                340,
+                1200
+              ],
+              "sha256SortedIds": "270c526a8343e01be8754d2baeb19d47eae4b62b08de3daf6940bf803ce6d6bc"
+            },
+            "unknown->estimated": {
+              "count": 605,
+              "firstAppIds": [
+                222440,
+                238960,
+                288860
+              ],
+              "sha256SortedIds": "95b93fb19427e598a475854fd0f57498d1723ab78a665f03030e385cf28b461c"
+            },
+            "unknown->likely": {
+              "count": 577,
+              "firstAppIds": [
+                200390,
+                209080,
+                219680
+              ],
+              "sha256SortedIds": "46f5df3a8e6e526df11a188a314f17f549057ae2764c45eddbfe4f059a64a522"
+            }
+          }
+        },
+        "g1b": {
+          "changed": 120,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 120,
+          "transitions": {
+            "unknown->estimated": {
+              "count": 120,
+              "firstAppIds": [
+                251810,
+                840420,
+                1063730
+              ],
+              "sha256SortedIds": "dbfb6a879a822b60bf24ccc85d502a7ec36d1d822430e8844ab07932c9f7fb19"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i3-4110m",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L6",
+      "ram": 8,
+      "stratum": "documented-no-turbo",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 6926,
+            "borderline": 19688,
+            "estimated": 17349,
+            "likely": 1908,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 108281
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 6926,
+            "borderline": 19688,
+            "estimated": 17349,
+            "likely": 1908,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 108281
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 6926,
+            "borderline": 19688,
+            "estimated": 17349,
+            "likely": 1908,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 108281
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 6926,
+            "borderline": 23149,
+            "estimated": 23095,
+            "likely": 2191,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 98791
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 9499,
+          "gainedPositive": 3744,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 9490,
+          "transitions": {
+            "borderline->likely": {
+              "count": 9,
+              "firstAppIds": [
+                349530,
+                435790,
+                505330,
+                1116580,
+                1285560,
+                1398070,
+                2461460,
+                2522620,
+                3932920
+              ],
+              "sha256SortedIds": "8f24cd11ada5dc54e1d886871a775d3c8b0152cf0bdf0a9248a8840fe075f0b7"
+            },
+            "unknown->borderline": {
+              "count": 3470,
+              "firstAppIds": [
+                4420,
+                10230,
+                15120
+              ],
+              "sha256SortedIds": "8fd05be96a0b3769cd48a567869a8b24063b982a10013fe2515ca16892efd980"
+            },
+            "unknown->estimated": {
+              "count": 5746,
+              "firstAppIds": [
+                2280,
+                16900,
+                200210
+              ],
+              "sha256SortedIds": "c29ec4a7b003d16061108e5d9118409694dc3ee3036b848eb14e2a5d90c4cfad"
+            },
+            "unknown->likely": {
+              "count": 274,
+              "firstAppIds": [
+                18110,
+                226840,
+                230230
+              ],
+              "sha256SortedIds": "4dbb1e9fa8a837120aa9a669aab9e4304935c7e692802b79ba97138998979274"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i3-6006u",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L7",
+      "ram": 8,
+      "stratum": "documented-no-turbo",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 6926,
+            "borderline": 18823,
+            "estimated": 17180,
+            "likely": 1321,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109902
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 6926,
+            "borderline": 18823,
+            "estimated": 17180,
+            "likely": 1321,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109902
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 6926,
+            "borderline": 18823,
+            "estimated": 17180,
+            "likely": 1321,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109902
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 6926,
+            "borderline": 22551,
+            "estimated": 23795,
+            "likely": 1596,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 99284
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 10681,
+          "gainedPositive": 4017,
+          "lostAssessment": 14,
+          "lostPositive": 14,
+          "recoveredAssessment": 10632,
+          "transitions": {
+            "borderline->likely": {
+              "count": 35,
+              "firstAppIds": [
+                65740,
+                315860,
+                325150
+              ],
+              "sha256SortedIds": "0ae0d452b63442ba33ecfed2d0f1676235944d139e52383f9b30dfbf2d3603d3"
+            },
+            "borderline->unknown": {
+              "count": 14,
+              "firstAppIds": [
+                24010,
+                263040,
+                317440,
+                342650,
+                386540,
+                409280,
+                423180,
+                441640,
+                562410,
+                693250,
+                971680,
+                1029240,
+                1092210,
+                1127290
+              ],
+              "sha256SortedIds": "6f2fc53c9d0648e41108a01ad51252392360279318b34dd8aed8b90e966b36d8"
+            },
+            "unknown->borderline": {
+              "count": 3777,
+              "firstAppIds": [
+                340,
+                4420,
+                8870
+              ],
+              "sha256SortedIds": "6b64728225c0b46c1702950c48db04e98830663748b34eaaf4cd2d5e39dab92d"
+            },
+            "unknown->estimated": {
+              "count": 6615,
+              "firstAppIds": [
+                2280,
+                16900,
+                200210
+              ],
+              "sha256SortedIds": "ca5e05633c0fd6b079df0292dff09d622eaf25cf0e593e63e89ed92b249bc5cd"
+            },
+            "unknown->likely": {
+              "count": 240,
+              "firstAppIds": [
+                18110,
+                226840,
+                230230
+              ],
+              "sha256SortedIds": "7d93abbb1cd5fe09a6f651824204cb4431c00c67bc94b1bdeafbc8ea323d1e7c"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd a10-6800k",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L8",
+      "ram": 8,
+      "stratum": "AMD-APU",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5173,
+            "borderline": 19895,
+            "estimated": 18284,
+            "likely": 1682,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109118
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 5173,
+            "borderline": 19895,
+            "estimated": 18284,
+            "likely": 1682,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109118
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 5173,
+            "borderline": 19895,
+            "estimated": 18284,
+            "likely": 1682,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109118
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 5173,
+            "borderline": 24949,
+            "estimated": 20936,
+            "likely": 1962,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 101132
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 7994,
+          "gainedPositive": 5334,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 7986,
+          "transitions": {
+            "borderline->likely": {
+              "count": 8,
+              "firstAppIds": [
+                349530,
+                435790,
+                1116580,
+                1285560,
+                1398070,
+                2461460,
+                2522620,
+                3932920
+              ],
+              "sha256SortedIds": "517b49fcb68ec461724fbd121e15be6368a0fd02915cfaec8afa664659bd419b"
+            },
+            "unknown->borderline": {
+              "count": 5062,
+              "firstAppIds": [
+                47920,
+                200210,
+                206480
+              ],
+              "sha256SortedIds": "99b9c261f3f05ed09c33c80393d6afaf91c2fc8daa5832e7bbe5e357835dc91b"
+            },
+            "unknown->estimated": {
+              "count": 2652,
+              "firstAppIds": [
+                2280,
+                16900,
+                239140
+              ],
+              "sha256SortedIds": "6fedfc188a6f10c76cbeb7f217ebb877e531efe6d497c56eab604af3f30b079f"
+            },
+            "unknown->likely": {
+              "count": 272,
+              "firstAppIds": [
+                18110,
+                226840,
+                230230
+              ],
+              "sha256SortedIds": "67bcca00532b073ea19d4cd8f7026b7e2bf7ffd365eabe4c4b097eef83086ef7"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd a10-7700k",
+      "gpu": "nvidia gt 1030 gddr5",
+      "id": "L9",
+      "ram": 8,
+      "stratum": "AMD-APU",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5377,
+            "borderline": 19767,
+            "estimated": 18212,
+            "likely": 1678,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109118
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 5377,
+            "borderline": 19767,
+            "estimated": 18212,
+            "likely": 1678,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109118
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 5377,
+            "borderline": 19767,
+            "estimated": 18212,
+            "likely": 1678,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 109118
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 5377,
+            "borderline": 23513,
+            "estimated": 22038,
+            "likely": 2042,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 101182
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 7948,
+          "gainedPositive": 4110,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 7936,
+          "transitions": {
+            "borderline->likely": {
+              "count": 12,
+              "firstAppIds": [
+                339210,
+                349530,
+                435790,
+                609720,
+                884880,
+                898120,
+                1116580,
+                1285560,
+                1398070,
+                2461460,
+                2522620,
+                3932920
+              ],
+              "sha256SortedIds": "029e82e742b05b70ae0f9be1852c08f74427b5d49af227495d3b4609c82ca259"
+            },
+            "unknown->borderline": {
+              "count": 3758,
+              "firstAppIds": [
+                47920,
+                200210,
+                206480
+              ],
+              "sha256SortedIds": "c3915ebbf448e51827cfb51c3a980649e8442d5d2c1563ee689ad5c78d291b74"
+            },
+            "unknown->estimated": {
+              "count": 3826,
+              "firstAppIds": [
+                2280,
+                16900,
+                239140
+              ],
+              "sha256SortedIds": "6d1c72127a89346b6d510ba22aa6f81ffb7bf109d45ad4c27f402fb6ecd71364"
+            },
+            "unknown->likely": {
+              "count": 352,
+              "firstAppIds": [
+                18110,
+                226840,
+                230230
+              ],
+              "sha256SortedIds": "4defcb4f79076889cadc8131234ac6fe3e86f7b587bca03abfebe29fea89293a"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 3 3300u",
+      "gpu": "amd radeon vega 6",
+      "id": "L10",
+      "ram": 8,
+      "stratum": "linked-Vega",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 4161,
+            "borderline": 18057,
+            "estimated": 25688,
+            "likely": 3193,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103053
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 4161,
+            "borderline": 18057,
+            "estimated": 25688,
+            "likely": 3193,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103053
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 4161,
+            "borderline": 18057,
+            "estimated": 25688,
+            "likely": 3193,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103053
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 4161,
+            "borderline": 18136,
+            "estimated": 25849,
+            "likely": 3193,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 102813
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 240,
+          "gainedPositive": 79,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 240,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 79,
+              "firstAppIds": [
+                599040,
+                687860,
+                690370
+              ],
+              "sha256SortedIds": "dea410eb53f5b6b177a3118db7c0f3b23d356352435c0c53820f7af38e03d0aa"
+            },
+            "unknown->estimated": {
+              "count": 161,
+              "firstAppIds": [
+                251810,
+                742120,
+                810340
+              ],
+              "sha256SortedIds": "db73cab8298b3d4d560f6ad63434f0f069f5c348d36913f020ac08b5388da0f3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 3 7330u",
+      "gpu": "amd radeon vega 6",
+      "id": "L11",
+      "ram": 8,
+      "stratum": "linked-Vega",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 3832,
+            "borderline": 18458,
+            "estimated": 25409,
+            "likely": 3296,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103157
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 3832,
+            "borderline": 18458,
+            "estimated": 25409,
+            "likely": 3296,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103157
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 3832,
+            "borderline": 18458,
+            "estimated": 25409,
+            "likely": 3296,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 103157
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 3832,
+            "borderline": 18536,
+            "estimated": 25570,
+            "likely": 3296,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 102918
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 239,
+          "gainedPositive": 78,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 239,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 78,
+              "firstAppIds": [
+                599040,
+                687860,
+                690370
+              ],
+              "sha256SortedIds": "2da5eca995bb08415841df7e56b282b248802d14e175a1c940c2e674222b8d95"
+            },
+            "unknown->estimated": {
+              "count": 161,
+              "firstAppIds": [
+                251810,
+                742120,
+                810340
+              ],
+              "sha256SortedIds": "3cf618971d515c0a8fad0c28aedcb813dabc4cdf52f857befabb6d8729e5906f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "amd ryzen 5 5600h",
+      "gpu": "amd radeon vega 7",
+      "id": "L12",
+      "ram": 8,
+      "stratum": "linked-Vega",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 3753,
+            "borderline": 21370,
+            "estimated": 21258,
+            "likely": 3420,
+            "minimum": 1,
+            "tested": 0,
+            "unknown": 104350
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 3753,
+            "borderline": 21370,
+            "estimated": 21258,
+            "likely": 3420,
+            "minimum": 1,
+            "tested": 0,
+            "unknown": 104350
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 3753,
+            "borderline": 21370,
+            "estimated": 21258,
+            "likely": 3420,
+            "minimum": 1,
+            "tested": 0,
+            "unknown": 104350
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 3753,
+            "borderline": 21455,
+            "estimated": 21407,
+            "likely": 3422,
+            "minimum": 1,
+            "tested": 0,
+            "unknown": 104114
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 236,
+          "gainedPositive": 87,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 236,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 85,
+              "firstAppIds": [
+                687860,
+                690370,
+                810340
+              ],
+              "sha256SortedIds": "d1e2cc6ce185ff5f1d00e65d0db174f3dfb728e8d50d2746c8c803cf4fb98459"
+            },
+            "unknown->estimated": {
+              "count": 149,
+              "firstAppIds": [
+                251810,
+                740730,
+                742120
+              ],
+              "sha256SortedIds": "9a5e260d27122499997afc45a606622452c664a4f49d06be2d9da28dbab88b6a"
+            },
+            "unknown->likely": {
+              "count": 2,
+              "firstAppIds": [
+                1307870,
+                2879750
+              ],
+              "sha256SortedIds": "147586873c3ed407b38bcedaadee728e7c9bf04adda6f14f6b9561152531e00b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i5-1245ue",
+      "gpu": "intel iris xe 80 eu",
+      "id": "L13",
+      "ram": 8,
+      "stratum": "linked-Iris",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 5649,
+            "borderline": 17422,
+            "estimated": 8572,
+            "likely": 3750,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 118759
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 5649,
+            "borderline": 17422,
+            "estimated": 8572,
+            "likely": 3750,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 118759
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 5649,
+            "borderline": 17422,
+            "estimated": 8572,
+            "likely": 3750,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 118759
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 5649,
+            "borderline": 17422,
+            "estimated": 8660,
+            "likely": 3750,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 118671
+          },
+          "paired": false
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 88,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 88,
+          "transitions": {
+            "unknown->estimated": {
+              "count": 88,
+              "firstAppIds": [
+                251810,
+                840420,
+                1030000
+              ],
+              "sha256SortedIds": "b390373e1f3d4ce7274c8c0f86ad423861a7094f38022d3aa86ab91c0b32a0a3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i7-11390h",
+      "gpu": "intel iris xe 96 eu",
+      "id": "L14",
+      "ram": 8,
+      "stratum": "linked-Iris",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 3822,
+            "borderline": 23973,
+            "estimated": 20414,
+            "likely": 3764,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 102179
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 3822,
+            "borderline": 23973,
+            "estimated": 20414,
+            "likely": 3764,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 102179
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 3822,
+            "borderline": 23973,
+            "estimated": 20414,
+            "likely": 3764,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 102179
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 3822,
+            "borderline": 24060,
+            "estimated": 20545,
+            "likely": 3766,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 101959
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 220,
+          "gainedPositive": 89,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 220,
+          "transitions": {
+            "unknown->borderline": {
+              "count": 87,
+              "firstAppIds": [
+                687860,
+                690370,
+                810340
+              ],
+              "sha256SortedIds": "fc6d9f44a1746c8e882395ec24113a24f01fa58800bab80118f9701df3eb85b6"
+            },
+            "unknown->estimated": {
+              "count": 131,
+              "firstAppIds": [
+                251810,
+                740730,
+                742120
+              ],
+              "sha256SortedIds": "7f16d980eb772ea78e579da7ed2cdaeb635b77567a3ca23d03461dc54d104c40"
+            },
+            "unknown->likely": {
+              "count": 2,
+              "firstAppIds": [
+                1307870,
+                2879750
+              ],
+              "sha256SortedIds": "147586873c3ed407b38bcedaadee728e7c9bf04adda6f14f6b9561152531e00b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel core i5-8265u",
+      "gpu": "intel uhd graphics 620",
+      "id": "L15",
+      "ram": 16,
+      "stratum": "customer",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 717,
+            "borderline": 16030,
+            "estimated": 31162,
+            "likely": 2201,
+            "minimum": 18,
+            "tested": 0,
+            "unknown": 104024
+          },
+          "paired": true
+        },
+        "g0": {
+          "counts": {
+            "below": 717,
+            "borderline": 16030,
+            "estimated": 31162,
+            "likely": 2201,
+            "minimum": 18,
+            "tested": 0,
+            "unknown": 104024
+          },
+          "paired": true
+        },
+        "g1a": {
+          "counts": {
+            "below": 717,
+            "borderline": 16030,
+            "estimated": 31162,
+            "likely": 2201,
+            "minimum": 18,
+            "tested": 0,
+            "unknown": 104024
+          },
+          "paired": true
+        },
+        "g1b": {
+          "counts": {
+            "below": 717,
+            "borderline": 16086,
+            "estimated": 31532,
+            "likely": 2221,
+            "minimum": 18,
+            "tested": 0,
+            "unknown": 103578
+          },
+          "paired": true
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 463,
+          "gainedPositive": 76,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 446,
+          "transitions": {
+            "borderline->likely": {
+              "count": 17,
+              "firstAppIds": [
+                337280,
+                504110,
+                654740,
+                781500,
+                787840,
+                898120,
+                1287220,
+                1860370,
+                2719640,
+                3042280,
+                3054470,
+                3397270,
+                3405070,
+                3668910,
+                4094580,
+                4105010,
+                4180100
+              ],
+              "sha256SortedIds": "a9af739ec5b3c2e4a7dfba3faea62f6a1832a419417029fd2779c11a2e94021f"
+            },
+            "unknown->borderline": {
+              "count": 73,
+              "firstAppIds": [
+                209730,
+                349260,
+                687860
+              ],
+              "sha256SortedIds": "d078f79d6e21003a08ece8e7eddc692c54bfde8af0e34110411f9d38fa8a2a3c"
+            },
+            "unknown->estimated": {
+              "count": 370,
+              "firstAppIds": [
+                251810,
+                407000,
+                432470
+              ],
+              "sha256SortedIds": "d92d5bed4b153a3af505fb7ab97fb3fb397b243f6b2a83363696de7c8b19533a"
+            },
+            "unknown->likely": {
+              "count": 3,
+              "firstAppIds": [
+                1307870,
+                1962030,
+                2879750
+              ],
+              "sha256SortedIds": "a537b802182f7aedeac131e9369a38fd7ae172a518d790cd94e2d6c3f927ae85"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cpu": "intel n200",
+      "gpu": "intel uhd graphics 24eu",
+      "id": "L16",
+      "ram": 8,
+      "stratum": "unsupported-host",
+      "summaries": {
+        "bounds": {
+          "counts": {
+            "below": 3907,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 150245
+          },
+          "paired": false
+        },
+        "g0": {
+          "counts": {
+            "below": 3907,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 150245
+          },
+          "paired": false
+        },
+        "g1a": {
+          "counts": {
+            "below": 3907,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 150245
+          },
+          "paired": false
+        },
+        "g1b": {
+          "counts": {
+            "below": 3907,
+            "borderline": 0,
+            "estimated": 0,
+            "likely": 0,
+            "minimum": 0,
+            "tested": 0,
+            "unknown": 150245
+          },
+          "paired": false
+        }
+      },
+      "transitions": {
+        "bounds": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1a": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        },
+        "g1b": {
+          "changed": 0,
+          "gainedPositive": 0,
+          "lostAssessment": 0,
+          "lostPositive": 0,
+          "recoveredAssessment": 0,
+          "transitions": {}
+        }
+      }
+    }
+  ],
+  "seed": "lowspec-g1b-1/",
+  "stageOrder": [
+    "g0",
+    "g1a",
+    "bounds",
+    "g1b"
+  ]
+}

@@ -25,47 +25,44 @@ test("G1a shared profiles use partial evidence without filling missing clocks or
     const { cores, threads, base_mhz, max_mhz, instruction_sets } = profile(id).cpuDetails;
     assert.deepEqual([cores, threads, base_mhz, max_mhz], fields);
     assert.deepEqual(instruction_sets, []);
-    assert.equal(HARDWARE_REFERENCE.cpu[id], undefined);
+    if (id === "intel core i3-8100h") {
+      assert.equal(HARDWARE_REFERENCE.cpu[id].sourceAdmission, "documented_no_turbo");
+      assert.equal(HARDWARE_REFERENCE.cpu[id].maxMHz, undefined);
+    } else assert.equal(HARDWARE_REFERENCE.cpu[id], undefined);
   }
   const [gpu] = profile("intel n100").gpuAdapters;
   assert.equal(gpu.vram_mib, null);
   assert.equal(gpu.shared_memory_mib, null);
   assert.equal(linkedGraphics("intel n100"), "intel uhd graphics 24eu");
-  assert.equal(linkedGraphics("amd ryzen 5 9600x"), undefined);
-  assert.equal(linkedGraphics("intel core i5-8265u"), undefined);
+  assert.equal(linkedGraphics("amd ryzen 5 9600x"), "amd radeon graphics 128sp");
+  assert.equal(linkedGraphics("intel core i5-8265u"), "intel uhd graphics 620");
 });
 
-// H4 is assigned to G1b. Preserve both the example and the exact affected
-// ordered pairs until the bounds correction can be reviewed separately.
-test("G1a H4 reproduces i5-12450H exceeding its upper estimate against i7-1255U", () => {
+// G1a retains the defect at 82212ac. G1b replays that code and pins its
+// exact failing pairs separately in the development comparison.
+test("G1b H4 compares like core pools in both directions and preserves the original centre", () => {
   const ratio = cpuRatio("intel core i5-12450h", "intel core i7-1255u");
-  assert.deepEqual(ratio, { lower: 0.37447, central: 1.40177, upper: 1.17647 });
-  assert.ok(ratio.central > ratio.upper);
+  assert.deepEqual(ratio, { lower: 0.37447, central: 1.40177, upper: 4.70588 });
+  const reverse = cpuRatio("intel core i7-1255u", "intel core i5-12450h");
+  assert.ok(Math.abs(ratio.upper * reverse.lower - 1) < 0.00002);
+  assert.ok(Math.abs(ratio.central * reverse.central - 1) < 0.00002);
 });
 
-test("G1a H4 preserves exactly the 56 invalid G0 ranges in 57,174 comparable CPU pairs", () => {
+test("G1b all like-architecture, like-mobile CPU bounds include their centre", () => {
   const { cpu } = HARDWARE_REFERENCE;
-  const ids = Object.keys(cpu).sort();
-  const invalid = [];
-  let pairs = 0;
+  const ids = Object.keys(cpu);
+  let original = 0;
   for (const actual of ids) {
     for (const required of ids) {
       const a = cpu[actual], b = cpu[required];
       if (actual === required || a.architecture !== b.architecture || a.mobile !== b.mobile) continue;
-      pairs++;
+      if (!a.sourceAdmission && !b.sourceAdmission) original++;
       const { lower, central, upper } = cpuRatio(actual, required);
-      assert.ok([lower, central, upper].every(Number.isFinite) && lower > 0 && lower <= upper,
+      assert.ok([lower, central, upper].every(Number.isFinite) && lower > 0 && lower <= central && central <= upper,
         `${actual} vs ${required}`);
-      if (central < lower || central > upper) {
-        assert.equal(a.architecture, "golden-cove");
-        invalid.push([actual, required]);
-      }
     }
   }
-  assert.equal(pairs, 57174);
-  assert.equal(invalid.length, 56);
-  // G0 f30bf5a, sorted actual ID then required ID, compact UTF-8 JSON.
-  assert.equal(sha256(JSON.stringify(invalid)), "3b31f97b82fb5dc069ec55170b6ed84fe41383d5c433a2b4d59c651af565ab6b");
+  assert.equal(original, 57174);
 });
 
 // Group without punctuation to find competing owners even when an exact
@@ -114,7 +111,7 @@ for (const [kind, rows] of [["cpu", cpus], ["gpu", gpus]]) {
   });
 }
 
-test("G1a recognises all 20 G0 profiles and keeps the same 18 comparative reference pairs", () => {
+test("G1b recognises all 20 G0 profiles including the two new host-specific pairs", () => {
   const path = "scripts/reliability/cases.json";
   const text = readFileSync(new URL(`../${path}`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
   assert.equal(sha256(text), baseline.sha256TextLF[path]);
@@ -126,9 +123,9 @@ test("G1a recognises all 20 G0 profiles and keeps the same 18 comparative refere
     const config = searchParams(query, info);
     assert.deepEqual([config.cpu, config.gpu, config.ram], [cpu, gpu, ram], id);
     const { hardwareCoverage } = presentProfile(config);
-    const expected = id === "C001" || id === "n100" ? "incomplete" : "estimated";
+    const expected = "estimated";
     assert.deepEqual(hardwareCoverage, { cpu: expected, gpu: expected }, id);
     if (hardwareCoverage.cpu === "estimated" && hardwareCoverage.gpu === "estimated") supported++;
   }
-  assert.equal(supported, 18);
+  assert.equal(supported, 20);
 });

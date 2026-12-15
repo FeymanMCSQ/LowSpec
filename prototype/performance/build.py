@@ -8,10 +8,11 @@ import re
 from pathlib import Path
 from statistics import median
 
-if __package__:
-    from .architectures import gpu_family
-else:  # Also support python prototype/performance/build.py
-    from architectures import gpu_family
+if not __package__:  # Also support python prototype/performance/build.py
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from prototype.performance.admission import apply_hosts, cpu_method, dedicated_family
+from prototype.performance.architectures import gpu_family
 
 DIRECTORY = Path(__file__).resolve().parent
 WIKI = "https://en.wikipedia.org/w/index.php?oldid="
@@ -160,6 +161,14 @@ def build():
             clock = math.sqrt(base * boost) / 1000
             calibration.setdefault(arch, []).append((model, anchor["value"] / (capacity * clock)))
     for model, part in supplemental["cpu"].items():
+        if model not in parts and part.get("evidenceOnly"):
+            admission = cpu_method(model, part)
+            if admission:
+                arch, method = admission
+                parts[model] = {**{k: v for k, v in part.items() if k not in {"evidenceOnly", "supersededTechAPI"}},
+                                "architecture": arch, "sourceAdmission": method,
+                                "sourceFamily": part["architecture"], "status": "manufacturer_or_reference_specification"}
+            continue
         if (model not in parts and not part.get("evidenceOnly") and part.get("architecture") in CPU_ARCHITECTURES
                 and all(part.get(k) for k in ("baseMHz", "maxMHz", "cores", "threads"))):
             parts[model] = {**part, "status": "manufacturer_or_reference_specification"}
@@ -170,11 +179,17 @@ def build():
                             for arch, samples in calibration.items()}
     norm = median(architecture_medians.values())
     pooled = [min(architecture_medians.values()) / norm, max(architecture_medians.values()) / norm]
+    # Per-core transfer baseline over the existing training families only.
+    # Decode width is unknown for the new families. Do not assign them one.
+    core_rates = [rate / norm * CPU_ARCHITECTURES[arch][0] / CPU_ARCHITECTURES[arch][1]
+                  for arch, rate in architecture_medians.items()]
     for model, part in parts.items():
         arch = part["architecture"]
         cores, threads = part["cores"], part["threads"]
-        base, boost = part["baseMHz"], part["maxMHz"]
-        width, shared = CPU_ARCHITECTURES[arch]
+        base = part["baseMHz"]
+        boost = base if part.get("boostStatus") == "inapplicable" else part["maxMHz"]
+        transfer = part.get("sourceAdmission") == "pooled_per_core"
+        width, shared = (median(core_rates), 1) if transfer else CPU_ARCHITECTURES[arch]
         parent = RELATED_ARCHITECTURES.get(arch)
         samples = calibration.get(arch, [])
         borrowed = not samples and bool(calibration.get(parent))
@@ -184,12 +199,14 @@ def build():
         per_cycle = median(relative) if relative else 1
         spread = ([min(relative), max(relative)] if len(relative) >= 2 and not borrowed else pooled)
         spread = [min(spread[0], per_cycle), max(spread[1], per_cycle)]
+        if transfer:
+            spread = [min(core_rates) / width, max(core_rates) / width]
         # Retain only half of the measured per-cycle adjustment on the log
         # scale for ST. Multicopy scores include non-IPC system effects.
         single_scale = math.sqrt(per_cycle)
         st = work_clock(base, boost, part["mobile"], False)
         mt = work_clock(base, boost, part["mobile"], True)
-        performance_cores = part.get("performanceCores", cores)
+        performance_cores = part.get("performanceCores") or cores
         # Hybrid throughput uses only P-cores in the lower scenario. The
         # upper bound uses the scheduler having access to all hardware threads.
         def axis(values, capacity, scale, bounds, max_capacity):
@@ -200,7 +217,8 @@ def build():
             "singleThread": axis(st, width, single_scale, list(map(math.sqrt, spread)), width),
             "multiThread": axis(mt, performance_cores * width / shared, per_cycle, spread, threads * width / shared),
             "architectureAnchors": [m for m, _ in samples],
-            "frontendWidth": width, "coresPerSharedFrontend": shared,
+            **({"pooledPerCoreRate": rounded(width)} if transfer else
+               {"frontendWidth": width, "coresPerSharedFrontend": shared}),
             "relativeRatePerCycle": rounded(per_cycle),
             "relatedArchitecture": parent,
             "status": "experimental_derived" if samples and not borrowed else "experimental_extrapolated",
@@ -239,6 +257,7 @@ def build():
         # Existing board capacities also apply to manually sourced GPU rows,
         # independently of architecture model admission. Partial records and
         # CPU-specific shared memory must never contribute a VRAM floor.
+        admission = dedicated_family(model, options) if model not in gpus else None
         options = [part for part in options if "clockMHz" in part]
         if not options:
             continue
@@ -255,10 +274,15 @@ def build():
             continue
         variants = []
         for part in options:
-            if part.get("evidenceOnly"):
+            if part.get("evidenceOnly") and not admission:
                 continue
-            architecture = gpu_family(part["architecture"])
-            part = {k: v for k, v in part.items() if k not in {"reportedArchitecture", "boostStatus"}}
+            architecture = admission or gpu_family(part["architecture"])
+            part = {k: v for k, v in part.items() if k not in {"reportedArchitecture", "boostStatus", "evidenceOnly"}}
+            if admission:
+                part["sourceAdmission"] = "dedicated_resources"
+                # An unspecified board does not prove a particular VRAM size.
+                if not model.endswith(f' {part["vramMiB"] // 1024}gb'):
+                    part.pop("vramMiB")
             if architecture is None:
                 continue
             shared = part["memory"] == "shared"
@@ -282,8 +306,9 @@ def build():
             "derived": gpu_resources(variant["lanes"], variant["textureUnits"],
                                      variant["pixelUnits"], [clock_base, clock_boost], memory, shared=True),
         }
+    apply_hosts(gpus, supplemental, gpu_resources)
     return {
-        "version": "lowspec-hardware-1.2.0", "licensing": {
+        "version": "lowspec-hardware-1.3.0", "licensing": {
             "specificationTableAdaptations": {"license": CC, "modified": True,
                                                 "sources": {key: source(key) for key in REVISIONS}},
             "supplementalSpecifications": supplemental["provenance"],

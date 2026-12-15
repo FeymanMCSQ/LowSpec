@@ -1,0 +1,622 @@
+{
+  "gameplay": {
+    "all": {
+      "exactAndSameGroup": {
+        "abstainNegative": 6,
+        "abstainPositive": 7,
+        "decisionCoverage": {
+          "denominator": 13,
+          "numerator": 0,
+          "value": 0,
+          "wilson95": [
+            0,
+            0.2281
+          ]
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 13,
+        "precision": {
+          "denominator": 0,
+          "numerator": 0,
+          "value": null
+        },
+        "recall": {
+          "denominator": 7,
+          "numerator": 0,
+          "value": 0,
+          "wilson95": [
+            0,
+            0.35434
+          ]
+        },
+        "tn": 0,
+        "tp": 0
+      },
+      "inclusive": {
+        "abstainNegative": 1,
+        "abstainPositive": 2,
+        "decisionCoverage": {
+          "denominator": 13,
+          "numerator": 10,
+          "value": 0.76923,
+          "wilson95": [
+            0.49743,
+            0.91821
+          ]
+        },
+        "fn": 2,
+        "fp": 2,
+        "n": 13,
+        "precision": {
+          "denominator": 5,
+          "numerator": 3,
+          "value": 0.6,
+          "wilson95": [
+            0.23072,
+            0.88238
+          ]
+        },
+        "recall": {
+          "denominator": 7,
+          "numerator": 3,
+          "value": 0.42857,
+          "wilson95": [
+            0.15822,
+            0.74955
+          ]
+        },
+        "tn": 3,
+        "tp": 3
+      },
+      "ramOnly": {
+        "abstainNegative": 1,
+        "abstainPositive": 1,
+        "decisionCoverage": {
+          "denominator": 13,
+          "numerator": 11,
+          "value": 0.84615,
+          "wilson95": [
+            0.57765,
+            0.95674
+          ]
+        },
+        "fn": 0,
+        "fp": 5,
+        "n": 13,
+        "precision": {
+          "denominator": 11,
+          "numerator": 6,
+          "value": 0.54545,
+          "wilson95": [
+            0.28009,
+            0.78729
+          ]
+        },
+        "recall": {
+          "denominator": 7,
+          "numerator": 6,
+          "value": 0.85714,
+          "wilson95": [
+            0.48687,
+            0.97432
+          ]
+        },
+        "tn": 0,
+        "tp": 6
+      },
+      "strict": {
+        "abstainNegative": 3,
+        "abstainPositive": 5,
+        "decisionCoverage": {
+          "denominator": 13,
+          "numerator": 5,
+          "value": 0.38462,
+          "wilson95": [
+            0.17709,
+            0.64478
+          ]
+        },
+        "fn": 2,
+        "fp": 0,
+        "n": 13,
+        "precision": {
+          "denominator": 0,
+          "numerator": 0,
+          "value": null
+        },
+        "recall": {
+          "denominator": 7,
+          "numerator": 0,
+          "value": 0,
+          "wilson95": [
+            0,
+            0.35434
+          ]
+        },
+        "tn": 3,
+        "tp": 0
+      },
+      "twoAxisParity": {
+        "abstainNegative": 4,
+        "abstainPositive": 3,
+        "decisionCoverage": {
+          "denominator": 13,
+          "numerator": 6,
+          "value": 0.46154,
+          "wilson95": [
+            0.23206,
+            0.70857
+          ]
+        },
+        "fn": 3,
+        "fp": 0,
+        "n": 13,
+        "precision": {
+          "denominator": 1,
+          "numerator": 1,
+          "value": 1,
+          "wilson95": [
+            0.20654,
+            1
+          ]
+        },
+        "recall": {
+          "denominator": 7,
+          "numerator": 1,
+          "value": 0.14286,
+          "wilson95": [
+            0.02568,
+            0.51313
+          ]
+        },
+        "tn": 2,
+        "tp": 1
+      }
+    },
+    "contradictoryInputs": 2,
+    "discrete": {
+      "exactAndSameGroup": {
+        "abstainNegative": 1,
+        "abstainPositive": 2,
+        "decisionCoverage": {
+          "denominator": 3,
+          "numerator": 0,
+          "value": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 3,
+        "precision": {
+          "denominator": 0,
+          "numerator": 0,
+          "value": null
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 0,
+          "value": 0
+        },
+        "tn": 0,
+        "tp": 0
+      },
+      "inclusive": {
+        "abstainNegative": 0,
+        "abstainPositive": 0,
+        "decisionCoverage": {
+          "denominator": 3,
+          "numerator": 3,
+          "value": 1
+        },
+        "fn": 1,
+        "fp": 0,
+        "n": 3,
+        "precision": {
+          "denominator": 1,
+          "numerator": 1,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 1,
+          "value": 0.5
+        },
+        "tn": 1,
+        "tp": 1
+      },
+      "ramOnly": {
+        "abstainNegative": 0,
+        "abstainPositive": 0,
+        "decisionCoverage": {
+          "denominator": 3,
+          "numerator": 3,
+          "value": 1
+        },
+        "fn": 0,
+        "fp": 1,
+        "n": 3,
+        "precision": {
+          "denominator": 3,
+          "numerator": 2,
+          "value": 0.66667
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 2,
+          "value": 1
+        },
+        "tn": 0,
+        "tp": 2
+      },
+      "strict": {
+        "abstainNegative": 0,
+        "abstainPositive": 1,
+        "decisionCoverage": {
+          "denominator": 3,
+          "numerator": 2,
+          "value": 0.66667
+        },
+        "fn": 1,
+        "fp": 0,
+        "n": 3,
+        "precision": {
+          "denominator": 0,
+          "numerator": 0,
+          "value": null
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 0,
+          "value": 0
+        },
+        "tn": 1,
+        "tp": 0
+      },
+      "twoAxisParity": {
+        "abstainNegative": 0,
+        "abstainPositive": 0,
+        "decisionCoverage": {
+          "denominator": 3,
+          "numerator": 3,
+          "value": 1
+        },
+        "fn": 1,
+        "fp": 0,
+        "n": 3,
+        "precision": {
+          "denominator": 1,
+          "numerator": 1,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 1,
+          "value": 0.5
+        },
+        "tn": 1,
+        "tp": 1
+      }
+    },
+    "distinctGames": 5,
+    "distinctInputs": 11,
+    "distinctSystems": 10,
+    "integrated": {
+      "exactAndSameGroup": {
+        "abstainNegative": 5,
+        "abstainPositive": 5,
+        "decisionCoverage": {
+          "denominator": 10,
+          "numerator": 0,
+          "value": 0
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 10,
+        "precision": {
+          "denominator": 0,
+          "numerator": 0,
+          "value": null
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 0,
+          "value": 0
+        },
+        "tn": 0,
+        "tp": 0
+      },
+      "inclusive": {
+        "abstainNegative": 1,
+        "abstainPositive": 2,
+        "decisionCoverage": {
+          "denominator": 10,
+          "numerator": 7,
+          "value": 0.7
+        },
+        "fn": 1,
+        "fp": 2,
+        "n": 10,
+        "precision": {
+          "denominator": 4,
+          "numerator": 2,
+          "value": 0.5
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 2,
+          "value": 0.4
+        },
+        "tn": 2,
+        "tp": 2
+      },
+      "ramOnly": {
+        "abstainNegative": 1,
+        "abstainPositive": 1,
+        "decisionCoverage": {
+          "denominator": 10,
+          "numerator": 8,
+          "value": 0.8
+        },
+        "fn": 0,
+        "fp": 4,
+        "n": 10,
+        "precision": {
+          "denominator": 8,
+          "numerator": 4,
+          "value": 0.5
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 4,
+          "value": 0.8
+        },
+        "tn": 0,
+        "tp": 4
+      },
+      "strict": {
+        "abstainNegative": 3,
+        "abstainPositive": 4,
+        "decisionCoverage": {
+          "denominator": 10,
+          "numerator": 3,
+          "value": 0.3
+        },
+        "fn": 1,
+        "fp": 0,
+        "n": 10,
+        "precision": {
+          "denominator": 0,
+          "numerator": 0,
+          "value": null
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 0,
+          "value": 0
+        },
+        "tn": 2,
+        "tp": 0
+      },
+      "twoAxisParity": {
+        "abstainNegative": 4,
+        "abstainPositive": 3,
+        "decisionCoverage": {
+          "denominator": 10,
+          "numerator": 3,
+          "value": 0.3
+        },
+        "fn": 2,
+        "fp": 0,
+        "n": 10,
+        "precision": {
+          "denominator": 0,
+          "numerator": 0,
+          "value": null
+        },
+        "recall": {
+          "denominator": 5,
+          "numerator": 0,
+          "value": 0
+        },
+        "tn": 1,
+        "tp": 0
+      }
+    },
+    "maxRecallAtZeroFalsePositives": {
+      "denominator": 7,
+      "numerator": 5,
+      "value": 0.71429
+    },
+    "observationsInContradictoryInputs": 4,
+    "servedMeasurementMatches": 0,
+    "thresholdAverageFps": 30
+  },
+  "publisherControls": {
+    "direct": {
+      "exactAndSameGroup": {
+        "abstainNegative": 0,
+        "abstainPositive": 1,
+        "decisionCoverage": {
+          "denominator": 4,
+          "numerator": 3,
+          "value": 0.75
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "precision": {
+          "denominator": 1,
+          "numerator": 1,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 1,
+          "value": 0.5
+        },
+        "tn": 2,
+        "tp": 1
+      },
+      "inclusive": {
+        "abstainNegative": 0,
+        "abstainPositive": 1,
+        "decisionCoverage": {
+          "denominator": 4,
+          "numerator": 3,
+          "value": 0.75
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "precision": {
+          "denominator": 1,
+          "numerator": 1,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 1,
+          "value": 0.5
+        },
+        "tn": 2,
+        "tp": 1
+      },
+      "ramOnly": {
+        "abstainNegative": 0,
+        "abstainPositive": 0,
+        "decisionCoverage": {
+          "denominator": 4,
+          "numerator": 4,
+          "value": 1
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "precision": {
+          "denominator": 2,
+          "numerator": 2,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 2,
+          "value": 1
+        },
+        "tn": 2,
+        "tp": 2
+      },
+      "strict": {
+        "abstainNegative": 0,
+        "abstainPositive": 1,
+        "decisionCoverage": {
+          "denominator": 4,
+          "numerator": 3,
+          "value": 0.75
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "precision": {
+          "denominator": 1,
+          "numerator": 1,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 1,
+          "value": 0.5
+        },
+        "tn": 2,
+        "tp": 1
+      },
+      "twoAxisParity": {
+        "abstainNegative": 0,
+        "abstainPositive": 1,
+        "decisionCoverage": {
+          "denominator": 4,
+          "numerator": 3,
+          "value": 0.75
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 4,
+        "precision": {
+          "denominator": 1,
+          "numerator": 1,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 2,
+          "numerator": 1,
+          "value": 0.5
+        },
+        "tn": 2,
+        "tp": 1
+      }
+    },
+    "mandatoryRamShortfalls": {
+      "classifiedHardFailure": 2,
+      "evaluated": 2,
+      "positiveViolations": 0
+    },
+    "recommendationCases": {
+      "inclusive": {
+        "abstainNegative": 0,
+        "abstainPositive": 0,
+        "decisionCoverage": {
+          "denominator": 14,
+          "numerator": 14,
+          "value": 1
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 14,
+        "precision": {
+          "denominator": 10,
+          "numerator": 10,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 10,
+          "numerator": 10,
+          "value": 1
+        },
+        "tn": 4,
+        "tp": 10
+      },
+      "strict": {
+        "abstainNegative": 0,
+        "abstainPositive": 8,
+        "decisionCoverage": {
+          "denominator": 14,
+          "numerator": 6,
+          "value": 0.42857
+        },
+        "fn": 0,
+        "fp": 0,
+        "n": 14,
+        "precision": {
+          "denominator": 2,
+          "numerator": 2,
+          "value": 1
+        },
+        "recall": {
+          "denominator": 10,
+          "numerator": 2,
+          "value": 0.2
+        },
+        "tn": 4,
+        "tp": 2
+      }
+    }
+  },
+  "scope": "Development replay. Local public Worker, Windows, modernDirectX=1, AppID lookup in All evidence.",
+  "sha256TextLFOrBinary": {
+    "validation/low-end.json": "bdac28fb68935538e318759f94d0b94a72ae4b23ea0e64df0af7869a356de218",
+    "validation/recommendation-cases.json": "c4236c8b8c5f0214538f244511510f98a77e5f7e6b3d0133eaa0839e8e3eb030",
+    "web/releases/catalogue.sqlite": "d871cbf27a157402771106c561fdd8e07c04cc208555e0d7c424a5fa2e563e22"
+  },
+  "snapshot": "921589ebd591759d3b42c295",
+  "uncertainty": "Illustrative Wilson intervals assume independent rows. Repeated games and systems violate that assumption.",
+  "version": "g0-gameplay-v1"
+}

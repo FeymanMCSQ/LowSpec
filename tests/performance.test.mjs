@@ -23,7 +23,10 @@ test("tracked device IDs round-trip through profile normalization and all six ha
   }
   for (const id of Object.keys(reference.gpu)) {
     assert.deepEqual(makeProfile({ gpu: id }).gpus, [id]);
-    assert.equal(typeof compareHardware("gpu", id, "nvidia gtx 970").ratio.central, "number");
+    const record = reference.gpu[id];
+    const host = record.hostOnly ? { cpu: Object.keys(record.hosts)[0] } : null;
+    if (host) assert.equal(compareHardware("gpu", id, "nvidia gtx 970"), null);
+    assert.equal(typeof compareHardware("gpu", id, "nvidia gtx 970", host).ratio.central, "number");
   }
 });
 

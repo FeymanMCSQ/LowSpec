@@ -3,13 +3,15 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { verifyBundle } from "../release-bundle.mjs";
-import { searchParams } from "../../web/catalogue.mjs";
-import { searchCatalogue } from "../../web/full-discovery.mjs";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
 import { openReleaseDatabase } from "../../web/release-database.mjs";
 import { sqliteBinding } from "../../web/sqlite-binding.mjs";
 import cases from "./cases.json" with { type: "json" };
 import matrix from "../../docs/reliability/evidence/matrix.json" with { type: "json" };
 
+const { searchParams } = await import(pathToFileURL(resolve(process.argv[2], "web/catalogue.mjs")));
+const { searchCatalogue } = await import(pathToFileURL(resolve(process.argv[2], "web/full-discovery.mjs")));
 const bundle = await verifyBundle();
 assert.equal(bundle.snapshot, matrix.snapshot);
 assert.equal(bundle.bundle, matrix.bundle);

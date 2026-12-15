@@ -1,4 +1,4 @@
-import { makeCombobox, modelKey, findReportedModel, hostGraphics } from "./hardware-ui.mjs";
+import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { collectGameCsv, saveCsv, wireHardwareExports } from "./exports.mjs";
 import {
@@ -97,29 +97,25 @@ function applyHardwareReport(report) {
   selector.cpu.prefill(cpu ? "" : report.cpu);
   if (cpu) selector.cpu.set(cpu.id);
 
-  const gpus = new Map();
+  const gpus = reportedAdapters(report.gpus, cpu, options.gpus);
   const irisXeReported = report.gpus.some((name) => modelKey(name) === "intelirisxe");
-  for (const name of report.gpus) {
-    const linked = hostGraphics(name, cpu);
-    const model = (linked && options.gpus.find(({ id }) => id === linked)) || findReportedModel(name, options.gpus);
-    if (model) gpus.set(model.id, model);
-  }
   const choices = $("detected-gpus");
   choices.replaceChildren();
-  selector.gpu.prefill(gpus.size === 0 && report.gpus.length === 1 ? report.gpus[0] : "");
-  if (gpus.size === 1) selector.gpu.set(gpus.keys().next().value);
-  if (gpus.size > 1) {
-    for (const gpu of gpus.values()) {
-      const button = create("button", gpu.label, "secondary");
+  const select = ({ name, model }) => model ? selector.gpu.set(model.id) : selector.gpu.prefill(name);
+  if (gpus.length === 1) select(gpus[0]);
+  else selector.gpu.prefill("");
+  if (gpus.length > 1) {
+    for (const gpu of gpus) {
+      const button = create("button", gpu.model?.label ?? gpu.name, "secondary");
       button.type = "button";
       button.addEventListener("click", () => {
-        selector.gpu.set(gpu.id);
+        select(gpu);
         $("gpu").focus();
       });
       choices.append(button);
     }
   }
-  choices.hidden = gpus.size < 2;
+  choices.hidden = gpus.length < 2;
 
   const ram = $("ram");
   ram.value = "";
@@ -133,7 +129,7 @@ function applyHardwareReport(report) {
 
   const missing = [
     !cpu && "processor",
-    gpus.size === 0 && "graphics card",
+    !gpus.some(({ model }) => model) && "graphics card",
     !memoryKnown && "system memory",
   ].filter(Boolean);
   const message = $("hardware-report");
@@ -143,11 +139,11 @@ function applyHardwareReport(report) {
     : "";
   message.textContent = missing.length
     ? `LowSpec couldn’t match the reported ${missing.join(", ")}. Check the fields before searching.${reportedGraphics}${variantHint}`
-    : `Review your detected hardware${gpus.size > 1 ? " and choose a graphics card" : ""}, then select Find games.${reportedGraphics}`;
+    : `Review your detected hardware${gpus.length > 1 ? " and choose a graphics card" : ""}, then select Find games.${reportedGraphics}`;
   message.hidden = false;
   $("field-error").hidden = true;
   $("hardware").scrollIntoView({ block: "start" });
-  if (autoSearch && cpu && gpus.size === 1 && report.gpus.length === 1 && memoryKnown) {
+  if (autoSearch && cpu && gpus.length === 1 && gpus[0].model && memoryKnown) {
     message.textContent = "Used your detected hardware. You can edit these specs at any time.";
     $("profile-form").requestSubmit();
   }
@@ -495,6 +491,12 @@ function useSample() {
 $("profile-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!options) return;
+    if (selector.gpu.needsVariant()) {
+      $("field-error").textContent = "Choose your graphics card variant from the list.";
+      $("field-error").hidden = false;
+      $("gpu").focus();
+      return;
+    }
   const cpu = selector.cpu.value() ?? $("cpu").value.trim();
   const gpu = selector.gpu.value() ?? hostGraphics($("gpu").value, options.cpus.find(({ id }) => id === cpu))
     ?? $("gpu").value.trim();

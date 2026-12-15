@@ -23,7 +23,7 @@ const rated = (counts, total) => Object.fromEntries(Object.entries(counts).map((
 function architectures(kind, id) {
   const part = HARDWARE_REFERENCE[kind][id];
   if (kind === "cpu") return part ? [part.architecture] : [];
-  if (!part) return [];
+  if (!part || part.hostOnly) return [];
   return part.variants ? part.variants.map((variant) => variant.architecture)
     : part.variantsOf.flatMap((name) => architectures(kind, name));
 }

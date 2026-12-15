@@ -87,7 +87,7 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
     if (query.title === "1454400") expect(publicGames.total).toBe(0);
     if (query.title === "698780") expect(publicGames.items[0]?.appid).toBe(698780);
     if (query.cpu === "Intel Processor N100") {
-      expect(publicGames.profile.hardwareCoverage).toEqual({ cpu: "incomplete", gpu: "unrecognised" });
+      expect(publicGames.profile.hardwareCoverage).toEqual({ cpu: "estimated", gpu: "unrecognised" });
       expect(publicGames.items[0]?.appid).toBe(413150);
     }
   }
@@ -153,8 +153,12 @@ test("game-page hardware setup persists through new tabs and return navigation",
   await dialog.getByRole("combobox", { name: "Graphics card", exact: true }).fill("GeForce RTX 4060");
   await dialog.getByLabel("System memory", { exact: true }).selectOption("32");
   await dialog.getByRole("button", { name: "Check compatibility" }).click();
+  await expect(dialog.locator("#picker-error")).toContainText("variant");
+  await dialog.getByRole("option", { name: "NVIDIA GeForce RTX 4060 · desktop", exact: true }).click();
+  await dialog.getByRole("button", { name: "Check compatibility" }).click();
   await expect(dialog).not.toBeVisible();
   await expect(page.locator(".game-specs")).toContainText("13700K");
+  await expect(page.locator(".game-specs")).toContainText("4060");
   await expect(page.locator(".game-specs")).toContainText("32 GiB");
   await expect(page.locator(".game-compatibility .evidence-badge")).toBeVisible();
   const other = await context.newPage();

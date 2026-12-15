@@ -7,6 +7,9 @@ from pathlib import Path
 import re
 from statistics import mean
 import subprocess
+from tempfile import TemporaryDirectory
+
+from .frozen import G0, ROOT, original
 
 POLICIES = ("current", "sentiment", "volume")
 HERE = Path(__file__).resolve().parent
@@ -29,7 +32,13 @@ def nomination_pools(matrix, template):
             or template["matrixSha256LF"] != sha(MATRIX)
             or sha(CASES) != matrix["casesSha256LF"]):
         raise ValueError("Additional nominations require the frozen G0 matrix and cases")
-    data = json.loads(subprocess.check_output(["node", "--experimental-sqlite", str(HERE / "eligible.mjs")]))
+    # Current estimates change Best membership. Use the frozen query modules
+    # against the verified release bundle and retain the original pool digest.
+    (ROOT / ".dist").mkdir(exist_ok=True)
+    with TemporaryDirectory(prefix="eligible-", dir=ROOT / ".dist") as target:
+        original(G0, Path(target))
+        data = json.loads(subprocess.check_output(
+            ["node", "--experimental-sqlite", str(HERE / "eligible.mjs"), target]))
     eligible = {key: set(ids) for key, ids in data["pools"].items()}
     # The Worker could not filter release years in G0. Keep its original returned
     # items for judging, but require confirmed 2020+ dates on new Horror nominations.

@@ -1,6 +1,7 @@
 import { makeProfile } from "../runtime/compatibility.mjs";
 import { gpuCapabilities, HARDWARE_REFERENCE } from "./performance/model.mjs";
-import { HARDWARE_IDENTITIES } from "../runtime/hardware.mjs";
+import { HARDWARE_IDENTITIES, normalizeModel } from "../runtime/hardware.mjs";
+import { hostGraphics } from "./public/host-graphics.mjs";
 import additionalSpecs from "./performance/specifications.json" with { type: "json" };
 
 const intel = (sku) => `https://www.intel.com/content/www/us/en/products/sku/${sku}/specifications.html`;
@@ -78,8 +79,37 @@ export const LOW_END_CONFIGS = [
   { cpu: "intel core i5-6500", gpu: "nvidia gtx 1050", ram: 8 },
 ];
 
+// These associations identify a GPU only on the exact host. Clocks, bandwidth,
+// VRAM and any host-specific comparison still require their own evidence.
+const hostLinks = new Map();
+for (const [id, variants] of Object.entries(additionalSpecs.gpu)) {
+  for (const { hostCpu, memory } of variants) {
+    if (!hostCpu || memory !== "shared") continue;
+    const prior = hostLinks.get(hostCpu);
+    hostLinks.set(hostCpu, prior === undefined || prior === id ? id : null);
+  }
+}
+
 export function linkedGraphics(cpu) {
-  return CPU_SPECS.get(cpu)?.integratedGpu ?? HARDWARE_IDENTITIES.cpu[cpu]?.integratedGpu;
+  const listed = CPU_SPECS.get(cpu)?.integratedGpu ?? HARDWARE_IDENTITIES.cpu[cpu]?.integratedGpu;
+  if (!hostLinks.has(cpu)) return listed;
+  const scoped = hostLinks.get(cpu);
+  return scoped && (!listed || listed === scoped) ? scoped : undefined;
+}
+
+// Stable selector IDs denote the chosen board. A display name without a
+// platform cannot distinguish it from a separate laptop GPU of the same name.
+export const desktopBoards = new Set(Object.keys(HARDWARE_REFERENCE.gpu)
+  .filter(id => HARDWARE_IDENTITIES.gpu[id + " laptop gpu"]));
+const explicitBoards = new Map([...GPU_SPECS.keys(), ...desktopBoards]
+  .map(id => [hardwareLabel(id, "gpu").toLowerCase(), id]));
+
+export function resolveGraphics(name, cpu) {
+  const explicit = explicitBoards.get(name?.toLowerCase());
+  if (explicit) return explicit;
+  const id = hostGraphics(name, { integratedGpu: linkedGraphics(cpu) }) ?? normalizeModel(name, "gpu") ?? name;
+  if (desktopBoards.has(id) && name !== id) return "unlisted:" + name;
+  return id;
 }
 
 export function compareSpecifications(kind, actual, required) {
@@ -97,7 +127,7 @@ export function compareSpecifications(kind, actual, required) {
 }
 
 function instructionSets(id, part) {
-  if (!part) return {};
+  if (!part || part.sourceAdmission) return {};
   const sets = ["sse2", "sse3"];
   const absent = [];
   if (["core2", "nehalem", "k10"].includes(part.architecture)) {
@@ -114,11 +144,13 @@ function instructionSets(id, part) {
 }
 
 export function discoveryProfile({ cpu, gpu, ram, modernDirectX, memoryChannels }, { legacy = false, extended = false } = {}) {
+  cpu = normalizeModel(cpu, "cpu") ?? cpu;
+  gpu = resolveGraphics(gpu, cpu);
   const specs = CPU_SPECS.get(cpu);
   const reference = HARDWARE_REFERENCE.cpu[cpu];
   const part = legacy || (!extended && reference?.architecture === "golden-cove") ? null : reference;
   const video = GPU_SPECS.get(gpu);
-  const capabilities = legacy ? {} : gpuCapabilities(gpu, { cpu });
+  const capabilities = legacy ? {} : gpuCapabilities(gpu, { cpu, memoryChannels });
   return makeProfile({
     cpu: { ...(extended ? additionalSpecs.cpu[cpu] : null), ...part, ...specs,
       ...instructionSets(cpu, legacy ? null : (part ?? specs)), model: cpu },
@@ -135,6 +167,7 @@ export function hardwareLabel(model, kind) {
   if (model.startsWith("unlisted:")) return model.slice("unlisted:".length);
   const known = (kind === "cpu" ? CPU_SPECS : GPU_SPECS).get(model);
   if (known) return known.label;
+  if (kind === "gpu" && desktopBoards.has(model)) return HARDWARE_IDENTITIES.gpu[model].label + " · desktop";
   if (HARDWARE_IDENTITIES[kind][model]) return HARDWARE_IDENTITIES[kind][model].label;
   return model.split(" ").map((word) => {
     if (/^(?:amd|nvidia|rtx|gtx|gts|gt|mx|rx|hd|uhd|gpu|fx|ti|xt|xtx|gre|eu|gb|\d+gb)$/.test(word)) {

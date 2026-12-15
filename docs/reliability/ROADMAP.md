@@ -2,7 +2,7 @@
 
 [Product contract](../PRODUCT_SPEC.md) · [Protocol](../RECOMMENDATION_EVALUATION.md) · [State](STATE.md) · [Issues](ISSUES.md) · [Audit log](AUDIT_LOG.md)
 
-Safi accepted G0's conditional pass and split G1 and G2 into separate reviews. **Only G1a is authorised.** G1b, G2a, G2b, G3, G4, G5A and G5B each require explicit progression. Later acceptance criteria remain proposals. Keep changes in shared production paths, cost at zero, preserve historical evidence and obtain explicit permission for new release data, scope or deployment.
+G0 and G1a received conditional passes. **Only G1b is authorised.** G2a, G2b, G3, G4, G5A and G5B each require explicit progression. Later acceptance criteria remain proposals. Keep changes in shared production paths, cost at zero, preserve historical evidence and obtain explicit permission for new release data, scope or deployment.
 
 At each stop, freeze a candidate SHA and data hashes. Compare it with G0 and the last approved candidate on identical inputs, including losses, subgroup results and failed cases. Publish permitted evidence, test and skip counts, open issues and a reproduction guide on an authorised branch. Record the independent outcome and owner decision separately. Block on a mandatory violation, data leak, inaccessible eligible titles or unreviewed material regression. Insufficient labels means insufficient evidence for a quality claim.
 
@@ -19,6 +19,7 @@ Include G0-A02 through A04 and prepare independent evaluation material for A01. 
 ## G1b · comparative integrity and host-aware identification
 
 Validate comparative estimates and the selector, host and DxDiag paths. Correct H4 here. Keep the effects of bounds changes and hardware admission separate.
+- Freeze a bounded independent-source set with the auditor before final scoring. Separate source fidelity, coverage and empirical accuracy. Check the effects of partial specifications outside the fixed panel, including losses.
 - Require traceable support for each admitted field and model, zero invalid ranges or new identity collisions, central estimates inside their stated scenarios, and no unsupported variant selection. Check shared memory, host, laptop power, RAM channels and desktop variants. Preserve partial checks without inventing comparisons.
 - Improve supported pairs above 18/20 on the fixed panel **with verified evidence**, preserve supported cases and demonstrate improved useful support in a separately sampled low-end panel. Report unresolved cases even if the count target proves infeasible. Require no regression in verified identification, safe deferral or comparable benchmark direction and error on frozen applicable cohorts. Review applicability separately for CPUs and GPUs. Cover C001 and N100 explicitly.
 
@@ -31,6 +32,7 @@ Hold the assessor fixed in G2a, then hold extracted requirements fixed for G2b m
 ## G2b · prediction and calibration
 
 Investigate the bounded feasibility of measured or defensibly estimated 720p Low ranges for C002. Leave unsupported scenarios unknown. Universal FPS prediction is outside scope.
+- Investigate C002's follow-up on publisher minima versus real playability. Evaluate the distinction against observed gameplay separately from documented mandatory constraints.
 
 - Compare G0, prior approved, simple RAM, exact, point, benchmark where applicable, specification and justified hybrid policies. Predeclare the primary policy and trade-off on development data. Require higher end-to-end recall without lower precision at the agreed operating point versus the best eligible baseline, or send the measured trade-off for explicit review before acceptance. Report both recommendation tiers, abstentions, false positives and negatives, uncertainty and subgroup losses. Preserve meaningful partial evidence and zero positive violations on mandatory controls.
 - Resolve the fastest-run selection risk. Keep exact gameplay scenarios distinct. Target 200 independent observations and 80% recall with 90% precision provisionally. Require fresh evidence and pre-agreed precision/recall floors before evaluation. The 13 exposed cases cannot certify those goals.

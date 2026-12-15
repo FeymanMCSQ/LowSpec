@@ -1,0 +1,178 @@
+{
+  "all": {
+    "bounds": {
+      "containment": 280,
+      "correctDirection": 180,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.421376
+    },
+    "clock": {
+      "containment": null,
+      "correctDirection": 260,
+      "covered": 378,
+      "medianAbsoluteLogRatioError": 0.34532
+    },
+    "clockCores": {
+      "containment": null,
+      "correctDirection": 293,
+      "covered": 378,
+      "medianAbsoluteLogRatioError": 0.230854
+    },
+    "clockThreads": {
+      "containment": null,
+      "correctDirection": 323,
+      "covered": 378,
+      "medianAbsoluteLogRatioError": 0.138825
+    },
+    "g0": {
+      "containment": 278,
+      "correctDirection": 180,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.421376
+    },
+    "g1a": {
+      "containment": 278,
+      "correctDirection": 180,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.421376
+    },
+    "g1b": {
+      "containment": 358,
+      "correctDirection": 254,
+      "covered": 378,
+      "medianAbsoluteLogRatioError": 0.421284
+    },
+    "multi": {
+      "containment": 355,
+      "correctDirection": 252,
+      "covered": 378,
+      "medianAbsoluteLogRatioError": 0.359666
+    },
+    "pooled": {
+      "containment": null,
+      "correctDirection": 213,
+      "covered": 378,
+      "medianAbsoluteLogRatioError": 0.487875
+    }
+  },
+  "cohorts": 1,
+  "common": {
+    "bounds": {
+      "containment": 280,
+      "correctDirection": 180,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.421376
+    },
+    "clock": {
+      "containment": null,
+      "correctDirection": 190,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.314723
+    },
+    "clockCores": {
+      "containment": null,
+      "correctDirection": 221,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.231079
+    },
+    "clockThreads": {
+      "containment": null,
+      "correctDirection": 250,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.12202
+    },
+    "g0": {
+      "containment": 278,
+      "correctDirection": 180,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.421376
+    },
+    "g1a": {
+      "containment": 278,
+      "correctDirection": 180,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.421376
+    },
+    "g1b": {
+      "containment": 280,
+      "correctDirection": 180,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.421376
+    },
+    "multi": {
+      "containment": 279,
+      "correctDirection": 186,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.393217
+    },
+    "pooled": {
+      "containment": null,
+      "correctDirection": 180,
+      "covered": 300,
+      "medianAbsoluteLogRatioError": 0.421376
+    }
+  },
+  "hardware": 33,
+  "lost": 0,
+  "newSupport": {
+    "bounds": {
+      "containment": null,
+      "correctDirection": 0,
+      "covered": 0,
+      "medianAbsoluteLogRatioError": null
+    },
+    "clock": {
+      "containment": null,
+      "correctDirection": 70,
+      "covered": 78,
+      "medianAbsoluteLogRatioError": 0.558421
+    },
+    "clockCores": {
+      "containment": null,
+      "correctDirection": 72,
+      "covered": 78,
+      "medianAbsoluteLogRatioError": 0.230854
+    },
+    "clockThreads": {
+      "containment": null,
+      "correctDirection": 73,
+      "covered": 78,
+      "medianAbsoluteLogRatioError": 0.239042
+    },
+    "g0": {
+      "containment": null,
+      "correctDirection": 0,
+      "covered": 0,
+      "medianAbsoluteLogRatioError": null
+    },
+    "g1a": {
+      "containment": null,
+      "correctDirection": 0,
+      "covered": 0,
+      "medianAbsoluteLogRatioError": null
+    },
+    "g1b": {
+      "containment": 78,
+      "correctDirection": 74,
+      "covered": 78,
+      "medianAbsoluteLogRatioError": 0.420421
+    },
+    "multi": {
+      "containment": 76,
+      "correctDirection": 66,
+      "covered": 78,
+      "medianAbsoluteLogRatioError": 0.323756
+    },
+    "pooled": {
+      "containment": null,
+      "correctDirection": 33,
+      "covered": 78,
+      "medianAbsoluteLogRatioError": 0.955016
+    }
+  },
+  "pairs": 528,
+  "recoveredDirection": 0,
+  "regressedDirection": 0,
+  "split": "development",
+  "workload": "Blender 4.5.0 CPU, exact snapshot IDs, pooled submissions"
+}

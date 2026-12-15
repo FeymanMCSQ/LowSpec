@@ -1,0 +1,1760 @@
+{
+  "aheadBy": "Number of preceding results by first differing sort field. Complete returned order checked against reconstructed keys.",
+  "assessmentVersion": 2,
+  "assumptions": "32 GB DDR5 entered as 32 GiB. Windows 10/11 runtime default on. DDR type and channels are not input fields.",
+  "bundle": {
+    "bundle": "fe3b2e7730b31f414c2864721860e4b2253543ab66723907e5ecd59ef0e509ab",
+    "games": 154152,
+    "snapshot": "921589ebd591759d3b42c295"
+  },
+  "candidates": [
+    {
+      "actionable": false,
+      "appid": 105600,
+      "classification": "worth_trying",
+      "cpuEraBucket": 1,
+      "discoveryKey": [
+        1,
+        3,
+        0,
+        32,
+        163,
+        105600
+      ],
+      "exactTitleFirstAndDetailTierEqual": true,
+      "matchingObservation": false,
+      "name": "Terraria",
+      "outcomes": {
+        "RPG": {
+          "aheadBy": {
+            "actionableDescending": 0,
+            "appid": 0,
+            "cataloguePosition": 3,
+            "grade": 491,
+            "nonExact": 0,
+            "reconstructedRankCode": 673
+          },
+          "page": 49,
+          "rank": 1168,
+          "reason": "matched"
+        },
+        "Sandbox": {
+          "aheadBy": {
+            "actionableDescending": 0,
+            "appid": 0,
+            "cataloguePosition": 1,
+            "grade": 38,
+            "nonExact": 0,
+            "reconstructedRankCode": 53
+          },
+          "page": 4,
+          "rank": 93,
+          "reason": "matched"
+        }
+      },
+      "preferenceEvidence": {
+        "exactTagPositions": {
+          "Crafting": 8,
+          "Exploration": 10,
+          "Open World": 12,
+          "RPG": 16,
+          "Sandbox": 2
+        },
+        "genres": [
+          "Action",
+          "Adventure",
+          "Indie",
+          "RPG"
+        ],
+        "memberships": [
+          "Action",
+          "Adventure",
+          "Crafting",
+          "Indie",
+          "RPG",
+          "Sandbox",
+          "Survival"
+        ],
+        "releaseDate": "May 16, 2011",
+        "tagCount": 20,
+        "tagsAlsoOnFavourite": [
+          "Multiplayer",
+          "Adventure",
+          "Online Co-Op",
+          "RPG",
+          "Singleplayer"
+        ]
+      },
+      "present": true,
+      "reviews": {
+        "negative": 35494,
+        "percent": 97,
+        "positive": 1373979,
+        "total": 1409473
+      },
+      "smoothedSentiment": 0.9748042422862202,
+      "tier": {
+        "components": {
+          "cpu": {
+            "actual": 3900,
+            "evidence": "listed_clock_threshold",
+            "ratio": 1,
+            "required": 2000,
+            "state": "meets"
+          },
+          "gpu": {
+            "checks": [
+              {
+                "comparison": {
+                  "method": "shared-memory scenario with system and game memory reserved",
+                  "ratio": {
+                    "central": 64,
+                    "lower": 32,
+                    "upper": 128
+                  },
+                  "requiredMiB": 128,
+                  "sources": [
+                    "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/calculating-graphics-memory"
+                  ]
+                },
+                "evidence": "shared_graphics_memory_estimate",
+                "state": "meets"
+              },
+              {
+                "evidence": "unassessed_shader_model",
+                "state": "unknown"
+              },
+              {
+                "capabilityOnly": true,
+                "evidence": "inferred_legacy_directx_runtime",
+                "incomplete": true,
+                "ratio": 1,
+                "required": "9.0c",
+                "state": "meets"
+              }
+            ],
+            "comparison": {
+              "method": "shared-memory scenario with system and game memory reserved",
+              "ratio": {
+                "central": 64,
+                "lower": 32,
+                "upper": 128
+              },
+              "requiredMiB": 128,
+              "sources": [
+                "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/calculating-graphics-memory"
+              ]
+            },
+            "evidence": "shared_graphics_memory_estimate",
+            "incomplete": true,
+            "state": "meets"
+          },
+          "ram": {
+            "evidence": "listed_ram",
+            "ratio": 12.8,
+            "required_mib": 2560,
+            "state": "meets"
+          }
+        },
+        "confidence": {
+          "assessedComponents": 3,
+          "incompleteComponents": 1,
+          "level": "limited"
+        },
+        "evidence": "worth_trying",
+        "score": null,
+        "status": "borderline",
+        "suitability": {
+          "assessment": "partial_or_estimated",
+          "central": 64,
+          "lower": 32,
+          "upper": 128
+        }
+      },
+      "type": "borderline",
+      "windowsMinimum": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2000
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "extra_hardware_conditions": false,
+        "gpu": {
+          "options": [
+            {
+              "shader_model": "2.0",
+              "vram_mib": 128
+            }
+          ],
+          "runtime_api": "9.0c",
+          "unparsed_alternative": false
+        },
+        "gpu_vram_condition": false,
+        "ram_mib": 2560,
+        "source_id": "steam-full-market"
+      }
+    },
+    {
+      "actionable": false,
+      "appid": 413150,
+      "classification": "worth_trying",
+      "cpuEraBucket": 2,
+      "discoveryKey": [
+        1,
+        3,
+        0,
+        32,
+        29,
+        413150
+      ],
+      "exactTitleFirstAndDetailTierEqual": true,
+      "matchingObservation": false,
+      "name": "Stardew Valley",
+      "outcomes": {
+        "RPG": {
+          "aheadBy": {
+            "actionableDescending": 0,
+            "appid": 0,
+            "cataloguePosition": 0,
+            "grade": 491,
+            "nonExact": 0,
+            "reconstructedRankCode": 673
+          },
+          "page": 49,
+          "rank": 1165,
+          "reason": "matched"
+        },
+        "Sandbox": {
+          "aheadBy": null,
+          "page": null,
+          "rank": null,
+          "reason": "outside_collection"
+        }
+      },
+      "preferenceEvidence": {
+        "exactTagPositions": {
+          "Crafting": 9,
+          "Open World": 15,
+          "RPG": 5,
+          "Sandbox": 10
+        },
+        "genres": [
+          "Indie",
+          "RPG",
+          "Simulation"
+        ],
+        "memberships": [
+          "Farming",
+          "Indie",
+          "RPG",
+          "Simulation"
+        ],
+        "releaseDate": "Feb 26, 2016",
+        "tagCount": 20,
+        "tagsAlsoOnFavourite": [
+          "Multiplayer",
+          "RPG",
+          "Singleplayer"
+        ]
+      },
+      "present": true,
+      "reviews": {
+        "negative": 13811,
+        "percent": 98,
+        "positive": 872384,
+        "total": 886195
+      },
+      "smoothedSentiment": 0.9843937060293712,
+      "tier": {
+        "components": {
+          "cpu": {
+            "actual": 3900,
+            "evidence": "listed_clock_threshold",
+            "ratio": 1,
+            "required": 2000,
+            "state": "meets"
+          },
+          "gpu": {
+            "checks": [
+              {
+                "comparison": {
+                  "method": "shared-memory scenario with system and game memory reserved",
+                  "ratio": {
+                    "central": 32,
+                    "lower": 16,
+                    "upper": 64
+                  },
+                  "requiredMiB": 256,
+                  "sources": [
+                    "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/calculating-graphics-memory"
+                  ]
+                },
+                "evidence": "shared_graphics_memory_estimate",
+                "state": "meets"
+              },
+              {
+                "evidence": "unassessed_shader_model",
+                "state": "unknown"
+              },
+              {
+                "capabilityOnly": true,
+                "evidence": "listed_directx_runtime",
+                "ratio": 1,
+                "required": "10",
+                "state": "meets"
+              }
+            ],
+            "comparison": {
+              "method": "shared-memory scenario with system and game memory reserved",
+              "ratio": {
+                "central": 32,
+                "lower": 16,
+                "upper": 64
+              },
+              "requiredMiB": 256,
+              "sources": [
+                "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/calculating-graphics-memory"
+              ]
+            },
+            "evidence": "shared_graphics_memory_estimate",
+            "incomplete": true,
+            "state": "meets"
+          },
+          "ram": {
+            "evidence": "listed_ram",
+            "ratio": 16,
+            "required_mib": 2048,
+            "state": "meets"
+          }
+        },
+        "confidence": {
+          "assessedComponents": 3,
+          "incompleteComponents": 1,
+          "level": "limited"
+        },
+        "evidence": "worth_trying",
+        "score": null,
+        "status": "borderline",
+        "suitability": {
+          "assessment": "partial_or_estimated",
+          "central": 32,
+          "lower": 16,
+          "upper": 64
+        }
+      },
+      "type": "borderline",
+      "windowsMinimum": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2000
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "extra_hardware_conditions": false,
+        "gpu": {
+          "options": [
+            {
+              "shader_model": "3.0",
+              "vram_mib": 256
+            }
+          ],
+          "runtime_api": "10",
+          "unparsed_alternative": false
+        },
+        "gpu_vram_condition": false,
+        "ram_mib": 2048,
+        "source_id": "steam-full-market"
+      }
+    },
+    {
+      "actionable": false,
+      "appid": 1169040,
+      "classification": "worth_trying",
+      "cpuEraBucket": 0,
+      "discoveryKey": [
+        1,
+        3,
+        0,
+        34,
+        1580,
+        1169040
+      ],
+      "exactTitleFirstAndDetailTierEqual": true,
+      "matchingObservation": false,
+      "name": "Necesse",
+      "outcomes": {
+        "RPG": {
+          "aheadBy": {
+            "actionableDescending": 0,
+            "appid": 0,
+            "cataloguePosition": 11,
+            "grade": 491,
+            "nonExact": 0,
+            "reconstructedRankCode": 1694
+          },
+          "page": 92,
+          "rank": 2197,
+          "reason": "matched"
+        },
+        "Sandbox": {
+          "aheadBy": {
+            "actionableDescending": 0,
+            "appid": 0,
+            "cataloguePosition": 3,
+            "grade": 38,
+            "nonExact": 0,
+            "reconstructedRankCode": 117
+          },
+          "page": 7,
+          "rank": 159,
+          "reason": "matched"
+        }
+      },
+      "preferenceEvidence": {
+        "exactTagPositions": {
+          "Crafting": 9,
+          "Exploration": 15,
+          "Open World": 3,
+          "RPG": 11,
+          "Sandbox": 4
+        },
+        "genres": [
+          "Action",
+          "Adventure",
+          "Indie",
+          "RPG"
+        ],
+        "memberships": [
+          "Action",
+          "Adventure",
+          "Crafting",
+          "Indie",
+          "RPG",
+          "Sandbox",
+          "Survival"
+        ],
+        "releaseDate": "Oct 16, 2025",
+        "tagCount": 20,
+        "tagsAlsoOnFavourite": [
+          "Multiplayer",
+          "Adventure",
+          "RPG",
+          "Online Co-Op"
+        ]
+      },
+      "present": true,
+      "reviews": {
+        "negative": 1083,
+        "percent": 94,
+        "positive": 15988,
+        "total": 17071
+      },
+      "smoothedSentiment": 0.935576192979382,
+      "tier": {
+        "components": {
+          "cpu": {
+            "actual": 6,
+            "checks": [
+              {
+                "actual": 6,
+                "evidence": "listed_cores",
+                "ratio": 1,
+                "required": 2,
+                "state": "meets"
+              },
+              {
+                "evidence": "unparsed_cpu_clause",
+                "state": "unknown"
+              }
+            ],
+            "evidence": "listed_cores",
+            "incomplete": true,
+            "ratio": 1,
+            "required": 2,
+            "state": "meets"
+          },
+          "gpu": {
+            "checks": [
+              {
+                "comparison": {
+                  "actual": "amd radeon graphics 128sp",
+                  "architectureStress": 2,
+                  "axes": [
+                    {
+                      "bandwidth": {
+                        "high": 3.1111111111111107,
+                        "low": 0.5,
+                        "point": 1.247219128924647
+                      },
+                      "compute": {
+                        "high": 3.6213991769547325,
+                        "low": 1.9917695473251027,
+                        "point": 2.6857015097301167
+                      }
+                    }
+                  ],
+                  "group": "an experimental graphics resource estimate",
+                  "laptopPowerAssumption": null,
+                  "method": "roofline-plus-resource-check",
+                  "modelVersion": "lowspec-hardware-1.3.0",
+                  "ratio": {
+                    "central": 1.83021,
+                    "lower": 0.74074,
+                    "upper": 7.2428
+                  },
+                  "required": "nvidia gt 440",
+                  "sharedMemoryAssumption": "unknown channels, one-channel lower scenario",
+                  "sources": [
+                    "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
+                    "https://www.amd.com/en/resources/support-articles/faqs/Pa-280.html",
+                    "https://en.wikipedia.org/wiki/List_of_AMD_processors_with_3D_graphics",
+                    "https://en.wikipedia.org/wiki/RDNA_2",
+                    "https://videocard.review/data"
+                  ],
+                  "status": "borderline"
+                },
+                "evidence": "hardware_estimate",
+                "model": "amd radeon graphics 128sp",
+                "state": "borderline"
+              },
+              {
+                "comparison": {
+                  "method": "shared-memory scenario with system and game memory reserved",
+                  "ratio": {
+                    "central": 8,
+                    "lower": 4,
+                    "upper": 16
+                  },
+                  "requiredMiB": 1024,
+                  "sources": [
+                    "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/calculating-graphics-memory"
+                  ]
+                },
+                "evidence": "shared_graphics_memory_estimate",
+                "state": "meets"
+              }
+            ],
+            "comparison": {
+              "actual": "amd radeon graphics 128sp",
+              "architectureStress": 2,
+              "axes": [
+                {
+                  "bandwidth": {
+                    "high": 3.1111111111111107,
+                    "low": 0.5,
+                    "point": 1.247219128924647
+                  },
+                  "compute": {
+                    "high": 3.6213991769547325,
+                    "low": 1.9917695473251027,
+                    "point": 2.6857015097301167
+                  }
+                }
+              ],
+              "group": "an experimental graphics resource estimate",
+              "laptopPowerAssumption": null,
+              "method": "roofline-plus-resource-check",
+              "modelVersion": "lowspec-hardware-1.3.0",
+              "ratio": {
+                "central": 1.83021,
+                "lower": 0.74074,
+                "upper": 7.2428
+              },
+              "required": "nvidia gt 440",
+              "sharedMemoryAssumption": "unknown channels, one-channel lower scenario",
+              "sources": [
+                "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
+                "https://www.amd.com/en/resources/support-articles/faqs/Pa-280.html",
+                "https://en.wikipedia.org/wiki/List_of_AMD_processors_with_3D_graphics",
+                "https://en.wikipedia.org/wiki/RDNA_2",
+                "https://videocard.review/data"
+              ],
+              "status": "borderline"
+            },
+            "evidence": "hardware_estimate",
+            "model": "amd radeon graphics 128sp",
+            "state": "borderline"
+          },
+          "ram": {
+            "evidence": "listed_ram",
+            "ratio": 8,
+            "required_mib": 4096,
+            "state": "meets"
+          }
+        },
+        "confidence": {
+          "assessedComponents": 3,
+          "incompleteComponents": 2,
+          "level": "limited"
+        },
+        "evidence": "worth_trying",
+        "score": null,
+        "status": "borderline",
+        "suitability": {
+          "assessment": "partial_or_estimated",
+          "central": 1.83021,
+          "lower": 0.74074,
+          "upper": 7.2428
+        }
+      },
+      "type": "borderline",
+      "windowsMinimum": {
+        "cpu": {
+          "options": [
+            {
+              "cores": 2,
+              "unparsed": true
+            },
+            {
+              "cores": 4,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "extra_hardware_conditions": true,
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gt 440",
+              "vram_mib": 1024
+            },
+            {
+              "model": "amd radeon hd 6570",
+              "vram_mib": 1024
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu_vram_condition": false,
+        "ram_mib": 4096,
+        "source_id": "steam-full-market"
+      }
+    },
+    {
+      "actionable": false,
+      "appid": 2373630,
+      "classification": "uncertain",
+      "cpuEraBucket": 0,
+      "discoveryKey": [
+        1,
+        4,
+        0,
+        45,
+        79435,
+        2373630
+      ],
+      "exactTitleFirstAndDetailTierEqual": true,
+      "matchingObservation": false,
+      "name": "Moonring",
+      "outcomes": {
+        "RPG": {
+          "aheadBy": null,
+          "page": null,
+          "rank": null,
+          "reason": "outside_view"
+        },
+        "Sandbox": {
+          "aheadBy": null,
+          "page": null,
+          "rank": null,
+          "reason": "outside_collection"
+        }
+      },
+      "preferenceEvidence": {
+        "exactTagPositions": {},
+        "genres": [
+          "RPG"
+        ],
+        "memberships": [
+          "RPG"
+        ],
+        "releaseDate": "Sep 28, 2023",
+        "tagCount": 0,
+        "tagsAlsoOnFavourite": []
+      },
+      "present": true,
+      "reviews": {
+        "negative": 0,
+        "percent": null,
+        "positive": 0,
+        "total": 0
+      },
+      "smoothedSentiment": 0.6,
+      "tier": {
+        "components": {
+          "cpu": {
+            "evidence": "unresolved_alternative",
+            "state": "unknown"
+          },
+          "gpu": {
+            "evidence": "unresolved_alternative",
+            "state": "unknown"
+          },
+          "ram": {
+            "evidence": "listed_ram",
+            "ratio": 8,
+            "required_mib": 4096,
+            "state": "meets"
+          }
+        },
+        "confidence": {
+          "assessedComponents": 1,
+          "incompleteComponents": 2,
+          "level": "limited"
+        },
+        "evidence": "uncertain",
+        "score": null,
+        "status": "unknown",
+        "suitability": {
+          "assessment": "partial_or_estimated",
+          "central": null,
+          "lower": null,
+          "upper": null
+        }
+      },
+      "type": "unknown",
+      "windowsMinimum": {
+        "cpu": null,
+        "extra_hardware_conditions": false,
+        "gpu": null,
+        "gpu_vram_condition": false,
+        "ram_mib": 4096,
+        "source_id": "steam-full-market"
+      }
+    },
+    {
+      "actionable": false,
+      "appid": 333640,
+      "classification": "uncertain",
+      "cpuEraBucket": 0,
+      "discoveryKey": [
+        1,
+        4,
+        0,
+        43,
+        891,
+        333640
+      ],
+      "exactTitleFirstAndDetailTierEqual": true,
+      "matchingObservation": false,
+      "name": "Caves of Qud",
+      "outcomes": {
+        "RPG": {
+          "aheadBy": null,
+          "page": null,
+          "rank": null,
+          "reason": "outside_view"
+        },
+        "Sandbox": {
+          "aheadBy": null,
+          "page": null,
+          "rank": null,
+          "reason": "outside_collection"
+        }
+      },
+      "preferenceEvidence": {
+        "exactTagPositions": {
+          "CRPG": 16,
+          "Open World": 3,
+          "RPG": 11
+        },
+        "genres": [
+          "Adventure",
+          "Indie",
+          "RPG",
+          "Strategy"
+        ],
+        "memberships": [
+          "Adventure",
+          "Indie",
+          "RPG",
+          "Roguelike",
+          "Strategy"
+        ],
+        "releaseDate": "Dec 5, 2024",
+        "tagCount": 20,
+        "tagsAlsoOnFavourite": [
+          "Turn-Based Combat",
+          "Story Rich",
+          "RPG",
+          "Character Customization",
+          "CRPG",
+          "Singleplayer",
+          "Choices Matter"
+        ]
+      },
+      "present": true,
+      "reviews": {
+        "negative": 498,
+        "percent": 95,
+        "positive": 9912,
+        "total": 10410
+      },
+      "smoothedSentiment": 0.9504780114722753,
+      "tier": {
+        "components": {
+          "cpu": {
+            "actual": 3900,
+            "evidence": "listed_clock_threshold",
+            "ratio": 1,
+            "required": 1000,
+            "state": "meets"
+          },
+          "gpu": {
+            "evidence": "unresolved_alternative",
+            "state": "unknown"
+          },
+          "ram": {
+            "evidence": "listed_ram",
+            "ratio": 8,
+            "required_mib": 4096,
+            "state": "meets"
+          }
+        },
+        "confidence": {
+          "assessedComponents": 2,
+          "incompleteComponents": 1,
+          "level": "limited"
+        },
+        "evidence": "uncertain",
+        "score": null,
+        "status": "unknown",
+        "suitability": {
+          "assessment": "partial_or_estimated",
+          "central": null,
+          "lower": null,
+          "upper": null
+        }
+      },
+      "type": "unknown",
+      "windowsMinimum": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 1000
+            },
+            {
+              "instruction_sets": [
+                "sse2"
+              ],
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "extra_hardware_conditions": false,
+        "gpu": null,
+        "gpu_vram_condition": false,
+        "ram_mib": 4096,
+        "source_id": "steam-full-market"
+      }
+    },
+    {
+      "actionable": false,
+      "appid": 1621690,
+      "classification": "below_estimated",
+      "cpuEraBucket": 0,
+      "discoveryKey": [
+        1,
+        5,
+        0,
+        52,
+        1977,
+        1621690
+      ],
+      "exactTitleFirstAndDetailTierEqual": true,
+      "matchingObservation": false,
+      "name": "Core Keeper",
+      "outcomes": {
+        "RPG": {
+          "aheadBy": null,
+          "page": null,
+          "rank": null,
+          "reason": "outside_view"
+        },
+        "Sandbox": {
+          "aheadBy": null,
+          "page": null,
+          "rank": null,
+          "reason": "outside_view"
+        }
+      },
+      "preferenceEvidence": {
+        "exactTagPositions": {
+          "Crafting": 7,
+          "Exploration": 8,
+          "Sandbox": 4
+        },
+        "genres": [
+          "Action",
+          "Adventure",
+          "Indie",
+          "RPG",
+          "Simulation"
+        ],
+        "memberships": [
+          "Action",
+          "Adventure",
+          "Crafting",
+          "Indie",
+          "RPG",
+          "Sandbox",
+          "Simulation",
+          "Survival"
+        ],
+        "releaseDate": "Aug 27, 2024",
+        "tagCount": 20,
+        "tagsAlsoOnFavourite": [
+          "Online Co-Op",
+          "Adventure"
+        ]
+      },
+      "present": true,
+      "reviews": {
+        "negative": 3937,
+        "percent": 93,
+        "positive": 51042,
+        "total": 54979
+      },
+      "smoothedSentiment": 0.928092460339094,
+      "tier": {
+        "components": {
+          "cpu": {
+            "comparison": {
+              "actual": "amd ryzen 5 9600x",
+              "anchorModels": [
+                "intel core i5-2500k",
+                "intel core i5-2300",
+                "intel core i5-2500",
+                "intel pentium g620"
+              ],
+              "axes": {
+                "multiThread": {
+                  "high": 9.417788570097148,
+                  "low": 0.9691526191515882,
+                  "point": 2.3364719948008106
+                },
+                "singleThread": {
+                  "high": 2.871622366459023,
+                  "low": 0.7925480307101109,
+                  "point": 1.5576479965338736
+                }
+              },
+              "group": "an experimental CPU specification estimate",
+              "method": "paired-clock-and-core-scenarios",
+              "modelVersion": "lowspec-hardware-1.3.0",
+              "ratio": {
+                "central": 1.90772,
+                "lower": 0.79255,
+                "upper": 9.41779
+              },
+              "required": "intel core i5-2300",
+              "sources": [
+                "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
+                "https://en.wikipedia.org/wiki/Zen_5",
+                "https://en.wikipedia.org/w/index.php?oldid=1388046550",
+                "https://en.wikipedia.org/w/index.php?oldid=1370163773"
+              ],
+              "status": "borderline"
+            },
+            "evidence": "hardware_estimate",
+            "model": "amd ryzen 5 9600x",
+            "state": "borderline"
+          },
+          "gpu": {
+            "comparison": {
+              "actual": "amd radeon graphics 128sp",
+              "architectureStress": 2,
+              "axes": [
+                {
+                  "bandwidth": {
+                    "high": 1.037037037037037,
+                    "low": 0.16666666666666666,
+                    "point": 0.41573970964154905
+                  },
+                  "compute": {
+                    "high": 0.6208112874779541,
+                    "low": 0.34144620811287474,
+                    "point": 0.46040597309659137
+                  }
+                },
+                {
+                  "bandwidth": {
+                    "high": 0.7777777777777777,
+                    "low": 0.125,
+                    "point": 0.31180478223116176
+                  },
+                  "compute": {
+                    "high": 0.6208112874779541,
+                    "low": 0.34144620811287474,
+                    "point": 0.46040597309659137
+                  }
+                }
+              ],
+              "group": "an experimental graphics resource estimate",
+              "laptopPowerAssumption": null,
+              "method": "roofline-plus-resource-check",
+              "modelVersion": "lowspec-hardware-1.3.0",
+              "ratio": {
+                "central": 0.40714,
+                "lower": 0.12698,
+                "upper": 1.24162
+              },
+              "required": "nvidia gtx 460",
+              "sharedMemoryAssumption": "unknown channels, one-channel lower scenario",
+              "sources": [
+                "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
+                "https://www.amd.com/en/resources/support-articles/faqs/Pa-280.html",
+                "https://en.wikipedia.org/wiki/List_of_AMD_processors_with_3D_graphics",
+                "https://en.wikipedia.org/wiki/RDNA_2",
+                "https://en.wikipedia.org/w/index.php?oldid=1389131939"
+              ],
+              "status": "borderline"
+            },
+            "evidence": "hardware_estimate",
+            "model": "amd radeon graphics 128sp",
+            "state": "borderline"
+          },
+          "ram": {
+            "evidence": "listed_ram",
+            "ratio": 4,
+            "required_mib": 8192,
+            "state": "meets"
+          }
+        },
+        "confidence": {
+          "assessedComponents": 3,
+          "incompleteComponents": 0,
+          "level": "estimated"
+        },
+        "evidence": "below_estimated",
+        "score": null,
+        "status": "estimated",
+        "suitability": {
+          "assessment": "partial_or_estimated",
+          "central": 0.40714,
+          "lower": 0.12698,
+          "upper": 1.24162
+        }
+      },
+      "type": "estimated",
+      "windowsMinimum": {
+        "cpu": [
+          "amd ryzen 3 1200",
+          "intel core i5-2300"
+        ],
+        "extra_hardware_conditions": false,
+        "gpu": [
+          "amd radeon hd 5850",
+          "nvidia gtx 460"
+        ],
+        "gpu_vram_condition": false,
+        "ram_mib": 8192,
+        "source_id": "steam-full-market"
+      }
+    }
+  ],
+  "caseId": "C001",
+  "conditions": "Parsed Windows minimum only. Alternative branches and unresolved flags are preserved. No separate optional-condition annotation is available. Runtime support alone does not establish graphics performance.",
+  "discoveryKeyFields": [
+    "nonExact",
+    "grade",
+    "actionableDescending",
+    "reconstructedRankCode",
+    "cataloguePosition",
+    "appid"
+  ],
+  "firstPageFields": [
+    "appid",
+    "name",
+    "type",
+    "reconstructedRankCode",
+    "reviewCount"
+  ],
+  "hardware": {
+    "cpuReference": true,
+    "genericGpuResolution": "amd radeon graphics 128sp",
+    "gpuReference": true,
+    "linkedGraphics": "amd radeon graphics 128sp",
+    "profile": {
+      "cpu": "amd ryzen 5 9600x",
+      "cpuDetails": {
+        "base_mhz": 3900,
+        "cores": 6,
+        "instruction_sets": [],
+        "known_absent_instruction_sets": [],
+        "max_mhz": 5400,
+        "model": "amd ryzen 5 9600x",
+        "threads": 12
+      },
+      "gpuAdapters": [
+        {
+          "apis": [],
+          "feature_level": null,
+          "feature_level_is_floor": false,
+          "model": "amd radeon graphics 128sp",
+          "shared_memory_mib": null,
+          "vram_is_floor": false,
+          "vram_mib": null
+        }
+      ],
+      "gpus": [
+        "amd radeon graphics 128sp"
+      ],
+      "memoryChannels": null,
+      "platform": "windows",
+      "preferences": [],
+      "ramMiB": 32768,
+      "runtimeApis": [
+        "9",
+        "10",
+        "10.1",
+        "11",
+        "11.1",
+        "12"
+      ]
+    }
+  },
+  "input": {
+    "cpu": "AMD Ryzen 5 9600X",
+    "gpu": "AMD Radeon Graphics 128SP",
+    "modernDirectX": "1",
+    "ram": 32
+  },
+  "preferences": {
+    "checkedTags": [
+      "RPG",
+      "Sandbox",
+      "Exploration",
+      "Loot",
+      "Looting",
+      "Item Collection",
+      "Collectathon",
+      "Open World",
+      "Crafting",
+      "CRPG"
+    ],
+    "favourite": {
+      "appid": 1086940,
+      "name": "Baldur's Gate 3"
+    },
+    "method": "One collection per request. Exact tag positions, date and favourite overlap are descriptive only. No independent relevance labels.",
+    "repeatedGenre": {
+      "parsed": "Sandbox",
+      "requested": [
+        "Sandbox",
+        "RPG"
+      ],
+      "sameFirstPageAsSandbox": true,
+      "total": 1764
+    },
+    "selectable": [
+      "RPG",
+      "Sandbox",
+      "Crafting"
+    ],
+    "wanted": [
+      "Sandbox",
+      "RPG",
+      "Exploration",
+      "Looting and item collection",
+      "Relatively modern"
+    ]
+  },
+  "provenance": "Local replay of the cleared snapshot. The original customer result list was not supplied.",
+  "queries": {
+    "RPG": {
+      "actionable": 491,
+      "counts": {
+        "below": 66,
+        "borderline": 2132,
+        "estimated": 5026,
+        "likely": 491,
+        "minimum": 0,
+        "tested": 0,
+        "unknown": 19392
+      },
+      "firstPage": [
+        [
+          242680,
+          "Nuclear Throne",
+          "likely",
+          20,
+          17979
+        ],
+        [
+          247080,
+          "Crypt of the NecroDancer",
+          "likely",
+          20,
+          25116
+        ],
+        [
+          257850,
+          "Hyper Light Drifter",
+          "likely",
+          20,
+          17843
+        ],
+        [
+          1625080,
+          "Have a Nice Dream",
+          "likely",
+          20,
+          4641
+        ],
+        [
+          588950,
+          "Kingsway",
+          "likely",
+          20,
+          1646
+        ],
+        [
+          2064490,
+          "Art Reborn: Painting Connoisseur",
+          "likely",
+          20,
+          336
+        ],
+        [
+          1136370,
+          "Bear and Breakfast",
+          "likely",
+          20,
+          4883
+        ],
+        [
+          248860,
+          "NEO Scavenger",
+          "likely",
+          20,
+          5229
+        ],
+        [
+          1034860,
+          "GRANDIA HD Remaster",
+          "likely",
+          20,
+          1541
+        ],
+        [
+          1244090,
+          "Sea of Stars",
+          "likely",
+          20,
+          12698
+        ],
+        [
+          2480560,
+          "Geneforge 2 - Infestation",
+          "likely",
+          20,
+          159
+        ],
+        [
+          1721530,
+          "The Captain",
+          "likely",
+          20,
+          293
+        ],
+        [
+          970510,
+          "\u84dd\u5b9d\u77f3\u822c\u7684\u88ab\u5bb3\u5984\u60f3\u5c11\u5973/Damsel with persecutory delusion",
+          "likely",
+          20,
+          1004
+        ],
+        [
+          315840,
+          "Catacomb Kids",
+          "likely",
+          20,
+          611
+        ],
+        [
+          2270210,
+          "DunHero",
+          "likely",
+          20,
+          416
+        ],
+        [
+          486720,
+          "Bastard Bonds",
+          "likely",
+          20,
+          798
+        ],
+        [
+          644550,
+          "\u7bf1\u7b06\u5e84\u79d8\u95fb / Mysteries of Fence",
+          "likely",
+          20,
+          292
+        ],
+        [
+          2084300,
+          "Schism",
+          "likely",
+          20,
+          112
+        ],
+        [
+          1151390,
+          "Putin Life",
+          "likely",
+          20,
+          321
+        ],
+        [
+          1401730,
+          "Crashlands 2",
+          "likely",
+          20,
+          1605
+        ],
+        [
+          567380,
+          "Heartbound",
+          "likely",
+          20,
+          2657
+        ],
+        [
+          667870,
+          "MINDNIGHT",
+          "likely",
+          20,
+          2985
+        ],
+        [
+          2294160,
+          "Isle of Swaps",
+          "likely",
+          20,
+          126
+        ],
+        [
+          682480,
+          "\u6052\u6c34\u4e2d\u5b66\u8fde\u73af\u8650\u6740 / The untold story of hengshui school",
+          "likely",
+          20,
+          482
+        ]
+      ],
+      "orderedAppidsSha256": "b028da36a8bae08a1e547737a0c32cd38117b90ea7ba52232b287c52c1205a26",
+      "page": 1,
+      "pageSize": 24,
+      "pages": 110,
+      "requestedView": "best",
+      "scope": "catalogue",
+      "shown": 2623,
+      "total": 27107,
+      "view": "best",
+      "withoutFallback": {
+        "shown": 2623,
+        "view": "best"
+      }
+    },
+    "Sandbox": {
+      "actionable": 38,
+      "counts": {
+        "below": 11,
+        "borderline": 161,
+        "estimated": 552,
+        "likely": 38,
+        "minimum": 0,
+        "tested": 0,
+        "unknown": 1002
+      },
+      "firstPage": [
+        [
+          683940,
+          "Lawgivers",
+          "likely",
+          20,
+          385
+        ],
+        [
+          2283360,
+          "Forced Sacrifice: Hejled",
+          "likely",
+          20,
+          46
+        ],
+        [
+          2553710,
+          "Birds Aren't Real: The Game",
+          "likely",
+          20,
+          512
+        ],
+        [
+          1043430,
+          "Tidal Tribe",
+          "likely",
+          20,
+          89
+        ],
+        [
+          1692620,
+          "Water Physics Simulation",
+          "likely",
+          20,
+          91
+        ],
+        [
+          716640,
+          "Sigma Theory: Global Cold War",
+          "likely",
+          20,
+          1347
+        ],
+        [
+          1934040,
+          "Miniland Adventure",
+          "likely",
+          20,
+          302
+        ],
+        [
+          936500,
+          "Transport INC",
+          "likely",
+          20,
+          970
+        ],
+        [
+          1042160,
+          "The Islander: Town Architect",
+          "likely",
+          20,
+          107
+        ],
+        [
+          1860370,
+          "Weapons Simulator",
+          "likely",
+          20,
+          37
+        ],
+        [
+          1044760,
+          "Garden Of Mooj",
+          "likely",
+          20,
+          29
+        ],
+        [
+          2208960,
+          "Gravity",
+          "likely",
+          20,
+          15
+        ],
+        [
+          1045900,
+          "Outpost On Syrinx",
+          "likely",
+          20,
+          21
+        ],
+        [
+          2190390,
+          "Ocean Is Home : Island Life Simulator",
+          "likely",
+          20,
+          137
+        ],
+        [
+          1481680,
+          "Lab Craft Survival",
+          "likely",
+          20,
+          30
+        ],
+        [
+          2678480,
+          "Pixel Fireplace",
+          "likely",
+          20,
+          7
+        ],
+        [
+          1884350,
+          "CellSar",
+          "likely",
+          20,
+          5
+        ],
+        [
+          2293610,
+          "Polar Bear Game",
+          "likely",
+          20,
+          7
+        ],
+        [
+          2946130,
+          "Meowstro",
+          "likely",
+          20,
+          3
+        ],
+        [
+          1589360,
+          "StarScraper",
+          "likely",
+          20,
+          23
+        ],
+        [
+          1500760,
+          "Scraplers",
+          "likely",
+          20,
+          7
+        ],
+        [
+          809470,
+          "Survivor Island",
+          "likely",
+          20,
+          27
+        ],
+        [
+          2067720,
+          "Space Bunny Explorers",
+          "likely",
+          20,
+          1
+        ],
+        [
+          3101450,
+          "Paws & Potions",
+          "likely",
+          20,
+          1
+        ]
+      ],
+      "orderedAppidsSha256": "bc7e6cda9471d057831b4140bc1358568594b4d42b1104a773a7926ffca01e6d",
+      "page": 1,
+      "pageSize": 24,
+      "pages": 9,
+      "requestedView": "best",
+      "scope": "catalogue",
+      "shown": 199,
+      "total": 1764,
+      "view": "best",
+      "withoutFallback": {
+        "shown": 199,
+        "view": "best"
+      }
+    },
+    "unfiltered": {
+      "actionable": 3399,
+      "counts": {
+        "below": 278,
+        "borderline": 11932,
+        "estimated": 29998,
+        "likely": 3399,
+        "minimum": 0,
+        "tested": 0,
+        "unknown": 108545
+      },
+      "firstPage": [
+        [
+          1677770,
+          "The Case of the Golden Idol",
+          "likely",
+          20,
+          8616
+        ],
+        [
+          433340,
+          "Slime Rancher",
+          "likely",
+          20,
+          138097
+        ],
+        [
+          447530,
+          "VA-11 Hall-A: Cyberpunk Bartender Action",
+          "likely",
+          20,
+          36462
+        ],
+        [
+          2951770,
+          "Leap Year",
+          "likely",
+          20,
+          2258
+        ],
+        [
+          1304680,
+          "Voidigo",
+          "likely",
+          20,
+          4289
+        ],
+        [
+          433950,
+          "Bit Blaster XL",
+          "likely",
+          20,
+          6148
+        ],
+        [
+          242680,
+          "Nuclear Throne",
+          "likely",
+          20,
+          17979
+        ],
+        [
+          1103210,
+          "We Become What We Behold [Fan-Made Port]",
+          "likely",
+          20,
+          5882
+        ],
+        [
+          247080,
+          "Crypt of the NecroDancer",
+          "likely",
+          20,
+          25116
+        ],
+        [
+          557340,
+          "My Friend Pedro",
+          "likely",
+          20,
+          24682
+        ],
+        [
+          572890,
+          "Pikuniku",
+          "likely",
+          20,
+          10001
+        ],
+        [
+          855640,
+          "My Brother Rabbit",
+          "likely",
+          20,
+          1917
+        ],
+        [
+          1589570,
+          "Dunjungle",
+          "likely",
+          20,
+          610
+        ],
+        [
+          862570,
+          "Ding Dong XL",
+          "likely",
+          20,
+          858
+        ],
+        [
+          1295320,
+          "Can of Wormholes",
+          "likely",
+          20,
+          452
+        ],
+        [
+          1210250,
+          "Island Saver",
+          "likely",
+          20,
+          3578
+        ],
+        [
+          1264520,
+          "Vibrant Venture",
+          "likely",
+          20,
+          652
+        ],
+        [
+          1004770,
+          "Maiden and Spell",
+          "likely",
+          20,
+          838
+        ],
+        [
+          1200720,
+          "Making*Lovers",
+          "likely",
+          20,
+          644
+        ],
+        [
+          787070,
+          "Super Ledgehop: Double Laser",
+          "likely",
+          20,
+          757
+        ],
+        [
+          250260,
+          "Jazzpunk: Director's Cut",
+          "likely",
+          20,
+          6443
+        ],
+        [
+          643270,
+          "OLDTV",
+          "likely",
+          20,
+          5455
+        ],
+        [
+          1240630,
+          "Hex of Steel",
+          "likely",
+          20,
+          594
+        ],
+        [
+          428550,
+          "Momodora: Reverie Under The Moonlight",
+          "likely",
+          20,
+          11248
+        ]
+      ],
+      "page": 1,
+      "pageSize": 24,
+      "pages": 639,
+      "requestedView": "best",
+      "scope": "catalogue",
+      "shown": 15331,
+      "total": 154152,
+      "view": "best",
+      "withoutFallback": {
+        "shown": 15331,
+        "view": "best"
+      }
+    }
+  },
+  "ranking": "Catalogue position uses (positive + 30) / (total + 50) descending, then total descending and AppID. Ranks and pages are one-based within the returned view.",
+  "split": "development",
+  "version": 1
+}

@@ -1,11 +1,9 @@
-# G1a — READY_FOR_INDEPENDENT_REVIEW
+# G1b — IN_PROGRESS
 
-2026-12-15 · [Review handoff](g1a/HANDOFF.md) · [reliability/g1a-hardware](https://github.com/FeymanMCSQ/LowSpec/tree/reliability/g1a-hardware) · candidate [cd009a1e6aa8f5fc298fb067d974faf5c7ed0c1b](https://github.com/FeymanMCSQ/LowSpec/commit/cd009a1e6aa8f5fc298fb067d974faf5c7ed0c1b). Safi authorised G1a, the G0 corrections and a sanitised review push with any automatic preview. No G1b, merge, production release or purchase.
+2026-12-15 · Only G1b is authorised. Work on `reliability/g1b-hardware` from G1a conditional pass `82212ac35c043ae6c6197eba167a00bb3294a62f`. G0 `f30bf5a287d317ce7847d9bc51caa00fd84cf63d`, frozen production `13984c39a024fa756dcd559a1f8a3b920aa7ba94`, snapshot `921589ebd591759d3b42c295`. No deployment, merge, G2 or expenditure.
 
-- Frozen baseline and observed production SHA `13984c39a024fa756dcd559a1f8a3b920aa7ba94`. Snapshot `921589ebd591759d3b42c295`.
-- G0 CONDITIONAL PASS at `f30bf5a287d317ce7847d9bc51caa00fd84cf63d`. This is the parent for G1a comparisons. Preserve [G0 evidence](evidence/baseline.json), including historical gameplay and all 56 invalid CPU comparisons. G1 and G2 splits approved.
-- [Protocol](../RECOMMENDATION_EVALUATION.md) · [Decisions](DECISIONS.md) · [Open issues](ISSUES.md). A02–A04 supplied for review. A01 remains open despite the [auditor packet](g1a/independent-evaluation.md). No independent G1a verdict or gameplay quality claim.
-- [Reproduction](g1a/README.md) · [2,161 exclusions](g1a/exclusions.jsonl) · [test results](g1a/runs.json). The shared importer recovered 202 CPU and 285 GPU supplements including host variants. Exact comparative references, panel, gameplay and customer replays matched. Source checks, release preparation and the clean public replay passed. Existing H4 failures and both customer assessment gaps remain open.
-- **Next permitted action** · Await independent review and Safi's decision. Record any returned findings before corrections. Comparative admission, H4 repair, host-aware identification and later gates require separate authorisation.
+- H4 replay now reports zero invalid ranges. Added 77 CPU and 48 GPU references, including two exact-host graphics records. Recheck the [development replay](g1b/panel.json) and local release suites after the final board and keyboard controls. Inspect xe16 and L7 losses. Keep the [G1a record](g1a/HANDOFF.md) intact.
+- [Audit](AUDIT_LOG.md) and [issues](ISSUES.md) updated. A01 remains open. Independent-source collection is separate from implementation. Do not read private labels or score before candidate freeze and auditor agreement. Await the owner's reply on the bounded set and review push. Reserve C002 threshold interpretation for G2b.
+- [Evaluation protocol](../RECOMMENDATION_EVALUATION.md) · [Roadmap](ROADMAP.md) · [Decisions](DECISIONS.md). Freeze candidate, package permitted evidence and stop for review.
 
 At session start and after compaction read [AGENTS](../../AGENTS.md), the [product specification](../PRODUCT_SPEC.md), [roadmap](ROADMAP.md), this file and open [audit findings](AUDIT_LOG.md). Check authorisation before resuming.
