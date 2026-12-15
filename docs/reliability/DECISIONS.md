@@ -55,3 +55,11 @@ Current order includes 56/160 slots with fewer than 100 reviews. Either shortcut
 ## 5. Preserve governance and cost boundaries
 
 G0 measures the existing release and records the missing signals. All product corrections await explicit approval. Prioritise host and component evidence, then extraction and prediction, then retrieval/ranking and workflow. Keep irreducible uncertainty visible. No new service, acquisition, deployment or spend. Proposed review splits and criteria are in the [roadmap](ROADMAP.md).
+
+## 6. G1a · preserve partial facts and freeze comparison admission
+
+Safi authorised the split into evidence recovery and a later comparative review. A single completeness rule discarded known clocks, cores and graphics attributes. The shared [importer](../../prototype/performance/import_catalogue.py) now checks each field, keeps source variants separate and flags ineligible records. A separate eligibility check preserves the old model boundary even when a newly normalised label would otherwise enter a calibrated family. An early rebuild also removed existing capacity information on five manually sourced cards. Separating the established board-capacity path from model admission restored exact equality on the entire CPU and GPU reference.
+
+The controller limit of a host and an actual installed memory configuration describe different things. Preserve the [host evidence](../../prototype/performance/host-evidence.json) without defaulting a generic adapter, allocation or memory speed. A direct, specific source label may supply an identity link. An inferred host association remains available for review. This allows useful partial CPU fields to reach the shared profile and keeps the effect of any later comparison or selector changes measurable.
+
+Prefer exact processor chart fields over conflicting third-party values only where the specific source column is usable. Keep superseded values for review. Do not equate a missing boost with the base or transfer a turbo absence to an entire product line. The [ledger](g1a/README.md) records remaining limits, including G0 assumptions left in existing comparisons.
