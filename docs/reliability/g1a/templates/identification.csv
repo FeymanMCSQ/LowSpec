@@ -1,0 +1,1 @@
+case_id,path,input_ref,confirmed_cpu_variant,confirmed_adapters,confirmed_host,confirmed_ram_gib,expected_action,acceptable_identities,reason,reviewer_id

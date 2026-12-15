@@ -43,6 +43,22 @@ Ranks are one-based among all evidence. The six titles only surface there in the
 | E2 · P1 · G5 | Confirmed release gap. No mandatory independent quality check. A Puzzle parity assertion encodes historical order. | [Release](../../scripts/prepare-release.mjs), [assertion](../../prototype/parity/release.spec.mjs#L77). Preserve results before changing expectations. Check cold latency variability under controlled load. |
 | E3 · P2 · G5 | Read-only production has no feedback writer. | [Deployment boundary](../deployment.md). Continue owner-relayed anonymous cases. No new service or spend authorised. |
 
+## G1a follow-up · 2026-12-15
+
+**C002 · P0 · G0-A04 · development regression · open.** Owner-relayed, original release unknown. Intel Core i5-8265U, UHD 620, 16 GB dual-channel DDR4, Windows 11 64-bit. The customer reported smooth play in Outlast and Outlast 2 and uncertainty from LowSpec. They needed an assessment of The Outlast Trials. No gameplay outcome for Trials or measured frame rates, versions or settings were supplied. Retain the anonymous configuration and qualitative outcomes only.
+
+The [replay](g1a/customer-c002.json) returns uncertainty for all three despite adequate RAM and existing CPU/GPU comparisons. Outlast and Trials have unresolved graphics alternatives. Outlast 2 has only a runtime capability pass with an incomplete GPU comparison. CPU estimates are borderline on the latter two titles. No exact measurement matches. The 128 MB reported dedicated and up to 8 GB shared are distinct from installed VRAM. The form cannot represent the channel layout. [Host evidence](../../prototype/performance/host-evidence.json) records the inferred adapter association separately. This is another low-end assessment gap with a different immediate cause from C001.
+
+G2a should examine the alternatives. G2b should assess compatibility and whether measured or defensible **720p Low** ranges are feasible for these configurations and builds. Leave unsupported estimates unknown. G3 owns popularity, rating and a separate recent-games list. G4 owns presentation. No fix or production verification yet.
+
+| Finding | G1a implementer status | Outstanding review |
+|---|---|---|
+| G0-A01 · E1 | [Custody plan and blank forms](g1a/independent-evaluation.md) ready | Open. No independent labels. Required before relevant later quality claims. |
+| G0-A02 | Additional nominations checked against pinned eligible sets and hard filters, with [tests](../../tests/test_g0_relevance.py) | Verify ineligible additions fail before scoring. Preserve 391 original pairs. |
+| G0-A03 | [13 exposed cases](g1a/gameplay-cases.json), five policies with stable IDs and paired comparison | Verify case linkage, losses and rights. Keep separate from sealed evaluation. |
+| H1–H3 | [Recovery ledger](g1a/exclusions.jsonl) and [counts](g1a/hardware-summary.json) ready | All excluded IDs still lack a comparative reference. Check platform evidence before any G1b admission. |
+| H4–H5 | [Regression](../../tests/g1a-hardware.test.mjs) pins identical 56 failures and existing alias collisions | Open. Repair bounds and review identification in G1b only after authorisation. |
+
 ## Ongoing intake
 
 Append an anonymous ID, configuration, preferences, expected and observed behaviour, release marker if known, permissions, sanitised evidence and reproduction, severity, affected subsystem, hypotheses, confirmed cause, regression ID, assigned gate, correction and production verification status. Never attach raw reports, identifying data or private correspondence. Reproduce recurring and consequential cases, search for affected cohorts and measure before and after. Record review separately and only close after authorised production verification. Escalate priority changes to Safi.

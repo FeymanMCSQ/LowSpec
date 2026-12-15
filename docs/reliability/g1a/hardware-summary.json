@@ -1,0 +1,1362 @@
+{
+  "baseline": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "bounds": {
+    "goldenCoveOutside": 56,
+    "goldenCovePairs": 5282,
+    "largestGap": {
+      "actual": "intel core i5-12450h",
+      "ratio": {
+        "central": 1.40177,
+        "lower": 0.37447,
+        "upper": 1.17647
+      },
+      "required": "intel core i7-1255u"
+    },
+    "outside": 56,
+    "pairs": 57174,
+    "scope": "Ordered distinct CPU references with equal architecture and mobile flag, extended mode"
+  },
+  "chart": {
+    "recoveredFields": {
+      "cores": 7,
+      "efficiencyCores": 19,
+      "maxMHz": 5,
+      "performanceCores": 17,
+      "threads": 11
+    },
+    "superseded": {
+      "intel core 5 220u": {
+        "cores": 6,
+        "efficiencyCores": 4,
+        "threads": 6
+      },
+      "intel core 7 150u": {
+        "maxMHz": 5300
+      },
+      "intel core 7 250u": {
+        "cores": 6,
+        "efficiencyCores": 4,
+        "threads": 6
+      },
+      "intel core ultra 5 225h": {
+        "threads": 18
+      },
+      "intel core ultra 5 228v": {
+        "maxMHz": 4700
+      },
+      "intel core ultra 5 338h": {
+        "maxMHz": 5000
+      },
+      "intel core ultra 7 255h": {
+        "threads": 22
+      }
+    }
+  },
+  "cpu": {
+    "after": {
+      "byFirstMatchingIdPrefix": {
+        "amd athlon": {
+          "identities": 183,
+          "withReference": 10,
+          "withSupplement": 183
+        },
+        "amd phenom": {
+          "identities": 88,
+          "withReference": 3,
+          "withSupplement": 87
+        },
+        "amd ryzen": {
+          "identities": 436,
+          "withReference": 310,
+          "withSupplement": 422
+        },
+        "intel atom": {
+          "identities": 134,
+          "withReference": 0,
+          "withSupplement": 134
+        },
+        "intel celeron": {
+          "identities": 215,
+          "withReference": 2,
+          "withSupplement": 215
+        },
+        "intel core": {
+          "identities": 970,
+          "withReference": 698,
+          "withSupplement": 949
+        },
+        "intel core 2": {
+          "identities": 60,
+          "withReference": 14,
+          "withSupplement": 60
+        },
+        "intel core ultra": {
+          "identities": 85,
+          "withReference": 0,
+          "withSupplement": 80
+        },
+        "intel pentium": {
+          "identities": 187,
+          "withReference": 9,
+          "withSupplement": 187
+        },
+        "other": {
+          "identities": 260,
+          "withReference": 19,
+          "withSupplement": 260
+        }
+      },
+      "identities": 2618,
+      "missingReference": 1553,
+      "missingWithSupplement": 1512,
+      "missingWithoutSupplement": 41,
+      "missingWithoutSupplementByIdentitySource": {
+        "amd": 1,
+        "calculatebottleneck": 31,
+        "techapi": 9
+      },
+      "referenceOnlyIds": [
+        "amd fx-4350",
+        "amd fx-6350",
+        "amd fx-8300",
+        "amd fx-8310",
+        "amd phenom ii x4 940",
+        "amd phenom ii x4 965",
+        "amd phenom ii x6 1090t"
+      ],
+      "referencesIncludingNonIdentities": 1072,
+      "supplementsOutsideIdentities": 0,
+      "withReference": 1065,
+      "withSupplement": 2577
+    },
+    "before": {
+      "byFirstMatchingIdPrefix": {
+        "amd athlon": {
+          "identities": 183,
+          "withReference": 10,
+          "withSupplement": 115
+        },
+        "amd phenom": {
+          "identities": 88,
+          "withReference": 3,
+          "withSupplement": 43
+        },
+        "amd ryzen": {
+          "identities": 436,
+          "withReference": 310,
+          "withSupplement": 422
+        },
+        "intel atom": {
+          "identities": 134,
+          "withReference": 0,
+          "withSupplement": 134
+        },
+        "intel celeron": {
+          "identities": 215,
+          "withReference": 2,
+          "withSupplement": 201
+        },
+        "intel core": {
+          "identities": 970,
+          "withReference": 698,
+          "withSupplement": 933
+        },
+        "intel core 2": {
+          "identities": 60,
+          "withReference": 14,
+          "withSupplement": 48
+        },
+        "intel core ultra": {
+          "identities": 85,
+          "withReference": 0,
+          "withSupplement": 42
+        },
+        "intel pentium": {
+          "identities": 187,
+          "withReference": 9,
+          "withSupplement": 181
+        },
+        "other": {
+          "identities": 260,
+          "withReference": 19,
+          "withSupplement": 256
+        }
+      },
+      "identities": 2618,
+      "missingReference": 1553,
+      "missingWithSupplement": 1310,
+      "missingWithoutSupplement": 243,
+      "missingWithoutSupplementByIdentitySource": {
+        "amd": 1,
+        "calculatebottleneck": 31,
+        "techapi": 211
+      },
+      "referenceOnlyIds": [
+        "amd fx-4350",
+        "amd fx-6350",
+        "amd fx-8300",
+        "amd fx-8310",
+        "amd phenom ii x4 940",
+        "amd phenom ii x4 965",
+        "amd phenom ii x6 1090t"
+      ],
+      "referencesIncludingNonIdentities": 1072,
+      "supplementsOutsideIdentities": 0,
+      "withReference": 1065,
+      "withSupplement": 2375
+    },
+    "recovery": {
+      "alsoMissingReference": 202,
+      "architectureAdded": 422,
+      "architectureBasis": {
+        "Intel Core generation specification proxy": 107,
+        "source family": 466
+      },
+      "architectureSets": {
+        "airmont": 1,
+        "alder-lake": 7,
+        "alder-lake-n": 10,
+        "allendale": 2,
+        "amber-lake": 1,
+        "apollo-lake": 2,
+        "arrow-lake": 35,
+        "bartlett-lake": 13,
+        "bonnell": 15,
+        "broadwell": 5,
+        "coffee-lake": 6,
+        "comet-lake": 9,
+        "conroe": 8,
+        "elkhart-lake": 4,
+        "enhanced-pentium-m": 6,
+        "excavator": 10,
+        "haswell": 42,
+        "ivy": 15,
+        "ivy-bridge": 1,
+        "k10": 35,
+        "k10.5": 10,
+        "k8": 17,
+        "kaby-lake": 5,
+        "kentsfield": 3,
+        "lunar-lake": 4,
+        "merom": 3,
+        "meteor-lake": 13,
+        "nehalem": 8,
+        "panther-lake": 17,
+        "penryn": 9,
+        "piledriver": 17,
+        "raptor-lake": 46,
+        "sandy": 24,
+        "sandy-bridge": 10,
+        "silvermont": 1,
+        "skylake": 27,
+        "steamroller": 5,
+        "tiger-lake": 1,
+        "twin-lake-n": 4,
+        "unresolved": 980,
+        "whiskey-lake": 1,
+        "wildcat-lake": 4,
+        "wolfdale": 13,
+        "yorkfield": 7,
+        "zen": 4,
+        "zen+": 2,
+        "zen2": 2,
+        "zen3": 1,
+        "zen4": 3,
+        "zen4+zen4c": 1,
+        "zen5": 84
+      },
+      "byFirstMatchingIdPrefix": {
+        "amd athlon": {
+          "architectureAdded": 29,
+          "excluded": 173,
+          "newSupplements": 68,
+          "unresolvedArchitecture": 142,
+          "withoutSupplement": 0
+        },
+        "amd phenom": {
+          "architectureAdded": 30,
+          "excluded": 85,
+          "newSupplements": 44,
+          "unresolvedArchitecture": 48,
+          "withoutSupplement": 1
+        },
+        "amd ryzen": {
+          "architectureAdded": 85,
+          "excluded": 126,
+          "newSupplements": 0,
+          "unresolvedArchitecture": 34,
+          "withoutSupplement": 14
+        },
+        "intel atom": {
+          "architectureAdded": 26,
+          "excluded": 134,
+          "newSupplements": 0,
+          "unresolvedArchitecture": 108,
+          "withoutSupplement": 0
+        },
+        "intel celeron": {
+          "architectureAdded": 11,
+          "excluded": 213,
+          "newSupplements": 14,
+          "unresolvedArchitecture": 194,
+          "withoutSupplement": 0
+        },
+        "intel core": {
+          "architectureAdded": 72,
+          "excluded": 272,
+          "newSupplements": 16,
+          "unresolvedArchitecture": 82,
+          "withoutSupplement": 21
+        },
+        "intel core 2": {
+          "architectureAdded": 45,
+          "excluded": 46,
+          "newSupplements": 12,
+          "unresolvedArchitecture": 1,
+          "withoutSupplement": 0
+        },
+        "intel core ultra": {
+          "architectureAdded": 69,
+          "excluded": 85,
+          "newSupplements": 38,
+          "unresolvedArchitecture": 16,
+          "withoutSupplement": 5
+        },
+        "intel pentium": {
+          "architectureAdded": 17,
+          "excluded": 178,
+          "newSupplements": 6,
+          "unresolvedArchitecture": 152,
+          "withoutSupplement": 0
+        },
+        "other": {
+          "architectureAdded": 38,
+          "excluded": 241,
+          "newSupplements": 4,
+          "unresolvedArchitecture": 203,
+          "withoutSupplement": 0
+        }
+      },
+      "excluded": 1553,
+      "firstReason": {
+        "comparisonNotValidated": 225,
+        "identityOnly": 32,
+        "missing.architecture": 939,
+        "missing.baseMHz": 10,
+        "missing.cores": 75,
+        "missing.maxMHz": 221,
+        "missing.threads": 21,
+        "noTurboScenario": 21,
+        "noUsableFields": 9
+      },
+      "g0FirstReason": {
+        "architecture": 1159,
+        "baseMHz": 4,
+        "maxMHz": 147,
+        "noSupplement": 243
+      },
+      "inapplicable": {
+        "maxMHz": 21
+      },
+      "missingOnAnyVariant": {
+        "architecture": 980,
+        "baseMHz": 56,
+        "cores": 205,
+        "maxMHz": 904,
+        "threads": 236
+      },
+      "missingOnEveryVariant": {
+        "architecture": 980,
+        "baseMHz": 56,
+        "cores": 205,
+        "maxMHz": 904,
+        "threads": 236
+      },
+      "newOnExistingReference": [],
+      "newSupplements": 202
+    }
+  },
+  "cpuVariantIds": {
+    "amd athlon 64 x2 5400+": [
+      "amd-athlon-64-x2-5400-f3",
+      "athlon-64-x2-5400"
+    ],
+    "amd ryzen 5 1600": [
+      "ryzen-5-1600",
+      "ryzen-5-1600-af"
+    ]
+  },
+  "gpu": {
+    "after": {
+      "byFirstMatchingIdPrefix": {
+        "amd radeon": {
+          "identities": 267,
+          "withReference": 63,
+          "withSupplement": 140
+        },
+        "amd radeon hd": {
+          "identities": 195,
+          "withReference": 104,
+          "withSupplement": 191
+        },
+        "amd radeon rx": {
+          "identities": 125,
+          "withReference": 50,
+          "withSupplement": 100
+        },
+        "amd radeon vega": {
+          "identities": 8,
+          "withReference": 5,
+          "withSupplement": 0
+        },
+        "intel arc": {
+          "identities": 33,
+          "withReference": 1,
+          "withSupplement": 20
+        },
+        "intel hd": {
+          "identities": 18,
+          "withReference": 5,
+          "withSupplement": 1
+        },
+        "intel iris": {
+          "identities": 17,
+          "withReference": 2,
+          "withSupplement": 3
+        },
+        "intel uhd": {
+          "identities": 19,
+          "withReference": 2,
+          "withSupplement": 2
+        },
+        "nvidia geforce": {
+          "identities": 402,
+          "withReference": 278,
+          "withSupplement": 361
+        },
+        "nvidia gt": {
+          "identities": 61,
+          "withReference": 55,
+          "withSupplement": 61
+        },
+        "nvidia gtx": {
+          "identities": 89,
+          "withReference": 80,
+          "withSupplement": 88
+        },
+        "nvidia rtx": {
+          "identities": 71,
+          "withReference": 68,
+          "withSupplement": 69
+        },
+        "other": {
+          "identities": 48,
+          "withReference": 32,
+          "withSupplement": 47
+        }
+      },
+      "identities": 1353,
+      "missingReference": 608,
+      "missingWithSupplement": 359,
+      "missingWithoutSupplement": 249,
+      "missingWithoutSupplementByIdentitySource": {
+        "amd": 7,
+        "calculatebottleneck": 235,
+        "techapi": 7
+      },
+      "referenceOnlyIds": [
+        "amd radeon vega 7",
+        "intel hd graphics 2000",
+        "intel hd graphics 2500",
+        "intel hd graphics 3000",
+        "intel hd graphics 4000",
+        "intel hd graphics 4400",
+        "intel hd graphics 4600",
+        "intel hd graphics 5000",
+        "nvidia geforce 9800 gtx+",
+        "nvidia gt 1030 gddr5",
+        "nvidia gt 210",
+        "nvidia gtx 1050 2gb"
+      ],
+      "referencesIncludingNonIdentities": 757,
+      "supplementsOutsideIdentities": 0,
+      "withReference": 745,
+      "withSupplement": 1083
+    },
+    "before": {
+      "byFirstMatchingIdPrefix": {
+        "amd radeon": {
+          "identities": 267,
+          "withReference": 63,
+          "withSupplement": 64
+        },
+        "amd radeon hd": {
+          "identities": 195,
+          "withReference": 104,
+          "withSupplement": 97
+        },
+        "amd radeon rx": {
+          "identities": 125,
+          "withReference": 50,
+          "withSupplement": 98
+        },
+        "amd radeon vega": {
+          "identities": 8,
+          "withReference": 5,
+          "withSupplement": 0
+        },
+        "intel arc": {
+          "identities": 33,
+          "withReference": 1,
+          "withSupplement": 20
+        },
+        "intel hd": {
+          "identities": 18,
+          "withReference": 5,
+          "withSupplement": 0
+        },
+        "intel iris": {
+          "identities": 17,
+          "withReference": 2,
+          "withSupplement": 0
+        },
+        "intel uhd": {
+          "identities": 19,
+          "withReference": 2,
+          "withSupplement": 0
+        },
+        "nvidia geforce": {
+          "identities": 402,
+          "withReference": 278,
+          "withSupplement": 281
+        },
+        "nvidia gt": {
+          "identities": 61,
+          "withReference": 55,
+          "withSupplement": 55
+        },
+        "nvidia gtx": {
+          "identities": 89,
+          "withReference": 80,
+          "withSupplement": 80
+        },
+        "nvidia rtx": {
+          "identities": 71,
+          "withReference": 68,
+          "withSupplement": 69
+        },
+        "other": {
+          "identities": 48,
+          "withReference": 32,
+          "withSupplement": 34
+        }
+      },
+      "identities": 1353,
+      "missingReference": 608,
+      "missingWithSupplement": 86,
+      "missingWithoutSupplement": 522,
+      "missingWithoutSupplementByIdentitySource": {
+        "amd": 7,
+        "calculatebottleneck": 264,
+        "techapi": 118,
+        "video-card-review": 133
+      },
+      "referenceOnlyIds": [
+        "amd radeon vega 7",
+        "intel hd graphics 2000",
+        "intel hd graphics 2500",
+        "intel hd graphics 3000",
+        "intel hd graphics 4000",
+        "intel hd graphics 4400",
+        "intel hd graphics 4600",
+        "intel hd graphics 5000",
+        "nvidia geforce 9800 gtx+",
+        "nvidia gt 1030 gddr5",
+        "nvidia gt 210",
+        "nvidia gtx 1050 2gb"
+      ],
+      "referencesIncludingNonIdentities": 757,
+      "supplementsOutsideIdentities": 0,
+      "withReference": 745,
+      "withSupplement": 798
+    },
+    "recovery": {
+      "alsoMissingReference": 273,
+      "architectureAdded": 113,
+      "architectureBasis": {},
+      "architectureSets": {
+        "blackwell2": 1,
+        "curie": 41,
+        "gcn1": 37,
+        "gcn2": 5,
+        "gcn3": 5,
+        "gcn4": 28,
+        "gcn5": 3,
+        "gen12.1": 2,
+        "maxwell": 4,
+        "maxwell2": 4,
+        "rdna1": 5,
+        "rdna2": 15,
+        "rdna3": 7,
+        "rdna4": 6,
+        "terascale2": 7,
+        "terascale3": 4,
+        "tesla": 2,
+        "turing": 1,
+        "ultra-threaded-se": 1,
+        "unresolved": 409,
+        "volta": 1,
+        "xe-hpg": 15,
+        "xe-lp": 1,
+        "xe2-hpg": 4
+      },
+      "byFirstMatchingIdPrefix": {
+        "amd radeon": {
+          "architectureAdded": 42,
+          "excluded": 204,
+          "newSupplements": 76,
+          "unresolvedArchitecture": 153,
+          "withoutSupplement": 119
+        },
+        "amd radeon hd": {
+          "architectureAdded": 16,
+          "excluded": 91,
+          "newSupplements": 83,
+          "unresolvedArchitecture": 71,
+          "withoutSupplement": 4
+        },
+        "amd radeon rx": {
+          "architectureAdded": 2,
+          "excluded": 75,
+          "newSupplements": 2,
+          "unresolvedArchitecture": 25,
+          "withoutSupplement": 25
+        },
+        "amd radeon vega": {
+          "architectureAdded": 0,
+          "excluded": 3,
+          "newSupplements": 0,
+          "unresolvedArchitecture": 3,
+          "withoutSupplement": 3
+        },
+        "intel arc": {
+          "architectureAdded": 0,
+          "excluded": 32,
+          "newSupplements": 0,
+          "unresolvedArchitecture": 13,
+          "withoutSupplement": 13
+        },
+        "intel hd": {
+          "architectureAdded": 0,
+          "excluded": 13,
+          "newSupplements": 1,
+          "unresolvedArchitecture": 13,
+          "withoutSupplement": 12
+        },
+        "intel iris": {
+          "architectureAdded": 1,
+          "excluded": 15,
+          "newSupplements": 3,
+          "unresolvedArchitecture": 14,
+          "withoutSupplement": 12
+        },
+        "intel uhd": {
+          "architectureAdded": 1,
+          "excluded": 17,
+          "newSupplements": 1,
+          "unresolvedArchitecture": 16,
+          "withoutSupplement": 16
+        },
+        "nvidia geforce": {
+          "architectureAdded": 44,
+          "excluded": 124,
+          "newSupplements": 80,
+          "unresolvedArchitecture": 77,
+          "withoutSupplement": 41
+        },
+        "nvidia gt": {
+          "architectureAdded": 0,
+          "excluded": 6,
+          "newSupplements": 6,
+          "unresolvedArchitecture": 6,
+          "withoutSupplement": 0
+        },
+        "nvidia gtx": {
+          "architectureAdded": 4,
+          "excluded": 9,
+          "newSupplements": 8,
+          "unresolvedArchitecture": 5,
+          "withoutSupplement": 1
+        },
+        "nvidia rtx": {
+          "architectureAdded": 0,
+          "excluded": 3,
+          "newSupplements": 0,
+          "unresolvedArchitecture": 2,
+          "withoutSupplement": 2
+        },
+        "other": {
+          "architectureAdded": 3,
+          "excluded": 16,
+          "newSupplements": 13,
+          "unresolvedArchitecture": 11,
+          "withoutSupplement": 1
+        }
+      },
+      "excluded": 608,
+      "firstReason": {
+        "comparisonNotValidated": 80,
+        "hostScenarioUnverified": 2,
+        "identityOnly": 242,
+        "missing.architecture": 155,
+        "missing.baseMHz": 15,
+        "missing.lanes": 13,
+        "missing.maxMHz": 10,
+        "missing.memory": 14,
+        "missing.vramMiB": 10,
+        "multipleSourceVariants": 60,
+        "noUsableFields": 7
+      },
+      "g0FirstReason": {
+        "architectureRejected": 86,
+        "noSupplement": 522
+      },
+      "inapplicable": {
+        "lanes": 1,
+        "memoryGBps": 2,
+        "vramMiB": 2
+      },
+      "missingOnAnyVariant": {
+        "architecture": 461,
+        "baseMHz": 293,
+        "lanes": 347,
+        "maxMHz": 474,
+        "memory": 397,
+        "memoryGBps": 420,
+        "vramMiB": 414
+      },
+      "missingOnEveryVariant": {
+        "architecture": 409,
+        "baseMHz": 287,
+        "lanes": 312,
+        "maxMHz": 436,
+        "memory": 396,
+        "memoryGBps": 416,
+        "vramMiB": 411
+      },
+      "newOnExistingReference": [
+        "amd radeon hd 2400 pro",
+        "amd radeon hd 2600 xt",
+        "amd radeon hd 3450",
+        "amd radeon hd 3870",
+        "amd radeon hd 4350",
+        "amd radeon hd 4550",
+        "amd radeon hd 4650",
+        "amd radeon hd 4850",
+        "amd radeon hd 5450",
+        "amd radeon hd 5570",
+        "amd radeon hd 5750",
+        "intel uhd graphics 620"
+      ],
+      "newSupplements": 285
+    }
+  },
+  "integrity": {
+    "builderMatchesExceptInputHashes": true,
+    "cpuCalibration": {
+      "heldOutIds": 10,
+      "sharedIds": 0,
+      "trainingIds": 31
+    },
+    "cpuInvalidClockPairs": 0,
+    "cpuModelStatus": {
+      "experimental_derived": 566,
+      "experimental_extrapolated": 506
+    },
+    "cpuReferenceCount": 1072,
+    "cpuWithoutArchitectureAnchors": 316,
+    "gpuInvalidClockOrMemoryRangesIncludingHosts": 0,
+    "gpuVariantCount": 764,
+    "gpuVariantMemory": {
+      "dedicated": 732,
+      "shared": 32
+    },
+    "hostOverrideCount": 6,
+    "inputShaMatchesLFOrCRLF": {
+      "cpu-anchors.tsv": true,
+      "cpu.tsv": true,
+      "gpu.tsv": true,
+      "specifications.json": true
+    },
+    "partsIncludingHosts": 1842,
+    "supplementalParts": 3720,
+    "supplementalWithoutSources": 0,
+    "withoutSources": 0
+  },
+  "ledgerSha256LF": "82802455fd3d736b50bb2fe3aaaf4f8b8be32180be8e880a167a3223c6193cbb",
+  "modelChange": [
+    "inputSHA256"
+  ],
+  "normalization": {
+    "cpu": {
+      "aliasRows": {
+        "matching": 96,
+        "total": 96
+      },
+      "canonical": {
+        "matching": 2618,
+        "total": 2618
+      },
+      "label": {
+        "matching": 2618,
+        "total": 2618
+      },
+      "mismatches": [],
+      "normalizationFixture": {
+        "matching": 16,
+        "total": 16
+      }
+    },
+    "gpu": {
+      "aliasRows": {
+        "matching": 1393,
+        "total": 1399
+      },
+      "canonical": {
+        "matching": 1353,
+        "total": 1353
+      },
+      "label": {
+        "matching": 1353,
+        "total": 1353
+      },
+      "mismatches": [
+        {
+          "alias": "GeForce 8400 GS PCI Rev. 2",
+          "id": "nvidia geforce 8400 gs pci rev. 2",
+          "resolved": null
+        },
+        {
+          "alias": "GeForce 8400 GS PCI Rev.2",
+          "id": "nvidia geforce 8400 gs pci rev.2",
+          "resolved": null
+        },
+        {
+          "alias": "GeForce G 100 OEM",
+          "id": "nvidia geforce g 100 oem",
+          "resolved": null
+        },
+        {
+          "alias": "GeForce G100 OEM",
+          "id": "nvidia geforce g100 oem",
+          "resolved": null
+        },
+        {
+          "alias": "GeForce GTX 460 V2 E.S.",
+          "id": "nvidia geforce gtx 460 v2 e.s.",
+          "resolved": null
+        },
+        {
+          "alias": "GeForce GTX 460 v2 ES",
+          "id": "nvidia geforce gtx 460 v2 es",
+          "resolved": null
+        }
+      ],
+      "normalizationFixture": {
+        "matching": 26,
+        "total": 26
+      }
+    }
+  },
+  "panel": [
+    {
+      "cpu": "intel core i5-3317u",
+      "gpu": "intel hd graphics 4000",
+      "hostEvidence": false,
+      "id": "hd4",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i5-8250u",
+      "gpu": "intel uhd graphics 620",
+      "hostEvidence": false,
+      "id": "uhd8",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i7-1165g7",
+      "gpu": "intel iris xe 96 eu",
+      "hostEvidence": false,
+      "id": "xe8",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 7 5800h",
+      "gpu": "amd radeon vega 8",
+      "hostEvidence": false,
+      "id": "vega8",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 gddr5",
+      "hostEvidence": false,
+      "id": "gt8",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i5-6500",
+      "gpu": "nvidia gtx 1050",
+      "hostEvidence": false,
+      "id": "gtx8",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu",
+          "gpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i5-1240p",
+      "gpu": "intel iris xe 80 eu",
+      "hostEvidence": false,
+      "id": "xe16",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 5 9600x",
+      "gpu": "amd radeon graphics 128sp",
+      "hostEvidence": true,
+      "id": "C001",
+      "pairedBeforeAfter": [
+        false,
+        false
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel n100",
+      "gpu": "intel uhd graphics 24eu",
+      "hostEvidence": true,
+      "id": "n100",
+      "pairedBeforeAfter": [
+        false,
+        false
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i3-8100",
+      "gpu": "intel uhd graphics 630",
+      "hostEvidence": false,
+      "id": "uhd630",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 5 5600g",
+      "gpu": "amd radeon vega 7",
+      "hostEvidence": false,
+      "id": "apu",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 7 5700u",
+      "gpu": "amd radeon vega 8",
+      "hostEvidence": false,
+      "id": "vega16",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 7 6800u",
+      "gpu": "amd radeon 680m",
+      "hostEvidence": false,
+      "id": "rdna2",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 7 7840hs",
+      "gpu": "amd radeon 780m",
+      "hostEvidence": false,
+      "id": "rdna3",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu"
+        ],
+        [
+          "cpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 ddr4",
+      "hostEvidence": false,
+      "id": "gt-ddr4",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu",
+          "gpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i5-9300h",
+      "gpu": "nvidia gtx 1650 laptop gpu",
+      "hostEvidence": false,
+      "id": "mobile",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu",
+          "gpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 5 2600",
+      "gpu": "amd radeon rx 580 8gb",
+      "hostEvidence": false,
+      "id": "polaris",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu",
+          "gpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 5 3600",
+      "gpu": "amd radeon rx 6600",
+      "hostEvidence": false,
+      "id": "entry",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu",
+          "gpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "amd ryzen 5 5600",
+      "gpu": "nvidia rtx 3060",
+      "hostEvidence": false,
+      "id": "ampere",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu",
+          "gpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    },
+    {
+      "cpu": "intel core i7-13700k",
+      "gpu": "nvidia rtx 4060",
+      "hostEvidence": false,
+      "id": "ada",
+      "pairedBeforeAfter": [
+        true,
+        true
+      ],
+      "supplementsBeforeAfter": [
+        [
+          "cpu",
+          "gpu"
+        ],
+        [
+          "cpu",
+          "gpu"
+        ]
+      ]
+    }
+  ],
+  "pinnedInputs": {
+    "bottleneck": "066ba89539d28b85704a063ff65314e95a3c2adb1994d72267d8d728b24fc3a2",
+    "techapi": "50197080db06df59448781d8b8f77463e0a288158183fe8b39b1f7f1b64c333b",
+    "video": "a98c2d1d9bfdac66c8d04f924bd9b076dee2a006ed79408594c21d59a9640d56"
+  },
+  "platforms": {
+    "hostEvidence": {
+      "amd ryzen 5 9600x": "amd radeon graphics 128sp",
+      "intel core i5-8265u": "intel uhd graphics 620",
+      "intel n100": "intel uhd graphics 24eu"
+    },
+    "newLinks": {
+      "intel core i3-7167u": "intel iris plus graphics 650",
+      "intel core i5-11300h": "intel iris xe 80 eu",
+      "intel core i5-11320h": "intel iris xe 96 eu",
+      "intel core i5-1145g7": "intel iris xe 80 eu",
+      "intel core i5-1230u": "intel iris xe 80 eu",
+      "intel core i5-1235u": "intel iris xe 80 eu",
+      "intel core i5-1240p": "intel iris xe 80 eu",
+      "intel core i5-1240u": "intel iris xe 80 eu",
+      "intel core i5-1245u": "intel iris xe 80 eu",
+      "intel core i5-1245ue": "intel iris xe 80 eu",
+      "intel core i5-12500h": "intel iris xe 80 eu",
+      "intel core i5-1250p": "intel iris xe 80 eu",
+      "intel core i5-12600h": "intel iris xe 80 eu",
+      "intel core i5-1334u": "intel iris xe 80 eu",
+      "intel core i5-1335u": "intel iris xe 80 eu",
+      "intel core i5-1340p": "intel iris xe 80 eu",
+      "intel core i5-1345u": "intel iris xe 80 eu",
+      "intel core i5-13505h": "intel iris xe 80 eu",
+      "intel core i5-1350p": "intel iris xe 80 eu",
+      "intel core i5-5350h": "intel iris pro graphics 6200",
+      "intel core i5-5675r": "intel iris pro graphics 6200",
+      "intel core i5-6585r": "intel iris pro graphics 580",
+      "intel core i5-6685r": "intel iris pro graphics 580",
+      "intel core i5-7267u": "intel iris plus graphics 650",
+      "intel core i5-7287u": "intel iris plus graphics 650",
+      "intel core i5-7360u": "intel iris plus graphics 640",
+      "intel core i5-8257u": "intel iris plus graphics 645",
+      "intel core i5-8269u": "intel iris plus graphics 655",
+      "intel core i7-11370h": "intel iris xe 96 eu",
+      "intel core i7-11375h": "intel iris xe 96 eu",
+      "intel core i7-11390h": "intel iris xe 96 eu",
+      "intel core i7-1180g7": "intel iris xe 96 eu",
+      "intel core i7-1185g7": "intel iris xe 96 eu",
+      "intel core i7-1250u": "intel iris xe 96 eu",
+      "intel core i7-1255u": "intel iris xe 96 eu",
+      "intel core i7-1260p": "intel iris xe 96 eu",
+      "intel core i7-1260u": "intel iris xe 96 eu",
+      "intel core i7-1265u": "intel iris xe 96 eu",
+      "intel core i7-12700h": "intel iris xe 96 eu",
+      "intel core i7-1270p": "intel iris xe 96 eu",
+      "intel core i7-12800h": "intel iris xe 96 eu",
+      "intel core i7-1280p": "intel iris xe 96 eu",
+      "intel core i7-1355u": "intel iris xe 96 eu",
+      "intel core i7-1360p": "intel iris xe 96 eu",
+      "intel core i7-1365u": "intel iris xe 96 eu",
+      "intel core i7-13700h": "intel iris xe 96 eu",
+      "intel core i7-13705h": "intel iris xe 96 eu",
+      "intel core i7-1370p": "intel iris xe 96 eu",
+      "intel core i7-13800h": "intel iris xe 96 eu",
+      "intel core i7-5750hq": "intel iris pro graphics 6200",
+      "intel core i7-5850hq": "intel iris pro graphics 6200",
+      "intel core i7-5950hq": "intel iris pro graphics 6200",
+      "intel core i7-6770hq": "intel iris pro graphics 580",
+      "intel core i7-6870hq": "intel iris pro graphics 580",
+      "intel core i7-6970hq": "intel iris pro graphics 580",
+      "intel core i7-7560u": "intel iris plus graphics 640",
+      "intel core i7-7660u": "intel iris plus graphics 640",
+      "intel core i7-8557u": "intel iris plus graphics 645",
+      "intel core i9-12900h": "intel iris xe 96 eu",
+      "intel core i9-12900hk": "intel iris xe 96 eu",
+      "intel core i9-13900h": "intel iris xe 96 eu",
+      "intel core i9-13900hk": "intel iris xe 96 eu",
+      "intel core i9-13905h": "intel iris xe 96 eu"
+    },
+    "reportedGraphics": 1039,
+    "reportedMemorySupport": 431,
+    "unlinkedBeforeAfter": [
+      436,
+      373
+    ]
+  },
+  "schema": "G1a-1",
+  "selectors": [
+    {
+      "cpu": 2625,
+      "gpu": 1365,
+      "gpuRequiresVariant": 13,
+      "linkedCpu": 621,
+      "linkedGpuInReference": 475,
+      "linkedGpuInSelector": 621,
+      "linkedHostSpecific": 6
+    },
+    {
+      "cpu": 2625,
+      "gpu": 1365,
+      "gpuRequiresVariant": 13,
+      "linkedCpu": 677,
+      "linkedGpuInReference": 512,
+      "linkedGpuInSelector": 677,
+      "linkedHostSpecific": 6
+    }
+  ],
+  "sha256LF": {
+    "docs/reliability/evidence/matrix.json": "3cd7e8f1bb89a52544ce514188b1949476c86945c1d1c7a1c5b0b459efc3ce50",
+    "prototype/performance/host-evidence.json": "b42030e9b65dd994007359d7aa780466979d23563544f4b96ae842ca8bed413a",
+    "prototype/performance/model.mjs": "9e25bb2b10ae48b765377886ebd3ef009b1683271c63de60946037413258255c",
+    "prototype/performance/reference.v1.json": "ec98da244c097800ffee291db20ba74cf426d72b6fd6e97bdc1f2de9cc616003",
+    "prototype/performance/specifications.json": "4ad01fa455aa64801ccb1dc948fd6a61acbc19c1c745677c0389a95d34f27573",
+    "runtime/device-identities.json": "15ba7c530d3bd3f17e097d2db47e6aee4b9d1c6bde6856c5feec1b254df1c893",
+    "scripts/reliability/cases.json": "6a8cc5176ec313cd84b55674925a9535c95b324962b05bd7414013df4bbefee2"
+  }
+}

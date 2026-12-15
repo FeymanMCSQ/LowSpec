@@ -1,0 +1,222 @@
+{
+  "caseId": "C002",
+  "version": 1,
+  "split": "development",
+  "bundle": {
+    "snapshot": "921589ebd591759d3b42c295",
+    "games": 154152,
+    "bundle": "fe3b2e7730b31f414c2864721860e4b2253543ab66723907e5ecd59ef0e509ab"
+  },
+  "source": "Customer report relayed by owner. Qualitative outcomes only. Version, settings and resolution unknown.",
+  "measurementSuite": false,
+  "input": {
+    "cpu": "Intel Core i5-8265U",
+    "gpu": "Intel UHD Graphics 620",
+    "ram": 16,
+    "modernDirectX": "1"
+  },
+  "reportedOutsideForm": {
+    "os": "Windows 11 64-bit",
+    "memory": "dual-channel DDR4",
+    "dedicatedGraphicsMB": 128,
+    "maximumSharedGraphicsGB": 8
+  },
+  "assumptions": "16 GB entered as 16 GiB. Modern Windows runtime enabled. Reported memory limits do not override the model.",
+  "resolved": {
+    "cpu": "intel core i5-8265u",
+    "gpu": "intel uhd graphics 620",
+    "memoryChannels": null,
+    "dedicatedMiB": null,
+    "sharedMiB": null
+  },
+  "games": [
+    {
+      "appid": 238320,
+      "name": "Outlast",
+      "reportedGameplay": "smooth",
+      "reportedAssessment": "uncertain",
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2200,
+              "cores": 2
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [],
+          "unparsed_alternative": true,
+          "runtime_api": "9.0c"
+        },
+        "ram_mib": 2048,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "search": {
+        "requestedView": "best",
+        "view": "all",
+        "titleMatches": 6,
+        "firstAppId": 238320,
+        "exactFirstInAllAndDetailAgrees": true
+      },
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "confidence": {
+        "level": "limited",
+        "assessedComponents": 2,
+        "incompleteComponents": 1
+      },
+      "components": {
+        "cpu": {
+          "state": "meets",
+          "evidence": "legacy_cpu_clock_estimate",
+          "checks": [
+            {
+              "state": "meets",
+              "evidence": "listed_cores"
+            },
+            {
+              "state": "meets",
+              "evidence": "legacy_cpu_clock_estimate"
+            }
+          ]
+        },
+        "gpu": {
+          "state": "unknown",
+          "evidence": "unresolved_alternative"
+        },
+        "ram": {
+          "state": "meets",
+          "evidence": "listed_ram"
+        }
+      }
+    },
+    {
+      "appid": 414700,
+      "name": "Outlast 2",
+      "reportedGameplay": "smooth",
+      "reportedAssessment": "uncertain",
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": [
+          "intel core i3-530"
+        ],
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gtx 260",
+              "vram_mib": 1024
+            },
+            {
+              "model": "amd radeon hd 4870"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "10"
+        },
+        "ram_mib": 4096,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "search": {
+        "requestedView": "best",
+        "view": "all",
+        "titleMatches": 1,
+        "firstAppId": 414700,
+        "exactFirstInAllAndDetailAgrees": true
+      },
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "confidence": {
+        "level": "limited",
+        "assessedComponents": 3,
+        "incompleteComponents": 1
+      },
+      "components": {
+        "cpu": {
+          "state": "borderline",
+          "evidence": "hardware_estimate"
+        },
+        "gpu": {
+          "state": "meets",
+          "evidence": "listed_directx_runtime",
+          "incomplete": true,
+          "capabilityOnly": true,
+          "checks": [
+            {
+              "state": "unknown",
+              "evidence": "no_shared_gaming_benchmark"
+            },
+            {
+              "state": "meets",
+              "evidence": "listed_directx_runtime",
+              "capabilityOnly": true
+            }
+          ]
+        },
+        "ram": {
+          "state": "meets",
+          "evidence": "listed_ram"
+        }
+      }
+    },
+    {
+      "appid": 1304930,
+      "name": "The Outlast Trials",
+      "reportedGameplay": null,
+      "reportedAssessment": "no useful answer",
+      "windowsMinimum": {
+        "source_id": "steam-full-market",
+        "cpu": [
+          "amd ryzen 5 1400",
+          "intel core i7-3770"
+        ],
+        "gpu": {
+          "options": [],
+          "unparsed_alternative": true,
+          "runtime_api": "11"
+        },
+        "ram_mib": 8192,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "search": {
+        "requestedView": "best",
+        "view": "all",
+        "titleMatches": 2,
+        "firstAppId": 1304930,
+        "exactFirstInAllAndDetailAgrees": true
+      },
+      "type": "unknown",
+      "classification": "uncertain",
+      "actionable": false,
+      "matchingObservation": false,
+      "confidence": {
+        "level": "limited",
+        "assessedComponents": 2,
+        "incompleteComponents": 1
+      },
+      "components": {
+        "cpu": {
+          "state": "borderline",
+          "evidence": "hardware_estimate"
+        },
+        "gpu": {
+          "state": "unknown",
+          "evidence": "unresolved_alternative"
+        },
+        "ram": {
+          "state": "meets",
+          "evidence": "listed_ram"
+        }
+      }
+    }
+  ]
+}

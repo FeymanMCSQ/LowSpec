@@ -1,0 +1,1 @@
+case_id,device_class,variant_a,variant_b,setup_a_ref,setup_b_ref,controlled_component,workload_type,workload_version,settings,metric,unit,higher_is_better,value_a,value_b,uncertainty,applicable,reason,reviewer_id

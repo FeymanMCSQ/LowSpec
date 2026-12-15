@@ -8,6 +8,11 @@ import re
 from pathlib import Path
 from statistics import median
 
+if __package__:
+    from .architectures import gpu_family
+else:  # Also support python prototype/performance/build.py
+    from architectures import gpu_family
+
 DIRECTORY = Path(__file__).resolve().parent
 WIKI = "https://en.wikipedia.org/w/index.php?oldid="
 CC = "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -155,7 +160,8 @@ def build():
             clock = math.sqrt(base * boost) / 1000
             calibration.setdefault(arch, []).append((model, anchor["value"] / (capacity * clock)))
     for model, part in supplemental["cpu"].items():
-        if model not in parts and part.get("architecture") in CPU_ARCHITECTURES and part.get("baseMHz") and part.get("maxMHz"):
+        if (model not in parts and not part.get("evidenceOnly") and part.get("architecture") in CPU_ARCHITECTURES
+                and all(part.get(k) for k in ("baseMHz", "maxMHz", "cores", "threads"))):
             parts[model] = {**part, "status": "manufacturer_or_reference_specification"}
     # Reuse relative per-cycle rate information, never combine SPEC scores
     # with another workload. Extrapolation uncertainty comes from the complete
@@ -222,13 +228,6 @@ def build():
         gpus.setdefault(model, {"status": "experimental_derived", "measured": {},
                                  "missing": ["measuredGaming", "systemSustainedClocks"], "variants": []})
         gpus[model]["variants"].append(variant)
-    architectures = {
-        "kepler": "kepler", "maxwell": "maxwell", "pascal": "pascal", "turing": "turing",
-        "ampere": "ampere", "ada lovelace": "ada", "blackwell": "blackwell", "polaris": "polaris",
-        "vega": "vega", "rdna": "rdna1", "rdna 2": "rdna2", "rdna 3": "rdna3",
-        "rdna 3.5": "rdna3.5", "rdna 4": "rdna4", "rdna2": "rdna2",
-        "rdna3": "rdna3", "rdna4": "rdna4",
-    }
     # Reuse the feature-level floor from the sourced architecture tables.
     feature_floors = {}
     for gpu in gpus.values():
@@ -237,6 +236,12 @@ def build():
             feature_floors[arch] = min(feature_floors.get(arch, variant["featureLevel"]), variant["featureLevel"])
     feature_floors.update({"maxwell": "11_0", "ada": "12_0", "blackwell": "12_0", "rdna4": "12_0"})
     for model, options in supplemental["gpu"].items():
+        # Existing board capacities also apply to manually sourced GPU rows,
+        # independently of architecture model admission. Partial records and
+        # CPU-specific shared memory must never contribute a VRAM floor.
+        options = [part for part in options if "clockMHz" in part]
+        if not options:
+            continue
         if model in gpus:
             capacities = [part["vramMiB"] for part in options if part.get("vramMiB")]
             if len(capacities) == len(options):
@@ -245,15 +250,15 @@ def build():
                     suffix_capacities = [entry["vramMiB"]
                         for identifier, entries in supplemental["gpu"].items()
                         if re.fullmatch(re.escape(model) + r" \d+gb", identifier)
-                        for entry in entries if entry.get("vramMiB")]
+                        for entry in entries if entry.get("vramMiB") and "clockMHz" in entry]
                     variant["vramMiBIsFloor"] = any(value != min(capacities) for value in suffix_capacities)
             continue
         variants = []
         for part in options:
-            architecture = architectures.get(part["architecture"])
-            if architecture is None:
-                match = re.match(r"^(gcn [123]|terascale [12]|fermi|tesla|kepler|vega)\b", part["architecture"])
-                architecture = match[1].replace(" ", "") if match else None
+            if part.get("evidenceOnly"):
+                continue
+            architecture = gpu_family(part["architecture"])
+            part = {k: v for k, v in part.items() if k not in {"reportedArchitecture", "boostStatus"}}
             if architecture is None:
                 continue
             shared = part["memory"] == "shared"
@@ -285,7 +290,7 @@ def build():
             "cpuMeasurements": {"terms": SPEC_POLICY, "retired": True,
                                 "notice": "SPEC and SPECint are trademarks of the Standard Performance Evaluation Corporation."},
         },
-        "inputSHA256": {name: hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest()
+        "inputSHA256": {name: hashlib.sha256((DIRECTORY / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                         for name in ("cpu.tsv", "gpu.tsv", "cpu-anchors.tsv", "specifications.json")},
         "cpu": parts, "gpu": gpus,
         "multithreadCalibration": {"normalizer": rounded(norm), "architectureSpread": list(map(rounded, pooled)),
@@ -303,7 +308,7 @@ def main():
         if output.read_text() != content:
             parser.exit(1, "Hardware reference is stale. Run python prototype/performance/build.py.\n")
     else:
-        output.write_text(content)
+        output.write_text(content, newline="\n")
 
 
 if __name__ == "__main__":

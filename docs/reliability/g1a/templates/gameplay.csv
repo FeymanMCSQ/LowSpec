@@ -1,0 +1,1 @@
+case_id,appid,edition,build,date,capture_interval,run_id,evidence_type,cpu_variant,gpu_variant,host,ram_gib,ram_channels,power_profile,dedicated_mib,shared_mib,os,driver,resolution,preset,scaling,frame_generation,scenario,metric,unit,value,lower_bound,upper_bound,documented_outcome,uncertainty,quality_rule_ref,label,reason,reviewer_id

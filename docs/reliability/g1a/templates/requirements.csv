@@ -1,0 +1,1 @@
+case_id,appid,edition,platform,tier,source_ref,source_version,span,clause_id,branch_id,connective,scope,condition,field,value,unit,force,conflict_ref,control_input_ref,expected_constraint_result,reason,reviewer_id

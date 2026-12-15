@@ -1,0 +1,87 @@
+{
+  "gate": "G1a",
+  "resultsBy": "implementer",
+  "date": "2026-12-15",
+  "node": "24.24.0",
+  "python": "3.13.1",
+  "platform": "win32",
+  "pypdf": "6.13.3",
+  "snapshot": "921589ebd591759d3b42c295",
+  "productionVerification": false,
+  "additionalSpend": 0,
+  "privateChecks": {
+    "archiveRegeneration": "match",
+    "fieldVerification": {
+      "cpuChartFieldsSeparate": 59,
+      "cpuNewKeys": 202,
+      "cpuNewNumeric": {
+        "baseMHz": 200,
+        "cores": 33,
+        "efficiencyCores": 79,
+        "maxMHz": 50,
+        "performanceCores": 15
+      },
+      "cpuSupersededValues": 11,
+      "cpuVariants": 1560,
+      "gpuDedicated": 157,
+      "gpuExistingMetadata": 464,
+      "gpuHostVariantsSeparate": 3,
+      "gpuMemoryTypes": 307,
+      "gpuNewKeys": 285,
+      "gpuNewNumeric": {
+        "baseMHz": 300,
+        "lanes": 244,
+        "maxMHz": 92,
+        "memoryGBps": 122,
+        "vramMiB": 140
+      },
+      "gpuTechVariants": 194,
+      "gpuUnknownBoost": 117,
+      "gpuVideoVariants": 148,
+      "newIntegratedGpuLinks": 63,
+      "platformGraphics": 1039,
+      "platformMemory": 431
+    },
+    "intelChart": {
+      "sha256": "7174e2b12b6147a6564f93ea32348b9bc2ef59e75095a93a8225dc6497a59e8c",
+      "verified": 47,
+      "turboInapplicable": 21,
+      "coreSplits": 21,
+      "chartBoosts": 5,
+      "maxMHzChecked": 26,
+      "threadsOnly": 2
+    },
+    "hostSourcesVerified": 12,
+    "legacyAggregate": "match"
+  },
+  "release": {
+    "command": "npm run prepare:release",
+    "exit": 0,
+    "pythonPass": 41,
+    "nodePass": 61,
+    "browserPass": 24,
+    "parityPass": 5,
+    "fail": 0,
+    "skipped": 1,
+    "reason": "Duplicate mobile run of viewport-independent API parity. Desktop passed."
+  },
+  "fixedReplay": {
+    "profilesEqual": 20,
+    "queriesEqual": 8,
+    "gameplayCases": 13,
+    "policyDecisionsEqual": 65,
+    "customerCasesEqual": [
+      "C001",
+      "C002"
+    ],
+    "ungradedPoolSize": 391,
+    "independentLabels": 0
+  },
+  "sha256LF": {
+    "customer-c002.json": "f47f3863b513eb577e76e532dc954152410bab4622a3ccd7847ecfc048c67b33",
+    "exclusions.jsonl": "82802455fd3d736b50bb2fe3aaaf4f8b8be32180be8e880a167a3223c6193cbb",
+    "gameplay-cases.json": "4bda0dfafe1cd3bc5143b8558aa3ece70b022b886f8795c32b1cf232463685c1",
+    "gameplay-comparison.json": "a54d0cb42229440dddfe0e9c3d2429e6f3a07b288d31f07bac240db98a616a5c",
+    "hardware-summary.json": "d4af59ecc9b23af3b9025c11a2568b09e57ea7fbca24d705ddbb77d62b896bea"
+  }
+}

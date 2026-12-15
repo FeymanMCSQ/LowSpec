@@ -1,0 +1,198 @@
+{
+  "sources": {
+    "amd-9600x": {
+      "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
+      "accessed": "2026-12-14",
+      "license": "AMD product specifications. Factual fields only. No redistribution of page content.",
+      "locator": "Processor Architecture, Connectivity and Graphics Capabilities",
+      "hashScope": "Downloaded HTML bytes",
+      "sha256": "1617bbe64b19d1f277fc16ff44385215eb968bafa63715044d7fc2edcdcea44d"
+    },
+    "amd-uma": {
+      "url": "https://www.amd.com/en/resources/support-articles/faqs/Pa-280.html",
+      "accessed": "2026-12-14",
+      "license": "AMD support guidance. Factual fields only. No redistribution of page content.",
+      "locator": "PA-280, Overview",
+      "hashScope": "Downloaded HTML bytes",
+      "sha256": "9c943955af66cfc9fe82fcb7de89410ef603a2ac5372e2000d356f58c9686fcd"
+    },
+    "granite-ridge": {
+      "url": "https://en.wikipedia.org/wiki/List_of_AMD_processors_with_3D_graphics",
+      "revision": "https://en.wikipedia.org/w/index.php?oldid=1391370039",
+      "accessed": "2026-12-14",
+      "license": "Wikipedia contributors, CC BY-SA 4.0. Selected and normalised family association. https://creativecommons.org/licenses/by-sa/4.0/",
+      "locator": "Granite Ridge, common features and 9600X row",
+      "hashScope": "Downloaded HTML bytes at url, wgRevisionId 1391370039. Rendering the revision again may change the HTML.",
+      "sha256": "a53bc3078d4678dbd6ec37154e28fc9c459210d18b60b8202cf0ea44cb24e97d"
+    },
+    "rdna2": {
+      "url": "https://en.wikipedia.org/wiki/RDNA_2",
+      "revision": "https://en.wikipedia.org/w/index.php?oldid=1352280987",
+      "accessed": "2026-12-14",
+      "license": "Wikipedia contributors, CC BY-SA 4.0. Used shader count per compute unit in a calculation. https://creativecommons.org/licenses/by-sa/4.0/",
+      "locator": "Architectural details, Compute Unit",
+      "hashScope": "Downloaded HTML bytes at url, wgRevisionId 1352280987. Rendering the revision again may change the HTML.",
+      "sha256": "579bf9886223615bed4fe579ea8bf9fefd73fc75e7ec458ff71f2dbd5290b17d"
+    },
+    "intel-n-series": {
+      "url": "https://download.intel.com/newsroom/2023/client-computing/Intel-N-series-Processors-Media_Presentation.pdf",
+      "accessed": "2026-12-14",
+      "license": "Intel product presentation. Factual fields only. No redistribution of slides.",
+      "locator": "PDF page 7, Intel Processor N100",
+      "hashScope": "Downloaded PDF bytes",
+      "sha256": "44b6bd8bd2683863d60b2efffa748973ac0366a6a9d71b866c7f1256ef769538"
+    },
+    "intel-chart": {
+      "url": "https://cdrdv2-public.intel.com/843334/Intel-Core-Comparison.pdf",
+      "accessed": "2026-12-14",
+      "license": "Intel comparison chart. Factual fields only. No redistribution of tables.",
+      "locator": "PDF page 2, N100 and page 6, i5-8265U",
+      "hashScope": "Downloaded PDF bytes",
+      "sha256": "7174e2b12b6147a6564f93ea32348b9bc2ef59e75095a93a8225dc6497a59e8c"
+    },
+    "intel-whl": {
+      "url": "https://cdrdv2-public.intel.com/684415/intel-gfx-prm-osrc-whl-vol01-configurations.pdf",
+      "accessed": "2026-12-14",
+      "license": "Intel Whiskey Lake Programmer's Reference Manual, vol. 1, Creative Commons Attribution, No Derivative Works, page ii. Factual cross-check only. No reproduction of the table.",
+      "locator": "PDF page 11 (printed 7), preliminary Stepping and Device IDs WHL, Mobile U42 15 W Core i5, steppings W0 and V0",
+      "hashScope": "Downloaded PDF bytes",
+      "sha256": "cbddc6835d7a796435fd2dbe584425d68071e8b931efe5fa752cc2d3be0339c7"
+    },
+    "intel-platforms": {
+      "url": "https://github.com/intel/metrics-discovery/blob/master/README.md",
+      "revision": "https://api.github.com/repos/intel/metrics-discovery/git/blobs/ddca6fc0338fb5f2fb7aad6e166bf4fb05402d9f",
+      "accessed": "2026-12-14",
+      "license": "Intel Metrics Discovery, MIT. Platform association only.",
+      "locator": "Platform and Code Name table, Alder Lake-N",
+      "hashScope": "README.md bytes. Decode the revision API response's base64 content before hashing.",
+      "sha256": "69796a2f8bfb034bf6a9aa09f71108488b051ea1f9147b46ea148baee7957f99"
+    },
+    "intel-n100": {
+      "url": "https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.html",
+      "accessed": "2026-12-14",
+      "license": "Intel ARK product specifications. Factual fields only. No redistribution of page content.",
+      "locator": "Processor Number, Code Name, Max # of Memory Channels, Graphics Max Dynamic Frequency, Execution Units, Device ID",
+      "hashScope": "Rendered field values only. Take the listed rows in locator order, keep visible link text, collapse whitespace within each value to one space and trim. Join with LF, UTF-8 without BOM or final LF.",
+      "sha256": "f4f596ea57ca686297f003abb6044f6d580c656e0644cc108d9b9357f8d97ca2"
+    },
+    "intel-8265u": {
+      "url": "https://www.intel.com/content/www/us/en/products/sku/149088/intel-core-i58265u-processor-6m-cache-up-to-3-90-ghz/specifications.html",
+      "accessed": "2026-12-14",
+      "license": "Intel ARK product specifications. Factual fields only. No redistribution of page content.",
+      "locator": "Processor Number, Code Name, Max # of Memory Channels, Graphics Base Frequency, Graphics Max Dynamic Frequency, Device ID",
+      "hashScope": "Rendered field values only. Take the listed rows in locator order, keep visible link text, collapse whitespace within each value to one space and trim. Join with LF, UTF-8 without BOM or final LF.",
+      "sha256": "a3b2ecd90bed2bbdac67aacf9410a68271b120bffd75618acf8a5deb6c6cfb3d"
+    },
+    "intel-memory": {
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000020962/graphics.html",
+      "accessed": "2026-12-14",
+      "license": "Intel graphics memory FAQ. Factual interpretation only. No redistribution of article text.",
+      "locator": "First answer's opening paragraph, then the two note bodies after the Windows adapter instructions, concerning shared and dedicated memory respectively.",
+      "hashScope": "Rendered paragraphs only. Exclude question and Note labels. Keep link text, collapse whitespace within each paragraph to one space and trim. Join in locator order with LF, UTF-8 without BOM or final LF.",
+      "sha256": "e035bd8be6d5db8cb29b78556455254fa4e110c2de27391cb35d11e64d354986"
+    },
+    "uhd-620-family": {
+      "url": "https://github.com/FeymanMCSQ/LowSpec/blob/f30bf5a287d317ce7847d9bc51caa00fd84cf63d/prototype/performance/gpu.tsv#L96",
+      "revision": "https://en.wikipedia.org/w/index.php?oldid=1388047898",
+      "accessed": "2026-12-14",
+      "license": "Existing LowSpec reference from Wikipedia contributors, CC BY-SA 4.0. Reuse of normalised family only. https://creativecommons.org/licenses/by-sa/4.0/",
+      "locator": "G0 gpu.tsv, uhd graphics 620",
+      "hashScope": "Complete pipe-delimited row in UTF-8 without its line ending",
+      "sha256": "02252899054dda9278cef20099befacebd1536f8ab10d8d62b8d54198b8f8539"
+    }
+  },
+  "hosts": {
+    "amd ryzen 5 9600x": {
+      "gpu": "amd radeon graphics 128sp",
+      "association": "inferred",
+      "cpuFamily": "zen5",
+      "architecture": "rdna2",
+      "computeUnits": 2,
+      "lanes": 128,
+      "graphicsMHz": 2200,
+      "baseMHz": null,
+      "maxMHz": null,
+      "memory": "shared",
+      "memoryMaxMTps": {"DDR5": 5600},
+      "memoryMaxMTpsByDimms": {"2": 5600, "4": 3600},
+      "maxChannels": 2,
+      "fieldSources": {
+        "gpu": ["amd-9600x", "granite-ridge", "rdna2"],
+        "association": ["amd-9600x", "granite-ridge", "rdna2"],
+        "cpuFamily": ["amd-9600x"],
+        "architecture": ["granite-ridge"],
+        "computeUnits": ["amd-9600x", "granite-ridge"],
+        "lanes": ["amd-9600x", "granite-ridge", "rdna2"],
+        "graphicsMHz": ["amd-9600x"],
+        "baseMHz": ["amd-9600x"],
+        "maxMHz": ["amd-9600x"],
+        "memory": ["amd-uma", "amd-9600x"],
+        "memoryMaxMTps": ["amd-9600x"],
+        "memoryMaxMTpsByDimms": ["amd-9600x"],
+        "maxChannels": ["amd-9600x"]
+      },
+      "notes": [
+        "AMD names the integrated adapter Radeon Graphics. For this host only, two RDNA 2 compute units at 64 shaders each imply 128 lanes. The generic adapter name remains ambiguous.",
+        "AMD reports one graphics frequency without a base or boost label. Family-level clock descriptions alone cannot establish both host-specific endpoints.",
+        "DIMM limits apply to AMD's listed one-rank and two-rank arrangements. Actual system topology, speed and graphics allocation remain unknown."
+      ]
+    },
+    "intel n100": {
+      "gpu": "intel uhd graphics 24eu",
+      "association": "documented",
+      "cpuFamily": "alder-lake-n",
+      "architecture": "xe-lp",
+      "executionUnits": 24,
+      "baseMHz": null,
+      "maxMHz": 750,
+      "memory": "shared",
+      "memoryMaxMTps": {"DDR4": 3200, "DDR5": 4800, "LPDDR5": 4800},
+      "maxChannels": 1,
+      "fieldSources": {
+        "gpu": ["intel-chart", "intel-n-series", "intel-n100"],
+        "association": ["intel-n-series", "intel-n100"],
+        "cpuFamily": ["intel-n100"],
+        "architecture": ["intel-n100", "intel-platforms"],
+        "executionUnits": ["intel-n-series", "intel-n100"],
+        "baseMHz": ["intel-n100"],
+        "maxMHz": ["intel-n-series", "intel-chart", "intel-n100"],
+        "memory": ["intel-memory", "intel-n100"],
+        "memoryMaxMTps": ["intel-n-series", "intel-chart"],
+        "maxChannels": ["intel-n100"]
+      },
+      "notes": [
+        "Intel identifies this host's UHD Graphics with 24 execution units. The dynamic graphics maximum is specified. The graphics base frequency remains unknown.",
+        "Memory speeds are alternatives by system RAM type. The controller supports one memory channel. Graphics allocation depends on the system."
+      ]
+    },
+    "intel core i5-8265u": {
+      "gpu": "intel uhd graphics 620",
+      "association": "inferred",
+      "cpuFamily": "whiskey-lake",
+      "architecture": "gen95",
+      "executionUnits": 24,
+      "baseMHz": 300,
+      "maxMHz": 1100,
+      "memory": "shared",
+      "memoryMaxMTps": {"DDR4": 2400, "LPDDR3": 2133},
+      "maxChannels": 2,
+      "fieldSources": {
+        "gpu": ["intel-8265u", "intel-chart", "intel-whl"],
+        "association": ["intel-8265u", "intel-chart", "intel-whl"],
+        "cpuFamily": ["intel-8265u"],
+        "architecture": ["intel-8265u", "intel-whl", "uhd-620-family"],
+        "executionUnits": ["intel-8265u", "intel-whl"],
+        "baseMHz": ["intel-8265u"],
+        "maxMHz": ["intel-8265u", "intel-chart"],
+        "memory": ["intel-memory", "intel-8265u"],
+        "memoryMaxMTps": ["intel-chart"],
+        "maxChannels": ["intel-8265u"]
+      },
+      "notes": [
+        "ARK lists 3EA0 and 3EA1 for 8th generation UHD graphics. Intel's preliminary Whiskey Lake table maps both 15 W mobile Core i5 steppings to 3EA0, UHD 620 with 24 execution units. Other CPU variants require separate review.",
+        "Graphics clocks are the base and maximum dynamic frequencies for this host. System RAM speed, installed channels and graphics allocation depend on configuration.",
+        "Intel documents a 128 MB dedicated compatibility report on unified memory. Shared limits do not establish a reserved or additional bank of graphics memory."
+      ]
+    }
+  }
+}

@@ -4,7 +4,9 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 from statistics import mean
+import subprocess
 
 POLICIES = ("current", "sentiment", "volume")
 HERE = Path(__file__).resolve().parent
@@ -18,6 +20,27 @@ def sha(path):
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def nomination_pools(matrix, template):
+    """Reconstruct the complete eligible sets and enforce additional prompt constraints."""
+    hashes = load(MATRIX.with_name("baseline.json"))["sha256TextLF"]
+    if (matrix != load(MATRIX) or sha(MATRIX) != hashes["docs/reliability/evidence/matrix.json"]
+            or template["matrixSha256LF"] != sha(MATRIX)
+            or sha(CASES) != matrix["casesSha256LF"]):
+        raise ValueError("Additional nominations require the frozen G0 matrix and cases")
+    data = json.loads(subprocess.check_output(["node", "--experimental-sqlite", str(HERE / "eligible.mjs")]))
+    eligible = {key: set(ids) for key, ids in data["pools"].items()}
+    # The Worker could not filter release years in G0. Keep its original returned
+    # items for judging, but require confirmed 2020+ dates on new Horror nominations.
+    eligible["scare"] = {appid for appid in eligible["scare"]
+                         if recent_release(data["horrorDates"].get(str(appid)))}
+    return eligible
+
+
+def recent_release(date):
+    years = re.findall(r"\b(?:19|20)\d{2}\b", date or "")
+    return len(years) == 1 and int(years[0]) >= 2020
 
 
 def pool(matrix, cases):
@@ -58,14 +81,24 @@ def score(matrix, template, labels):
     if len(queries) != len(labels["queries"]) or set(queries) != {q["id"] for q in template["queries"]}:
         raise ValueError("Duplicate or missing query")
     runs = []
+    eligible = None
     for query, entry in zip(matrix["queries"], template["queries"], strict=True):
         q = queries[entry["id"]]
         grades = {item["appid"]: item["grade"] for item in q["items"]}
-        expected = {item["appid"] for item in entry["items"]}
+        expected = {appid for policy in POLICIES for appid in query[policy]["appids"]}
+        if entry["id"] != query["id"] or {item["appid"] for item in entry["items"]} != expected:
+            raise ValueError("Template differs from the frozen pool")
         if (q["request"] != entry["request"] or len(grades) != len(q["items"]) or not expected <= grades.keys()
                 or any(type(i) is not int or i <= 0 or type(g) is not int or g not in range(4)
                        for i, g in grades.items())):
             raise ValueError("Changed prompt, duplicate, unjudged or invalid label for " + entry["id"])
+        added = grades.keys() - expected
+        if added:
+            if eligible is None:
+                eligible = nomination_pools(matrix, template)
+            invalid = added - eligible[entry["id"]]
+            if invalid:
+                raise ValueError(f"Ineligible AppID {min(invalid)} for {entry['id']}")
         for policy in POLICIES:
             for k in (10, 20):
                 runs.append(dict(query=entry["id"], policy=policy,

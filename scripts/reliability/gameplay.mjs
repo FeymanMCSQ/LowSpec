@@ -1,5 +1,5 @@
-// Offline G0 replay. The source transcriptions stay in the original validation
-// fixtures. Emit aggregates only, without review text, FPS values or run IDs.
+// Offline G0 replay. Keep the original aggregates intact. The optional case
+// view exports only opaque IDs, threshold classes and LowSpec decisions.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -121,7 +121,54 @@ const policies = ["strict", "inclusive", "ramOnly", "exactAndSameGroup", "twoAxi
 const summary = (rows, intervals = false) =>
   Object.fromEntries(policies.map(key => [key, summarize(rows, key, intervals)]));
 
-async function evaluate() {
+function caseId(id) {
+  return "GP-" + createHash("sha256").update("lowspec-gameplay-v1/" + id).digest("hex").slice(0, 16);
+}
+
+// Changes between two non-correct outcomes deserve their own counts.
+// A wrong answer becoming an abstention does not recover a missed game.
+export function transitions(before, after, from, to) {
+  const prior = new Map(before.map(item => [item.id, item]));
+  assert.equal(prior.size, before.length, "Duplicate baseline ID");
+  const groups = { recovered: [], regressed: [], unchanged: [], errorToAbstention: [], abstentionToError: [] };
+  for (const row of after) {
+    const previous = prior.get(row.id);
+    assert.ok(previous, "Unpaired or duplicate candidate ID");
+    prior.delete(row.id);
+    assert.ok(["try", "below"].includes(row.expected));
+    assert.equal(previous.expected, row.expected, "Changed threshold class");
+    const a = previous[from], b = row[to];
+    assert.ok([a, b].every(v => ["try", "below", "abstain"].includes(v)));
+    const change = a === b ? "unchanged" : b === row.expected ? "recovered"
+      : a === row.expected ? "regressed" : a === "abstain" ? "abstentionToError" : "errorToAbstention";
+    groups[change].push(row.id);
+  }
+  assert.equal(prior.size, 0, "Missing candidate cases");
+  return groups;
+}
+
+function caseReport(rows, snapshot, hashes) {
+  const cases = rows.map(row => ({
+    id: row.id, expected: row.positive ? "try" : "below", workerType: row.type,
+    ...Object.fromEntries(policies.map(key => [key, row[key]])),
+  })).sort((a, b) => a.id.localeCompare(b.id, "en"));
+  return {
+    version: "gameplay-cases-v1", split: "development", snapshot, sha256TextLFOrBinary: hashes,
+    scope: "Exposed G0 gameplay fixture. Expected denotes the derived threshold class. No raw readings or source identifiers.",
+    cases,
+    changesFromStrict: Object.fromEntries(policies.slice(1).map(key =>
+      [key, transitions(cases, cases, "strict", key)])),
+  };
+}
+
+export function compareReports(before, after) {
+  for (const key of ["version", "split", "snapshot", "sha256TextLFOrBinary"]) {
+    assert.deepEqual(after[key], before[key], "Changed evaluation inputs: " + key);
+  }
+  return Object.fromEntries(policies.map(key => [key, transitions(before.cases, after.cases, key, key)]));
+}
+
+async function evaluate(caseLevel = false) {
   const hashes = {};
   async function fixture(path) {
     const text = (await readFile(join(root, path), "utf8")).replaceAll("\r\n", "\n");
@@ -151,8 +198,9 @@ async function evaluate() {
       // Fixed fixture strata. Do not let future model coverage redefine the groups.
       const integrated = ["hd4000", "uhd620", "irisxe", "vega8"].includes(run.family);
       assert.ok(integrated || ["gt1030", "gtx1050"].includes(run.family));
-      rows.push({ ...row, integrated });
+      rows.push({ ...row, integrated, id: caseId(run.id) });
     }
+    if (caseLevel) return caseReport(rows, revision, hashes);
     const direct = [];
     for (const run of suite.documented_controls) {
       assert.ok(["compatible", "incompatible"].includes(run.expected));
@@ -198,16 +246,21 @@ async function evaluate() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const flag = process.argv[2];
-  assert.ok([undefined, "--write", "--check"].includes(flag) && process.argv.length <= 3);
-  const path = join(root, "docs/reliability/evidence/gameplay.json");
-  const report = await evaluate();
+  const caseLevel = process.argv[2] === "--cases";
+  const args = process.argv.slice(caseLevel ? 3 : 2);
+  const [flag] = args;
+  assert.ok(args.length <= 1 && ([undefined, "--write", "--check"].includes(flag) || (caseLevel && flag === "--compare")));
+  const path = join(root, "docs/reliability", caseLevel ? "g1a/gameplay-cases.json" : "evidence/gameplay.json");
+  const report = await evaluate(caseLevel);
   const json = JSON.stringify(report, null, 2) + "\n";
-  if (flag === "--check") {
+  if (flag === "--compare") {
+    const diff = compareReports(JSON.parse(await readFile(path, "utf8")), report);
+    console.log(JSON.stringify(diff, null, 2));
+  } else if (flag === "--check") {
     assert.deepEqual(report, JSON.parse(await readFile(path, "utf8")));
-    console.log("Gameplay replay matches frozen evidence.");
+    console.log(caseLevel ? "Gameplay cases match frozen evidence." : "Gameplay replay matches frozen evidence.");
   } else if (flag === "--write") {
     await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, json);
+    await writeFile(path, json, { flag: caseLevel ? "wx" : "w" });
   } else process.stdout.write(json);
 }

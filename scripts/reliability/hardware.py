@@ -142,7 +142,7 @@ def portable(identities, specs, reference):
     links = [row["integratedGpu"] for row in identities["cpu"].values() if row.get("integratedGpu")]
     report["cpu"]["identityLinks"] = {"linked": len(links), "gpuWithReference": sum(g in reference["gpu"] for g in links)}
     report["gpu"]["unmodelledByArchitectureSet"] = Counter(
-        " | ".join(sorted({v["architecture"] for v in specs["gpu"][gpu]}))
+        " | ".join(sorted({v.get("architecture", "unresolved") for v in specs["gpu"][gpu]}))
         for gpu in specs["gpu"].keys() - reference["gpu"].keys()
     )
     return report

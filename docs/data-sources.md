@@ -70,6 +70,12 @@ Hybrid CPU estimates retain performance-core counts. GPU feature-level
 floors reuse the sourced architecture tables. Notebook graphics estimates
 retain advertised clocks and expose a wider lower-power clock scenario.
 
+### G1a hardware evidence
+
+The [source ledger](reliability/g1a/README.md) covers the pinned extracts, source hashes, verification steps and limits. TechAPI supplies individual CPU fields, reported graphics and memory support. Video Card Review and TechAPI supply separate GPU variants including partial advertised specifications. Their adaptations retain CC BY-SA 4.0 attribution. CalculateBottleneck remains identity-only. Exclude imported benchmark values, private downloads and third-party page or chart content.
+
+The [host manifest](../prototype/performance/host-evidence.json) records the individual AMD, Intel and revision-specific sources, applicable terms and digest scopes. The same Intel comparison chart supplies the [specific processor corrections and turbo applicability checks](../prototype/performance/recovery.py). G1a preserves the existing comparative reference population and calibration.
+
 ## Other sources evaluated
 
 | Candidate | Finding |

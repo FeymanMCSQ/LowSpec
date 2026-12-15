@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 from zipfile import ZipFile
 
 from steam_pipeline.normalize import model
+from .recovery import INTEL_SHA, architecture_fields, exact_adapter, partial_gpu, recover_cpu
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,6 +18,12 @@ VIDEO = "https://videocard.review/data"
 BOTTLENECK = "https://calculatebottleneck.com/dataset"
 VALVE = "https://www.steamdeck.com/en/tech"
 AMD_Z = "https://www.amd.com/en/products/processors/handhelds/ryzen-z-series.html"
+PINS = {
+    "bottleneck": "066ba89539d28b85704a063ff65314e95a3c2adb1994d72267d8d728b24fc3a2",
+    "techapi": "50197080db06df59448781d8b8f77463e0a288158183fe8b39b1f7f1b64c333b",
+    "video": "a98c2d1d9bfdac66c8d04f924bd9b076dee2a006ed79408594c21d59a9640d56",
+}
+# Existing comparison proxies. Source families are normalised separately.
 ARCH = {
     "conroe": "core2", "merom": "core2", "penryn": "core2", "wolfdale": "core2", "yorkfield": "core2",
     "nehalem": "nehalem", "westmere": "nehalem", "sandy bridge": "sandy", "ivy bridge": "ivy",
@@ -86,7 +93,12 @@ def add_identity(devices, kind, brand, name, source, year=0):
 
 
 def import_cpu(devices, specs, archive):
+    def priority(record):
+        # Retain the reviewed complete row over a more verbose partial variant.
+        return (not record.get("evidenceOnly"), len(record))
+
     adapters = {}
+    slugs = {}
     with ZipFile(archive) as source:
         for name in sorted(source.namelist()):
             if not re.search(r"/data/cpu/(intel|amd)/20\d\d/consumer/[^/]+\.json$", name):
@@ -100,14 +112,21 @@ def import_cpu(devices, specs, archive):
             ) or re.search(r"\b(?:engineering sample|prototype|es sample)\b", label, re.I):
                 continue
             key = add_identity(devices, "cpu", brand, label, "techapi", year)
+            slugs.setdefault(key, []).append(row["slug"])
             graphics = row.get("integrated_graphics") or ""
+            if graphics or row.get("memory_support"):
+                specs["platforms"].setdefault(key, []).append({
+                    "sourceId": row["slug"], "graphics": graphics or None,
+                    "memorySupport": row.get("memory_support"),
+                })
+            if adapter := exact_adapter(graphics):
+                adapters.setdefault(key, set()).add(adapter)
             if re.search(r"\b(?:vega [3-9]|vega 1[01]|\d{3,4}[mv]|(?:uhd|hd|iris) (?:graphics )?\d{3,4})\b", graphics, re.I):
                 graphics = re.sub(r"Radeon RX Vega ", "Radeon Vega ", graphics, flags=re.I)
                 adapter = canonical(graphics, brand, "gpu")[0]
                 adapters.setdefault(key, set()).add(adapter)
             base, boost, cores, threads = (row.get(k) for k in ("base_clock_ghz", "boost_clock_ghz", "cores", "threads"))
-            if not (cores and threads and 1 <= cores <= threads <= 192):
-                continue
+            complete = bool(cores and threads and 1 <= cores <= threads <= 192)
             arch_text = (row.get("architecture") or "").casefold()
             arch = ARCH.get(arch_text)
             if arch is None:
@@ -118,27 +137,36 @@ def import_cpu(devices, specs, archive):
                 arch = intel_core_architecture(key)
             if arch == "golden-cove" and row.get("p_cores") is None:
                 arch = None
-            part = {"cores": cores, "threads": threads, "sources": urls[:3],
-                    "mobile": row["segment"] == "laptop"}
+            part = {"sources": urls[:3], "mobile": row["segment"] == "laptop"}
+            if complete:
+                part.update(cores=cores, threads=threads)
             performance_cores = row.get("p_cores")
-            if performance_cores and 0 < performance_cores <= cores:
+            if complete and performance_cores and 0 < performance_cores <= cores:
                 part["performanceCores"] = performance_cores
             if base and 0.2 <= base <= 7:
                 part["baseMHz"] = round(base * 1000)
             if boost and (base or 0) <= boost <= 7:
                 part["maxMHz"] = round(boost * 1000)
-            if not boost and base and arch in {"core2", "k10"} and key.startswith(("intel core 2 ", "amd athlon ")):
+            if complete and not boost and base and arch in {"core2", "k10"} and key.startswith(("intel core 2 ", "amd athlon ")):
                 part["maxMHz"] = part.get("baseMHz")
-            if arch:
+            if arch and complete:
                 part["architecture"] = arch
                 if inferred:
                     part["architectureBasis"] = "Intel Core generation specification proxy"
-            if key not in specs["cpu"] or len(part) > len(specs["cpu"][key]):
+            if not (complete and arch and part.get("baseMHz") and part.get("maxMHz")):
+                part = recover_cpu(key, row, part)
+                if not part:
+                    specs["unusable"]["cpu"][key] = row["slug"]
+                    continue
+                part["sourceId"] = row["slug"]
+            prior = specs["cpu"].get(key)
+            if not prior or priority(part) > priority(prior):
                 specs["cpu"][key] = part
+    specs["cpuVariantIds"] = {k: v for k, v in slugs.items() if len(v) > 1}
     return adapters
 
 
-def import_gpus(devices, specs, reference_path, video_path):
+def import_gpus(devices, specs, reference_path, video_path, candidates):
     reference = json.loads(reference_path.read_text(encoding="utf-8"))
     if "CC BY 4.0" not in reference["metadata"]["license"]:
         raise ValueError("The CalculateBottleneck data license changed")
@@ -159,6 +187,10 @@ def import_gpus(devices, specs, reference_path, video_path):
         if row["segment"] != "consumer" or not release or int(release[:4]) < 2006:
             continue
         key = add_identity(devices, "gpu", brand, label, "video-card-review", int(release[:4]))
+        if partial := partial_gpu(row, VIDEO, tech=False):
+            candidates.setdefault(key, []).append(partial)
+        else:
+            specs["unusable"]["gpu"].setdefault(key, []).append(["video", row["slug"]])
         memory, architecture = row.get("memory_type"), row.get("architecture")
         if not architecture or not memory or "shared" in memory.lower():
             continue
@@ -171,15 +203,17 @@ def import_gpus(devices, specs, reference_path, video_path):
         if re.search(r"(?:mobile|laptop|\d[ms]\b)", label, re.I):
             # Mobile board power varies by OEM. The source lacks guaranteed sustained ranges.
             continue
-        spec = {"architecture": architecture.casefold(), "lanes": lanes, "clockMHz": [base, boost or base],
+        spec = {**architecture_fields(architecture.casefold()), "lanes": lanes, "clockMHz": [base, boost or base],
                 "memory": "dedicated", "memoryGBps": [bus, bus], "sources": [VIDEO]}
+        if boost is None:
+            spec["boostStatus"] = "unknown"
         memory_gb = row.get("memory_size_gb")
         if isinstance(memory_gb, (int, float)) and memory_gb >= 1 and memory_gb * 1024 == int(memory_gb * 1024):
             spec["vramMiB"] = int(memory_gb * 1024)
         if spec not in specs["gpu"].setdefault(key, []):
             specs["gpu"][key].append(spec)
 
-def import_tech_gpus(devices, specs, archive):
+def import_tech_gpus(devices, specs, archive, candidates):
     with ZipFile(archive) as source:
         for name in sorted(source.namelist()):
             if not re.search(r"/data/gpu/(intel|amd|nvidia)/20\d\d/consumer/[^/]+\.json$", name):
@@ -190,6 +224,10 @@ def import_tech_gpus(devices, specs, archive):
             key = add_identity(devices, "gpu", row["manufacturer"], row["name"], "techapi", int(row["release_date"][:4]))
             if key in specs["gpu"]:
                 continue
+            if partial := partial_gpu(row, TECH, tech=True):
+                candidates.setdefault(key, []).append(partial)
+            else:
+                specs["unusable"]["gpu"].setdefault(key, []).append(["techapi", row["slug"]])
             architecture = row.get("architecture")
             lanes = row.get("stream_processors") or row.get("cuda_cores")
             base, boost, bandwidth, capacity = (row.get(field) for field in (
@@ -202,7 +240,7 @@ def import_tech_gpus(devices, specs, archive):
                 continue
             mobile = bool(re.search(r"mobile|laptop|\d[mMsS]\b", row["name"], re.I))
             lower = min(base, boost * .55) if mobile else base
-            part = {"architecture": architecture.casefold(), "lanes": lanes,
+            part = {**architecture_fields(architecture.casefold()), "lanes": lanes,
                     "clockMHz": [lower, boost], "advertisedClockMHz": [base, boost],
                     "memory": "dedicated", "memoryGBps": [bandwidth, bandwidth],
                     "vramMiB": round(capacity * 1024), "sources": [TECH], "mobile": mobile}
@@ -237,17 +275,37 @@ def add_handheld(devices, specs):
     devices["cpu"]["intel n100"]["integratedGpu"] = gpu
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("techapi", type=Path)
-    parser.add_argument("bottleneck", type=Path)
-    parser.add_argument("video", type=Path)
-    args = parser.parse_args()
+def add_host_evidence(devices, specs):
+    evidence = json.loads(Path(__file__).with_name("host-evidence.json").read_text(encoding="utf-8"))
+    if evidence["sources"]["intel-chart"]["sha256"] != INTEL_SHA:
+        raise ValueError("Recheck Intel processor chart extracts")
+    specs["hostSources"] = evidence["sources"]
+    for cpu, host in evidence["hosts"].items():
+        gpu = host["gpu"]
+        if cpu not in devices["cpu"] or gpu not in devices["gpu"] or host["memory"] != "shared":
+            raise ValueError(f"Invalid host pair {cpu} / {gpu}")
+        # Never install a global graphics alias or a default capacity from host facts.
+        fields = {k: v for k, v in host.items() if k != "gpu"}
+        sources = sorted({source for ids in host["fieldSources"].values() for source in ids})
+        specs["gpu"].setdefault(gpu, []).append({
+            **fields, "hostCpu": cpu, "evidenceOnly": True,
+            "sources": [evidence["sources"][source]["url"] for source in sources],
+        })
+
+
+def generate(techapi, bottleneck, video):
+    for name, path in (("techapi", techapi), ("bottleneck", bottleneck), ("video", video)):
+        with path.open("rb") as data:
+            if hashlib.file_digest(data, "sha256").hexdigest() != PINS[name]:
+                raise ValueError(f"Unexpected {name} archive. Review provenance before updating pins.")
     devices = {"cpu": {}, "gpu": {}}
-    specs = {"cpu": {}, "gpu": {}}
-    adapters = import_cpu(devices, specs, args.techapi)
-    import_gpus(devices, specs, args.bottleneck, args.video)
-    import_tech_gpus(devices, specs, args.techapi)
+    specs = {"cpu": {}, "gpu": {}, "platforms": {}, "unusable": {"cpu": {}, "gpu": {}}}
+    candidates = {}
+    adapters = import_cpu(devices, specs, techapi)
+    import_gpus(devices, specs, bottleneck, video, candidates)
+    import_tech_gpus(devices, specs, techapi, candidates)
+    for key, parts in candidates.items():
+        specs["gpu"].setdefault(key, parts)
     legacy = json.loads((ROOT / "prototype/performance/reference.v1.json").read_text(encoding="utf-8"))["gpu"]
     for cpu, values in adapters.items():
         if len(values) == 1:
@@ -255,20 +313,33 @@ def main():
             if gpu in devices["gpu"] or gpu in legacy:
                 devices["cpu"][cpu]["integratedGpu"] = gpu
     add_handheld(devices, specs)
+    add_host_evidence(devices, specs)
     for kind in devices:
         for part in devices[kind].values():
             if part.get("aliases"):
                 part["aliases"].sort()
     provenance = {
         "license": "CC BY-SA 4.0", "techapi": TECH, "video-card-review": VIDEO, "calculatebottleneck": BOTTLENECK,
-        "amd": AMD_Z, "valve": VALVE, "inputs": {
-            key: hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
-            for key, path in vars(args).items()
-        },
+        "amd": AMD_Z, "valve": VALVE, "inputs": PINS,
     }
+    return ({"provenance": provenance, **devices}, {"provenance": provenance, **specs})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("techapi", type=Path)
+    parser.add_argument("bottleneck", type=Path)
+    parser.add_argument("video", type=Path)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    devices, specs = generate(args.techapi, args.bottleneck, args.video)
     for path, data in [("runtime/device-identities.json", devices), ("prototype/performance/specifications.json", specs)]:
-        (ROOT / path).write_text(json.dumps({"provenance": provenance, **data}, ensure_ascii=True,
-                                          sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
+        content = json.dumps(data, ensure_ascii=True, sort_keys=True, separators=(",", ":")) + "\n"
+        if args.check:
+            if content != (ROOT / path).read_text(encoding="utf-8"):
+                parser.exit(1, f"Stale {path}\n")
+        else:
+            (ROOT / path).write_text(content, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

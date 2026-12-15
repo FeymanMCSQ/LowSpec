@@ -1,0 +1,107 @@
+{
+  "strict": {
+    "recovered": [],
+    "regressed": [],
+    "unchanged": [
+      "GP-01bb0ebd86d6e5f1",
+      "GP-16176de1d1b119b9",
+      "GP-17836845ecaf122b",
+      "GP-4faacfca5dce6f1f",
+      "GP-58282964e6738b51",
+      "GP-74c64d73a1c9286c",
+      "GP-7b6d87ec6b59a21e",
+      "GP-85e973599e0dd3fd",
+      "GP-90d3db6088c4d5ba",
+      "GP-97495bb33ce50f14",
+      "GP-c410cf542687b65e",
+      "GP-e17dafcf7ab8e78d",
+      "GP-fae8bcbd475e2316"
+    ],
+    "errorToAbstention": [],
+    "abstentionToError": []
+  },
+  "inclusive": {
+    "recovered": [],
+    "regressed": [],
+    "unchanged": [
+      "GP-01bb0ebd86d6e5f1",
+      "GP-16176de1d1b119b9",
+      "GP-17836845ecaf122b",
+      "GP-4faacfca5dce6f1f",
+      "GP-58282964e6738b51",
+      "GP-74c64d73a1c9286c",
+      "GP-7b6d87ec6b59a21e",
+      "GP-85e973599e0dd3fd",
+      "GP-90d3db6088c4d5ba",
+      "GP-97495bb33ce50f14",
+      "GP-c410cf542687b65e",
+      "GP-e17dafcf7ab8e78d",
+      "GP-fae8bcbd475e2316"
+    ],
+    "errorToAbstention": [],
+    "abstentionToError": []
+  },
+  "ramOnly": {
+    "recovered": [],
+    "regressed": [],
+    "unchanged": [
+      "GP-01bb0ebd86d6e5f1",
+      "GP-16176de1d1b119b9",
+      "GP-17836845ecaf122b",
+      "GP-4faacfca5dce6f1f",
+      "GP-58282964e6738b51",
+      "GP-74c64d73a1c9286c",
+      "GP-7b6d87ec6b59a21e",
+      "GP-85e973599e0dd3fd",
+      "GP-90d3db6088c4d5ba",
+      "GP-97495bb33ce50f14",
+      "GP-c410cf542687b65e",
+      "GP-e17dafcf7ab8e78d",
+      "GP-fae8bcbd475e2316"
+    ],
+    "errorToAbstention": [],
+    "abstentionToError": []
+  },
+  "exactAndSameGroup": {
+    "recovered": [],
+    "regressed": [],
+    "unchanged": [
+      "GP-01bb0ebd86d6e5f1",
+      "GP-16176de1d1b119b9",
+      "GP-17836845ecaf122b",
+      "GP-4faacfca5dce6f1f",
+      "GP-58282964e6738b51",
+      "GP-74c64d73a1c9286c",
+      "GP-7b6d87ec6b59a21e",
+      "GP-85e973599e0dd3fd",
+      "GP-90d3db6088c4d5ba",
+      "GP-97495bb33ce50f14",
+      "GP-c410cf542687b65e",
+      "GP-e17dafcf7ab8e78d",
+      "GP-fae8bcbd475e2316"
+    ],
+    "errorToAbstention": [],
+    "abstentionToError": []
+  },
+  "twoAxisParity": {
+    "recovered": [],
+    "regressed": [],
+    "unchanged": [
+      "GP-01bb0ebd86d6e5f1",
+      "GP-16176de1d1b119b9",
+      "GP-17836845ecaf122b",
+      "GP-4faacfca5dce6f1f",
+      "GP-58282964e6738b51",
+      "GP-74c64d73a1c9286c",
+      "GP-7b6d87ec6b59a21e",
+      "GP-85e973599e0dd3fd",
+      "GP-90d3db6088c4d5ba",
+      "GP-97495bb33ce50f14",
+      "GP-c410cf542687b65e",
+      "GP-e17dafcf7ab8e78d",
+      "GP-fae8bcbd475e2316"
+    ],
+    "errorToAbstention": [],
+    "abstentionToError": []
+  }
+}
