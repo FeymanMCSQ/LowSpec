@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "reliability/g1b-hardware": false
+    }
+  },
   "framework": null,
   "buildCommand": "npm run prepare:release -- --build",
   "installCommand": "",

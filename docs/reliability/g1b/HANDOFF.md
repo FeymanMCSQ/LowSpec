@@ -2,7 +2,9 @@
 
 2026-12-16 · Implementer results. Independent verdict pending. Only comparative hardware integrity, evidence admission, identification and host-aware resolution were authorised. No G2, production merge, deployment or additional spend.
 
-**Frozen candidate** `eaec767d860eca5286ffd2441f5da0c8fe3b9010` on `reliability/g1b-hardware`. Review the candidate against [G1a 82212ac](https://github.com/FeymanMCSQ/LowSpec/commit/82212ac35c043ae6c6197eba167a00bb3294a62f) and [G0 f30bf5a](https://github.com/FeymanMCSQ/LowSpec/commit/f30bf5a287d317ce7847d9bc51caa00fd84cf63d). Production baseline `13984c39a024fa756dcd559a1f8a3b920aa7ba94`, snapshot `921589ebd591759d3b42c295`. The review branch is local. Earlier GitHub permissions covered G0 and G1a only. No G1b remote URL or preview. The owner can transfer the incremental Git bundle and sanitised ZIP. The review tip adds documentation only.
+**Frozen candidate** [`eaec767d860eca5286ffd2441f5da0c8fe3b9010`](https://github.com/FeymanMCSQ/LowSpec/commit/eaec767d860eca5286ffd2441f5da0c8fe3b9010) on [`reliability/g1b-hardware`](https://github.com/FeymanMCSQ/LowSpec/tree/reliability/g1b-hardware). [Compare with G1a](https://github.com/FeymanMCSQ/LowSpec/compare/82212ac35c043ae6c6197eba167a00bb3294a62f...eaec767d860eca5286ffd2441f5da0c8fe3b9010) and [G0](https://github.com/FeymanMCSQ/LowSpec/compare/f30bf5a287d317ce7847d9bc51caa00fd84cf63d...eaec767d860eca5286ffd2441f5da0c8fe3b9010). Production baseline `13984c39a024fa756dcd559a1f8a3b920aa7ba94`, snapshot `921589ebd591759d3b42c295`.
+
+The [original handoff](https://github.com/FeymanMCSQ/LowSpec/commit/16e3f2d6214dff67759e4481710024f6a1465562) adds documentation and test results. The GitHub publication commit updates review links and disables automatic Vercel deployments for this branch only. Use the frozen candidate for replay and scoring.
 
 ## What changed and what to verify
 
