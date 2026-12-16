@@ -1,10 +1,7 @@
-# G1b — AWAITING_FINAL_VERDICT
+# G2a — IN_PROGRESS
 
-2026-12-16 · Candidate `eaec767d860eca5286ffd2441f5da0c8fe3b9010` on [`reliability/g1b-hardware`](https://github.com/FeymanMCSQ/LowSpec/tree/reliability/g1b-hardware). Read the [handoff](g1b/HANDOFF.md), [test record](g1b/runs.json), [issues](ISSUES.md) and [audit log](AUDIT_LOG.md). G1a conditional pass `82212ac35c043ae6c6197eba167a00bb3294a62f`. G0 `f30bf5a287d317ce7847d9bc51caa00fd84cf63d`. Frozen production `13984c39a024fa756dcd559a1f8a3b920aa7ba94`, snapshot `921589ebd591759d3b42c295`.
+2026-12-16 · Safi authorised requirements parsing and reconciliation on `reliability/g2a-requirements` from 475a3ce. Keep the G1b assessor and snapshot 921589ebd591759d3b42c295 fixed. Prepare sanitised evidence for GitHub review with automatic deployment disabled.
 
-- The candidate repairs H4 and adds 77 CPU and 48 GPU references, two requiring the exact host. Fixed support 18 → 20 of 20. Challenge support 5 → 9 of 16. Inspect the six xe16 and 14 L7 losses. Catalogue coverage cannot establish accuracy.
-- **Replay complete. Do not rescore.** Implementation received a conditional pass. The auditor cleared the 33 cases and three exclusions after 157bb9d. Each frozen scorer ran once. [Results](g1b/REPLAY.md) and [aggregates](g1b/paired-replay.json) meet the zero-regression criteria by path and workload. Support rose from 17 to 19 of 21 pairs. Source custody, transcription, correlated observations and missing independent iGPU evidence limit acceptance. G0-A01 remains open pending review. Await the auditor’s final verdict and separate owner authorisation.
-- Reserve iGPU calibration, the strong clock-times-threads rendering baseline and C002 publisher minima for G2b. Remaining low-end CPU gaps are recorded for demand-led prioritisation only.
-- G1b is shared for GitHub review only. Automatic Vercel deployment is disabled for this branch. The original offline bundle and sanitised ZIP under `.dist` end at the [handoff commit](https://github.com/FeymanMCSQ/LowSpec/commit/16e3f2d6214dff67759e4481710024f6a1465562). No deployment, production merge, expenditure or work on G2 without separate owner authorisation.
+G1b is closed with a [conditional pass](AUDIT_LOG.md) on eaec767 against [475a3ce](g1b/REPLAY.md). Preserve its limitations and holdout. G0-A01 remains open for later claims. No G2b, production merge, deployment, release data publication or spend.
 
 At session start and after compaction read [AGENTS](../../AGENTS.md), the [product specification](../PRODUCT_SPEC.md), [roadmap](ROADMAP.md), this file and open [audit findings](AUDIT_LOG.md). Check Safi’s authorisation and the [evaluation protocol](../RECOMMENDATION_EVALUATION.md) before resuming.
