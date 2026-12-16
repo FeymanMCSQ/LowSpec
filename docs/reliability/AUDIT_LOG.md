@@ -33,3 +33,9 @@ G0-A01 remains open. Separate public-source inputs have digest commitments for i
 Safi relayed the independent implementation review of [eaec767](https://github.com/FeymanMCSQ/LowSpec/commit/eaec767d860eca5286ffd2441f5da0c8fe3b9010). H4, hardware admission expansion and host-aware identification were satisfactory on inspection. **Empirical acceptance remains pending.** G0-A01 is open.
 
 The auditor provisionally accepted 33 eligible cases, a reciprocal 1.03 tie factor and 8 GiB solely for API name validation, subject to provenance and eligibility review. The [packet](g1b/ELIGIBILITY.md) records the unchanged cohort, limitations and zero-regression requirements. The implementer verified commitments without scoring. Await explicit clearance before the single paired replay. No G2 work, spending, deployment or production merge authorised.
+
+## G1b · Cleared replay completed · AWAITING_FINAL_VERDICT · 2026-12-16
+
+Safi relayed explicit auditor clearance after [157bb9d](https://github.com/FeymanMCSQ/LowSpec/commit/157bb9d9fc698aa118fb2e6782efded0fae571de). The auditor accepted the provenance packet for this bounded replay, all 33 eligible cases, three exclusions, the five differing-power CPU pairs as configured only, the reciprocal 1.03 tie band and the API-only 8 GiB placeholder. Private source transcription was not independently verified.
+
+The implementer executed the frozen identification and comparison scorers once each against 82212ac and eaec767. [Saved aggregate results](g1b/paired-replay.json) meet the agreed criteria separately for both paths and all three workloads. [Review the remaining failures and limits](g1b/REPLAY.md). No independent iGPU measurement, externally verified custody or population claim. No expansion, tuning or rescoring. The auditor’s final verdict and Safi’s separate progression decision are outstanding.

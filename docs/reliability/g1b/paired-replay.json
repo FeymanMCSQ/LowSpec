@@ -1,0 +1,316 @@
+{
+  "gate": "G1b",
+  "status": "AWAITING_FINAL_VERDICT",
+  "date": "2026-12-16",
+  "execution": "Implementer, single auditor-cleared paired replay. Node 24.24.0 on Windows.",
+  "candidate": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+  "baseline": "82212ac35c043ae6c6197eba167a00bb3294a62f",
+  "eligibilityCommit": "157bb9d9fc698aa118fb2e6782efded0fae571de",
+  "agreementReference": "G1B auditor clearance granted following inspection of 157bb9d.",
+  "agreementSha256": "2200ead154338a74b5bafd8d6df286833a52224b953c4ca9847daa4b572e8806",
+  "inputSha256": {
+    "identification": "b8e5bd2ed369a4c13b53f140adc74d3bdd1f8df19c17f03dffc7b6fdf5ab9b7a",
+    "comparisons": "2a7984918a71b2f4224fcee6aabc388378e1904de25962ebd637fcad6cb07c23"
+  },
+  "privateStdoutSha256": {
+    "identification": "dbaaa5202e322c907a155f4446491e7e58b014ea6c6acdbea2b6e725a752bf18",
+    "comparisons": "2e6bfc37efeadcf2c5ad2eeb3442fd7bc6ca11b2377b19a319ba55935b9635b3"
+  },
+  "scorerSha256GitBytes": {
+    "identification": "992c7c2795940bc24223f3fd772fec742ff71b44aa2db6753561a4af437aea1b",
+    "comparisons": "fe4924dff455eb11ac59b602f989c48dc93f0f340d30d42ddfdc734a0a3c4b3c"
+  },
+  "invocations": {
+    "identification": {
+      "count": 1,
+      "exit": 0
+    },
+    "comparisons": {
+      "count": 1,
+      "exit": 0
+    }
+  },
+  "eligibility": {
+    "eligibleCases": 33,
+    "identification": 12,
+    "comparisons": 21,
+    "excludedComparisons": 3,
+    "configuredPerformanceOnly": [
+      1,
+      2,
+      5,
+      9,
+      11
+    ],
+    "ordinals": "One-based comparison positions from eligibility.json."
+  },
+  "identification": {
+    "scope": "Manual combobox and host lookup before submission. API searchParams uses a synthetic 8 GiB validation field only. No RAM, DxDiag, gameplay or user interaction score. Unsupported paths are inapplicable.",
+    "groups": {
+      "manual/resolve": {
+        "total": 10,
+        "before": {
+          "unresolved": 6,
+          "exact": 4
+        },
+        "after": {
+          "unresolved": 6,
+          "exact": 4
+        },
+        "transitions": {
+          "unresolved -> unresolved": 6,
+          "exact -> exact": 4
+        }
+      },
+      "api/resolve": {
+        "total": 10,
+        "before": {
+          "unresolved": 4,
+          "exact": 5,
+          "rejected": 1
+        },
+        "after": {
+          "unresolved": 4,
+          "exact": 5,
+          "rejected": 1
+        },
+        "transitions": {
+          "unresolved -> unresolved": 4,
+          "exact -> exact": 5,
+          "rejected -> rejected": 1
+        }
+      },
+      "manual/clarify": {
+        "total": 2,
+        "before": {
+          "safeDeferral": 1,
+          "unsupportedMultiple": 1
+        },
+        "after": {
+          "safeDeferral": 1,
+          "unsupportedMultiple": 1
+        },
+        "transitions": {
+          "safeDeferral -> safeDeferral": 1,
+          "unsupportedMultiple -> unsupportedMultiple": 1
+        }
+      },
+      "api/clarify": {
+        "total": 2,
+        "before": {
+          "unsupportedMissingHost": 1,
+          "silentlySelectedOne": 1
+        },
+        "after": {
+          "unsupportedMissingHost": 1,
+          "clarified": 1
+        },
+        "transitions": {
+          "unsupportedMissingHost -> unsupportedMissingHost": 1,
+          "silentlySelectedOne -> clarified": 1
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "tieFactor": 1.03,
+    "direction": "Three outcomes with inclusive reciprocal tie band. Errors use natural logs.",
+    "mode": "production extended",
+    "domains": {
+      "cpu/transcoding": {
+        "applicable": 8,
+        "excluded": 0,
+        "before": {
+          "supported": 7,
+          "correctDirection": 6,
+          "medianAbsoluteLogRatioError": 0.10834657071772491,
+          "intervalContainsMeasurement": 6,
+          "invalidRanges": 0
+        },
+        "after": {
+          "supported": 8,
+          "correctDirection": 7,
+          "medianAbsoluteLogRatioError": 0.07924274477396677,
+          "intervalContainsMeasurement": 7,
+          "invalidRanges": 0
+        },
+        "gained": 1,
+        "lost": 0,
+        "unsupportedBoth": 0,
+        "paired": {
+          "before": {
+            "supported": 7,
+            "correctDirection": 6,
+            "medianAbsoluteLogRatioError": 0.10834657071772491,
+            "intervalContainsMeasurement": 6,
+            "invalidRanges": 0
+          },
+          "after": {
+            "supported": 7,
+            "correctDirection": 6,
+            "medianAbsoluteLogRatioError": 0.10834657071772491,
+            "intervalContainsMeasurement": 6,
+            "invalidRanges": 0
+          },
+          "direction": {
+            "recovered": 0,
+            "regressed": 0
+          },
+          "containment": {
+            "recovered": 0,
+            "regressed": 0
+          },
+          "smallerError": 0,
+          "largerError": 0
+        },
+        "excludedOrdinals": [],
+        "unsupportedBothOrdinals": []
+      },
+      "cpu/rendering": {
+        "applicable": 3,
+        "excluded": 1,
+        "before": {
+          "supported": 2,
+          "correctDirection": 1,
+          "medianAbsoluteLogRatioError": 0.2349745426678855,
+          "intervalContainsMeasurement": 2,
+          "invalidRanges": 0
+        },
+        "after": {
+          "supported": 3,
+          "correctDirection": 2,
+          "medianAbsoluteLogRatioError": 0.19163496869286004,
+          "intervalContainsMeasurement": 3,
+          "invalidRanges": 0
+        },
+        "gained": 1,
+        "lost": 0,
+        "unsupportedBoth": 0,
+        "paired": {
+          "before": {
+            "supported": 2,
+            "correctDirection": 1,
+            "medianAbsoluteLogRatioError": 0.2349745426678855,
+            "intervalContainsMeasurement": 2,
+            "invalidRanges": 0
+          },
+          "after": {
+            "supported": 2,
+            "correctDirection": 1,
+            "medianAbsoluteLogRatioError": 0.2349745426678855,
+            "intervalContainsMeasurement": 2,
+            "invalidRanges": 0
+          },
+          "direction": {
+            "recovered": 0,
+            "regressed": 0
+          },
+          "containment": {
+            "recovered": 0,
+            "regressed": 0
+          },
+          "smallerError": 0,
+          "largerError": 0
+        },
+        "excludedOrdinals": [
+          12
+        ],
+        "unsupportedBothOrdinals": []
+      },
+      "gpu/gaming": {
+        "applicable": 10,
+        "excluded": 2,
+        "before": {
+          "supported": 8,
+          "correctDirection": 5,
+          "medianAbsoluteLogRatioError": 0.23852643616375874,
+          "intervalContainsMeasurement": 8,
+          "invalidRanges": 0
+        },
+        "after": {
+          "supported": 8,
+          "correctDirection": 5,
+          "medianAbsoluteLogRatioError": 0.23852643616375874,
+          "intervalContainsMeasurement": 8,
+          "invalidRanges": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "unsupportedBoth": 2,
+        "paired": {
+          "before": {
+            "supported": 8,
+            "correctDirection": 5,
+            "medianAbsoluteLogRatioError": 0.23852643616375874,
+            "intervalContainsMeasurement": 8,
+            "invalidRanges": 0
+          },
+          "after": {
+            "supported": 8,
+            "correctDirection": 5,
+            "medianAbsoluteLogRatioError": 0.23852643616375874,
+            "intervalContainsMeasurement": 8,
+            "invalidRanges": 0
+          },
+          "direction": {
+            "recovered": 0,
+            "regressed": 0
+          },
+          "containment": {
+            "recovered": 0,
+            "regressed": 0
+          },
+          "smallerError": 0,
+          "largerError": 0
+        },
+        "excludedOrdinals": [
+          23,
+          24
+        ],
+        "unsupportedBothOrdinals": [
+          14,
+          17
+        ]
+      }
+    }
+  },
+  "zeroRegressionChecks": {
+    "manual": {
+      "applicable": 11,
+      "inapplicable": 1,
+      "newWrongSubstitutions": 0,
+      "lostCorrectActions": 0,
+      "criteriaMet": true
+    },
+    "api": {
+      "applicable": 11,
+      "inapplicable": 1,
+      "newWrongSubstitutions": 0,
+      "lostCorrectActions": 0,
+      "criteriaMet": true
+    },
+    "cpu/transcoding": {
+      "noLossOfSupport": true,
+      "directionAccuracyMaintained": true,
+      "medianAbsoluteLogRatioErrorMaintained": true,
+      "criteriaMet": true
+    },
+    "cpu/rendering": {
+      "noLossOfSupport": true,
+      "directionAccuracyMaintained": true,
+      "medianAbsoluteLogRatioErrorMaintained": true,
+      "criteriaMet": true
+    },
+    "gpu/gaming": {
+      "noLossOfSupport": true,
+      "directionAccuracyMaintained": true,
+      "medianAbsoluteLogRatioErrorMaintained": true,
+      "criteriaMet": true
+    }
+  },
+  "limits": [
+    "Independent source transcription and external custody unverified.",
+    "Eligible performance pairs share 13 chart clusters from one outlet. Devices and test environments recur.",
+    "No eligible independent integrated graphics performance measurements."
+  ]
+}

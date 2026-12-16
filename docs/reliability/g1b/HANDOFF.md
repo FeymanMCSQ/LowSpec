@@ -1,10 +1,10 @@
-# G1b — implementation CONDITIONAL PASS · empirical acceptance pending
+# G1b — awaiting final verdict
 
-2026-12-16 · [Inspection verdict](../AUDIT_LOG.md) recorded. The [sanitised provenance and eligibility packet](ELIGIBILITY.md) awaits explicit auditor clearance. Results below are development results. No G2, production merge, deployment or additional spend.
+2026-12-16 · [Inspection verdict and clearance](../AUDIT_LOG.md) recorded. **[Read the completed paired replay](REPLAY.md) and [aggregate results](paired-replay.json).** The development evidence below remains separate. No G2, production merge, deployment or additional spend.
 
 **Frozen candidate** [`eaec767d860eca5286ffd2441f5da0c8fe3b9010`](https://github.com/FeymanMCSQ/LowSpec/commit/eaec767d860eca5286ffd2441f5da0c8fe3b9010) on [`reliability/g1b-hardware`](https://github.com/FeymanMCSQ/LowSpec/tree/reliability/g1b-hardware). [Compare with G1a](https://github.com/FeymanMCSQ/LowSpec/compare/82212ac35c043ae6c6197eba167a00bb3294a62f...eaec767d860eca5286ffd2441f5da0c8fe3b9010) and [G0](https://github.com/FeymanMCSQ/LowSpec/compare/f30bf5a287d317ce7847d9bc51caa00fd84cf63d...eaec767d860eca5286ffd2441f5da0c8fe3b9010). Production baseline `13984c39a024fa756dcd559a1f8a3b920aa7ba94`, snapshot `921589ebd591759d3b42c295`.
 
-The [original handoff](https://github.com/FeymanMCSQ/LowSpec/commit/16e3f2d6214dff67759e4481710024f6a1465562) adds documentation and test results. The GitHub publication commit updates review links and disables automatic Vercel deployments for this branch only. Use the frozen candidate for replay and scoring.
+The [original handoff](https://github.com/FeymanMCSQ/LowSpec/commit/16e3f2d6214dff67759e4481710024f6a1465562) adds documentation and test results. The GitHub publication commit updates review links and disables automatic Vercel deployments for this branch only. The authorised one-time replay is complete.
 
 ## What changed and what to verify
 
@@ -65,15 +65,4 @@ npm run prepare:release
 
 [Run record and digests](runs.json) · Local release preparation passed for 154,152 games with 41 Python, 79 Node, 26 browser and five parity tests. The mobile duplicate of viewport-independent API parity was skipped. The desktop API check passed. An earlier run exposed changed G0 Best membership, so [nomination checks](../../../scripts/reliability/relevance.py) now replay the original modules and retain the original pool digest. The [parity test](../../../prototype/parity/release.spec.mjs) verifies the new variant prompt and explicit desktop choice. Fresh local clone at the candidate passed generation, 33 reliability tests and the full public replay. No live checks.
 
-**Independent action required.** Check the [12 identification cases](identification-commitment.json) and [24 performance pairs](comparisons-commitment.json) with the custodian. The local private files under `.dist/g1b-holdout` are outside the Git bundle. Separately collected real public reports and lab measurements share a workspace with development. External custody, upstream overlap and source transcription need auditor verification. Eleven CPU and ten discrete GPU pairs are proposed for scoring. One CPU and two iGPU comparisons are excluded as confounded. The sample cannot validate isolated integrated graphics performance, RAM recognition, unknown-device accuracy or real DxDiag workflows.
-
-The 33 eligible cases, reciprocal 1.03 tie factor and 8 GiB API placeholder solely for name validation are provisional. **Do not run until explicit auditor clearance.** After clearance, supply the agreement reference and agreed factor. Execute each frozen command once. Keep the private inputs and individual outputs outside Git.
-
-```powershell
-git worktree add --detach .dist/g1a-audit 82212ac35c043ae6c6197eba167a00bb3294a62f
-$candidate = 'eaec767d860eca5286ffd2441f5da0c8fe3b9010'
-node scripts/reliability/g1b-score-identification.mjs --input .dist/g1b-holdout/identification.json --candidate $candidate --baseline .dist/g1a-audit --agreement "$env:AUDITOR_AGREEMENT"
-node scripts/reliability/g1b-score-comparisons.mjs --input .dist/g1b-holdout/comparisons.json --candidate $candidate --baseline .dist/g1a-audit --agreement "$env:AUDITOR_AGREEMENT" --tie-factor "$env:TIE_FACTOR"
-```
-
-Keep the cohort fixed. Report aggregate outcomes and material failures under the [agreed review process](ELIGIBILITY.md#provisional-decision-rules). G0-A01 remains open. Stop at G1b and await the final verdict.
+**Independent review.** The auditor cleared the [frozen packet](https://github.com/FeymanMCSQ/LowSpec/blob/157bb9d9fc698aa118fb2e6782efded0fae571de/docs/reliability/g1b/ELIGIBILITY.md). Both scorers ran once. Review the [saved results](REPLAY.md) and [full-precision aggregates](paired-replay.json) without rescoring. Private source transcription remains unverified. G0-A01 is open pending review. Stop at G1b.

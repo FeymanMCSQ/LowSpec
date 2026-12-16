@@ -84,6 +84,10 @@ G2a should examine the alternatives. G2b should assess compatibility and whether
 
 - **G2b · deferred.** Both iGPU performance pairs were confounded. No independent calibration is available. In the [exposed Blender comparison](g1b/rendering.json) clock times threads had 323/378 correct directions and 0.138825 median absolute log-ratio error versus 254/378 and 0.421284 for the candidate. Retain this baseline for workload-specific testing.
 
+## G1b · cleared replay · 2026-12-16
+
+**H1, H5 and G0-A01.** The [paired replay](g1b/REPLAY.md) found no new substitutions or lost correct identifications. Manual resolution still missed six of ten. API resolution missed five of ten including one rejection. The API now requests a choice on the multiple-adapter case. Two discrete GPU comparisons remain unsupported in both versions. Five common direction errors and one interval miss persist. Treat the 33 cases as exposed. No tuning or rescoring. Await the final verdict. Source custody, transcription and independent iGPU performance remain unverified.
+
 ## Ongoing intake
 
 Append an anonymous ID, configuration, preferences, expected and observed behaviour, release marker if known, permissions, sanitised evidence and reproduction, severity, affected subsystem, hypotheses, confirmed cause, regression ID, assigned gate, correction and production verification status. Never attach raw reports, identifying data or private correspondence. Reproduce recurring and consequential cases, search for affected cohorts and measure before and after. Record review separately and only close after authorised production verification. Escalate priority changes to Safi.
