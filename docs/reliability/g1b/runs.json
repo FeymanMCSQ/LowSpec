@@ -1,0 +1,173 @@
+{
+  "gate": "G1b",
+  "resultsBy": "implementer",
+  "date": "2026-12-15",
+  "candidate": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+  "g0": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "prior": "82212ac35c043ae6c6197eba167a00bb3294a62f",
+  "snapshot": {
+    "bundle": "fe3b2e7730b31f414c2864721860e4b2253543ab66723907e5ecd59ef0e509ab",
+    "games": 154152,
+    "snapshot": "921589ebd591759d3b42c295"
+  },
+  "platform": "win32",
+  "python": "3.13.1",
+  "node": "24.24.0",
+  "productionVerification": false,
+  "additionalSpend": 0,
+  "release": {
+    "command": "npm run prepare:release",
+    "exit": 0,
+    "pythonPass": 41,
+    "nodePass": 79,
+    "browserPass": 26,
+    "parityPass": 5,
+    "fail": 0,
+    "skipped": 1,
+    "reason": "The mobile duplicate of viewport-independent API parity is skipped. Desktop passed.",
+    "scope": "Local working tree with candidate code. No live verification. Earlier runs exposed a changed G0 pool and the old automatic desktop assumption in the game-page test. Both corrected."
+  },
+  "cleanClone": {
+    "commit": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+    "privateInputs": false,
+    "commands": [
+      "python -m prototype.performance.build --check",
+      "node --experimental-sqlite --test tests/g*.test.mjs",
+      "python -m scripts.reliability.g1b --check"
+    ],
+    "nodePass": 33,
+    "exit": 0,
+    "retry": "Initial combined shell command returned Windows 0xC0000005 after all nine matching digests. The standalone replay and separate git status both exited 0."
+  },
+  "publicInputs": {
+    "controllerSources": "prototype/performance/host-evidence.json",
+    "xeLpTable": {
+      "url": "https://www.intel.com/content/www/us/en/docs/oneapi/optimization-guide-gpu/2023-0/intel-iris-xe-gpu-architecture.html",
+      "consulted": "2026-12-15",
+      "fact": "Xe-LP FP32 SIMD width 8 per EU, used for the N100 resource scenario only.",
+      "rights": "Intel documentation. Individual attributed fact only. No page or table reproduced.",
+      "sha256NormalisedRow": "e8c528570df3a03c80b3b76da23e2a778298d131e4661fe9dc001675136c3981",
+      "normalisation": "Data type, Xe-LP value, Gen 11 value, pipe-separated, UTF-8 without newline."
+    }
+  },
+  "rendering": {
+    "split": "development",
+    "command": "python -m scripts.reliability.g1b --check --only benchmarks --rendering dist/921589ebd591759d3b42c295/steam.sqlite",
+    "exit": 0,
+    "inputSha256": "becc45f0dd47e8515c6180815d7241b7f6632e940f7b78b93ccc6a436e9a9665",
+    "rights": "Only aggregate comparison statistics. Local restricted input excluded."
+  },
+  "panel": {
+    "fixed": {
+      "profiles": 20,
+      "paired": {
+        "g0": 18,
+        "g1a": 18,
+        "bounds": 18,
+        "g1b": 20
+      },
+      "fromPrevious": {
+        "g1a": {
+          "changed": 0,
+          "recoveredAssessment": 0,
+          "lostAssessment": 0,
+          "gainedPositive": 0,
+          "lostPositive": 0
+        },
+        "bounds": {
+          "changed": 6,
+          "recoveredAssessment": 0,
+          "lostAssessment": 6,
+          "gainedPositive": 0,
+          "lostPositive": 0
+        },
+        "g1b": {
+          "changed": 89681,
+          "recoveredAssessment": 89643,
+          "lostAssessment": 0,
+          "gainedPositive": 24810,
+          "lostPositive": 0
+        }
+      }
+    },
+    "sampled": {
+      "profiles": 16,
+      "paired": {
+        "g0": 5,
+        "g1a": 5,
+        "bounds": 5,
+        "g1b": 9
+      },
+      "fromPrevious": {
+        "g1a": {
+          "changed": 73294,
+          "recoveredAssessment": 73221,
+          "lostAssessment": 0,
+          "gainedPositive": 70016,
+          "lostPositive": 0
+        },
+        "bounds": {
+          "changed": 0,
+          "recoveredAssessment": 0,
+          "lostAssessment": 0,
+          "gainedPositive": 0,
+          "lostPositive": 0
+        },
+        "g1b": {
+          "changed": 38210,
+          "recoveredAssessment": 38115,
+          "lostAssessment": 14,
+          "gainedPositive": 17614,
+          "lostPositive": 14
+        }
+      }
+    }
+  },
+  "assumptions": {
+    "positive": [
+      "minimum",
+      "likely",
+      "borderline",
+      "tested"
+    ],
+    "unassessed": "unknown",
+    "modernDirectX": true,
+    "stages": [
+      "G0",
+      "G1a",
+      "G1b comparison logic with G1a reference and inputs",
+      "G1b"
+    ]
+  },
+  "gameplay": {
+    "unchangedPolicyDecisions": 65,
+    "mandatoryRamShortfalls": {
+      "classifiedHardFailure": 2,
+      "evaluated": 2,
+      "positiveViolations": 0
+    }
+  },
+  "independent": {
+    "scored": false,
+    "agreement": "pending",
+    "identification": 12,
+    "eligibleCpuPairs": 11,
+    "eligibleGpuPairs": 10,
+    "excludedComparisons": 3,
+    "limitations": "No externally verified custody or independent accuracy verdict. No eligible integrated graphics performance pairs."
+  },
+  "sha256LF": {
+    "benchmarks.json": "f3ba93526a8d925cec0375a993e5d04e2892a1bd489b823cdcdadeb1fb39e8c9",
+    "C001.json": "11c857397f26a09cbe77125c81ceff6a128e2fa2bf529560b60669f8c8f8257c",
+    "C002.json": "3ddccb7bc8558ccacef1c480725a6df03beaa42489cab46060a0e1f8621e5604",
+    "comparisons-commitment.json": "7de7dd99c9aec3d1dc953dc684d4cc78821edb8dd0c417b2af3cabd3407591ac",
+    "gameplay-transitions.json": "d9c4ad9127fdea9bdb832e338bc77dcdb6bef3bb0d14826746765b352d3d4e27",
+    "gameplay.json": "f9d361759accd3e6d6790a8a9e7d921eabe9b850c677b202518214cdf3491056",
+    "hardware.json": "a1e595bf0672276c1ed1ef03d81692cb275f7d33856c78dbaf9977e95f2f591e",
+    "identification-commitment.json": "a9874bb2722e1fe11a79d405ad4ca9b763b3d21d56337e10c012fd0cd4a2694f",
+    "panel.json": "c0c9a86a42af9114c5b2d68fcd6806c0e0c3eef1d03ecfdb3a947b5eb1d67745",
+    "ranges.json": "04d487fae206b683a768cb5d6623f4e725741ababb72d90356321baa4b99c1b9",
+    "rendering.json": "401b8bb29099fe4e9b8f5def151b728a33c1d87aa6d163d317c0bf7ddaa40704"
+  },
+  "handoffDate": "2026-12-16"
+}

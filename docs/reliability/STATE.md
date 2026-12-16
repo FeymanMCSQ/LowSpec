@@ -1,9 +1,9 @@
-# G1b — IN_PROGRESS
+# G1b — READY_FOR_INDEPENDENT_REVIEW
 
-2026-12-15 · Only G1b is authorised. Work on `reliability/g1b-hardware` from G1a conditional pass `82212ac35c043ae6c6197eba167a00bb3294a62f`. G0 `f30bf5a287d317ce7847d9bc51caa00fd84cf63d`, frozen production `13984c39a024fa756dcd559a1f8a3b920aa7ba94`, snapshot `921589ebd591759d3b42c295`. No deployment, merge, G2 or expenditure.
+2026-12-16 · Candidate `eaec767d860eca5286ffd2441f5da0c8fe3b9010` on local `reliability/g1b-hardware`. Read the [handoff](g1b/HANDOFF.md), [test record](g1b/runs.json), [issues](ISSUES.md) and [audit log](AUDIT_LOG.md). G1a conditional pass `82212ac35c043ae6c6197eba167a00bb3294a62f`. G0 `f30bf5a287d317ce7847d9bc51caa00fd84cf63d`. Frozen production `13984c39a024fa756dcd559a1f8a3b920aa7ba94`, snapshot `921589ebd591759d3b42c295`.
 
-- H4 replay now reports zero invalid ranges. Added 77 CPU and 48 GPU references, including two exact-host graphics records. Recheck the [development replay](g1b/panel.json) and local release suites after the final board and keyboard controls. Inspect xe16 and L7 losses. Keep the [G1a record](g1a/HANDOFF.md) intact.
-- [Audit](AUDIT_LOG.md) and [issues](ISSUES.md) updated. A01 remains open. Independent-source collection is separate from implementation. Do not read private labels or score before candidate freeze and auditor agreement. Await the owner's reply on the bounded set and review push. Reserve C002 threshold interpretation for G2b.
-- [Evaluation protocol](../RECOMMENDATION_EVALUATION.md) · [Roadmap](ROADMAP.md) · [Decisions](DECISIONS.md). Freeze candidate, package permitted evidence and stop for review.
+- The candidate repairs H4 and adds 77 CPU and 48 GPU references, two requiring the exact host. Fixed support 18 → 20 of 20. Challenge support 5 → 9 of 16. Inspect the six xe16 and 14 L7 losses. Catalogue coverage cannot establish accuracy.
+- **Await independent review.** G0-A01 remains open. Keep the private identification and comparative files separate. Obtain auditor agreement on the bounded cases, thresholds, API placeholder and eligibility before one frozen replay. No independent score or verdict yet. C002 publisher minima stay with G2b.
+- The G1b Git bundle and sanitised evidence ZIP are local under `.dist`. G0 and G1a push approvals did not cover G1b. No push, deployment, production merge, expenditure or work on G2 without separate owner authorisation.
 
-At session start and after compaction read [AGENTS](../../AGENTS.md), the [product specification](../PRODUCT_SPEC.md), [roadmap](ROADMAP.md), this file and open [audit findings](AUDIT_LOG.md). Check authorisation before resuming.
+At session start and after compaction read [AGENTS](../../AGENTS.md), the [product specification](../PRODUCT_SPEC.md), [roadmap](ROADMAP.md), this file and open [audit findings](AUDIT_LOG.md). Check Safi’s authorisation and the [evaluation protocol](../RECOMMENDATION_EVALUATION.md) before resuming.

@@ -21,3 +21,9 @@ All G0 exclusions accounted for. The [comparison](g1a/hardware-summary.json) sho
 Safi relayed the auditor's verdict on [82212ac](https://github.com/FeymanMCSQ/LowSpec/commit/82212ac35c043ae6c6197eba167a00bb3294a62f). The auditor independently verified CPU supplements 2,375 → 2,577 and GPU supplements 798 → 1,083, preservation of identities and prior supplements, unchanged numerical records, all 2,161 unique exclusions, 63 additional valid graphics links without replacements, and 225 CPU and 80 GPU rows awaiting comparison validation. G0-A02, A03 and A04 were satisfactory on inspection. A01 remains open.
 
 The auditor inspected the implementation and evidence. They did not execute the complete runtime replay or reproduce the restricted archives. Safi authorised G1b only. No G2, production merge, deployment or expenditure.
+
+## G1b · READY_FOR_INDEPENDENT_REVIEW · 2026-12-16
+
+Candidate `eaec767d860eca5286ffd2441f5da0c8fe3b9010` · [handoff](g1b/HANDOFF.md) · [verification](g1b/runs.json). Implementer results only. The pinned H4 failures reproduce at G0 and G1a and are absent at G1b. Zero invalid ranges in the evaluated domains. Review the new admissions and uncertainty, especially six fixed-panel shortfalls and 14 challenge positives that became unknown. The simple clock-times-threads baseline outperformed the candidate overall in the exposed rendering study.
+
+G0-A01 remains open. Separate public-source inputs have digest commitments for identification and performance. No auditor agreement, final scoring, external custody verification or independent G1b verdict yet. No isolated iGPU performance claim. No production change or subsequent gate authorised.
