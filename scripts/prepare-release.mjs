@@ -40,7 +40,7 @@ async function releaseInfo(bundle) {
   return { revision: gitRevision(), ...bundle, frontend: await frontendDigest() };
 }
 
-function buildPrivate(snapshot, work) {
+function buildPrivate(snapshot, work, compatibilityHash) {
   const source = join(root, "dist", snapshot);
   const discovery = join(root, "data", "discovery", `${snapshot}.sqlite`);
   if (!existsSync(join(source, "steam.sqlite")) || !existsSync(discovery)) {
@@ -49,7 +49,10 @@ function buildPrivate(snapshot, work) {
   const requirements = join(work, "requirements.sqlite");
   const metadata = join(work, "metadata.sqlite");
   const catalogue = join(work, "private.sqlite");
-  run(python, ["-m", "steam_pipeline.reparse_requirements", source, requirements]);
+  // Only the original approved digest uses first-source extraction. All new
+  // inputs still require the exact compatibility and media hash checks.
+  const legacy = compatibilityHash === "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e";
+  run(python, ["-m", "steam_pipeline.reparse_requirements", source, requirements, ...(legacy ? ["--legacy-primary"] : [])]);
   run(python, ["-m", "prototype.prepare_metadata", "--snapshot", source,
     "--enrich", discovery, "--output", metadata]);
   run(python, ["-m", "web.export_catalogue", catalogue, "--snapshot", source,
@@ -127,7 +130,8 @@ async function prepare(rebuild, genresOnly = false) {
   const work = await mkdtemp(join(workRoot, "prepare-release-"));
   try {
     const missingPrivate = !existsSync(privatePath);
-    const privateDatabase = rebuild || missingPrivate ? buildPrivate(snapshot, work) : privatePath;
+    const privateDatabase = rebuild || missingPrivate
+      ? buildPrivate(snapshot, work, approval.compatibility.compatibility_sha256) : privatePath;
     run(python, ["-m", "web.genre_index", privateDatabase]);
     if (rebuild && !missingPrivate) run(python, ["-m", "web.genre_index", privatePath]);
     let directory = rebuild ? await buildPublic(snapshot, work, privateDatabase, approval) : releaseDirectory;

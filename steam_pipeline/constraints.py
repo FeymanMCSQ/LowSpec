@@ -112,6 +112,21 @@ def directx_constraint(value):
     return {}
 
 
+def scoped_cpu(value, model):
+    # A named model and an explicit instruction are conjuncts within
+    # this branch. Do not attach either to the other alternatives.
+    if INSTRUCTION.search(value):
+        name = INSTRUCTION.sub("", value)
+        name = re.sub(r"\b(?:with|and|supports?|required)\b|[+,()]", "", name, flags=re.I).strip()
+        if key := model(name, "cpu"):
+            return {"model": key, "instruction_sets": list(dict.fromkeys(INSTRUCTION.findall(value.lower())))}
+    if generation := GENERATION.search(value):
+        item = cpu_option(GENERATION.sub("", value).strip(), model)
+        if item and "family" in item:
+            return {**item, "generation": int(generation[1])}
+    return cpu_option(value, model)
+
+
 def gpu_option(value, model):
     value = re.sub(r"\b(?:min(?:imum)?\s+)?\d{3,4}\s*x\s*\d{3,4}(?:\s+minimum)?\s+resolution\b", "", value, flags=re.I)
     value = re.sub(r"\band recommended\b.*$", "", value, flags=re.I).strip()
@@ -168,8 +183,22 @@ def gpu_option(value, model):
     return result
 
 
+def scoped_gpu(value, model):
+    # Keep the memory kind on this adapter only. A shared capacity is
+    # distinct from a system RAM minimum.
+    if not re.search(r"\bshared\b", value, re.I):
+        return gpu_option(value, model)
+    if re.search(r"\bdedicated\b", value, re.I):
+        return None
+    plain, count = re.subn(r"\bshared\s+(?=(?:video |graphics )?memory\b|vram\b)", "", value, flags=re.I)
+    item = gpu_option(plain, model) if count == 1 else None
+    if item and "vram_mib" in item and not item.get("unparsed"):
+        return {**item, "shared_memory_allowed": True}
+    return None
+
+
 @lru_cache(maxsize=20000)
-def alternatives(value, kind, model):
+def alternatives(value, kind, model, scoped=False):
     if not value:
         return [], False, False
     if len(value) > 1024:
@@ -193,6 +222,8 @@ def alternatives(value, kind, model):
     # Explicit OR and slash are alternatives only outside parentheses.
     parts = re.split(r"(?:\s+or\s+|\s*/\s*)(?![^()]*\))", value, flags=re.I)
     parser = cpu_option if kind == "cpu" else gpu_option
+    if scoped:
+        parser = scoped_cpu if kind == "cpu" else scoped_gpu
     if len(parts) == 1 and "," in value:
         candidates = [item.strip() for item in value.split(",")]
         listed = [parser(candidate, model) for candidate in candidates]

@@ -9,7 +9,8 @@ from collections import Counter, defaultdict
 from statistics import median
 
 from .inputs import csv_rows
-from .normalize import flatten, model, parse_requirements, tier_texts
+from .normalize import PublisherText, analyse, flatten, model, parse_primary, tier_texts
+from .reconcile import PRIORITY, data_row, reconcile
 
 CATALOGUE_FIELDS = ("AppID", "Name", "Windows", "Mac", "Linux", "Genres", "Categories", "Tags")
 PLATFORMS = ("windows", "mac", "linux")
@@ -91,12 +92,14 @@ def source_requirements(source, path):
                     if ram and RAM_NUMERIC.fullmatch(ram):
                         values.append(f"RAM: {ram} GB")
                     if values:
-                        tiers[tier] = "\n".join(values)
+                        tiers[tier] = PublisherText("\n".join(values), json.dumps([cpu, gpu, ram]))
                 yield row["steam_appid"], {"windows": tiers}
 
 
-def ingest_requirements(db, sources, paths, catalogue):
+def ingest_requirements(db, sources, paths, catalogue, *, legacy=False):
     report = {}
+    if not legacy:
+        sources = sorted(sources, key=lambda s: (PRIORITY[s["adapter"]], s["id"]))
     for source in sources:
         matching, unmatched, windows_min_appids = set(), set(), set()
         selected, candidates = Counter(), Counter()
@@ -116,19 +119,22 @@ def ingest_requirements(db, sources, paths, catalogue):
                     candidates[label] += 1
                     if platform == "windows" and tier == "minimum":
                         windows_min_appids.add(key)
-                    parsed = parse_requirements(text)
+                    identity = (key, platform, tier, source["id"])
+                    if legacy:
+                        parsed = parse_primary(text)
+                    else:
+                        parsed, evidence = analyse(text)
+                        db.execute("INSERT INTO requirement_analysis VALUES (?,?,?,?,?,?)",
+                                   (*identity, json.dumps(parsed), json.dumps(evidence)))
+                    original = str(text) if legacy and source["adapter"] == "pc_game_benchmarks" else getattr(text, "original", text)
                     db.execute("""
                         INSERT OR IGNORE INTO requirement_text VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """, (key, platform, tier, source["id"], getattr(text, "original", text),
+                    """, (*identity, original,
                           text, json.dumps(parsed["unresolved_fields"])))
                     cursor = db.execute(
                         """INSERT INTO requirements VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                         ON CONFLICT(appid, platform, tier) DO NOTHING""",
-                        (key, platform, tier, source["id"],
-                         json.dumps(parsed["cpu"]) if parsed["cpu"] else None,
-                         json.dumps(parsed["gpu"]) if parsed["gpu"] else None,
-                         parsed["ram_mib"], int(parsed["gpu_vram_condition"]),
-                         int(parsed["extra_hardware_conditions"])),
+                        (key, platform, tier, *data_row(source["id"], parsed)),
                     )
                     selected[label] += cursor.rowcount
         report[source["id"]] = {
@@ -139,6 +145,8 @@ def ingest_requirements(db, sources, paths, catalogue):
             "candidate_records": dict(candidates),
             "selected_records": dict(selected),
         }
+    if not legacy:
+        reconcile(db, sources, report)
     return report
 
 

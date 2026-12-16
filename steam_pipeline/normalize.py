@@ -12,6 +12,7 @@ from .constraints import (
     EQUIVALENT, MEMORY, MEMORY_PREFIX, RAM_SUFFIX, alternatives, directx_constraint,
     encode_options, memory_mib, memory_threshold,
 )
+from .scoped import extract, apply_scope
 
 RULES_PATH = Path(__file__).resolve().parents[1] / "runtime/hardware-rules.json"
 RULES = {
@@ -165,8 +166,24 @@ def requirement_fields(text):
     return fields, bool(matches)
 
 
-def parse_requirements(text):
+def parse_primary(text):
+    """Reproduce the original, digest-pinned release."""
     fields, labelled = requirement_fields(text)
+    return _parse_fields(text, fields, labelled)
+
+
+def parse_requirements(text):
+    return analyse(text)[0]
+
+
+def analyse(text):
+    fields, labelled, evidence = extract(text, LABEL, model)
+    result = _parse_fields(text, fields, labelled, scoped=True)
+    apply_scope(result, evidence)
+    return result, evidence
+
+
+def _parse_fields(text, fields, labelled, scoped=False):
     notes = fields.get("notes", "")
     extra_hardware_conditions = bool(CONDITIONAL_HARDWARE.search(notes))
     ram = parse_memory(fields.get("ram", ""))
@@ -186,9 +203,9 @@ def parse_requirements(text):
         for field, pattern in patterns.items():
             candidates = [clause.strip() for clause in clauses if re.search(pattern, clause, re.I)]
             if len(candidates) == 1:
-                fields[field] = candidates[0]
-    cpu, cpu_unparsed, _ = alternatives(fields.get("cpu"), "cpu", model)
-    gpu, gpu_unparsed, vram_condition = alternatives(fields.get("gpu"), "gpu", model)
+                fields.setdefault(field, candidates[0])
+    cpu, cpu_unparsed, _ = alternatives(fields.get("cpu"), "cpu", model, scoped)
+    gpu, gpu_unparsed, vram_condition = alternatives(fields.get("gpu"), "gpu", model, scoped)
     directx = directx_constraint(fields.get("directx", ""))
     if not directx and re.search(r"\bfeature\s*level\b", fields.get("directx", ""), re.I):
         directx["unparsed_feature_level"] = True
