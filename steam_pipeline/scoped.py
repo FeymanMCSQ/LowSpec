@@ -44,7 +44,6 @@ def _literal(kind, value):
         # Repeated identical units in a structured export. Mixed units abstain.
         return match[1]
     if kind in ("cpu", "gpu") and len(value) <= 1024:
-        value = re.sub(r"\s*\|\s*", " or ", value)
         if kind == "cpu":
             value = re.sub(r"(?<=\d)\s*\+\s*(?=[gm]hz\b)", " ", value, flags=re.I)
             value = re.sub(r"\((?:r|tm)\)", "", value, flags=re.I)

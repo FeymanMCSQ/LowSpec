@@ -214,16 +214,24 @@ def alternatives(value, kind, model, scoped=False):
         value = re.sub(r"\s*/pcie/sse2\b", "", value, flags=re.I)
         if re.search(r"\b(?:nvidia|amd|ati|intel)\s*:", value, re.I):
             value = re.sub(r"\b(?:nvidia|amd|ati|intel)\s*:\s*", "", value, flags=re.I)
-            value = re.sub(r"\s*\|\s*", " or ", value)
+            if not scoped:
+                value = re.sub(r"\s*\|\s*", " or ", value)
     else:
         value = re.sub(r"\bw/ ", "with ", value, flags=re.I)
     if kind == "gpu":
         value = re.sub(r"\bintegrated or dedicated\b|\bdedicated or integrated\b", "integrated", value, flags=re.I)
-    # Explicit OR and slash are alternatives only outside parentheses.
-    parts = re.split(r"(?:\s+or\s+|\s*/\s*)(?![^()]*\))", value, flags=re.I)
     parser = cpu_option if kind == "cpu" else gpu_option
     if scoped:
         parser = scoped_cpu if kind == "cpu" else scoped_gpu
+        if "|" in value:
+            # A pipe also separates attributes. Never let a model bypass a
+            # neighbouring capacity, instruction, core count or clock.
+            items = [parser(EQUIVALENT.sub("", part.strip()).strip(), model) for part in value.split("|")]
+            if not all(item and item.get("model") and not item.get("unparsed") for item in items):
+                return [], True, kind == "gpu" and bool(re.search(MEMORY, value, re.I))
+            value = re.sub(r"\s*\|\s*", " or ", value)
+    # Explicit OR and slash are alternatives only outside parentheses.
+    parts = re.split(r"(?:\s+or\s+|\s*/\s*)(?![^()]*\))", value, flags=re.I)
     if len(parts) == 1 and "," in value:
         candidates = [item.strip() for item in value.split(",")]
         listed = [parser(candidate, model) for candidate in candidates]

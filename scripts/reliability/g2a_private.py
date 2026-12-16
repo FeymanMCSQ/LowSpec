@@ -189,6 +189,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("requirements", type=Path)
     cli.add_argument("serving", type=Path)
+    cli.add_argument("legacy", type=Path)
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--write", action="store_true")
@@ -197,7 +198,7 @@ def main():
     with TemporaryDirectory(dir=ROOT / ".dist") as path:
         original(G0, Path(path))
         panel = json.loads(subprocess.check_output(["node", "--experimental-sqlite", "scripts/reliability/g2a-panel.mjs",
-                                                   path, args.serving, args.requirements]))
+                                                   path, args.serving, args.requirements, args.legacy]))
         record("panel", panel, args)
     record("catalogue", audit(args), args)
 
