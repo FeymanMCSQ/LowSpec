@@ -27,3 +27,9 @@ The auditor inspected the implementation and evidence. They did not execute the 
 Candidate `eaec767d860eca5286ffd2441f5da0c8fe3b9010` · [handoff](g1b/HANDOFF.md) · [verification](g1b/runs.json). Implementer results only. The pinned H4 failures reproduce at G0 and G1a and are absent at G1b. Zero invalid ranges in the evaluated domains. Review the new admissions and uncertainty, especially six fixed-panel shortfalls and 14 challenge positives that became unknown. The simple clock-times-threads baseline outperformed the candidate overall in the exposed rendering study.
 
 G0-A01 remains open. Separate public-source inputs have digest commitments for identification and performance. No auditor agreement, final scoring, external custody verification or independent G1b verdict yet. No isolated iGPU performance claim. No production change or subsequent gate authorised.
+
+## G1b · CONDITIONAL PASS on implementation · 2026-12-16
+
+Safi relayed the independent implementation review of [eaec767](https://github.com/FeymanMCSQ/LowSpec/commit/eaec767d860eca5286ffd2441f5da0c8fe3b9010). H4, hardware admission expansion and host-aware identification were satisfactory on inspection. **Empirical acceptance remains pending.** G0-A01 is open.
+
+The auditor provisionally accepted 33 eligible cases, a reciprocal 1.03 tie factor and 8 GiB solely for API name validation, subject to provenance and eligibility review. The [packet](g1b/ELIGIBILITY.md) records the unchanged cohort, limitations and zero-regression requirements. The implementer verified commitments without scoring. Await explicit clearance before the single paired replay. No G2 work, spending, deployment or production merge authorised.

@@ -2,7 +2,7 @@
 
 [Product contract](../PRODUCT_SPEC.md) · [Protocol](../RECOMMENDATION_EVALUATION.md) · [State](STATE.md) · [Issues](ISSUES.md) · [Audit log](AUDIT_LOG.md)
 
-G0 and G1a received conditional passes. **Only G1b is authorised.** G2a, G2b, G3, G4, G5A and G5B each require explicit progression. Later acceptance criteria remain proposals. Keep changes in shared production paths, cost at zero, preserve historical evidence and obtain explicit permission for new release data, scope or deployment.
+G0 and G1a received conditional passes. G1b implementation passed conditionally on inspection. **Only the G1b evaluation follow-up is authorised.** Await [auditor clearance](g1b/ELIGIBILITY.md) before scoring. G2a, G2b, G3, G4, G5A and G5B each require explicit progression. Later acceptance criteria remain proposals. Keep changes in shared production paths, cost at zero, preserve historical evidence and obtain explicit permission for new release data, scope or deployment.
 
 At each stop, freeze a candidate SHA and data hashes. Compare it with G0 and the last approved candidate on identical inputs, including losses, subgroup results and failed cases. Publish permitted evidence, test and skip counts, open issues and a reproduction guide on an authorised branch. Record the independent outcome and owner decision separately. Block on a mandatory violation, data leak, inaccessible eligible titles or unreviewed material regression. Insufficient labels means insufficient evidence for a quality claim.
 
@@ -30,6 +30,8 @@ Hold the assessor fixed in G2a, then hold extracted requirements fixed for G2b m
 - Review disagreements and complementary fields by source, age, tier, branch and hardware. Improve field-level and mandatory-scope correctness over G0 on the independent parser set, preserve source text privately, and retain alternatives, optional clauses and conflicts. Exercise shared and dedicated memory, CPU family and clock, instructions, API and feature levels.
 
 ## G2b · prediction and calibration
+
+When authorised, obtain matched independent iGPU measurements for empirical calibration, controlling the host, memory configuration and power limits. Carry forward the clock-times-threads CPU baseline from the [Blender development comparison](g1b/rendering.json). Evaluate rendering separately from gaming. Keep the G1b holdout out of tuning.
 
 Investigate the bounded feasibility of measured or defensibly estimated 720p Low ranges for C002. Leave unsupported scenarios unknown. Universal FPS prediction is outside scope.
 - Investigate C002's follow-up on publisher minima versus real playability. Evaluate the distinction against observed gameplay separately from documented mandatory constraints.

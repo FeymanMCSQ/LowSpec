@@ -1,0 +1,280 @@
+{
+  "candidate": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+  "baseline": "82212ac35c043ae6c6197eba167a00bb3294a62f",
+  "sha256": {
+    "identification": "b8e5bd2ed369a4c13b53f140adc74d3bdd1f8df19c17f03dffc7b6fdf5ab9b7a",
+    "comparisons": "2a7984918a71b2f4224fcee6aabc388378e1904de25962ebd637fcad6cb07c23"
+  },
+  "identification": [
+    {
+      "ordinal": 1,
+      "sourceClass": "windows-report",
+      "domain": "browser.geekbench.com",
+      "sourceYear": "2026",
+      "corroborationDomains": [
+        "laptopmedia.com"
+      ],
+      "evidenceSha256": "7cebe7ece9ddb71b216b9d99c1205421dc10d5957296af1e93962c51a2e04967"
+    },
+    {
+      "ordinal": 2,
+      "sourceClass": "windows-report",
+      "domain": "browser.geekbench.com",
+      "sourceYear": "2026",
+      "corroborationDomains": [
+        "www.tomshardware.com"
+      ],
+      "evidenceSha256": "d132a8277d0404c2a9cd209088da173d984d2d1b4466b79ee57ea219011a1fcd"
+    },
+    {
+      "ordinal": 3,
+      "sourceClass": "windows-report",
+      "domain": "browser.geekbench.com",
+      "sourceYear": "2026",
+      "corroborationDomains": [
+        "laptopmedia.com"
+      ],
+      "evidenceSha256": "96b3a773330e726d36c88d224aeda5516f6b44af075ca410c3ab4ad2c5ae6e5d"
+    },
+    {
+      "ordinal": 4,
+      "sourceClass": "windows-report",
+      "domain": "browser.geekbench.com",
+      "sourceYear": "2026",
+      "corroborationDomains": [
+        "www.dell.com"
+      ],
+      "evidenceSha256": "196db8d2c9713a15e24433292132f320cc6ca436a0dc47c395c7b280a1d35091"
+    },
+    {
+      "ordinal": 5,
+      "sourceClass": "windows-report",
+      "domain": "browser.geekbench.com",
+      "sourceYear": "2026",
+      "corroborationDomains": [
+        "laptopmedia.com"
+      ],
+      "evidenceSha256": "b1e3beaa1f7de3e4c050c0e90775fd4d0d2ea86b7ca749c7f1cded666c5c5e28"
+    },
+    {
+      "ordinal": 6,
+      "sourceClass": "certification",
+      "domain": "ubuntu.com",
+      "sourceYear": null,
+      "corroborationDomains": [
+        "manuals.plus",
+        "laptopmedia.com"
+      ],
+      "evidenceSha256": "eda8e0f7a637b31c106ad5655e3b17b0357c96f26ffc20f8f791eca979baaa13"
+    },
+    {
+      "ordinal": 7,
+      "sourceClass": "oem-option",
+      "domain": "psref.lenovo.com",
+      "sourceYear": null,
+      "corroborationDomains": [
+        "psref.lenovo.com"
+      ],
+      "evidenceSha256": "e54b1737462a3458b647842b272d3ed0405688820ecb2d4fbc2d687c158f12bd"
+    },
+    {
+      "ordinal": 8,
+      "sourceClass": "windows-report",
+      "domain": "browser.geekbench.com",
+      "sourceYear": "2026",
+      "corroborationDomains": [
+        "psref.lenovo.com"
+      ],
+      "evidenceSha256": "6ecd0f0b7d4a8f70a0b737a9e452ff4c86b0314eb4d81fd63ec8dfb78b60d36c"
+    },
+    {
+      "ordinal": 9,
+      "sourceClass": "certification",
+      "domain": "ubuntu.com",
+      "sourceYear": null,
+      "corroborationDomains": [
+        "laptopmedia.com"
+      ],
+      "evidenceSha256": "704bfbafffe4aab69b2a44e46d903c1806af4eb5f25f30128982414a48314d41"
+    },
+    {
+      "ordinal": 10,
+      "sourceClass": "windows-report",
+      "domain": "browser.geekbench.com",
+      "sourceYear": "2025",
+      "corroborationDomains": [
+        "psref.lenovo.com"
+      ],
+      "evidenceSha256": "d50cf6eb5d799d58d348246a5a77a4838dc8d9fd92412110e03be9663fdf757e"
+    },
+    {
+      "ordinal": 11,
+      "sourceClass": "certification",
+      "domain": "ubuntu.com",
+      "sourceYear": null,
+      "corroborationDomains": [
+        "manuals.plus",
+        "manuals.plus"
+      ],
+      "evidenceSha256": "6fa2f30592d94c5f80e9683513db80135a116cd654f78227b049e4e741da723c"
+    },
+    {
+      "ordinal": 12,
+      "sourceClass": "windows-report",
+      "domain": "browser.geekbench.com",
+      "sourceYear": "2023",
+      "corroborationDomains": [
+        "psref.lenovo.com",
+        "laptopmedia.com"
+      ],
+      "evidenceSha256": "53b5fe42ec7e366ffb58ab5ec9ebe2a8d62db8a102c3cdd42d81beff723595fd"
+    }
+  ],
+  "performance": [
+    {
+      "source": "A",
+      "domain": "www.computerbase.de",
+      "date": "2024-08-07",
+      "seriesSha256": "6b5f39ed9bbd019d936f3c26fb6d44e1fbd6e97f38d0d42af3225e83fcb34d7c",
+      "workload": "transcoding",
+      "ordinals": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "clusters": 1,
+      "eligible": 4,
+      "differentPowerOrdinals": [
+        1,
+        2
+      ]
+    },
+    {
+      "source": "B",
+      "domain": "www.computerbase.de",
+      "date": "2025-05-08",
+      "seriesSha256": "ab6d6e0627488c917e03109a5ed8c83a3f01d950e09d3dfeae431ea94948d5d4",
+      "workload": "rendering",
+      "ordinals": [
+        9,
+        10,
+        11
+      ],
+      "clusters": 1,
+      "eligible": 3,
+      "differentPowerOrdinals": [
+        9,
+        11
+      ]
+    },
+    {
+      "source": "B",
+      "domain": "www.computerbase.de",
+      "date": "2025-05-08",
+      "seriesSha256": "ab6d6e0627488c917e03109a5ed8c83a3f01d950e09d3dfeae431ea94948d5d4",
+      "workload": "transcoding",
+      "ordinals": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "clusters": 1,
+      "eligible": 4,
+      "differentPowerOrdinals": [
+        5
+      ]
+    },
+    {
+      "source": "C",
+      "domain": "www.notebookcheck.net",
+      "date": "2023-10-18",
+      "seriesSha256": "c952affd30ce1ec8c536a74364b601f9c44cbf495ea5c8265b8eae223d7cdc32",
+      "workload": "rendering",
+      "ordinals": [
+        12
+      ],
+      "clusters": 1,
+      "eligible": 0
+    },
+    {
+      "source": "D",
+      "domain": "www.computerbase.de",
+      "date": "2024-02-07",
+      "seriesSha256": "1b5c643cb127ebe469a83414d7af746e7d76e5c16e020c23553574b49663cd12",
+      "workload": "gaming",
+      "ordinals": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "clusters": 6,
+      "eligible": 6
+    },
+    {
+      "source": "E",
+      "domain": "www.computerbase.de",
+      "date": "2022-02-01",
+      "seriesSha256": "36e246d17d5379005931b4a7bd8da55f0f1b50bf013c7dd6946cb1c4fbe75e99",
+      "workload": "gaming",
+      "ordinals": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "clusters": 4,
+      "eligible": 4
+    },
+    {
+      "source": "F",
+      "domain": "www.computerbase.de",
+      "date": "2024-01-29",
+      "seriesSha256": "310bd0ea93addea5a1051eb4fa50c3d44f5b5e2a7d0535d1844a733a49873145",
+      "workload": "gaming",
+      "ordinals": [
+        23,
+        24
+      ],
+      "clusters": 2,
+      "eligible": 0
+    }
+  ],
+  "overlap": {
+    "scanned": [
+      "sources.lock.json",
+      "runtime/device-identities.json",
+      "scripts/reliability/cases.json",
+      "validation/gpu-performance-holdout.json",
+      "validation/low-end.json",
+      "validation/recommendation-cases.json",
+      "prototype/performance/host-evidence.json",
+      "prototype/performance/specifications.json",
+      "prototype/performance/cpu-anchors.tsv",
+      "prototype/performance/cpu.tsv",
+      "prototype/performance/gpu.tsv"
+    ],
+    "distinctUrls": 39,
+    "literalUrlsInInputs": 1,
+    "reusedOnlyIn": "F host verification",
+    "identificationUrls": 27,
+    "reusedDomains": [
+      "www.amd.com"
+    ],
+    "distinctCpuEndpoints": 17,
+    "distinctGpuEndpoints": 12,
+    "trainingCpuNames": 0,
+    "priorChartGpuNames": 1
+  },
+  "verifiedCpuDisplayCells": 22,
+  "applicablePaths": {
+    "manual": 11,
+    "api": 11
+  },
+  "eligible": 33,
+  "excluded": 3
+}

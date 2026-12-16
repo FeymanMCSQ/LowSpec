@@ -69,6 +69,21 @@ G2a should examine the alternatives. G2b should assess compatibility and whether
 - **C002 · open.** [Replay](g1b/C002.json) still defers on all three Outlast titles with host-specific UHD 620 data. No new measured outcomes. The follow-up about publisher minima stays in G2b.
 - **G0-A01 · open.** [Identification](g1b/identification-commitment.json) and [performance](g1b/comparisons-commitment.json) inputs collected separately. Auditor agreement and independent scoring pending. G0-A02 through A04 were satisfactory on G1a inspection.
 
+## G1b · implementation reviewed, empirical acceptance pending · 2026-12-16
+
+- **G0-A01** remains open. [Eligibility review](g1b/ELIGIBILITY.md) precedes scoring. H4, admission and host-aware identification were satisfactory on inspection. Neither empirical acceptance nor production verification follows from that verdict.
+- **H1 · demand-led backlog.** All 719 identities across these four [CPU prefixes](g1b/hardware.json) have at least a partial supplement. Numerical coverage and remaining gaps are below. Prioritise recurring customer configurations and demonstrated comparison failures before further recovery. These counts measure inventory, not demand.
+
+| CPU family | Identities | Numerical references | Without references |
+|---|---:|---:|---:|
+| Intel Atom | 134 | 0 | 134 |
+| Intel Celeron | 215 | 2 | 213 |
+| Intel Pentium | 187 | 9 | 178 |
+| AMD Athlon | 183 | 16 | 167 |
+| Total | 719 | 27 | 692 |
+
+- **G2b · deferred.** Both iGPU performance pairs were confounded. No independent calibration is available. In the [exposed Blender comparison](g1b/rendering.json) clock times threads had 323/378 correct directions and 0.138825 median absolute log-ratio error versus 254/378 and 0.421284 for the candidate. Retain this baseline for workload-specific testing.
+
 ## Ongoing intake
 
 Append an anonymous ID, configuration, preferences, expected and observed behaviour, release marker if known, permissions, sanitised evidence and reproduction, severity, affected subsystem, hypotheses, confirmed cause, regression ID, assigned gate, correction and production verification status. Never attach raw reports, identifying data or private correspondence. Reproduce recurring and consequential cases, search for affected cohorts and measure before and after. Record review separately and only close after authorised production verification. Escalate priority changes to Safi.

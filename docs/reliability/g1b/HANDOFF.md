@@ -1,6 +1,6 @@
-# G1b — READY_FOR_INDEPENDENT_REVIEW
+# G1b — implementation CONDITIONAL PASS · empirical acceptance pending
 
-2026-12-16 · Implementer results. Independent verdict pending. Only comparative hardware integrity, evidence admission, identification and host-aware resolution were authorised. No G2, production merge, deployment or additional spend.
+2026-12-16 · [Inspection verdict](../AUDIT_LOG.md) recorded. The [sanitised provenance and eligibility packet](ELIGIBILITY.md) awaits explicit auditor clearance. Results below are development results. No G2, production merge, deployment or additional spend.
 
 **Frozen candidate** [`eaec767d860eca5286ffd2441f5da0c8fe3b9010`](https://github.com/FeymanMCSQ/LowSpec/commit/eaec767d860eca5286ffd2441f5da0c8fe3b9010) on [`reliability/g1b-hardware`](https://github.com/FeymanMCSQ/LowSpec/tree/reliability/g1b-hardware). [Compare with G1a](https://github.com/FeymanMCSQ/LowSpec/compare/82212ac35c043ae6c6197eba167a00bb3294a62f...eaec767d860eca5286ffd2441f5da0c8fe3b9010) and [G0](https://github.com/FeymanMCSQ/LowSpec/compare/f30bf5a287d317ce7847d9bc51caa00fd84cf63d...eaec767d860eca5286ffd2441f5da0c8fe3b9010). Production baseline `13984c39a024fa756dcd559a1f8a3b920aa7ba94`, snapshot `921589ebd591759d3b42c295`.
 
@@ -67,7 +67,7 @@ npm run prepare:release
 
 **Independent action required.** Check the [12 identification cases](identification-commitment.json) and [24 performance pairs](comparisons-commitment.json) with the custodian. The local private files under `.dist/g1b-holdout` are outside the Git bundle. Separately collected real public reports and lab measurements share a workspace with development. External custody, upstream overlap and source transcription need auditor verification. Eleven CPU and ten discrete GPU pairs are proposed for scoring. One CPU and two iGPU comparisons are excluded as confounded. The sample cannot validate isolated integrated graphics performance, RAM recognition, unknown-device accuracy or real DxDiag workflows.
 
-Before any scoring agree eligibility, thresholds, the proposed reciprocal 1.03 tie band and an 8 GiB API placeholder solely for name validation. Identify the agreement in the environment and supply the agreed factor. The following commands are reserved for the authorised auditor after agreement, once only. Supply private inputs separately and keep outputs private pending clearance.
+The 33 eligible cases, reciprocal 1.03 tie factor and 8 GiB API placeholder solely for name validation are provisional. **Do not run until explicit auditor clearance.** After clearance, supply the agreement reference and agreed factor. Execute each frozen command once. Keep the private inputs and individual outputs outside Git.
 
 ```powershell
 git worktree add --detach .dist/g1a-audit 82212ac35c043ae6c6197eba167a00bb3294a62f
@@ -76,4 +76,4 @@ node scripts/reliability/g1b-score-identification.mjs --input .dist/g1b-holdout/
 node scripts/reliability/g1b-score-comparisons.mjs --input .dist/g1b-holdout/comparisons.json --candidate $candidate --baseline .dist/g1a-audit --agreement "$env:AUDITOR_AGREEMENT" --tie-factor "$env:TIE_FACTOR"
 ```
 
-Challenge reversed hybrid pairs, N100 versus N200, generic Radeon with and without a 9600X, dual adapters with one unknown, Iris Xe 80 vs 96 EU and bare versus laptop boards. Return the independent verdict and any material regressions to Safi. G0-A01 remains open. Stop at G1b pending separate owner authorisation.
+Keep the cohort fixed. Report aggregate outcomes and material failures under the [agreed review process](ELIGIBILITY.md#provisional-decision-rules). G0-A01 remains open. Stop at G1b and await the final verdict.
