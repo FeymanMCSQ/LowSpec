@@ -1,0 +1,15 @@
+[
+  ["audit-cpu","CPU: 4 cores and AVX2 required, 8 cores recommended",["cpu.0.cores=4","cpu.0.instruction_sets=avx2"],"isa"],
+  ["audit-gpu","GPU: GTX 660 and 4 GB dedicated VRAM, 8 GB recommended",["gpu.0.model=nvidia gtx 660","gpu.0.vram_mib=4096","gpu.0.dedicated_memory=true"],"capacity"],
+  ["cores","CPU: 4 cores, AVX2 required and 8 cores recommended",["cpu.0.cores=4","cpu.0.instruction_sets=avx2"],"cores"],
+  ["middle","CPU: 4 cores, 8 cores recommended, AVX2 required",["cpu.0.cores=4","cpu.0.instruction_sets=avx2"],"isa"],
+  ["optional-isa","CPU: 4 cores, AVX2 optional and SSE2 required",["cpu.0.cores=4","cpu.0.instruction_sets=sse2"],"pass"],
+  ["required-isa","Instruction set: SSE2 and AVX2 required, AVX preferred",["cpu.0.instruction_sets=sse2","cpu.0.instruction_sets=avx2"],"isa"],
+  ["optional-instruction","Instruction set: SSE2 required, AVX2 optional",["cpu.0.instruction_sets=sse2"],"pass"],
+  ["notes","Notes: CPU requires AVX2, AVX512 optional",["cpu.0.instruction_sets=avx2"],"isa"],
+  ["mandatory-memory","RAM: 8 GB required, 16 GB recommended",["ram_mib=8192"],"ram"],
+  ["optional-first","Memory: 16 GB recommended, 8 GB required",["ram_mib=8192"],"pass"],
+  ["decimal","Memory: 1,5 GB required; 8 GB preferred",["ram_mib=1536"],"pass"],
+  ["optional-gpu","Graphics: GTX 660 and 2 GB dedicated VRAM (8 GB preferred)",["gpu.0.model=nvidia gtx 660","gpu.0.vram_mib=2048","gpu.0.dedicated_memory=true"],"pass"],
+  ["optional-only","GPU: GTX 660 and 4 GB dedicated VRAM, 8 GB recommended",["gpu.0.model=nvidia gtx 660","gpu.0.vram_mib=4096","gpu.0.dedicated_memory=true"],"pass"]
+]

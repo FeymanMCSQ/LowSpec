@@ -1,0 +1,224 @@
+{
+  "sha256": "4aa8551739a6127794f365e4dc41e6ffb13790c087c951024f02f86323f4a27b",
+  "units": 18,
+  "strata": [
+    {
+      "id": "C01",
+      "topic": "conditional",
+      "field": "ram",
+      "era": "through2011",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 1
+    },
+    {
+      "id": "C02",
+      "topic": "shared",
+      "field": "gpu",
+      "era": "2020+",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 60
+    },
+    {
+      "id": "C03",
+      "topic": "dedicated",
+      "field": "gpu",
+      "era": "2020+",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 224
+    },
+    {
+      "id": "C04",
+      "topic": "feature",
+      "field": "gpu",
+      "era": "2012-19",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 307
+    },
+    {
+      "id": "C05",
+      "topic": "isa",
+      "field": "cpu",
+      "era": "2012-19",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 36
+    },
+    {
+      "id": "C06",
+      "topic": "optional",
+      "field": "ram",
+      "era": "through2011",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 9
+    },
+    {
+      "id": "C07",
+      "topic": "family",
+      "field": "cpu",
+      "era": "2020+",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 1304
+    },
+    {
+      "id": "C08",
+      "topic": "clock",
+      "field": "cpu",
+      "era": "2020+",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 1974
+    },
+    {
+      "id": "C09",
+      "topic": "or",
+      "field": "gpu",
+      "era": "2020+",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 3936
+    },
+    {
+      "id": "C10",
+      "topic": "and",
+      "field": "gpu",
+      "era": "2020+",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 14
+    },
+    {
+      "id": "C11",
+      "topic": "version",
+      "field": "cpu",
+      "era": "2020+",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 163
+    },
+    {
+      "id": "C12",
+      "topic": "unlabelled",
+      "field": "ram",
+      "era": "2012-19",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "nik-davis"
+      ],
+      "eligible": 628
+    },
+    {
+      "id": "C13",
+      "topic": "mac",
+      "field": "ram",
+      "era": "2012-19",
+      "platform": "mac",
+      "tier": "minimum",
+      "sources": [
+        "nik-davis"
+      ],
+      "eligible": 5124
+    },
+    {
+      "id": "C14",
+      "topic": "linux",
+      "field": "cpu",
+      "era": "through2011",
+      "platform": "linux",
+      "tier": "recommended",
+      "sources": [
+        "nik-davis"
+      ],
+      "eligible": 1078
+    },
+    {
+      "id": "C15",
+      "topic": "structured",
+      "field": "ram",
+      "era": "2012-19",
+      "platform": "windows",
+      "tier": "recommended",
+      "sources": [
+        "pc-game-benchmarks"
+      ],
+      "eligible": 7167
+    },
+    {
+      "id": "C16",
+      "topic": "runtime",
+      "field": "gpu",
+      "era": "2020+",
+      "platform": "windows",
+      "tier": "recommended",
+      "sources": [
+        "steam-full-market"
+      ],
+      "eligible": 1618
+    },
+    {
+      "id": "C17",
+      "topic": "disagreement",
+      "field": "ram",
+      "era": "2012-19",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market",
+        "pc-game-benchmarks"
+      ],
+      "eligible": 126
+    },
+    {
+      "id": "C18",
+      "topic": "gap",
+      "field": "gpu",
+      "era": "2012-19",
+      "platform": "windows",
+      "tier": "minimum",
+      "sources": [
+        "steam-full-market",
+        "pc-game-benchmarks"
+      ],
+      "eligible": 141
+    }
+  ]
+}

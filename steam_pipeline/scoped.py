@@ -21,7 +21,9 @@ ALIASES = re.compile(
 EXPLICIT = re.compile(r"(?:(?:cpu )?(?:must support|requires?|support for)\s+)?"
                       r"((?:s?sse[234](?:\.[12])?|avx2?)(?:(?:\s+and\s+|,\s*)(?:s?sse[234](?:\.[12])?|avx2?))*)"
                       r"(?: (?:support )?(?:is )?required)?[.]?", re.I)
-SPLIT_OPTION = re.compile(r"\s*(?:[;,]|\s+and\s+|\()\s*(?=[^;()]*\b(?:recommended|optional|preferred)\b)", re.I)
+CLAUSE_BREAK = re.compile(r"(?<!\d),|,(?!\d)|[;\n(]|\band\b", re.I)
+REQUIRED = re.compile(r"\b(?:required|mandatory|minimum|requires?|must)\b", re.I)
+REQUIRED_SUFFIX = re.compile(r"\s+(?:is\s+)?(?:required|mandatory|minimum)\.?$", re.I)
 RAM_FORMAT = re.compile(r"(\d+(?:[.,]\d+)?\s*(gb|mb))(?:\s+ram)?\s+\2\s+ram\.?", re.I)
 SCOPE_WORD = re.compile(r"\b(?:optional|recommended|preferred|minimum|requires?|if|unless|for|only|when|or)\s*$", re.I)
 
@@ -52,6 +54,25 @@ def _literal(kind, value):
     return value
 
 
+def _optional_spans(text, start, end):
+    """Bind each modifier to its own clause. Never look through another comma or AND."""
+    if not OPTIONAL.search(text, start, end):
+        return []
+    cuts = list(CLAUSE_BREAK.finditer(text, start, end))
+    bounds = [start, *(cut.start() for cut in cuts), end]
+    parts = [text[a:b] for a, b in zip(bounds, bounds[1:])]
+    optional = [bool(OPTIONAL.search(part)) for part in parts]
+    if all(optional) or (optional[0] and not any(REQUIRED.search(p) for p in parts[1:])):
+        return []
+    if any(flag and not OPTIONAL.sub("", part).strip(" ()\t\n,;.") for flag, part in zip(optional, parts)):
+        return []  # A bare "(optional)" modifies the preceding phrase.
+    # An OR is not a clause boundary. Do not turn a qualified alternative
+    # into an unconditional requirement on its own.
+    if any(re.search(r"\b(?:or|with)\s*$", p, re.I) for p in parts):
+        return []
+    return [(bounds[i], bounds[i + 1]) for i, flag in enumerate(optional) if flag]
+
+
 def extract(text, label, model):
     fields = {}
     matches = list(_labels(text, label))
@@ -71,19 +92,25 @@ def extract(text, label, model):
         end = max(match.end(), starts[i + 1]) if i + 1 < len(matches) else len(text)
         heading = match[0].lower()
         qualifier = qualifiers[i]
-        value = " ".join(text[match.end():end].split()).strip(" ,;")
+        # Preserve offsets even when an optional clause precedes another
+        # mandatory one. Parse only the retained parts, in original order.
+        removed = _optional_spans(text, match.end(), end)
+        kept = []
+        cursor = match.end()
+        for left, right in removed:
+            if left > cursor:
+                kept.append((cursor, left))
+            cursor = right
+        if cursor < end:
+            kept.append((cursor, end))
+        value = " ".join(" ".join(text[a:b] for a, b in kept).split()).strip(" ,;")
+        if removed:
+            value = re.sub(r"^and\s+", "", value, flags=re.I)
+        scope = text[start:match.end()] + value
         if kind == "directx" and "feature level" in heading:
             kind = "feature"
         if kind == "notes" and EXPLICIT.fullmatch(value) and re.search(r"\brequir|must support", value, re.I):
             kind = "instruction"
-        # Keep separately labelled optional tails in the private evidence.
-        if kind != "notes" and (tail := SPLIT_OPTION.search(text, match.end(), end)):
-            before = text[match.end():tail.start()].strip()
-            if before and not re.search(r"\b(?:or|and|with)$", before, re.I):
-                evidence["spans"].append([kind, tail.start(), end, "optional"])
-                end = tail.start()
-                value = " ".join(before.split())
-        scope = text[start:end]
         force = "required"
         if qualifier and qualifier[0].strip().lower() == "or" and previous:
             # "CPU: A or CPU: B" is an explicit disjunction. A change of
@@ -102,9 +129,13 @@ def extract(text, label, model):
         if kind == "notes" and force != "optional":
             # Keep the existing additional-condition guard for prose.
             force = "unresolved"
-        span = [kind, start, end, force]
+        spans = [[kind, start if a == match.end() else a, b, force] for a, b in kept]
+        if not spans:
+            spans = [[kind, start, end, force]]
+        span = spans[0]
         previous = kind
-        evidence["spans"].append(span)
+        evidence["spans"].extend(sorted(spans + [[kind, a, b, "optional"] for a, b in removed],
+                                        key=lambda row: row[1]))
         if force == "optional":
             continue
         if kind == "notes":
@@ -136,7 +167,11 @@ def extract(text, label, model):
                 force = span[-1] = "unresolved"
         if force in ("conditional", "unresolved"):
             evidence["blocked"].append(kind)
+            for row in spans:
+                row[-1] = force
             continue
+        if removed and kind in ("cpu", "gpu", "ram", "vram"):
+            value = REQUIRED_SUFFIX.sub("", value)
         value = _literal(kind, value)
         if kind in fields and fields[kind].casefold() != value.casefold():
             evidence["blocked"].append(kind)

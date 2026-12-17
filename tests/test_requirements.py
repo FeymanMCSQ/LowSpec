@@ -1,4 +1,4 @@
-"""G2a development regressions. Inputs here are invented, not publisher quotes."""
+"""G2a development regressions, including two auditor-supplied controls."""
 
 import json
 import sqlite3
@@ -14,6 +14,28 @@ from steam_pipeline.reconcile import resolve
 
 
 class ScopedRequirements(unittest.TestCase):
+    def test_mixed_constraints_keep_the_required_branch(self):
+        for key, text, expected, _ in json.loads(CASES.with_name("g2a-mixed.json").read_bytes()):
+            with self.subTest(key=key):
+                parsed, evidence = analyse(text)
+                self.assertEqual(tuples(parsed), set(expected))
+                spans = evidence["spans"]
+                self.assertEqual({span[-1] for span in spans}, {"optional", "required"})
+                self.assertTrue(all(left[2] <= right[1] for left, right in zip(spans, spans[1:])))
+                if key.startswith("audit-"):
+                    self.assertEqual(text[spans[0][1]:spans[0][2]], text.split(",")[0])
+                    self.assertFalse(parsed["unresolved_fields"])
+
+    def test_named_clock_describes_its_own_processor(self):
+        for text in ("CPU: Intel Core i5-8250U (1.60 GHz) | AMD Ryzen 5 5600U (2.3 GHz)",
+                     "CPU: i5-6500 CPU @ 3.20GHz | AMD Ryzen 5 2600 @ 3.4 GHz"):
+            names = parse_requirements(text)["cpu"]
+            self.assertIsInstance(names, list)
+            self.assertEqual(len(names), 2)
+            self.assertEqual(names, parse_requirements("CPU: " + " | ".join(
+                reversed(text.removeprefix("CPU: ").split(" | "))))["cpu"])
+        self.assertEqual(parse_requirements("CPU: 3.4 GHz")["cpu"]["options"], [{"clock_mhz": 3400}])
+
     def test_exposed_field_and_scope_controls(self):
         for case, text, expected, *_ in json.loads(CASES.read_bytes()):
             with self.subTest(case=case):

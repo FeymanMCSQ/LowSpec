@@ -51,3 +51,7 @@ Safi separately authorised G2a extraction, parsing, source reconciliation, confl
 [Candidate 2d7f119459adf24fcd5847ca61bcec83452d84be](https://github.com/FeymanMCSQ/LowSpec/commit/2d7f119459adf24fcd5847ca61bcec83452d84be) · [handoff](g2a/HANDOFF.md) · [reproduction](g2a/REPRODUCE.md). Implementer results only. The corrected candidate matched 51/51 authored tuples, preserved the catalogue and increased three-field coverage by 1,723 titles over fresh G0. Review the strict source replacement, losses, ambiguous pipes and two former clock shortfalls now rated borderline. The approved-cache suite passed. The separate attempt to reconstruct the historical data failed its compatibility digest. Keep the approval guard intact.
 
 The [historical comparison](g2a/history.json) separates pre-existing drift from G2a. [G0-A01](ISSUES.md) remains open. No two-reviewer adjudicated parser set was available. No independent score or verdict is claimed. Await independent review and separate owner authorisation.
+
+## G2a · CHANGES REQUIRED · 2026-12-17
+
+Safi relayed the auditor’s rejection of the first handoff for 2d7f119. A later recommendation consumed a mandatory AVX2 conjunct and a 4 GiB dedicated VRAM conjunct in separate controls. Both shortcomings were reproducible. Correct the splitter, exercise mixed clauses, investigate both clock transitions and run a bounded Protocol C evaluation. Safi authorised two isolated AI reviewers. Keep the historical approval guard and reconstruction blocker. G1b stays closed. No G2b or deployment.
