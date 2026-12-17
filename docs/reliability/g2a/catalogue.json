@@ -1,0 +1,603 @@
+{
+  "approvedCompatibility": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e",
+  "candidateCompatibility": "3236b0e62f60be177b275f6f816b1024e40f0d2955c9f0a9c21dd7819d929e0b",
+  "coverage": {
+    "era/2012-19": {
+      "allThreeAfter": 20171,
+      "allThreeBefore": 19844,
+      "allThreeGained": 404,
+      "allThreeLost": 77,
+      "changedSource": 0,
+      "cpuAfter": 24875,
+      "cpuBefore": 24661,
+      "cpuChanged": 510,
+      "cpuGained": 263,
+      "cpuLost": 49,
+      "cpuRevised": 198,
+      "extra_hardware_conditionsAfter": 485,
+      "extra_hardware_conditionsBefore": 548,
+      "extra_hardware_conditionsChanged": 63,
+      "extra_hardware_conditionsLost": 63,
+      "gpuAfter": 23174,
+      "gpuBefore": 23071,
+      "gpuChanged": 789,
+      "gpuGained": 151,
+      "gpuLost": 48,
+      "gpuRevised": 590,
+      "gpu_vram_conditionAfter": 412,
+      "gpu_vram_conditionBefore": 223,
+      "gpu_vram_conditionChanged": 189,
+      "gpu_vram_conditionGained": 189,
+      "hasMinimum": 29201,
+      "ram_mibAfter": 27713,
+      "ram_mibBefore": 27627,
+      "ram_mibChanged": 86,
+      "ram_mibGained": 86,
+      "titles": 29583,
+      "unresolvedCpuMarkers": 42
+    },
+    "era/2020+": {
+      "allThreeAfter": 61799,
+      "allThreeBefore": 60104,
+      "allThreeGained": 1868,
+      "allThreeLost": 173,
+      "changedSource": 1,
+      "cpuAfter": 78488,
+      "cpuBefore": 77105,
+      "cpuChanged": 2016,
+      "cpuGained": 1520,
+      "cpuLost": 137,
+      "cpuRevised": 359,
+      "extra_hardware_conditionsAfter": 1981,
+      "extra_hardware_conditionsBefore": 2169,
+      "extra_hardware_conditionsChanged": 188,
+      "extra_hardware_conditionsLost": 188,
+      "gpuAfter": 72916,
+      "gpuBefore": 72470,
+      "gpuChanged": 1783,
+      "gpuGained": 538,
+      "gpuLost": 92,
+      "gpuRevised": 1153,
+      "gpu_vram_conditionAfter": 1704,
+      "gpu_vram_conditionBefore": 1064,
+      "gpu_vram_conditionChanged": 640,
+      "gpu_vram_conditionGained": 640,
+      "hasMinimum": 96248,
+      "ram_mibAfter": 88422,
+      "ram_mibBefore": 88091,
+      "ram_mibChanged": 331,
+      "ram_mibGained": 331,
+      "titles": 123388,
+      "unresolvedCpuMarkers": 279
+    },
+    "era/through2011": {
+      "allThreeAfter": 612,
+      "allThreeBefore": 564,
+      "allThreeGained": 54,
+      "allThreeLost": 6,
+      "changedSource": 0,
+      "cpuAfter": 996,
+      "cpuBefore": 987,
+      "cpuChanged": 80,
+      "cpuGained": 19,
+      "cpuLost": 10,
+      "cpuRevised": 51,
+      "extra_hardware_conditionsAfter": 23,
+      "extra_hardware_conditionsBefore": 1,
+      "extra_hardware_conditionsChanged": 22,
+      "extra_hardware_conditionsGained": 22,
+      "gpuAfter": 816,
+      "gpuBefore": 817,
+      "gpuChanged": 60,
+      "gpuGained": 9,
+      "gpuLost": 10,
+      "gpuRevised": 41,
+      "gpu_vram_conditionAfter": 31,
+      "gpu_vram_conditionBefore": 10,
+      "gpu_vram_conditionChanged": 21,
+      "gpu_vram_conditionGained": 21,
+      "hasMinimum": 1123,
+      "ram_mibAfter": 853,
+      "ram_mibBefore": 818,
+      "ram_mibChanged": 53,
+      "ram_mibGained": 44,
+      "ram_mibLost": 9,
+      "titles": 1181,
+      "unresolvedCpuMarkers": 0
+    },
+    "source/nik-davis": {
+      "allThreeAfter": 165,
+      "allThreeBefore": 164,
+      "allThreeGained": 1,
+      "changedSource": 0,
+      "cpuAfter": 205,
+      "cpuBefore": 205,
+      "cpuChanged": 4,
+      "cpuRevised": 4,
+      "extra_hardware_conditionsAfter": 3,
+      "extra_hardware_conditionsBefore": 3,
+      "gpuAfter": 182,
+      "gpuBefore": 181,
+      "gpuChanged": 5,
+      "gpuGained": 1,
+      "gpuRevised": 4,
+      "gpu_vram_conditionAfter": 3,
+      "gpu_vram_conditionBefore": 0,
+      "gpu_vram_conditionChanged": 3,
+      "gpu_vram_conditionGained": 3,
+      "hasMinimum": 237,
+      "ram_mibAfter": 225,
+      "ram_mibBefore": 225,
+      "titles": 237,
+      "unresolvedCpuMarkers": 0
+    },
+    "source/none": {
+      "allThreeAfter": 0,
+      "allThreeBefore": 0,
+      "changedSource": 0,
+      "cpuAfter": 0,
+      "cpuBefore": 0,
+      "extra_hardware_conditionsAfter": 0,
+      "extra_hardware_conditionsBefore": 0,
+      "gpuAfter": 0,
+      "gpuBefore": 0,
+      "gpu_vram_conditionAfter": 0,
+      "gpu_vram_conditionBefore": 0,
+      "hasMinimum": 0,
+      "ram_mibAfter": 0,
+      "ram_mibBefore": 0,
+      "titles": 27580,
+      "unresolvedCpuMarkers": 0
+    },
+    "source/pc-game-benchmarks": {
+      "allThreeAfter": 237,
+      "allThreeBefore": 232,
+      "allThreeGained": 6,
+      "allThreeLost": 1,
+      "changedSource": 0,
+      "cpuAfter": 323,
+      "cpuBefore": 320,
+      "cpuChanged": 11,
+      "cpuGained": 5,
+      "cpuLost": 2,
+      "cpuRevised": 4,
+      "extra_hardware_conditionsAfter": 0,
+      "extra_hardware_conditionsBefore": 0,
+      "gpuAfter": 262,
+      "gpuBefore": 260,
+      "gpuChanged": 10,
+      "gpuGained": 3,
+      "gpuLost": 1,
+      "gpuRevised": 6,
+      "gpu_vram_conditionAfter": 5,
+      "gpu_vram_conditionBefore": 4,
+      "gpu_vram_conditionChanged": 1,
+      "gpu_vram_conditionGained": 1,
+      "hasMinimum": 355,
+      "ram_mibAfter": 348,
+      "ram_mibBefore": 348,
+      "titles": 355,
+      "unresolvedCpuMarkers": 1
+    },
+    "source/steam-full-market": {
+      "allThreeAfter": 82180,
+      "allThreeBefore": 80116,
+      "allThreeGained": 2319,
+      "allThreeLost": 255,
+      "changedSource": 1,
+      "cpuAfter": 103831,
+      "cpuBefore": 102228,
+      "cpuChanged": 2591,
+      "cpuGained": 1797,
+      "cpuLost": 194,
+      "cpuRevised": 600,
+      "extra_hardware_conditionsAfter": 2486,
+      "extra_hardware_conditionsBefore": 2715,
+      "extra_hardware_conditionsChanged": 273,
+      "extra_hardware_conditionsGained": 22,
+      "extra_hardware_conditionsLost": 251,
+      "gpuAfter": 96462,
+      "gpuBefore": 95917,
+      "gpuChanged": 2617,
+      "gpuGained": 694,
+      "gpuLost": 149,
+      "gpuRevised": 1774,
+      "gpu_vram_conditionAfter": 2139,
+      "gpu_vram_conditionBefore": 1293,
+      "gpu_vram_conditionChanged": 846,
+      "gpu_vram_conditionGained": 846,
+      "hasMinimum": 125980,
+      "ram_mibAfter": 116415,
+      "ram_mibBefore": 115963,
+      "ram_mibChanged": 470,
+      "ram_mibGained": 461,
+      "ram_mibLost": 9,
+      "titles": 125980,
+      "unresolvedCpuMarkers": 320
+    },
+    "total": {
+      "allThreeAfter": 82582,
+      "allThreeBefore": 80512,
+      "allThreeGained": 2326,
+      "allThreeLost": 256,
+      "changedSource": 1,
+      "cpuAfter": 104359,
+      "cpuBefore": 102753,
+      "cpuChanged": 2606,
+      "cpuGained": 1802,
+      "cpuLost": 196,
+      "cpuRevised": 608,
+      "extra_hardware_conditionsAfter": 2489,
+      "extra_hardware_conditionsBefore": 2718,
+      "extra_hardware_conditionsChanged": 273,
+      "extra_hardware_conditionsGained": 22,
+      "extra_hardware_conditionsLost": 251,
+      "gpuAfter": 96906,
+      "gpuBefore": 96358,
+      "gpuChanged": 2632,
+      "gpuGained": 698,
+      "gpuLost": 150,
+      "gpuRevised": 1784,
+      "gpu_vram_conditionAfter": 2147,
+      "gpu_vram_conditionBefore": 1297,
+      "gpu_vram_conditionChanged": 850,
+      "gpu_vram_conditionGained": 850,
+      "hasMinimum": 126572,
+      "ram_mibAfter": 116988,
+      "ram_mibBefore": 116536,
+      "ram_mibChanged": 470,
+      "ram_mibGained": 461,
+      "ram_mibLost": 9,
+      "titles": 154152,
+      "unresolvedCpuMarkers": 321
+    }
+  },
+  "g0": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "g0AdditionalLabels": {
+    "any": 391,
+    "cpu": 130,
+    "gpu": 335,
+    "ram": 138,
+    "reason/conflict": 199,
+    "reason/no_anchor": 82,
+    "reason/primary_scope": 91,
+    "reason/retain": 18,
+    "reason/superset": 1
+  },
+  "inputs": {
+    "nik-davis": {
+      "revision": "Kaggle version 3 (June 2019)",
+      "sha256": "a0fe02176ad937569828bc980f1647bb480ca183305f61015cb8009fbbab61cd",
+      "upstream_rights": "unverified"
+    },
+    "pc-game-benchmarks": {
+      "revision": "16db2cddc7adc17585d9af579040f608e47c21ac",
+      "sha256": "5963f77870c966b6d3f32e35dc072edf34bb1cb8eea291297e5d978de8f430f6",
+      "upstream_rights": "unverified"
+    },
+    "steam-full-market": {
+      "revision": "Kaggle version 1 (March 2026)",
+      "sha256": "ec1192df3ed0a8720d34d1b69ed652d41f847d70af455e8668c1dde82541d831",
+      "upstream_rights": "unverified"
+    }
+  },
+  "lostFieldSourceTags": {
+    "cpu": {
+      "conditional": 12,
+      "noMatchingLabel": 7,
+      "optional": 33,
+      "optional+required": 6,
+      "required": 138
+    },
+    "gpu": {
+      "conditional": 59,
+      "noMatchingLabel": 2,
+      "optional": 9,
+      "optional+required": 21,
+      "required": 59
+    },
+    "ram_mib": {
+      "noMatchingLabel": 9
+    }
+  },
+  "namedWindowsMinimum": {
+    "conflict": 8845,
+    "no_anchor": 83,
+    "primary_scope": 277,
+    "retain": 21069,
+    "superset": 1
+  },
+  "normalizedPairs": {
+    "branches/multiple/cpu": {
+      "additional": 128,
+      "disagree": 411,
+      "primaryOnly": 188,
+      "same": 9615
+    },
+    "branches/multiple/gpu": {
+      "additional": 88,
+      "disagree": 4021,
+      "primaryOnly": 237,
+      "same": 5628
+    },
+    "branches/singleOrMissing/cpu": {
+      "additional": 184,
+      "bothAbsent": 7649,
+      "disagree": 721,
+      "primaryOnly": 1276,
+      "same": 37712
+    },
+    "branches/singleOrMissing/gpu": {
+      "additional": 261,
+      "bothAbsent": 10436,
+      "disagree": 7045,
+      "primaryOnly": 5290,
+      "same": 24878
+    },
+    "branches/singleOrMissing/ram_mib": {
+      "additional": 513,
+      "bothAbsent": 3295,
+      "disagree": 3402,
+      "primaryOnly": 1477,
+      "same": 49197
+    },
+    "era/2012-19/cpu": {
+      "additional": 107,
+      "bothAbsent": 6490,
+      "disagree": 826,
+      "primaryOnly": 1397,
+      "same": 36929
+    },
+    "era/2012-19/gpu": {
+      "additional": 173,
+      "bothAbsent": 8691,
+      "disagree": 6050,
+      "primaryOnly": 3861,
+      "same": 26974
+    },
+    "era/2012-19/ram_mib": {
+      "additional": 122,
+      "bothAbsent": 2713,
+      "disagree": 2384,
+      "primaryOnly": 1379,
+      "same": 39151
+    },
+    "era/2020+/cpu": {
+      "additional": 176,
+      "bothAbsent": 953,
+      "disagree": 258,
+      "primaryOnly": 57,
+      "same": 8451
+    },
+    "era/2020+/gpu": {
+      "additional": 141,
+      "bothAbsent": 1168,
+      "disagree": 4718,
+      "primaryOnly": 1345,
+      "same": 2523
+    },
+    "era/2020+/ram_mib": {
+      "additional": 194,
+      "bothAbsent": 236,
+      "disagree": 610,
+      "primaryOnly": 47,
+      "same": 8808
+    },
+    "era/through2011/cpu": {
+      "additional": 28,
+      "bothAbsent": 204,
+      "disagree": 48,
+      "primaryOnly": 10,
+      "same": 1947
+    },
+    "era/through2011/gpu": {
+      "additional": 34,
+      "bothAbsent": 575,
+      "disagree": 298,
+      "primaryOnly": 321,
+      "same": 1009
+    },
+    "era/through2011/ram_mib": {
+      "additional": 196,
+      "bothAbsent": 344,
+      "disagree": 408,
+      "primaryOnly": 51,
+      "same": 1238
+    },
+    "era/unknown/cpu": {
+      "additional": 1,
+      "bothAbsent": 2
+    },
+    "era/unknown/gpu": {
+      "additional": 1,
+      "bothAbsent": 2
+    },
+    "era/unknown/ram_mib": {
+      "additional": 1,
+      "bothAbsent": 2
+    },
+    "pair/pc-game-benchmarks/nik-davis/windows/minimum/cpu": {
+      "additional": 1,
+      "bothAbsent": 5,
+      "disagree": 7,
+      "same": 93
+    },
+    "pair/pc-game-benchmarks/nik-davis/windows/minimum/gpu": {
+      "additional": 24,
+      "bothAbsent": 8,
+      "disagree": 48,
+      "primaryOnly": 2,
+      "same": 24
+    },
+    "pair/pc-game-benchmarks/nik-davis/windows/minimum/ram_mib": {
+      "additional": 1,
+      "bothAbsent": 3,
+      "disagree": 29,
+      "primaryOnly": 12,
+      "same": 61
+    },
+    "pair/pc-game-benchmarks/nik-davis/windows/recommended/cpu": {
+      "bothAbsent": 1,
+      "disagree": 2,
+      "primaryOnly": 2,
+      "same": 26
+    },
+    "pair/pc-game-benchmarks/nik-davis/windows/recommended/gpu": {
+      "additional": 8,
+      "bothAbsent": 4,
+      "disagree": 12,
+      "same": 7
+    },
+    "pair/pc-game-benchmarks/nik-davis/windows/recommended/ram_mib": {
+      "disagree": 4,
+      "primaryOnly": 4,
+      "same": 23
+    },
+    "pair/steam-full-market/nik-davis/windows/minimum/cpu": {
+      "additional": 74,
+      "bothAbsent": 3204,
+      "disagree": 559,
+      "primaryOnly": 949,
+      "same": 19248
+    },
+    "pair/steam-full-market/nik-davis/windows/minimum/gpu": {
+      "additional": 38,
+      "bothAbsent": 4717,
+      "disagree": 619,
+      "primaryOnly": 1010,
+      "same": 17650
+    },
+    "pair/steam-full-market/nik-davis/windows/minimum/ram_mib": {
+      "additional": 17,
+      "bothAbsent": 1314,
+      "disagree": 502,
+      "primaryOnly": 936,
+      "same": 21265
+    },
+    "pair/steam-full-market/nik-davis/windows/recommended/cpu": {
+      "additional": 41,
+      "bothAbsent": 2512,
+      "disagree": 281,
+      "primaryOnly": 469,
+      "same": 9100
+    },
+    "pair/steam-full-market/nik-davis/windows/recommended/gpu": {
+      "additional": 30,
+      "bothAbsent": 2822,
+      "disagree": 348,
+      "primaryOnly": 481,
+      "same": 8722
+    },
+    "pair/steam-full-market/nik-davis/windows/recommended/ram_mib": {
+      "additional": 25,
+      "bothAbsent": 1537,
+      "disagree": 273,
+      "primaryOnly": 458,
+      "same": 10110
+    },
+    "pair/steam-full-market/pc-game-benchmarks/windows/minimum/cpu": {
+      "additional": 114,
+      "bothAbsent": 1224,
+      "disagree": 196,
+      "primaryOnly": 43,
+      "same": 12550
+    },
+    "pair/steam-full-market/pc-game-benchmarks/windows/minimum/gpu": {
+      "additional": 192,
+      "bothAbsent": 1985,
+      "disagree": 6434,
+      "primaryOnly": 2722,
+      "same": 2794
+    },
+    "pair/steam-full-market/pc-game-benchmarks/windows/minimum/ram_mib": {
+      "additional": 315,
+      "bothAbsent": 254,
+      "disagree": 2229,
+      "primaryOnly": 57,
+      "same": 11272
+    },
+    "pair/steam-full-market/pc-game-benchmarks/windows/recommended/cpu": {
+      "additional": 82,
+      "bothAbsent": 703,
+      "disagree": 87,
+      "primaryOnly": 1,
+      "same": 6310
+    },
+    "pair/steam-full-market/pc-game-benchmarks/windows/recommended/gpu": {
+      "additional": 57,
+      "bothAbsent": 900,
+      "disagree": 3605,
+      "primaryOnly": 1312,
+      "same": 1309
+    },
+    "pair/steam-full-market/pc-game-benchmarks/windows/recommended/ram_mib": {
+      "additional": 155,
+      "bothAbsent": 187,
+      "disagree": 365,
+      "primaryOnly": 10,
+      "same": 6466
+    }
+  },
+  "prior": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+  "privateEvidenceSha256": "1caea2ddc2f723ab5b7a36477d7f01f15fcc10a173bdb82b528dab25587149af",
+  "resolution": {
+    "windows/minimum": {
+      "conflict": 8845,
+      "no_anchor": 84,
+      "primary_scope": 277,
+      "retain": 21070,
+      "superset": 1
+    },
+    "windows/recommended": {
+      "conflict": 4269,
+      "no_anchor": 16,
+      "primary_scope": 139,
+      "retain": 11809
+    }
+  },
+  "sha256SortedChangedIds": {
+    "cpuGained": "dad6b758a9a652fe74160efa0399129bf2075804a38812e2e4702428bad5ff6b",
+    "cpuLost": "216639b2a6d11c79f855f70b1c298d08d3da87164ec3c436e5364be930927c2e",
+    "cpuRevised": "0d382ba7f317e4fc68593d2689f65c0ca5230dac51c979cd4a6bc125e3aa5724",
+    "extra_hardware_conditionsGained": "8e0215a15ee2a934300fa55300060340e27af9c872457c50a0ae4340111b5c3e",
+    "extra_hardware_conditionsLost": "a94d23d8272645bbc37ab31366f2a5156bec1aa827041753301817ea33eb6e81",
+    "gpuGained": "965b18eddb7fb7a4ffaf3439b15675129d582b64a9b988928aefe120221f5767",
+    "gpuLost": "e4fc2a6ed015ae2c4cd004616376081f20c5f84293147534a41b0d8e602e1105",
+    "gpuRevised": "89ad93d8662d5fa472e4ec89f66a519e83a7469114a080030b72fd9e30cd9813",
+    "gpu_vram_conditionGained": "978c6df9eff4119747054063040f51c6735f5c98427cd067d575385671684b55",
+    "ram_mibGained": "9af69b6a5b0bd9075e3acf0f9ec73093626afb2ea267453080bf8b1af8015951",
+    "ram_mibLost": "1c4a42b95b724f509face9764be3c641bdb5619e447e6b75ad128b8df7dcb81f"
+  },
+  "snapshot": "921589ebd591759d3b42c295",
+  "sourceCounts": {
+    "nik-davis/linux/minimum": 7655,
+    "nik-davis/linux/recommended": 4457,
+    "nik-davis/mac/minimum": 10193,
+    "nik-davis/mac/recommended": 5227,
+    "nik-davis/windows/minimum": 24377,
+    "nik-davis/windows/recommended": 12613,
+    "pc-game-benchmarks/windows/minimum": 14482,
+    "pc-game-benchmarks/windows/recommended": 7362,
+    "steam-full-market/windows/minimum": 125994,
+    "steam-full-market/windows/recommended": 83052
+  },
+  "sourceLockSha256LF": "5b23a663909ce7e22487a1588b5bbfc0a13b8e85b38034180442a15822927624",
+  "structuredRam": {
+    "minimum": {
+      "different": 0,
+      "exact": 14164,
+      "inRange": 14172,
+      "missing": 8,
+      "missingOrOutOfRange": 310,
+      "unexpected": 0
+    },
+    "recommended": {
+      "different": 0,
+      "exact": 7162,
+      "inRange": 7168,
+      "missing": 6,
+      "missingOrOutOfRange": 194,
+      "unexpected": 0
+    }
+  }
+}

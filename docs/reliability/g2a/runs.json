@@ -1,0 +1,80 @@
+{
+  "gate": "G2a",
+  "date": "2026-12-17",
+  "reporting": "implementer",
+  "candidate": "2d7f119459adf24fcd5847ca61bcec83452d84be",
+  "parentGate": "475a3ce44fad51fb29fe94ac8782c5478e5520bc",
+  "baseline": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "assessor": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+  "snapshot": "921589ebd591759d3b42c295",
+  "branch": "reliability/g2a-requirements",
+  "platform": "Windows",
+  "node": "24.24.0",
+  "python": "3.13.1",
+  "steps": "REPRODUCE.md",
+  "privateReplay": {
+    "exit": 0,
+    "commands": ["steam_pipeline.reparse_requirements", "web.export_catalogue", "scripts.reliability.g2a_private", "scripts.reliability.g2a_history"],
+    "data": "Restricted local snapshot and checksum-verified source archives",
+    "split": "Exposed catalogue development, no sealed scoring",
+    "titleCount": 154152,
+    "fixedProfiles": 20,
+    "sampledProfiles": 16,
+    "modernDirectX": true,
+    "observationOverrides": 0,
+    "results": ["catalogue.json", "history.json", "panel.json"],
+    "candidateCompatibility": "3236b0e62f60be177b275f6f816b1024e40f0d2955c9f0a9c21dd7819d929e0b"
+  },
+  "controlReplay": {
+    "command": "python -X utf8 -m scripts.reliability.g2a --check",
+    "exit": 0,
+    "file": "controls.json",
+    "split": "exposed development",
+    "cases": 36
+  },
+  "independent": {
+    "adjudicatedCases": 0,
+    "scored": false,
+    "reason": "No two-reviewer adjudicated set supplied. G0-A01 remains open."
+  },
+  "release": {
+    "command": "npm run prepare:release",
+    "exit": 0,
+    "scope": "Approved release and matching private cache",
+    "games": 154152,
+    "pythonPassed": 52,
+    "nodePassed": 79,
+    "playwrightPassed": 26,
+    "parityPassed": 5,
+    "failed": 0,
+    "skipped": 1,
+    "skippedReason": "Viewport-independent API parity runs on desktop only. Mobile UI comparisons ran.",
+    "bundle": "fe3b2e7730b31f414c2864721860e4b2253543ab66723907e5ecd59ef0e509ab",
+    "preparation": "08eb311f3d5ed5c1aa103ad8cf424e3a18422f2ebb64ca01bdb79e0a3d8dc7ed",
+    "changedPublicDatabases": 0,
+    "changedApprovalRecords": 0
+  },
+  "historicalRebuild": {
+    "exit": 1,
+    "stage": "public compatibility export",
+    "approval": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e",
+    "fresh": "a757bd38fdaeeb91eea3db4b1b43da335811d7c2ef62ae0fc0028849af21ee80",
+    "status": "blocked",
+    "earlierCandidate": "c153db5120e0afafe28d32a748b2de94c0dcf5a6",
+    "details": "Automatic reconstruction on a stale preparation fingerprint. The original parser does not produce the earlier approved GPU records. Direct comparison against archived G0 in history.json. No override."
+  },
+  "earlierAttempts": [
+    "The initial Python eligibility check rejected stale preparation metadata. The manifest was regenerated after verifying identical approvals and all three public SQLite hashes. The test then passed.",
+    "An intermediate public check detected a changed evaluation-script hash after archival verification was added. Regenerated the control record and checked it.",
+    "A desktop CSV download hit its unchanged 25-second timeout on an earlier run. Subsequent full runs passed it.",
+    "The c153db5 panel review found seven below-to-positive movements, including one video-memory shortfall becoming minimum. The mixed pipe case led to a new regression.",
+    "At ee19099, 16 below-to-borderline movements included two unsupported instruction cases. 2d7f119 preserves an explicitly unresolved processor. All panel outputs are exposed development results."
+  ],
+  "permissions": {
+    "g2b": false,
+    "publishedReleaseData": false,
+    "deployed": false,
+    "productionMerge": false,
+    "additionalSpend": 0
+  }
+}

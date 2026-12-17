@@ -88,6 +88,17 @@ G2a should examine the alternatives. G2b should assess compatibility and whether
 
 **H1, H5 and G0-A01.** The [paired replay](g1b/REPLAY.md) found no new substitutions or lost correct identifications. Manual resolution still missed six of ten. API resolution missed five of ten including one rejection. The API now requests a choice on the multiple-adapter case. Two discrete GPU comparisons remain unsupported in both versions. Five common direction errors and one interval miss persist. Treat the 33 cases as exposed. No tuning or rescoring. Await the final verdict. Source custody, transcription and independent iGPU performance remain unverified.
 
+## G1b · closed by the auditor · 2026-12-16
+
+The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. Preserve all residual limits. Keep G1b closed, including its holdout. G0-A01 remains open for claims at later gates.
+
+## G2a · R1 and R2 · pending independent review
+
+- **Historical rebuild** · The tracked G0 parser and approved compatibility dataset differ for 1,484 titles. The fresh rebuild correctly failed its digest check. Keep this release blocker visible through G5A. Preserve the existing approvals and recover the historical transformation or seek explicit clearance for changed inputs before release.
+
+- **R1** now compares records within AppID, platform and tier. The primary survives any disagreement. One Windows minimum changed source under the strict whole-record rule. Review that choice and disagreements involving historical or undated evidence. Matching hardware is evidence of similarity, with no guarantee of a common game build.
+- **R2** now tracks clause scope, optional values, conflicts and memory type in the shared parser. The [authored controls](g2a/controls.json) measure parser behaviour. The [catalogue replay](g2a/catalogue.json) counts losses as well as gains. Missing minima, mixed free text and complex cross-component conditions remain unresolved. Independently adjudicated publisher accuracy and scope are still open under G0-A01.
+
 ## Ongoing intake
 
 Append an anonymous ID, configuration, preferences, expected and observed behaviour, release marker if known, permissions, sanitised evidence and reproduction, severity, affected subsystem, hypotheses, confirmed cause, regression ID, assigned gate, correction and production verification status. Never attach raw reports, identifying data or private correspondence. Reproduce recurring and consequential cases, search for affected cohorts and measure before and after. Record review separately and only close after authorised production verification. Escalate priority changes to Safi.

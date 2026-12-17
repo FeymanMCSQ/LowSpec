@@ -1,0 +1,816 @@
+{
+  "cases": 36,
+  "decisions": {
+    "branch-isa": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.model=intel core i5-8250u"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.model=intel core i5-8250u",
+          "cpu.1.model=amd ryzen 5 5600u"
+        ],
+        "spurious": []
+      }
+    },
+    "clock": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.clock_mhz=2400"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.clock_mhz=2400",
+          "cpu.0.cores=2"
+        ],
+        "spurious": []
+      }
+    },
+    "common-isa": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.model=amd ryzen 5 5600u",
+          "cpu.1.model=intel core i5-8250u"
+        ],
+        "spurious": [
+          "cpu.0.model=intel core i5-8250u"
+        ]
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.model=amd ryzen 5 5600u",
+          "cpu.1.instruction_sets=avx2",
+          "cpu.1.model=intel core i5-8250u"
+        ],
+        "spurious": []
+      }
+    },
+    "conditional": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=8192"
+        ]
+      }
+    },
+    "conditional-heading": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=16384"
+        ]
+      }
+    },
+    "cpu-or": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.model=amd ryzen 5 5600u",
+          "cpu.1.model=intel core i5-8250u"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.model=amd ryzen 5 5600u",
+          "cpu.1.model=intel core i5-8250u"
+        ],
+        "spurious": []
+      }
+    },
+    "directx": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [
+          "gpu.feature_level=11_0",
+          "gpu.runtime_api=12"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "gpu.0.gpu_api=11",
+          "gpu.feature_level=11_0",
+          "gpu.runtime_api=12"
+        ],
+        "spurious": []
+      }
+    },
+    "family": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.clock_mhz=2400",
+          "cpu.0.family=core i5",
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "spurious": []
+      }
+    },
+    "feature-conflict": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.runtime_api=12"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.runtime_api=12"
+        ],
+        "spurious": []
+      }
+    },
+    "feature-optional": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.runtime_api=11"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.runtime_api=11"
+        ],
+        "spurious": []
+      }
+    },
+    "free-exact": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.model=intel core i5-8250u",
+          "gpu.0.model=intel uhd graphics 620"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.model=intel core i5-8250u",
+          "gpu.0.model=intel uhd graphics 620",
+          "ram_mib=4096"
+        ],
+        "spurious": []
+      }
+    },
+    "free-optional": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=16384"
+        ]
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "free-storage": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "generation": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.family=intel core i5",
+          "cpu.0.generation=8"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.clock_mhz=2300",
+          "cpu.0.family=intel core i5",
+          "cpu.0.generation=8"
+        ],
+        "spurious": []
+      }
+    },
+    "gpu-and": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "gpu-dedicated": {
+      "candidate": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.0.dedicated_memory=true"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.vram_mib=2048"
+        ],
+        "spurious": [
+          "ram_mib=2048"
+        ]
+      }
+    },
+    "gpu-or": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.model=nvidia gtx 660",
+          "gpu.0.vram_mib=2048",
+          "gpu.1.model=intel uhd graphics 620"
+        ],
+        "spurious": []
+      }
+    },
+    "gpu-shared": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=2048"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=2048"
+        ],
+        "spurious": []
+      }
+    },
+    "gpu-two": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "gpu.0.model=nvidia gtx 660",
+          "gpu.0.vram_mib=2048",
+          "gpu.1.model=amd radeon hd 7850",
+          "gpu.1.vram_mib=1024"
+        ],
+        "spurious": []
+      }
+    },
+    "isa-or": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.1.instruction_sets=sse2"
+        ],
+        "spurious": []
+      }
+    },
+    "mixed-unit": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=8192"
+        ]
+      }
+    },
+    "notes-isa": {
+      "candidate": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "spurious": []
+      }
+    },
+    "optional-gpu": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.vram_mib=4096"
+        ]
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "optional-isa": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "cpu.0.instruction_sets=avx2"
+        ]
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "optional-label": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=16384"
+        ]
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=16384"
+        ]
+      }
+    },
+    "optional-note": {
+      "candidate": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "ram_mib=8192"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "optional-tail": {
+      "candidate": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "ram_mib=8192"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "optional-vram": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "spurious": [
+          "gpu.vram_mib=4096"
+        ]
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "spurious": []
+      }
+    },
+    "or-label": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.model=amd ryzen 5 5600u",
+          "cpu.1.model=intel core i5-8250u"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "cpu.0.model=amd ryzen 5 5600u",
+          "cpu.1.model=intel core i5-8250u"
+        ],
+        "spurious": []
+      }
+    },
+    "ram": {
+      "candidate": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "ram-conflict": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=8192"
+        ]
+      }
+    },
+    "repeat-unit": {
+      "candidate": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": false,
+        "missing": [
+          "ram_mib=8192"
+        ],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": []
+      }
+    },
+    "runtime": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "gpu.feature_level=11_0",
+          "gpu.runtime_api=12"
+        ],
+        "spurious": []
+      }
+    },
+    "shared-ram": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=16384"
+        ]
+      },
+      "simpleRam": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "ram_mib=16384"
+        ]
+      }
+    },
+    "slash-and": {
+      "candidate": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": null,
+        "missing": [],
+        "spurious": []
+      },
+      "simpleRam": {
+        "hardFailure": null,
+        "missing": [
+          "gpu.0.opengl=3.3",
+          "gpu.0.vram_mib=1024"
+        ],
+        "spurious": []
+      }
+    },
+    "version-only": {
+      "candidate": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      },
+      "g0AndG1b": {
+        "hardFailure": true,
+        "missing": [],
+        "spurious": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.vram_mib=4096"
+        ]
+      },
+      "simpleRam": {
+        "hardFailure": false,
+        "missing": [],
+        "spurious": []
+      }
+    }
+  },
+  "g0": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "g1b": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+  "hashesLF": {
+    "scripts/reliability/g2a-constraints.mjs": "2e62ffe2cf609f4cb29d8e3bf6f4542fb785d3c1fb0808fb4fdbf41578161bd4",
+    "scripts/reliability/g2a-controls.json": "b1c0c9326bbb203c375dc96338660dc1b84204f1271f6fafaf9a858422e1fcc5",
+    "scripts/reliability/g2a.py": "ce217836507f36a654f83b8e1f72326d9fe655bd89170f1871b22259bd8673b7",
+    "steam_pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "steam_pipeline/__main__.py": "706964e755a7a437ebadebaf009d8994a1f2a5b93b748204b5efb9f48a46c018",
+    "steam_pipeline/build.py": "adecebf08903a068e47ebfe039d09dfd7bc30b2b405de5e74b153b9256b38d39",
+    "steam_pipeline/constraints.py": "42648c948ab5f25bdbe535d55ed4365d5ff30e3015df706ad2cca2c19fe8ef8b",
+    "steam_pipeline/gaming.py": "5d3ddb28167665c6aac5ab2c16091af1d9a11bc424f8f5274ab169cb4934ccf2",
+    "steam_pipeline/ingest.py": "ad01794bf8b6bf23dfab069fa29eeedba71adde1c4ed61b485b5ea39332f2651",
+    "steam_pipeline/inputs.py": "71f870d02748a2f6a3651a69e2664011620fe66e76b0d31778a8d7f56d9e9110",
+    "steam_pipeline/normalize.py": "af9c3dbd4971b14c36a5b56fc3d8546b341993a6d759c619da05cc3ae55702dd",
+    "steam_pipeline/reconcile.py": "62cbffe4710ac89e2ffd596522adfea3419f473c2d5d883cc1612284ca7b1408",
+    "steam_pipeline/reparse_requirements.py": "31c991187adc40d008fd04f1113c7abe39dba64d9a44388bc5c406f4f723aebd",
+    "steam_pipeline/requirements_audit.py": "cae2bf419e06b7ec4b178f95799369789663d02b521577f3cb298b4af27ccbe6",
+    "steam_pipeline/scoped.py": "f1ec3953cffb7662cfef42631a079551747e4090823f0c88c1fddcd7d5902e87"
+  },
+  "methods": {
+    "candidate": {
+      "confirmedFailures": 6,
+      "correct": 51,
+      "exact": 36,
+      "exactMandatory": 24,
+      "extracted": 51,
+      "falseFailures": 0,
+      "labelled": 51,
+      "mandatory": 24,
+      "missedFailures": 0,
+      "nonmandatory": 18
+    },
+    "g0AndG1b": {
+      "confirmedFailures": 6,
+      "correct": 26,
+      "exact": 13,
+      "exactMandatory": 7,
+      "extracted": 36,
+      "falseFailures": 6,
+      "labelled": 51,
+      "mandatory": 24,
+      "missedFailures": 5,
+      "nonmandatory": 18
+    },
+    "simpleRam": {
+      "confirmedFailures": 6,
+      "correct": 4,
+      "exact": 10,
+      "exactMandatory": 4,
+      "extracted": 11,
+      "falseFailures": 6,
+      "labelled": 51,
+      "mandatory": 24,
+      "missedFailures": 2,
+      "nonmandatory": 18
+    }
+  },
+  "split": "exposed synthetic development"
+}

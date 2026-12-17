@@ -1,0 +1,57 @@
+{
+  "approved": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e",
+  "candidate": "3236b0e62f60be177b275f6f816b1024e40f0d2955c9f0a9c21dd7819d929e0b",
+  "comparisons": {
+    "approvedToCandidate": {
+      "allThreeAfter": 82582,
+      "allThreeBefore": 80512,
+      "changed": 6014,
+      "cpuGained": 1802,
+      "cpuLost": 196,
+      "cpuRevised": 608,
+      "extraFlagGained": 22,
+      "extraFlagLost": 251,
+      "gpuGained": 698,
+      "gpuLost": 150,
+      "gpuRevised": 1784,
+      "memoryFlagGained": 850,
+      "ramGained": 461,
+      "ramLost": 9,
+      "sourceRevised": 1,
+      "titles": 154152,
+      "unresolvedCpuMarkers": 321
+    },
+    "approvedToFreshG0": {
+      "allThreeAfter": 80859,
+      "allThreeBefore": 80512,
+      "changed": 1484,
+      "gpuGained": 393,
+      "gpuLost": 1,
+      "gpuRevised": 1074,
+      "memoryFlagGained": 26,
+      "titles": 154152
+    },
+    "freshG0ToCandidate": {
+      "allThreeAfter": 82582,
+      "allThreeBefore": 80859,
+      "changed": 4574,
+      "cpuGained": 1802,
+      "cpuLost": 196,
+      "cpuRevised": 608,
+      "extraFlagGained": 22,
+      "extraFlagLost": 251,
+      "gpuGained": 305,
+      "gpuLost": 149,
+      "gpuRevised": 735,
+      "memoryFlagGained": 824,
+      "ramGained": 461,
+      "ramLost": 9,
+      "sourceRevised": 1,
+      "titles": 154152,
+      "unresolvedCpuMarkers": 321
+    }
+  },
+  "exactFreshG0Matches": 126586,
+  "g0": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "snapshot": "921589ebd591759d3b42c295"
+}
