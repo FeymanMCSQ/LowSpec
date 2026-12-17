@@ -1,0 +1,312 @@
+{
+  "correctedExactVs": {
+    "corrected": {
+      "gained": 0,
+      "lost": 0
+    },
+    "correctedPrimary": {
+      "gained": 0,
+      "lost": 0
+    },
+    "g0AndG1b": {
+      "gained": 1,
+      "lost": 0
+    },
+    "previous": {
+      "gained": 1,
+      "lost": 0
+    },
+    "simpleRam": {
+      "gained": 2,
+      "lost": 0
+    }
+  },
+  "fields": 18,
+  "methods": {
+    "corrected": {
+      "byField": {
+        "cpu": {
+          "clauses": 9,
+          "correct": 7,
+          "exact": 1,
+          "extracted": 9,
+          "fields": 5,
+          "labelled": 13,
+          "matchedClauses": 3,
+          "missing": 6,
+          "spurious": 2
+        },
+        "gpu": {
+          "clauses": 13,
+          "correct": 9,
+          "exact": 1,
+          "extracted": 13,
+          "fields": 7,
+          "labelled": 19,
+          "matchedClauses": 2,
+          "missing": 10,
+          "spurious": 4
+        },
+        "ram": {
+          "clauses": 5,
+          "correct": 4,
+          "exact": 5,
+          "extracted": 4,
+          "fields": 6,
+          "labelled": 5,
+          "matchedClauses": 4,
+          "missing": 1,
+          "spurious": 0
+        }
+      },
+      "totals": {
+        "clauses": 27,
+        "confirmed": 2,
+        "correct": 20,
+        "exact": 7,
+        "extracted": 26,
+        "falseHard": 0,
+        "falseHardMet": 0,
+        "fields": 18,
+        "indeterminate": 7,
+        "indeterminateHard": 0,
+        "labelled": 37,
+        "matchedClauses": 9,
+        "metControls": 6,
+        "missed": 1,
+        "missing": 17,
+        "nonmandatoryControls": 3,
+        "spurious": 6
+      }
+    },
+    "correctedPrimary": {
+      "byField": {
+        "cpu": {
+          "clauses": 9,
+          "correct": 7,
+          "exact": 1,
+          "extracted": 9,
+          "fields": 5,
+          "labelled": 13,
+          "matchedClauses": 3,
+          "missing": 6,
+          "spurious": 2
+        },
+        "gpu": {
+          "clauses": 13,
+          "correct": 9,
+          "exact": 1,
+          "extracted": 13,
+          "fields": 7,
+          "labelled": 19,
+          "matchedClauses": 2,
+          "missing": 10,
+          "spurious": 4
+        },
+        "ram": {
+          "clauses": 5,
+          "correct": 4,
+          "exact": 5,
+          "extracted": 4,
+          "fields": 6,
+          "labelled": 5,
+          "matchedClauses": 4,
+          "missing": 1,
+          "spurious": 0
+        }
+      },
+      "totals": {
+        "clauses": 27,
+        "confirmed": 2,
+        "correct": 20,
+        "exact": 7,
+        "extracted": 26,
+        "falseHard": 0,
+        "falseHardMet": 0,
+        "fields": 18,
+        "indeterminate": 7,
+        "indeterminateHard": 0,
+        "labelled": 37,
+        "matchedClauses": 9,
+        "metControls": 6,
+        "missed": 1,
+        "missing": 17,
+        "nonmandatoryControls": 3,
+        "spurious": 6
+      }
+    },
+    "g0AndG1b": {
+      "byField": {
+        "cpu": {
+          "clauses": 9,
+          "correct": 7,
+          "exact": 1,
+          "extracted": 9,
+          "fields": 5,
+          "labelled": 13,
+          "matchedClauses": 3,
+          "missing": 6,
+          "spurious": 2
+        },
+        "gpu": {
+          "clauses": 13,
+          "correct": 10,
+          "exact": 1,
+          "extracted": 14,
+          "fields": 7,
+          "labelled": 19,
+          "matchedClauses": 3,
+          "missing": 9,
+          "spurious": 4
+        },
+        "ram": {
+          "clauses": 5,
+          "correct": 3,
+          "exact": 4,
+          "extracted": 3,
+          "fields": 6,
+          "labelled": 5,
+          "matchedClauses": 3,
+          "missing": 2,
+          "spurious": 0
+        }
+      },
+      "totals": {
+        "clauses": 27,
+        "confirmed": 2,
+        "correct": 20,
+        "exact": 6,
+        "extracted": 26,
+        "falseHard": 0,
+        "falseHardMet": 0,
+        "fields": 18,
+        "indeterminate": 7,
+        "indeterminateHard": 0,
+        "labelled": 37,
+        "matchedClauses": 9,
+        "metControls": 6,
+        "missed": 1,
+        "missing": 17,
+        "nonmandatoryControls": 3,
+        "spurious": 6
+      }
+    },
+    "previous": {
+      "byField": {
+        "cpu": {
+          "clauses": 9,
+          "correct": 7,
+          "exact": 1,
+          "extracted": 9,
+          "fields": 5,
+          "labelled": 13,
+          "matchedClauses": 3,
+          "missing": 6,
+          "spurious": 2
+        },
+        "gpu": {
+          "clauses": 13,
+          "correct": 9,
+          "exact": 1,
+          "extracted": 13,
+          "fields": 7,
+          "labelled": 19,
+          "matchedClauses": 2,
+          "missing": 10,
+          "spurious": 4
+        },
+        "ram": {
+          "clauses": 5,
+          "correct": 3,
+          "exact": 4,
+          "extracted": 3,
+          "fields": 6,
+          "labelled": 5,
+          "matchedClauses": 3,
+          "missing": 2,
+          "spurious": 0
+        }
+      },
+      "totals": {
+        "clauses": 27,
+        "confirmed": 2,
+        "correct": 19,
+        "exact": 6,
+        "extracted": 25,
+        "falseHard": 0,
+        "falseHardMet": 0,
+        "fields": 18,
+        "indeterminate": 7,
+        "indeterminateHard": 0,
+        "labelled": 37,
+        "matchedClauses": 8,
+        "metControls": 6,
+        "missed": 1,
+        "missing": 18,
+        "nonmandatoryControls": 3,
+        "spurious": 6
+      }
+    },
+    "simpleRam": {
+      "byField": {
+        "cpu": {
+          "clauses": 9,
+          "correct": 0,
+          "exact": 0,
+          "extracted": 0,
+          "fields": 5,
+          "labelled": 13,
+          "matchedClauses": 0,
+          "missing": 13,
+          "spurious": 0
+        },
+        "gpu": {
+          "clauses": 13,
+          "correct": 0,
+          "exact": 0,
+          "extracted": 0,
+          "fields": 7,
+          "labelled": 19,
+          "matchedClauses": 0,
+          "missing": 19,
+          "spurious": 0
+        },
+        "ram": {
+          "clauses": 5,
+          "correct": 4,
+          "exact": 5,
+          "extracted": 4,
+          "fields": 6,
+          "labelled": 5,
+          "matchedClauses": 4,
+          "missing": 1,
+          "spurious": 0
+        }
+      },
+      "totals": {
+        "clauses": 27,
+        "confirmed": 2,
+        "correct": 4,
+        "exact": 5,
+        "extracted": 4,
+        "falseHard": 0,
+        "falseHardMet": 0,
+        "fields": 18,
+        "indeterminate": 7,
+        "indeterminateHard": 0,
+        "labelled": 37,
+        "matchedClauses": 4,
+        "metControls": 6,
+        "missed": 1,
+        "missing": 33,
+        "nonmandatoryControls": 3,
+        "spurious": 0
+      }
+    }
+  },
+  "privateErrorsSHA256": "ae8820e70f0dbe1a5223bf6ae954a65d3e77df975d9d36af43e6028dca83a5d8",
+  "reviewerAgreement": {
+    "mandatoryField": 17,
+    "probe": 18
+  }
+}

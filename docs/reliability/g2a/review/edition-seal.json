@@ -1,0 +1,11 @@
+{
+  "adjudicated": "edition-B",
+  "candidate": "684c51a8a6f7e9700467a0a049e4e5650adcd27c",
+  "decision": "Use individual alternative spans as in C09. Both reviewers agree on tuples, conditional scope and probe.",
+  "privateSHA256": {
+    "edition": "5368c67d99faf1f5450473c7be80496577b13b4d774e9052ad658d1cb1498307",
+    "edition-A": "1d165efaaf469a211fa94f1c2adccc474e09da8c4f6f64b45334be3b6c67aad2",
+    "edition-B": "ff62872c00abd392b48b50a664e0f89c989ce6b713fb747ee553cf3f435be902"
+  },
+  "selection": "Single distinct game with explicit edition-limited adapter conditions, Steam Full Market Windows minimum. Selected by source inspection after the main score. Do not pool. Same rubric and assessor."
+}
