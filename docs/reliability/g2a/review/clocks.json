@@ -1,0 +1,30 @@
+{
+  "gtx8": {
+    "after": {
+      "cpuEvidence": "hardware_estimate",
+      "type": "borderline"
+    },
+    "before": {
+      "cpuEvidence": "insufficient_clock_mhz",
+      "type": "below"
+    },
+    "correctedOrderInvariant": true,
+    "legacyOrderSensitive": true,
+    "namedOptions": 2,
+    "sameAsPrevious": true
+  },
+  "polaris": {
+    "after": {
+      "cpuEvidence": "hardware_estimate",
+      "type": "borderline"
+    },
+    "before": {
+      "cpuEvidence": "insufficient_clock_mhz",
+      "type": "below"
+    },
+    "correctedOrderInvariant": true,
+    "legacyOrderSensitive": true,
+    "namedOptions": 2,
+    "sameAsPrevious": true
+  }
+}

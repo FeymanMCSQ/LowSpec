@@ -1,0 +1,32 @@
+{
+  "adjudication": {
+    "C01": "Keep the full conditional aside including delimiters.",
+    "C05": "One x86 family subject to a global 64-bit width. No separate 32-bit path. Retain the exclusion.",
+    "C09": "Separate the two OR clause spans, sort bare models.",
+    "C12,C13,C17": "Prefer the narrower value spans.",
+    "C16": "Sort illustrative names as bare alternatives, retain optional status and full parenthesis.",
+    "C18": "Order absence before runtime. Neither source establishes build identity."
+  },
+  "candidate": "684c51a8a6f7e9700467a0a049e4e5650adcd27c",
+  "clause": "All mandatory tuples for that clause, correct branch and no spurious target constraints.",
+  "codeLF": {
+    "g2a-review.mjs": "42418602680f17e4d824bd0845dcbe830e40f57a7f780af451ad7270c1a831d2",
+    "g2a.py": "ce217836507f36a654f83b8e1f72326d9fe655bd89170f1871b22259bd8673b7",
+    "g2a_review.py": "484ed9ba77c687f1180d9fd8a5209bf62b30fada4371eaf31d90012dec4d92e0",
+    "g2a_sample.py": "d9dc5b41a420f158fc22588b22d5f482f54abc8fede1174ca128831300fa7777"
+  },
+  "controls": "Safe probes split by presence of optional or unresolved clauses. Unknown excluded.",
+  "g0": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "g1b": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+  "previous": "2d7f119459adf24fcd5847ca61bcec83452d84be",
+  "privateSHA256": {
+    "A": "d006ee86c47797b6b315a975399e3c061a48f1c8571b11c1c9c87e3786c72a5c",
+    "B": "d2a9b3cc7ca65deecef1ae9cece0828231d45493b9aff60770f55d378ba73c8c",
+    "adjudicated": "734fcfc1c6fe94c1b89fd5cda95e3c9ed496068e0a897e1fe14f83b2851d768d",
+    "key": "e17f6b9a37f121690f228b78dafe44ffef4c9d8eaadca75dc9faa3005dcd400b",
+    "sample": "4aa8551739a6127794f365e4dc41e6ffb13790c087c951024f02f86323f4a27b"
+  },
+  "reviewers": "Two isolated AI annotations. Implementer adjudication before predictions.",
+  "support": "Report all counts descriptively. No population or acceptance threshold inferred.",
+  "unit": "Primary target field per game. One mandatory tuple per branch, attribute and value."
+}

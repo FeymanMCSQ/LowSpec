@@ -1,8 +1,8 @@
-# G2a — CHANGES REQUIRED
+# G2a — correction frozen for evaluation
 
-2026-12-17 · Safi authorised correction of 2d7f119 on `reliability/g2a-requirements`. Keep the G1b assessor and approval checks fixed.
+2026-12-17 · Candidate `684c51a` corrects mixed mandatory and optional clauses on `reliability/g2a-requirements`. The [audit finding](AUDIT_LOG.md) awaits re-audit.
 
-See the [audit finding](AUDIT_LOG.md). Two isolated AI reviewers are annotating the [bounded packet](g2a/review/sample.json). Adjudicate before scoring. Historical reconstruction remains blocked.
+Two isolated AI reviewers labelled the [bounded packet](g2a/review/sample.json). [Adjudication and scoring hashes](g2a/review/seal.json) are fixed before scoring. Approved-cache checks passed. Historical reconstruction remains a release blocker.
 
 G1b is closed with a [conditional pass](AUDIT_LOG.md) on eaec767 against [475a3ce](g1b/REPLAY.md). Preserve its limitations and holdout. G0-A01 remains open for later claims. No G2b, production merge, deployment, release data publication or spend.
 

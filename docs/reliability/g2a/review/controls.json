@@ -1,0 +1,241 @@
+{
+  "distinct": 12,
+  "mixed": {
+    "corrected": {
+      "counts": {
+        "correctOutcome": 13,
+        "exact": 13,
+        "falseCompatible": 0
+      },
+      "errors": {}
+    },
+    "g0AndG1b": {
+      "counts": {
+        "correctOutcome": 6,
+        "exact": 3,
+        "falseCompatible": 0
+      },
+      "errors": {
+        "audit-gpu": {
+          "evidence": "insufficient_video_memory",
+          "missing": [
+            "gpu.0.model=nvidia gtx 660"
+          ],
+          "spurious": [],
+          "status": "incompatible"
+        },
+        "decimal": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "ram_mib=1536"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "mandatory-memory": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "ram_mib=8192"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "notes": {
+          "evidence": "additional_hardware_conditions",
+          "missing": [
+            "cpu.0.instruction_sets=avx2"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "optional-first": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "ram_mib=8192"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "optional-gpu": {
+          "evidence": "listed_requirements",
+          "missing": [
+            "gpu.0.model=nvidia gtx 660"
+          ],
+          "spurious": [],
+          "status": "compatible"
+        },
+        "optional-instruction": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "cpu.0.instruction_sets=sse2"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "optional-isa": {
+          "evidence": "unsupported_instruction_set",
+          "missing": [],
+          "spurious": [
+            "cpu.0.instruction_sets=avx2"
+          ],
+          "status": "incompatible"
+        },
+        "optional-only": {
+          "evidence": "listed_requirements",
+          "missing": [
+            "gpu.0.model=nvidia gtx 660"
+          ],
+          "spurious": [],
+          "status": "compatible"
+        },
+        "required-isa": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "cpu.0.instruction_sets=avx2",
+            "cpu.0.instruction_sets=sse2"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        }
+      }
+    },
+    "previous": {
+      "counts": {
+        "correctOutcome": 5,
+        "exact": 2,
+        "falseCompatible": 4
+      },
+      "errors": {
+        "audit-cpu": {
+          "evidence": "listed_requirements",
+          "missing": [
+            "cpu.0.instruction_sets=avx2"
+          ],
+          "spurious": [],
+          "status": "compatible"
+        },
+        "audit-gpu": {
+          "evidence": "listed_requirements",
+          "missing": [
+            "gpu.0.dedicated_memory=true",
+            "gpu.0.vram_mib=4096"
+          ],
+          "spurious": [],
+          "status": "compatible"
+        },
+        "cores": {
+          "evidence": "insufficient_cores",
+          "missing": [
+            "cpu.0.instruction_sets=avx2"
+          ],
+          "spurious": [],
+          "status": "incompatible"
+        },
+        "decimal": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "ram_mib=1536"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "mandatory-memory": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "ram_mib=8192"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "middle": {
+          "evidence": "listed_requirements",
+          "missing": [
+            "cpu.0.instruction_sets=avx2"
+          ],
+          "spurious": [],
+          "status": "compatible"
+        },
+        "notes": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "cpu.0.instruction_sets=avx2"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "optional-first": {
+          "evidence": "incomplete_evidence",
+          "missing": [
+            "ram_mib=8192"
+          ],
+          "spurious": [],
+          "status": "unknown"
+        },
+        "optional-isa": {
+          "evidence": "listed_requirements",
+          "missing": [
+            "cpu.0.instruction_sets=sse2"
+          ],
+          "spurious": [],
+          "status": "compatible"
+        },
+        "optional-only": {
+          "evidence": "listed_requirements",
+          "missing": [
+            "gpu.0.dedicated_memory=true",
+            "gpu.0.vram_mib=4096"
+          ],
+          "spurious": [],
+          "status": "compatible"
+        },
+        "required-isa": {
+          "evidence": "listed_requirements",
+          "missing": [
+            "cpu.0.instruction_sets=avx2"
+          ],
+          "spurious": [],
+          "status": "compatible"
+        }
+      }
+    }
+  },
+  "original": {
+    "candidate": {
+      "confirmedFailures": 6,
+      "correct": 51,
+      "exact": 36,
+      "exactMandatory": 24,
+      "extracted": 51,
+      "falseFailures": 0,
+      "labelled": 51,
+      "mandatory": 24,
+      "missedFailures": 0,
+      "nonmandatory": 18
+    },
+    "g0AndG1b": {
+      "confirmedFailures": 6,
+      "correct": 26,
+      "exact": 13,
+      "exactMandatory": 7,
+      "extracted": 36,
+      "falseFailures": 6,
+      "labelled": 51,
+      "mandatory": 24,
+      "missedFailures": 5,
+      "nonmandatory": 18
+    },
+    "simpleRam": {
+      "confirmedFailures": 6,
+      "correct": 4,
+      "exact": 10,
+      "exactMandatory": 4,
+      "extracted": 11,
+      "falseFailures": 6,
+      "labelled": 51,
+      "mandatory": 24,
+      "missedFailures": 2,
+      "nonmandatory": 18
+    }
+  },
+  "probes": 13
+}
