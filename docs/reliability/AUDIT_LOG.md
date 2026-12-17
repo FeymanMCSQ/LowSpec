@@ -65,3 +65,7 @@ Implementer report pending independent verdict. The two reported failures are co
 ## G2a · re-audit CHANGES REQUIRED · 2026-12-17
 
 Safi relayed the independent verdict on [684c51a](g2a/review/HANDOFF.md). The original controls passed, but a full stop before a recommendation still erased mandatory CPU instruction and GPU memory constraints. The auditor also requested correction of the architecture slash and shared-memory OpenGL findings. Preserve all prior scores. Compare the corrected parser on fresh public regressions against G0. No new sealed scoring, G2b, release or deployment.
+
+## G2a · clause correction submitted for re-audit · 2026-12-17
+
+[84c0fe6 handoff](g2a/clauses/HANDOFF.md) · [Paired development results](g2a/clauses/results.json). The implementer reproduced both sentence failures and corrected their scope. The fresh suite matched 63/63 exact cases against 18/63 at G0 and 24/63 at 684c51a. Earlier independent scores stand unchanged for their original candidate. No independent decision on 84c0fe6 yet. R2 and the release blocker remain open.

@@ -94,6 +94,8 @@ The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. 
 
 ## G2a · R1 and R2 · pending independent review
 
+- **R2 second correction** · [84c0fe6 evidence](g2a/clauses/HANDOFF.md). The re-audit identified two new false compatibles at sentence boundaries. Both are corrected. Fresh development probes cover punctuation, architecture slashes and the loss of OpenGL beside shared memory. G0 missed 17/46 mandatory failures on this suite and 84c0fe6 missed none. Keep the original independent findings below as the record for 684c51a. A new independent verdict is pending.
+
 - **R2 correction pending re-audit** · [684c51a evidence](g2a/review/HANDOFF.md). Both audit controls now enforce their mandatory conjuncts. The bounded comparison still missed a required CPU instruction failure on a slash-separated architecture. Versus G0 the RAM recovery was offset by an OpenGL loss beside shared memory. Overall clause agreement did not improve. Retain these findings for the auditor and preserve the frozen labels. The [historical mismatch](g2a/history.json) remains a release blocker independently of the parser verdict.
 
 - **Historical rebuild** · The tracked G0 parser and approved compatibility dataset differ for 1,484 titles. The fresh rebuild correctly failed its digest check. Keep this release blocker visible through G5A. Preserve the existing approvals and recover the historical transformation or seek explicit clearance for changed inputs before release.

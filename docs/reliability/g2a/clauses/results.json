@@ -1,0 +1,822 @@
+{
+  "corrected": {
+    "counts": {
+      "cases": 63,
+      "correct": 129,
+      "correctStatus": 63,
+      "exact": 63,
+      "expected": 129,
+      "extracted": 129,
+      "falseCompatible": 0,
+      "falseHard": 0,
+      "hard": 46,
+      "missed": 0,
+      "safe": 17
+    },
+    "errors": {}
+  },
+  "g0": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "g1b": "eaec767d860eca5286ffd2441f5da0c8fe3b9010",
+  "legacy": {
+    "counts": {
+      "cases": 63,
+      "correct": 70,
+      "correctStatus": 29,
+      "exact": 18,
+      "expected": 129,
+      "extracted": 75,
+      "falseCompatible": 1,
+      "falseHard": 1,
+      "hard": 46,
+      "missed": 17,
+      "safe": 17
+    },
+    "errors": {
+      "adjacent": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "arch-0": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [],
+        "status": "unknown"
+      },
+      "arch-1": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [],
+        "status": "unknown"
+      },
+      "arch-2": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [],
+        "status": "unknown"
+      },
+      "bang-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "bang-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "bang-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "bare": {
+        "evidence": "unsupported_instruction_set",
+        "extra": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "missing": [],
+        "status": "incompatible"
+      },
+      "bullet-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "bullet-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "bullet-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "colon-gpu": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.model=nvidia gtx 660",
+          "gpu.0.vram_mib=4096"
+        ],
+        "status": "unknown"
+      },
+      "colon-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "colon-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "comma-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "comma-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "comma-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "compact-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "compact-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "compact-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "compound": {
+        "evidence": "unsupported_instruction_set",
+        "extra": [
+          "cpu.0.instruction_sets=avx"
+        ],
+        "missing": [],
+        "status": "incompatible"
+      },
+      "dash-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "dash-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "dash-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "inverted": {
+        "evidence": "unsupported_instruction_set",
+        "extra": [
+          "cpu.0.cores=8"
+        ],
+        "missing": [
+          "cpu.0.cores=4"
+        ],
+        "status": "incompatible"
+      },
+      "line-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "line-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "line-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "multiple": {
+        "evidence": "unsupported_instruction_set",
+        "extra": [
+          "cpu.0.instruction_sets=avx"
+        ],
+        "missing": [],
+        "status": "incompatible"
+      },
+      "negated": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "notes": {
+        "evidence": "additional_hardware_conditions",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "paren-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "paren-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "paren-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "semicolon-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "semicolon-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "semicolon-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "sentence-gpu": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      },
+      "sentence-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2",
+          "cpu.0.instruction_sets=sse4.2"
+        ],
+        "status": "unknown"
+      },
+      "sentence-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "separate": {
+        "evidence": "listed_requirements",
+        "extra": [
+          "cpu.1.instruction_sets=avx2"
+        ],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "shared-0": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "shared-1": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "shared-2": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "shared-3": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "shared-4": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "suffix-notes": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "suggested": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      }
+    }
+  },
+  "originalControls": {
+    "confirmedFailures": 6,
+    "correct": 51,
+    "exact": 36,
+    "exactMandatory": 24,
+    "extracted": 51,
+    "falseFailures": 0,
+    "labelled": 51,
+    "mandatory": 24,
+    "missedFailures": 0,
+    "nonmandatory": 18
+  },
+  "previousControls": {
+    "correctOutcome": 13,
+    "exact": 13,
+    "falseCompatible": 0
+  },
+  "prior": "684c51a8a6f7e9700467a0a049e4e5650adcd27c",
+  "priorParser": {
+    "counts": {
+      "cases": 63,
+      "correct": 75,
+      "correctStatus": 24,
+      "exact": 24,
+      "expected": 129,
+      "extracted": 78,
+      "falseCompatible": 14,
+      "falseHard": 0,
+      "hard": 46,
+      "missed": 29,
+      "safe": 17
+    },
+    "errors": {
+      "adjacent": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.model=nvidia gtx 660",
+          "gpu.0.vram_mib=4096"
+        ],
+        "status": "unknown"
+      },
+      "arch-0": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [],
+        "status": "unknown"
+      },
+      "arch-1": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [],
+        "status": "unknown"
+      },
+      "arch-2": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [],
+        "status": "unknown"
+      },
+      "bang-cpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "bang-gpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.vram_mib=4096"
+        ],
+        "status": "compatible"
+      },
+      "bang-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "bang-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "bare": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.cores=4"
+        ],
+        "status": "unknown"
+      },
+      "bullet-cpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "bullet-gpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.vram_mib=4096"
+        ],
+        "status": "compatible"
+      },
+      "bullet-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "bullet-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "clock": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "colon-cpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "colon-gpu": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.model=nvidia gtx 660",
+          "gpu.0.vram_mib=4096"
+        ],
+        "status": "unknown"
+      },
+      "colon-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "colon-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "compact-cpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "compact-gpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.vram_mib=4096"
+        ],
+        "status": "compatible"
+      },
+      "compact-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "compact-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "dash-cpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "dash-gpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.vram_mib=4096"
+        ],
+        "status": "compatible"
+      },
+      "dash-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "dash-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "inverted": {
+        "evidence": "unsupported_instruction_set",
+        "extra": [],
+        "missing": [
+          "cpu.0.cores=4"
+        ],
+        "status": "incompatible"
+      },
+      "middle": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.cores=4",
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "multiple": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "negated": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "notes": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "prefix": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "sentence-cpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "sentence-gpu": {
+        "evidence": "listed_requirements",
+        "extra": [],
+        "missing": [
+          "gpu.0.dedicated_memory=true",
+          "gpu.0.vram_mib=4096"
+        ],
+        "status": "compatible"
+      },
+      "sentence-isa": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "sentence-ram": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "ram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "separate": {
+        "evidence": "listed_requirements",
+        "extra": [
+          "cpu.1.instruction_sets=avx2"
+        ],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "compatible"
+      },
+      "shared-0": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.opengl=3.3",
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "shared-2": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "gpu.0.opengl=3.3",
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=1536"
+        ],
+        "status": "unknown"
+      },
+      "shared-3": {
+        "evidence": "listed_requirements",
+        "extra": [
+          "gpu.1.shared_memory_allowed=true",
+          "gpu.1.vram_mib=1536"
+        ],
+        "missing": [
+          "gpu.0.shared_memory_allowed=true",
+          "gpu.0.vram_mib=1536"
+        ],
+        "status": "compatible"
+      },
+      "suffix-notes": {
+        "evidence": "incomplete_evidence",
+        "extra": [],
+        "missing": [
+          "cpu.0.instruction_sets=avx2"
+        ],
+        "status": "unknown"
+      },
+      "suggested": {
+        "evidence": "insufficient_video_memory",
+        "extra": [],
+        "missing": [
+          "gpu.0.model=nvidia gtx 660"
+        ],
+        "status": "incompatible"
+      }
+    }
+  },
+  "split": "exposed, correlated punctuation and wording controls"
+}
