@@ -73,3 +73,7 @@ Safi relayed the independent verdict on [684c51a](g2a/review/HANDOFF.md). The or
 ## G2a · slash handling CHANGES REQUIRED · 2026-12-17
 
 Safi relayed the re-audit of [84c0fe6](g2a/clauses/HANDOFF.md). The auditor independently reproduced all 63 regressions and found the sentence boundary, architecture and OpenGL work satisfactory. Three further cases allowed a satisfied attribute to bypass a mandatory constraint. These involved an optional recommendation following a count and ISA, a thread and ISA combination with a core minimum, and dedicated VRAM beside DirectX. Correct slash grouping, preserve genuine alternatives and compare optional variants. Keep prior evidence and the approval guard intact. G2a only.
+
+## G2a · slash correction submitted for re-audit · 2026-12-17
+
+[Candidate 0a56a96](g2a/slashes/HANDOFF.md) · [Public comparison](g2a/slashes/results.json). The implementer reproduced the three false compatibilities at 84c0fe6. All three now fail on the deficient hardware. All 128 public probe decisions matched expectations and all 30 optional extensions preserved their base parses. These results do not alter the sealed scores. R2 is pending independent review. The historical rebuild still blocks release.

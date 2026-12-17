@@ -94,6 +94,8 @@ The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. 
 
 ## G2a · R1 and R2 · pending independent review
 
+- **R2 slash handling** · [0a56a96 evidence](g2a/slashes/HANDOFF.md). The auditor reproduced the 63 controls at 84c0fe6 but found three slash combinations that still allowed false positives. The new parser keeps complementary attributes together. Fresh public probes detected all 64 shortfalls and preserved the parse on 30 optional variants. These repeated controls leave catalogue accuracy open. Await the independent verdict.
+
 - **R2 second correction** · [84c0fe6 evidence](g2a/clauses/HANDOFF.md). The re-audit identified two new false compatibles at sentence boundaries. Both are corrected. Fresh development probes cover punctuation, architecture slashes and the loss of OpenGL beside shared memory. G0 missed 17/46 mandatory failures on this suite and 84c0fe6 missed none. Keep the original independent findings below as the record for 684c51a. A new independent verdict is pending.
 
 - **R2 correction pending re-audit** · [684c51a evidence](g2a/review/HANDOFF.md). Both audit controls now enforce their mandatory conjuncts. The bounded comparison still missed a required CPU instruction failure on a slash-separated architecture. Versus G0 the RAM recovery was offset by an OpenGL loss beside shared memory. Overall clause agreement did not improve. Retain these findings for the auditor and preserve the frozen labels. The [historical mismatch](g2a/history.json) remains a release blocker independently of the parser verdict.
