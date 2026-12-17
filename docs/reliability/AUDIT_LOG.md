@@ -61,3 +61,7 @@ Safi relayed the auditor’s rejection of the first handoff for 2d7f119. A later
 [Candidate 684c51a](https://github.com/FeymanMCSQ/LowSpec/commit/684c51a8a6f7e9700467a0a049e4e5650adcd27c) · [Handoff](g2a/review/HANDOFF.md) · [Paired results](g2a/review/protocol.json) · [Separate edition challenge](g2a/review/edition-result.json)
 
 Implementer report pending independent verdict. The two reported failures are corrected and 13/13 mixed probes passed. Both clock transitions remain borderline after order checks. Two isolated AI reviewers supplied independent labels. The implementer adjudicated before scoring. Exact fields improved from 6 to 7 of 18 against G0. Mandatory clause agreement stayed at 9/27. One confirmed instruction failure was missed and one graphics constraint was lost against G0. Keep R2 open. The historical approval mismatch remains a release blocker. No production action or progression.
+
+## G2a · re-audit CHANGES REQUIRED · 2026-12-17
+
+Safi relayed the independent verdict on [684c51a](g2a/review/HANDOFF.md). The original controls passed, but a full stop before a recommendation still erased mandatory CPU instruction and GPU memory constraints. The auditor also requested correction of the architecture slash and shared-memory OpenGL findings. Preserve all prior scores. Compare the corrected parser on fresh public regressions against G0. No new sealed scoring, G2b, release or deployment.

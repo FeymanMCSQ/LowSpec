@@ -188,12 +188,18 @@ def scoped_gpu(value, model):
     # distinct from a system RAM minimum.
     if not re.search(r"\bshared\b", value, re.I):
         return gpu_option(value, model)
-    if re.search(r"\bdedicated\b", value, re.I):
-        return None
-    plain, count = re.subn(r"\bshared\s+(?=(?:video |graphics )?memory\b|vram\b)", "", value, flags=re.I)
-    item = gpu_option(plain, model) if count == 1 else None
-    if item and "vram_mib" in item and not item.get("unparsed"):
+    # Give the existing GPU parser an explicit memory noun even when other
+    # attributes follow it. Keep independent API evidence on partial rows.
+    plain, count = re.subn(r"\bshared\s+(?:(?:video |graphics )?memory|vram)\b", "VRAM", value, flags=re.I)
+    item = gpu_option(plain, model)
+    if (item and not item.get("unparsed") and count == 1 and "vram_mib" in item
+            and len(re.findall(MEMORY, value, re.I)) == 1
+            and not re.search(r"\bdedicated\b", value, re.I)):
         return {**item, "shared_memory_allowed": True}
+    if item:
+        api = {key: item[key] for key in ("opengl", "vulkan", "gpu_api", "feature_level") if key in item}
+        if api:
+            return {**api, "unparsed": True}
     return None
 
 
@@ -223,6 +229,12 @@ def alternatives(value, kind, model, scoped=False):
     parser = cpu_option if kind == "cpu" else gpu_option
     if scoped:
         parser = scoped_cpu if kind == "cpu" else scoped_gpu
+        if kind == "cpu":
+            # Architecture shorthand does not introduce another way to meet
+            # a following instruction requirement. Keep the architecture
+            # text unresolved, without inventing an empty alternative.
+            value = re.sub(r"\b(x86(?:[-_]64)?|x64)\s*/\s*(?=(?:x86(?:[-_]64)?|x64)\b)",
+                           r"\1 ", value, flags=re.I)
         if "|" in value:
             # A pipe also separates attributes. Never let a model bypass a
             # neighbouring capacity, instruction, core count or clock.
@@ -238,11 +250,21 @@ def alternatives(value, kind, model, scoped=False):
         if all(item and item.get("model") for item in listed):
             parts = candidates
     options = [parser(EQUIVALENT.sub("", item).strip(), model) for item in parts]
+    if scoped and kind == "cpu" and "/" in value and len(parts) == 2 and all(options):
+        # Conjoin a count and an explicitly mandatory ISA. Two ISA names
+        # or two processor models remain distinct alternatives.
+        for count, isa in (parts, parts[::-1]):
+            if CPU_CORES.fullmatch(count.strip()) and re.fullmatch(
+                    INSTRUCTION.pattern + r"\s+(?:support\s+)?(?:required|mandatory)", isa.strip(), re.I):
+                options = [scoped_cpu(count + " and " + INSTRUCTION.search(isa)[0], model)]
+                break
     # A slash between a standalone VRAM threshold and a different kind of
     # restriction is commonly a conjunction, e.g. "1GB VRAM / DirectX 10+".
     # Match the narrow two-clause form and abstain if the other clause is opaque.
     if kind == "gpu" and "/" in value and len(parts) > 1 and not re.search(r"\bor\b", value, re.I):
-        standalone_memory = [option for option in options if option and set(option) == {"vram_mib"}]
+        memory_keys = {"vram_mib", "shared_memory_allowed"} if scoped else {"vram_mib"}
+        standalone_memory = [option for option in options if option and "vram_mib" in option
+                             and set(option) <= memory_keys]
         if standalone_memory and len(standalone_memory) != len(options):
             if len(options) == 2 and all(options) and not set(options[0]).intersection(options[1]):
                 options = [{**options[0], **options[1]}]

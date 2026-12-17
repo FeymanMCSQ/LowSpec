@@ -6,7 +6,7 @@ from .constraints import DX_FEATURE, INSTRUCTION, directx_constraint
 
 # The capture spans refer to the stored, tier-specific display text. They never
 # become part of the portable requirements table.
-OPTIONAL = re.compile(r"\b(?:optional(?:ly)?|recommended|preferred|not (?:needed|required)|no need for)\b", re.I)
+OPTIONAL = re.compile(r"\b(?:optional(?:ly)?|recommend(?:ed)?|preferred|suggested|not (?:needed|required)|no need for)\b", re.I)
 CONDITIONAL = re.compile(
     r"\b(?:if|unless|depending|when using|only for|for (?:the )?(?:vr|4k|ray tracing|integrated|laptops?|"
     r"multiplayer|high|ultra|online|local|[0-9]+p)|(?:version|patch|build)\s+\d+.*only|"
@@ -21,11 +21,15 @@ ALIASES = re.compile(
 EXPLICIT = re.compile(r"(?:(?:cpu )?(?:must support|requires?|support for)\s+)?"
                       r"((?:s?sse[234](?:\.[12])?|avx2?)(?:(?:\s+and\s+|,\s*)(?:s?sse[234](?:\.[12])?|avx2?))*)"
                       r"(?: (?:support )?(?:is )?required)?[.]?", re.I)
-CLAUSE_BREAK = re.compile(r"(?<!\d),|,(?!\d)|[;\n(]|\band\b", re.I)
+# Sentence and list boundaries outrank conjunctions. Protect versions, ISA
+# names and both decimal separators, and scan parenthetical content as a unit.
+CLAUSE_BREAK = re.compile(r"\([^()]*\)|(?<!\d)[.,]|[.,](?!\d)|[;!?:。！？；，：•–—|\r\n]|\s+[-/]\s+")
+AND = re.compile(r"\band\b", re.I)
 REQUIRED = re.compile(r"\b(?:required|mandatory|minimum|requires?|must)\b", re.I)
-REQUIRED_SUFFIX = re.compile(r"\s+(?:is\s+)?(?:required|mandatory|minimum)\.?$", re.I)
+REQUIRED_SUFFIX = re.compile(r"\s+(?:(?:is|are)\s+)?\(?(?:required|mandatory|minimum)\)?$", re.I)
+EDGE = " \t\r\n.,;!?:。！？；，：•–—-|/"
 RAM_FORMAT = re.compile(r"(\d+(?:[.,]\d+)?\s*(gb|mb))(?:\s+ram)?\s+\2\s+ram\.?", re.I)
-SCOPE_WORD = re.compile(r"\b(?:optional|recommended|preferred|minimum|requires?|if|unless|for|only|when|or)\s*$", re.I)
+SCOPE_WORD = re.compile(r"\b(?:optional|recommended|preferred|suggested|minimum|requires?|if|unless|for|only|when|or)\s*$", re.I)
 
 
 def _labels(text, label):
@@ -35,9 +39,19 @@ def _labels(text, label):
         matches.extend(ALIASES.finditer(text))
         matches.sort(key=lambda m: (m.start(), -m.end()))
     end = 0
+    current = None
     for match in matches:
         if match.start() >= end:
+            kind = next(k for k, v in match.groupdict().items() if v)
+            # A unit immediately before "dedicated VRAM:" can make it
+            # the end of a GPU quantity rather than a new field heading.
+            if (current == "gpu" and kind == "vram"
+                    and re.search(r"\d[ \t]*[gm]i?b[ \t]*\Z", text[max(end, match.start()-20):match.start()], re.I)
+                    and OPTIONAL.search(text, match.end(), match.end()+64)):
+                end = match.end()
+                continue
             yield match
+            current = kind
             end = match.end()
 
 
@@ -55,22 +69,67 @@ def _literal(kind, value):
 
 
 def _optional_spans(text, start, end):
-    """Bind each modifier to its own clause. Never look through another comma or AND."""
-    if not OPTIONAL.search(text, start, end):
+    """Return offsets to omit. First isolate sentences, then resolve local ANDs."""
+    if end - start > 1024 or not OPTIONAL.search(text, start, end):
         return []
-    cuts = list(CLAUSE_BREAK.finditer(text, start, end))
-    bounds = [start, *(cut.start() for cut in cuts), end]
-    parts = [text[a:b] for a, b in zip(bounds, bounds[1:])]
-    optional = [bool(OPTIONAL.search(part)) for part in parts]
-    if all(optional) or (optional[0] and not any(REQUIRED.search(p) for p in parts[1:])):
+    bounds = [start]
+    for cut in CLAUSE_BREAK.finditer(text, start, end):
+        if cut[0].startswith("("):
+            # A bare "(optional)" qualifies the preceding term.
+            if OPTIONAL.search(cut[0]) and OPTIONAL.sub("", cut[0]).strip(EDGE + "()"):
+                bounds.extend((cut.start(), cut.end()))
+            continue
+        before = text[bounds[-1]:cut.start()].strip(EDGE)
+        if not before or OPTIONAL.fullmatch(before) or REQUIRED.fullmatch(before):
+            continue  # "Recommended: ..." is a single clause.
+        bounds.append(cut.start())
+    bounds.append(end)
+
+    parts = []
+    for a, b in zip(bounds, bounds[1:]):
+        phrase = text[a:b]
+        if not phrase.strip(EDGE):
+            continue
+        if re.search(r"\b(?:or|with)\s*$", phrase, re.I):
+            return []  # Never promote one side of a qualified alternative.
+        cuts = [a]
+        if OPTIONAL.search(phrase):
+            for link in AND.finditer(text, a, b):
+                left = text[cuts[-1]:link.start()]
+                right = text[link.end():b]
+                # A whole recommendation may itself be a conjunction. Only
+                # split it when there is a distinct mandatory part.
+                if (REQUIRED.search(OPTIONAL.sub("", left)) or REQUIRED.search(OPTIONAL.sub("", right))
+                        or (a == start and not OPTIONAL.search(left) and OPTIONAL.search(right))):
+                    cuts.append(link.start())
+        cuts.append(b)
+        for left, right in zip(cuts, cuts[1:]):
+            part = text[left:right]
+            if OPTIONAL.fullmatch(part.strip(EDGE)) and parts:
+                # "X, optional" applies to X, not to an empty value.
+                left = parts.pop()[0]
+            parts.append((left, right, bool(OPTIONAL.search(part))))
+    if not parts or all(flag for _, _, flag in parts):
         return []
-    if any(flag and not OPTIONAL.sub("", part).strip(" ()\t\n,;.") for flag, part in zip(optional, parts)):
-        return []  # A bare "(optional)" modifies the preceding phrase.
-    # An OR is not a clause boundary. Do not turn a qualified alternative
-    # into an unconditional requirement on its own.
-    if any(re.search(r"\b(?:or|with)\s*$", p, re.I) for p in parts):
-        return []
-    return [(bounds[i], bounds[i + 1]) for i, flag in enumerate(optional) if flag]
+    if parts[0][2] and not any(REQUIRED.search(text[a:b]) or re.match(r"[.!?。！？\r\n]", text[a:b])
+                               for a, b, flag in parts if not flag):
+        return []  # A leading recommendation can govern a list.
+    return [(a, b) for a, b, flag in parts if flag]
+
+
+def _retained_value(text, kept, kind):
+    values = []
+    for a, b in kept:
+        part = text[a:b].strip(EDGE)
+        part = re.sub(r"^(?:and\s+|(?:required|minimum|mandatory)\s*[:：]\s*)", "", part, flags=re.I)
+        if part:
+            # Keep explicit force in prose so Notes can still be classified
+            # as an instruction. Join adjacent required sentences as a list.
+            if kind in ("cpu", "gpu", "ram", "vram"):
+                part = REQUIRED_SUFFIX.sub("", part)
+                part = re.sub(r"\.(?=\s)|[;!\r\n]+", ", ", part)
+            values.append(part)
+    return ", ".join(values)
 
 
 def extract(text, label, model):
@@ -103,9 +162,12 @@ def extract(text, label, model):
             cursor = right
         if cursor < end:
             kept.append((cursor, end))
-        value = " ".join(" ".join(text[a:b] for a, b in kept).split()).strip(" ,;")
+        # Trailing stops after a parenthesis carry no requirement of their own.
         if removed:
-            value = re.sub(r"^and\s+", "", value, flags=re.I)
+            kept = [(a, b) for a, b in kept if text[a:b].strip(EDGE)]
+            value = " ".join(_retained_value(text, kept, kind).split())
+        else:
+            value = " ".join(text[match.end():end].split()).strip(" ,;")
         scope = text[start:match.end()] + value
         if kind == "directx" and "feature level" in heading:
             kind = "feature"
@@ -170,8 +232,6 @@ def extract(text, label, model):
             for row in spans:
                 row[-1] = force
             continue
-        if removed and kind in ("cpu", "gpu", "ram", "vram"):
-            value = REQUIRED_SUFFIX.sub("", value)
         value = _literal(kind, value)
         if kind in fields and fields[kind].casefold() != value.casefold():
             evidence["blocked"].append(kind)

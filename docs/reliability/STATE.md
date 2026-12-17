@@ -1,8 +1,8 @@
-# G2a — READY_FOR_INDEPENDENT_REVIEW · correction
+# G2a — re-audit changes required
 
-2026-12-17 · [Frozen candidate 684c51a](https://github.com/FeymanMCSQ/LowSpec/commit/684c51a8a6f7e9700467a0a049e4e5650adcd27c) on `reliability/g2a-requirements`. [Re-audit handoff](g2a/review/HANDOFF.md) · [Audit log](AUDIT_LOG.md).
+2026-12-17 · Safi authorised another correction on `reliability/g2a-requirements`. [Re-audit findings](AUDIT_LOG.md) · [Prior handoff](g2a/review/HANDOFF.md).
 
-Both reported false compatibilities are fixed. [Protocol C](g2a/review/protocol.json) found one missed instruction failure and tied G0 on mandatory clause agreement. The [edition challenge](g2a/review/edition-result.json) remains separate. Await a new verdict. Historical rebuild reproducibility blocks release.
+Freeze the clause-scoping correction, compare on new public cases and verify the approved cache. Preserve all prior evaluation evidence. Historical rebuild reproducibility remains a release blocker.
 
 G1b is closed with a [conditional pass](AUDIT_LOG.md) on eaec767 against [475a3ce](g1b/REPLAY.md). Preserve its limitations and holdout. G0-A01 remains open for later claims. No G2b, production merge, deployment, release data publication or spend.
 

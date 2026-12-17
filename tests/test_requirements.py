@@ -7,6 +7,7 @@ from contextlib import closing
 from unittest.mock import patch
 
 from scripts.reliability.g2a import CASES, tuples
+from scripts.reliability.g2a_clauses import cases
 from steam_pipeline.build import REQUIREMENT_TEXT_SCHEMA, SCHEMA
 from steam_pipeline.ingest import ingest_requirements
 from steam_pipeline.normalize import analyse, parse_requirements
@@ -14,6 +15,52 @@ from steam_pipeline.reconcile import resolve
 
 
 class ScopedRequirements(unittest.TestCase):
+    def test_clause_punctuation_and_wording(self):
+        for key, text, expected, _ in cases():
+            with self.subTest(key=key):
+                parsed, evidence = analyse(text)
+                self.assertEqual(tuples(parsed), set(expected))
+                spans = evidence["spans"]
+                self.assertTrue(all(0 <= a < b <= len(text) for _, a, b, _ in spans))
+                self.assertTrue(all(a[2] <= b[1] for a, b in zip(spans, spans[1:])))
+                if key.startswith("sentence-"):
+                    self.assertEqual([s[-1] for s in spans], ["required", "optional"])
+                    self.assertEqual(text[:spans[0][2]], text.rsplit(". ", 1)[0])
+                    self.assertFalse(parsed["unresolved_fields"])
+
+    def test_keep_real_disjunctions_and_unknown_architectures(self):
+        for text in ("CPU: AVX2 / SSE2", "CPU: AVX2 or SSE2",
+                     "CPU: i5-8250U / Ryzen 5 5600U", "GPU: GTX 660 / UHD 620"):
+            spec = parse_requirements(text)[text[:3].lower()]
+            self.assertEqual(len(spec if isinstance(spec, list) else spec["options"]), 2)
+        parsed = parse_requirements("CPU: x64 / x86 processor with AVX2")
+        self.assertFalse(parsed["cpu"]["unparsed_alternative"])
+        self.assertIn("cpu", parsed["unresolved_fields"])
+        self.assertTrue(parse_requirements("CPU: other / AVX2")["cpu"]["unparsed_alternative"])
+        self.assertIsNone(parse_requirements("CPU: AVX2 or SSE2 recommended")["cpu"])
+
+    def test_optional_scopes_do_not_mask_separate_requirements(self):
+        for mark in (" / ", " | ", " - ", "。", "；", "? "):
+            with self.subTest(mark=mark):
+                parsed = parse_requirements("CPU: 4 cores and AVX2 required" + mark + "8 cores preferred.")
+                self.assertEqual(tuples(parsed), {"cpu.0.cores=4", "cpu.0.instruction_sets=avx2"})
+        self.assertEqual(parse_requirements("RAM: 8 GB required. We recommend 16 GB.")["ram_mib"], 8192)
+        self.assertEqual(parse_requirements("GPU: 8 GB recommended. GTX 660 and 4 GB dedicated VRAM.")["gpu"],
+                         parse_requirements("GPU: GTX 660 and 4 GB dedicated VRAM")["gpu"])
+        separate = parse_requirements("GPU: GTX 660 2 GB\nVRAM: 4 GB\nOptional RAM: 8 GB")
+        self.assertEqual(separate["gpu"]["vram_mib"], 4096)
+
+    def test_do_not_invent_shared_capacity_or_promote_an_optional_api(self):
+        partial = parse_requirements("GPU: shared memory, OpenGL 4.1")
+        self.assertEqual(tuples(partial), {"gpu.0.opengl=4.1"})
+        self.assertIn("gpu", partial["unresolved_fields"])
+        self.assertIsNone(partial["ram_mib"])
+        maximum = parse_requirements("GPU: up to 8 GB shared memory, OpenGL 3.3")
+        self.assertEqual(tuples(maximum), {"gpu.0.opengl=3.3"})
+        scoped = parse_requirements("GPU: 2 GB shared memory. OpenGL 4.1 recommended.")
+        self.assertEqual(tuples(scoped), {"gpu.0.vram_mib=2048", "gpu.0.shared_memory_allowed=true"})
+        self.assertEqual(len(parse_requirements("GPU: 2 GB shared memory or OpenGL 4.1")["gpu"]["options"]), 2)
+
     def test_mixed_constraints_keep_the_required_branch(self):
         for key, text, expected, _ in json.loads(CASES.with_name("g2a-mixed.json").read_bytes()):
             with self.subTest(key=key):
