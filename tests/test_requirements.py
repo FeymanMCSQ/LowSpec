@@ -64,11 +64,13 @@ class ScopedRequirements(unittest.TestCase):
 
     def test_pipe_cannot_offer_a_model_as_an_escape_from_a_threshold(self):
         mixed = parse_requirements("CPU: 6 cores / 12 threads | i5-8250U\nGPU: 6 GB VRAM | GTX 660")
-        self.assertIsNone(mixed["cpu"])
+        unresolved = {"options": [], "unparsed_alternative": True}
+        self.assertEqual(mixed["cpu"], unresolved)
         self.assertIsNone(mixed["gpu"])
         self.assertTrue(mixed["gpu_vram_condition"])
         self.assertEqual(mixed["unresolved_fields"], ["cpu", "gpu"])
-        self.assertIsNone(parse_requirements("CPU: 3 GHz | Ryzen 5 5600U")["cpu"])
+        self.assertEqual(parse_requirements("CPU: 3 GHz | Ryzen 5 5600U")["cpu"], unresolved)
+        self.assertEqual(parse_requirements("CPU: AVX2 required | i5-8250U")["cpu"], unresolved)
         self.assertEqual(parse_requirements("GPU: GTX 660 | UHD 620")["gpu"],
                          ["intel uhd graphics 620", "nvidia gtx 660"])
 

@@ -73,6 +73,9 @@ def main():
             for stats, (a, b) in zip(totals.values(), ((approved, prior), (prior, new), (approved, new))):
                 stats["titles"] += 1
                 stats["changed"] += int(a != b)
+                if b[1] == '{"options": [], "unparsed_alternative": true}':
+                    stats["unresolvedCpuMarkers"] += 1
+                    b = [b[0], None, *b[2:]]
                 stats["allThreeBefore"] += int(all(a[1:4]))
                 stats["allThreeAfter"] += int(all(b[1:4]))
                 for key, x, y in zip(("source", "cpu", "gpu", "ram", "memoryFlag", "extraFlag"), a, b):

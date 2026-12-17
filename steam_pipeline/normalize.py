@@ -225,8 +225,13 @@ def _parse_fields(text, fields, labelled, scoped=False):
         "notes": extra_hardware_conditions,
         "free_form": text and not labelled,
     }
+    processor = encode_options(cpu, cpu_unparsed)
+    if scoped and cpu_unparsed and not cpu and "|" in fields.get("cpu", ""):
+        # The assessor can use a missing CPU field for lightweight partial
+        # matches. A supplied but ambiguous processor list is not absent.
+        processor = {"options": [], "unparsed_alternative": True}
     return {
-        "cpu": encode_options(cpu, cpu_unparsed),
+        "cpu": processor,
         "gpu": encode_options(gpu, gpu_unparsed, directx),
         "ram_mib": ram,
         "gpu_vram_condition": vram_condition,

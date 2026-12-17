@@ -101,9 +101,15 @@ def compare(db, years):
     """)
     for appid, source, selected, *values in records:
         before, after = values[:5], values[5:]
+        # A supplied but unresolved CPU prevents a missing-field fallback.
+        # It contributes no extracted value to coverage.
+        marker = after[0] == '{"options": [], "unparsed_alternative": true}'
+        if marker:
+            after[0] = None
         if bool(source) != bool(selected):
             raise ValueError("Lost or created a publisher row")
         row = Counter(titles=1, hasMinimum=int(bool(source)), changedSource=int(source != selected),
+                      unresolvedCpuMarkers=int(marker),
                       allThreeBefore=int(all(before[:3])), allThreeAfter=int(all(after[:3])))
         for i, (left, right) in enumerate(zip(before, after)):
             col = columns[i]
