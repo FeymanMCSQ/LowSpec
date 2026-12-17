@@ -55,3 +55,9 @@ The [historical comparison](g2a/history.json) separates pre-existing drift from 
 ## G2a · CHANGES REQUIRED · 2026-12-17
 
 Safi relayed the auditor’s rejection of the first handoff for 2d7f119. A later recommendation consumed a mandatory AVX2 conjunct and a 4 GiB dedicated VRAM conjunct in separate controls. Both shortcomings were reproducible. Correct the splitter, exercise mixed clauses, investigate both clock transitions and run a bounded Protocol C evaluation. Safi authorised two isolated AI reviewers. Keep the historical approval guard and reconstruction blocker. G1b stays closed. No G2b or deployment.
+
+## G2a · correction submitted for re-audit · 2026-12-17
+
+[Candidate 684c51a](https://github.com/FeymanMCSQ/LowSpec/commit/684c51a8a6f7e9700467a0a049e4e5650adcd27c) · [Handoff](g2a/review/HANDOFF.md) · [Paired results](g2a/review/protocol.json) · [Separate edition challenge](g2a/review/edition-result.json)
+
+Implementer report pending independent verdict. The two reported failures are corrected and 13/13 mixed probes passed. Both clock transitions remain borderline after order checks. Two isolated AI reviewers supplied independent labels. The implementer adjudicated before scoring. Exact fields improved from 6 to 7 of 18 against G0. Mandatory clause agreement stayed at 9/27. One confirmed instruction failure was missed and one graphics constraint was lost against G0. Keep R2 open. The historical approval mismatch remains a release blocker. No production action or progression.

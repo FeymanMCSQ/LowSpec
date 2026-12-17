@@ -94,6 +94,8 @@ The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. 
 
 ## G2a · R1 and R2 · pending independent review
 
+- **R2 correction pending re-audit** · [684c51a evidence](g2a/review/HANDOFF.md). Both audit controls now enforce their mandatory conjuncts. The bounded comparison still missed a required CPU instruction failure on a slash-separated architecture. Versus G0 the RAM recovery was offset by an OpenGL loss beside shared memory. Overall clause agreement did not improve. Retain these findings for the auditor and preserve the frozen labels. The [historical mismatch](g2a/history.json) remains a release blocker independently of the parser verdict.
+
 - **Historical rebuild** · The tracked G0 parser and approved compatibility dataset differ for 1,484 titles. The fresh rebuild correctly failed its digest check. Keep this release blocker visible through G5A. Preserve the existing approvals and recover the historical transformation or seek explicit clearance for changed inputs before release.
 
 - **R1** now compares records within AppID, platform and tier. The primary survives any disagreement. One Windows minimum changed source under the strict whole-record rule. Review that choice and disagreements involving historical or undated evidence. Matching hardware is evidence of similarity, with no guarantee of a common game build.
