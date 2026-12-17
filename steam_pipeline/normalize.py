@@ -226,7 +226,7 @@ def _parse_fields(text, fields, labelled, scoped=False):
         "free_form": text and not labelled,
     }
     processor = encode_options(cpu, cpu_unparsed)
-    if scoped and cpu_unparsed and not cpu and "|" in fields.get("cpu", ""):
+    if scoped and cpu_unparsed and not cpu and re.search(r"[|/]", fields.get("cpu", "")):
         # The assessor can use a missing CPU field for lightweight partial
         # matches. A supplied but ambiguous processor list is not absent.
         processor = {"options": [], "unparsed_alternative": True}

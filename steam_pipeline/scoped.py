@@ -2,7 +2,7 @@
 
 import re
 
-from .constraints import DX_FEATURE, INSTRUCTION, directx_constraint
+from .constraints import DX_FEATURE, INSTRUCTION, REQUIRED_SUFFIX, directx_constraint
 
 # The capture spans refer to the stored, tier-specific display text. They never
 # become part of the portable requirements table.
@@ -23,10 +23,10 @@ EXPLICIT = re.compile(r"(?:(?:cpu )?(?:must support|requires?|support for)\s+)?"
                       r"(?: (?:support )?(?:is )?required)?[.]?", re.I)
 # Sentence and list boundaries outrank conjunctions. Protect versions, ISA
 # names and both decimal separators, and scan parenthetical content as a unit.
-CLAUSE_BREAK = re.compile(r"\([^()]*\)|(?<!\d)[.,]|[.,](?!\d)|[;!?:。！？；，：•–—|\r\n]|\s+[-/]\s+")
-AND = re.compile(r"\band\b", re.I)
+CLAUSE_BREAK = re.compile(r"\([^()]*\)|(?<!\d)[.,]|[.,](?!\d)|[;!?:。！？；，：•–—|\r\n]|\s+-\s+")
+LINK = re.compile(r"\band\b|/(?![^()]*\))", re.I)
+QUANTITY = re.compile(r"\d+(?:[.,]\d+)?\s*(cores?|threads?|[gm]i?b|[gm]hz)\b", re.I)
 REQUIRED = re.compile(r"\b(?:required|mandatory|minimum|requires?|must)\b", re.I)
-REQUIRED_SUFFIX = re.compile(r"\s+(?:(?:is|are)\s+)?\(?(?:required|mandatory|minimum)\)?$", re.I)
 EDGE = " \t\r\n.,;!?:。！？；，：•–—-|/"
 RAM_FORMAT = re.compile(r"(\d+(?:[.,]\d+)?\s*(gb|mb))(?:\s+ram)?\s+\2\s+ram\.?", re.I)
 SCOPE_WORD = re.compile(r"\b(?:optional|recommended|preferred|suggested|minimum|requires?|if|unless|for|only|when|or)\s*$", re.I)
@@ -69,7 +69,7 @@ def _literal(kind, value):
 
 
 def _optional_spans(text, start, end):
-    """Return offsets to omit. First isolate sentences, then resolve local ANDs."""
+    """Isolate sentences before interpreting conjunctions inside each one."""
     if end - start > 1024 or not OPTIONAL.search(text, start, end):
         return []
     bounds = [start]
@@ -94,7 +94,24 @@ def _optional_spans(text, start, end):
             return []  # Never promote one side of a qualified alternative.
         cuts = [a]
         if OPTIONAL.search(phrase):
-            for link in AND.finditer(text, a, b):
+            # A separate recommendation can contain a whole slash list.
+            # Inside a mixed list each slash delimits a candidate term.
+            mixed = a == start or phrase.startswith(",") or REQUIRED.search(OPTIONAL.sub("", phrase))
+            for link in LINK.finditer(text, a, b):
+                if link[0] == "/":
+                    # A recommendation can repeat a quantity and then list
+                    # more attributes of the upgrade. Keep that list together.
+                    term = text[cuts[-1]:link.start()].strip(EDGE)
+                    quantity = QUANTITY.match(term)
+                    if (quantity and (text[cuts[-1]] == "," or REQUIRED_SUFFIX.search(text[start:cuts[-1]].rstrip()))
+                            and not REQUIRED.search(term)
+                            and not REQUIRED.search(OPTIONAL.sub("", text[link.end():b]))
+                            and any(m[1].lower() == quantity[1].lower()
+                                    for m in QUANTITY.finditer(text, start, cuts[-1]))):
+                        break
+                    if mixed:
+                        cuts.append(link.start())
+                    continue
                 left = text[cuts[-1]:link.start()]
                 right = text[link.end():b]
                 # A whole recommendation may itself be a conjunction. Only
@@ -128,8 +145,10 @@ def _retained_value(text, kept, kind):
             if kind in ("cpu", "gpu", "ram", "vram"):
                 part = REQUIRED_SUFFIX.sub("", part)
                 part = re.sub(r"\.(?=\s)|[;!\r\n]+", ", ", part)
+            if values:
+                values.append(" / " if text[a:b].lstrip().startswith("/") else ", ")
             values.append(part)
-    return ", ".join(values)
+    return "".join(values)
 
 
 def extract(text, label, model):

@@ -18,6 +18,7 @@ DX_FEATURE = re.compile(rf"\b(?:feature\s*level|fl)\s*({FEATURE_LEVEL})(?![\w.])
 SHADER = re.compile(r"\b(?:pixel\s+|vertex\s+)?shader(?:\s+model)?\s*([2-6](?:\.[0-9])?)[ab]?\s*[+]?", re.I)
 GL_API = re.compile(r"\b(opengl|vulkan)\s*(\d\.\d)\s*[+]?", re.I)
 INSTRUCTION = re.compile(r"\b(sse[234](?:\.[12])?|ssse3|avx2?)\b", re.I)
+REQUIRED_SUFFIX = re.compile(r"\s+(?:(?:is|are)\s+)?\(?(?:required|mandatory|minimum)\)?$", re.I)
 GENERATION = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)\s+gen(?:eration)?\b", re.I)
 GRAPHICS_MEMORY = re.compile(MEMORY_PREFIX + MEMORY + r"\s*[+]?\s*(?:of\s+)?(?:dedicated\s+)?"
                              r"(?:vram|video memory|graphics memory)\b", re.I)
@@ -203,6 +204,67 @@ def scoped_gpu(value, model):
     return None
 
 
+def _slash_item(value, parser, model):
+    value = REQUIRED_SUFFIX.sub("", EQUIVALENT.sub("", value.strip()).strip())
+    if parser is scoped_cpu:
+        # cpu_option consumes only one count. A single slash term can
+        # contain both counts, e.g. "4 cores, 8 threads / AVX2".
+        counts = list(CPU_CORES.finditer(value))
+        if len(counts) == 2 and counts[0][2][0].lower() != counts[1][2][0].lower():
+            second = counts[1]
+            item = parser(value[:second.start()] + value[second.end():], model)
+            extra = parser(second[0], model)
+            if item and extra:
+                return {**item, **extra}
+    return parser(value, model)
+
+
+def _role(item):
+    """Identify competing options without detaching their qualifiers."""
+    if item.keys() & {"model", "family", "integrated_allowed"}:
+        return "device"
+    if "vram_mib" in item:
+        return "memory"
+    if item.keys() & {"gpu_api", "opengl", "vulkan"}:
+        return "api"
+    for key in ("cores", "threads", "clock_mhz", "base_mhz", "instruction_sets",
+                "feature_level", "shader_model"):
+        if key in item:
+            return key
+    return None
+
+
+def _slash_options(parts, parser, model):
+    """Conjoin different attributes within one explicit OR arm."""
+    groups = {}
+    unclear = False
+    for part in parts:
+        item = _slash_item(part, parser, model)
+        role = _role(item) if item else None
+        if not role:
+            unclear = True
+            continue
+        groups.setdefault(role, []).append(item)
+
+    # One list of competitors can share the other constraints. With two
+    # lists we cannot infer pairings or safely manufacture a cross product.
+    common, choices = {}, []
+    for group in groups.values():
+        if len(group) > 1:
+            if choices:
+                return [], True
+            choices = group
+        else:
+            if (common.keys() & group[0].keys()) - {"unparsed"}:
+                return [], True
+            common.update(group[0])
+    if any((common.keys() & item.keys()) - {"unparsed"} for item in choices):
+        return [], True
+    if choices:
+        return [{**common, **item} for item in choices], unclear
+    return [common] if common else [], unclear
+
+
 @lru_cache(maxsize=20000)
 def alternatives(value, kind, model, scoped=False):
     if not value:
@@ -242,7 +304,22 @@ def alternatives(value, kind, model, scoped=False):
             if not all(item and item.get("model") and not item.get("unparsed") for item in items):
                 return [], True, kind == "gpu" and bool(re.search(MEMORY, value, re.I))
             value = re.sub(r"\s*\|\s*", " or ", value)
-    # Explicit OR and slash are alternatives only outside parentheses.
+    if scoped and "/" in value:
+        arms = re.split(r"\s+or\s+(?![^()]*\))", value, flags=re.I)
+        options = []
+        unclear = False
+        for arm in arms:
+            parts = re.split(r"\s*/\s*(?![^()]*\))", arm)
+            branches, unknown = _slash_options(parts, parser, model)
+            options.extend(branches)
+            unclear |= unknown
+        ambiguous = False
+        if kind == "gpu":
+            ambiguous = unclear and bool(re.search(MEMORY, value, re.I))
+            if any("vram_mib" in item for item in options) and not all("vram_mib" in item for item in options):
+                ambiguous |= not value.endswith(")") and bool(VRAM_LAST.search(value))
+        return options, unclear, ambiguous
+    # Preserve the historical parser for approved data.
     parts = re.split(r"(?:\s+or\s+|\s*/\s*)(?![^()]*\))", value, flags=re.I)
     if len(parts) == 1 and "," in value:
         candidates = [item.strip() for item in value.split(",")]
@@ -250,21 +327,11 @@ def alternatives(value, kind, model, scoped=False):
         if all(item and item.get("model") for item in listed):
             parts = candidates
     options = [parser(EQUIVALENT.sub("", item).strip(), model) for item in parts]
-    if scoped and kind == "cpu" and "/" in value and len(parts) == 2 and all(options):
-        # Conjoin a count and an explicitly mandatory ISA. Two ISA names
-        # or two processor models remain distinct alternatives.
-        for count, isa in (parts, parts[::-1]):
-            if CPU_CORES.fullmatch(count.strip()) and re.fullmatch(
-                    INSTRUCTION.pattern + r"\s+(?:support\s+)?(?:required|mandatory)", isa.strip(), re.I):
-                options = [scoped_cpu(count + " and " + INSTRUCTION.search(isa)[0], model)]
-                break
     # A slash between a standalone VRAM threshold and a different kind of
     # restriction is commonly a conjunction, e.g. "1GB VRAM / DirectX 10+".
     # Match the narrow two-clause form and abstain if the other clause is opaque.
     if kind == "gpu" and "/" in value and len(parts) > 1 and not re.search(r"\bor\b", value, re.I):
-        memory_keys = {"vram_mib", "shared_memory_allowed"} if scoped else {"vram_mib"}
-        standalone_memory = [option for option in options if option and "vram_mib" in option
-                             and set(option) <= memory_keys]
+        standalone_memory = [option for option in options if option and set(option) == {"vram_mib"}]
         if standalone_memory and len(standalone_memory) != len(options):
             if len(options) == 2 and all(options) and not set(options[0]).intersection(options[1]):
                 options = [{**options[0], **options[1]}]
