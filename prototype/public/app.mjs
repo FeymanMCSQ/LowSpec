@@ -21,6 +21,7 @@ const noEvidence = {
 const selector = {};
 const hardwareRequestKey = "lowspec-hardware-request";
 const browseReturnKey = "lowspec-browse-return";
+const titleReturnKey = "lowspec-title-return";
 const spotlightKey = "lowspec-spotlight";
 let spotlightGames = [];
 let featuredGame;
@@ -31,6 +32,20 @@ let active = null;
 let activeFilters = { genre: "", budget: "any" };
 let titleQuery = "";
 let viewBeforeTitle = null;
+function syncTitleReturn() {
+  try {
+    if (titleQuery && viewBeforeTitle && options) {
+      sessionStorage.setItem(titleReturnKey, JSON.stringify({
+        snapshot: options.snapshot, configured: Boolean(active), ...activeFilters,
+        title: titleQuery, view: $("view").value, viewBeforeTitle,
+      }));
+    } else {
+      sessionStorage.removeItem(titleReturnKey);
+    }
+  } catch {
+    // Tab storage is optional.
+  }
+}
 const sortNotes = {
   best: "Matches your interests first, with reviews and hardware fit as supporting signals.",
   popular: "Most Steam reviews first.",
@@ -326,10 +341,25 @@ function selectedCollection(view) {
 
 function showCollection(view) {
   const collection = selectedCollection(view);
-  const headings = { best: "Best for your PC", free: "Free to play", indie: "Indie games", borderline: "Worth trying" };
+  const complete = Boolean(options?.completeCatalogue);
+  const headings = {
+    best: "Best for your PC",
+    free: "Free to play",
+    indie: "Indie games",
+    actionable: "Game recommendations",
+    tested: "Tested on matching hardware",
+    minimum: complete ? "Strong matches" : "Meets publisher minimum",
+    likely: complete ? "Likely playable" : "Likely compatible",
+    borderline: complete ? "Worth trying" : "Near minimum",
+    unknown: complete ? "Uncertain or unassessed" : "Compatibility unknown",
+    below: complete ? "Known incompatibilities" : "Below stated minimum",
+    estimated: "Below estimated requirements",
+    all: "Browse games",
+  };
   const { genre } = activeFilters;
+  const modeHeading = headings[collection] ?? (active ? headings[view] : null) ?? "Browse games";
   $("results-title").textContent = titleQuery ? "Search results"
-    : genre ? `${genre} games` : headings[collection] ?? (active && view !== "all" ? "Game recommendations" : "Browse games");
+    : genre ? `${genre} games` : modeHeading;
   const canBrowse = options.completeCatalogue || Boolean(active);
   $("collections").hidden = !canBrowse;
   $("genre-collections").hidden = !canBrowse || !options.genreCollections?.length;
@@ -406,6 +436,7 @@ function renderActiveFilters() {
         $("view").value = viewBeforeTitle;
         viewBeforeTitle = null;
       }
+      syncTitleReturn();
       search();
     });
   }
@@ -633,9 +664,10 @@ async function search(page = 1, scroll = false, returning = null) {
 
 function restoreBrowse() {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(browseReturnKey));
+    const rawBrowse = sessionStorage.getItem(browseReturnKey);
     sessionStorage.removeItem(browseReturnKey);
-    if (saved?.snapshot !== options.snapshot) return null;
+    const saved = rawBrowse ? JSON.parse(rawBrowse) : JSON.parse(sessionStorage.getItem(titleReturnKey));
+    if (!saved || saved.snapshot !== options.snapshot) return null;
     if (saved.genre && options.genres.includes(saved.genre)) $("genre").value = saved.genre;
     if ([...$("budget").options].some(({ value }) => value === saved.budget)) $("budget").value = saved.budget;
     setRanking(saved);
@@ -644,10 +676,17 @@ function restoreBrowse() {
       titleQuery = saved.title.slice(0, 100);
       $("title-query").value = titleQuery;
     }
-    if (saved.profile === JSON.stringify(active) && viewLabels.has(saved.view) && (saved.view !== "estimated" || options.completeCatalogue)) {
-      $("view").value = saved.view;
+    const wasConfigured = rawBrowse ? saved.profile !== "null" : Boolean(saved.configured);
+    if (wasConfigured === Boolean(active)) {
+      if (viewLabels.has(saved.view) && (saved.view !== "estimated" || options.completeCatalogue)) {
+        $("view").value = saved.view;
+      }
+      if (titleQuery && viewLabels.has(saved.viewBeforeTitle) && (saved.viewBeforeTitle !== "estimated" || options.completeCatalogue)) {
+        viewBeforeTitle = saved.viewBeforeTitle;
+      }
     }
-    if (Number.isSafeInteger(saved.page) && saved.page >= 1) return saved;
+    syncTitleReturn();
+    if (rawBrowse && Number.isSafeInteger(saved.page) && saved.page >= 1) return saved;
   } catch {
     // A new search is still available with blocked or cleared tab storage.
   }
@@ -666,7 +705,7 @@ document.querySelector(".workspace").addEventListener("click", (event) => {
   try {
     sessionStorage.setItem(browseReturnKey, JSON.stringify({
       snapshot: options.snapshot, profile: JSON.stringify(active), ...activeFilters, title: titleQuery,
-      view: result.view, page: result.page, scrollY: window.scrollY,
+      view: result.view, viewBeforeTitle, page: result.page, scrollY: window.scrollY,
       appid: card.pathname.split("/").at(-1), spotlight: card.id === "spotlight",
     }));
   } catch {
@@ -686,6 +725,7 @@ function useSample() {
   $("budget").value = "any";
   titleQuery = "";
   viewBeforeTitle = null;
+  syncTitleReturn();
   $("title-query").value = "";
   $("view").value = options.demo ? "actionable" : "best";
   $("field-error").hidden = true;
@@ -730,6 +770,7 @@ $("profile-form").addEventListener("submit", (event) => {
 });
 $("view").addEventListener("change", () => {
   viewBeforeTitle = null;
+  syncTitleReturn();
   search();
 });
 for (const id of ["genre", "budget", "sort", "fromYear", "toYear", "interests"]) {
@@ -788,6 +829,7 @@ function openCollection({ genre = "", budget = "any", view = active ? "best" : "
   activeFilters = readFilters();
   titleQuery = $("title-query").value = "";
   viewBeforeTitle = null;
+  syncTitleReturn();
   $("view").value = view;
   $("filters").open = false;
   if (fromGenre) $("results-title").focus({ preventScroll: true });
@@ -830,6 +872,7 @@ $("title-search").addEventListener("submit", (event) => {
   } else {
     $("view").value = active ? (options.demo ? "actionable" : "best") : "all";
   }
+  syncTitleReturn();
   search();
 });
 $("sample").addEventListener("click", useSample);
@@ -848,6 +891,7 @@ $("clear").addEventListener("click", () => {
     $("view").value = viewBeforeTitle;
     viewBeforeTitle = null;
   }
+  syncTitleReturn();
   setRanking();
   activeFilters = readFilters();
   search();

@@ -381,3 +381,50 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
   }
   expect(outcomes[0]).toEqual(outcomes[1]);
 });
+
+test("non-recommended headings and viewBeforeTitle round-trip survive navigation and reload", async ({ page, baseURL }) => {
+  await page.route("https://*.steamstatic.com/**", (route) => route.fulfill({
+    path: "prototype/public/assets/desk.webp", contentType: "image/webp",
+  }));
+  await page.goto(baseURL);
+  await page.getByRole("link", { name: "Add your specs", exact: true }).click();
+  await page.getByRole("combobox", { name: "Processor" }).fill("1240p");
+  await page.getByRole("option", { name: "Intel Core i5-1240P", exact: true }).click();
+  await page.getByRole("combobox", { name: "Graphics card" }).fill("iris xe");
+  await page.getByRole("option", { name: "Intel Iris Xe · 80 EU", exact: true }).click();
+  await page.getByLabel("System memory").selectOption("16");
+  await page.getByRole("button", { name: "Find games", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Best for your PC" })).toBeVisible();
+
+  await page.locator("#filters summary").click();
+  const view = page.getByLabel("Compatibility", { exact: true });
+  for (const [mode, heading] of [
+    ["unknown", "Uncertain or unassessed"],
+    ["below", "Known incompatibilities"],
+    ["estimated", "Below estimated requirements"],
+  ]) {
+    await view.selectOption(mode);
+    await expect(page.locator("#results-title")).toHaveText(heading);
+    await expect(page.locator("#results-title")).not.toHaveText("Game recommendations");
+  }
+
+  await view.selectOption("actionable");
+  await expect(page.locator("#results-title")).toHaveText("Game recommendations");
+  await page.locator("#filters summary").click();
+
+  const titleSearch = page.getByRole("searchbox", { name: "Check a game" });
+  await titleSearch.fill("Stardew Valley");
+  await titleSearch.press("Enter");
+  await expect(page.locator("#results-title")).toHaveText("Search results");
+  await page.locator(".game-card").getByRole("link", { name: "Stardew Valley", exact: true }).click();
+  await expect(page).toHaveURL(/\/game\/413150$/);
+
+  await page.getByRole("link", { name: "Browse games", exact: true }).click();
+  await expect(titleSearch).toHaveValue("Stardew Valley");
+  await page.reload();
+  await expect(titleSearch).toHaveValue("Stardew Valley");
+
+  await page.locator('#active-filters button[aria-label^="Remove title search"]').click();
+  await expect(view).toHaveValue("actionable");
+  await expect(page.locator("#results-title")).toHaveText("Game recommendations");
+});

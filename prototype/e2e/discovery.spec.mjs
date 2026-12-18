@@ -270,3 +270,17 @@ test("game-page DxDiag dual-GPU import uses resolved labels and copies Discord s
   expect(copied.length).toBeLessThanOrEqual(2000);
   expect(copied).toContain(`Verdict: **${verdict}**`);
 });
+
+test("non-recommended compatibility views use mode-specific headings and never say Game recommendations", async ({ page }) => {
+  await openExample(page);
+  await page.getByText("Filters", { exact: true }).click();
+  const view = page.getByLabel("Compatibility", { exact: true });
+  await view.selectOption("unknown");
+  await expect(page.locator("#results-title")).toHaveText("Compatibility unknown");
+  await expect(page.locator("#results-title")).not.toHaveText("Game recommendations");
+  await page.getByLabel("System memory").selectOption("2");
+  await page.getByRole("button", { name: "Find games" }).click();
+  await view.selectOption("below");
+  await expect(page.locator("#results-title")).toHaveText("Below stated minimum");
+  await expect(page.locator("#results-title")).not.toHaveText("Game recommendations");
+});

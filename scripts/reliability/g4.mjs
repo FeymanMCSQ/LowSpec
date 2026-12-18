@@ -161,8 +161,25 @@ async function runDeviceSuite(browser, origin, deviceName, contextOptions) {
     await page.locator("#gpu").press("Enter");
     await restoreIris;
 
-    // 6. Mode preservation across genre tiles & exact title search (known failure AppID 4000).
+    // 6. Mode preservation across genre tiles, non-recommended headings, & title search round-trip with reload.
     await page.locator("#filters summary").click();
+    const clearSandResp = waitForGames(page, (p) => p.get("genre") === "");
+    await page.locator("#genre").selectOption("");
+    await clearSandResp;
+    const nonRecHeadings = {};
+    for (const [mode, expectedHeading] of [
+      ["unknown", "Uncertain or unassessed"],
+      ["below", "Known incompatibilities"],
+      ["estimated", "Below estimated requirements"],
+    ]) {
+      const resp = waitForGames(page, (p) => p.get("view") === mode);
+      await page.locator("#view").selectOption(mode);
+      await resp;
+      const heading = await page.locator("#results-title").innerText();
+      assert.notEqual(heading, "Game recommendations");
+      assert.equal(heading, expectedHeading);
+      nonRecHeadings[mode] = heading;
+    }
     const actResp = waitForGames(page, (p) => p.get("view") === "actionable");
     await page.locator("#view").selectOption("actionable");
     await actResp;
@@ -172,7 +189,7 @@ async function runDeviceSuite(browser, origin, deviceName, contextOptions) {
     await rpgResp;
     assert.equal(await page.locator("#view").inputValue(), "actionable");
 
-    // Exact title search for known failure AppID 4000 at 2 GiB RAM.
+    // Exact title search for known failure AppID 4000 at 2 GiB RAM, detail visit, Browse games, full reload, clear title -> restores actionable.
     await page.locator("#ram").selectOption("2");
     const ram2 = waitForGames(page, (p) => p.get("ram") === "2");
     await page.locator("#find").click();
@@ -188,18 +205,27 @@ async function runDeviceSuite(browser, origin, deviceName, contextOptions) {
     assert.equal(gmodData.items[0].type, "below");
     const gmodCardVerdict = await page.locator(".game-card .evidence-badge").first().innerText();
     assert.equal(gmodCardVerdict, "Known incompatibility");
-    // Clearing title chip restores previous view ("actionable").
+    // Open detail page -> Browse games -> full page reload -> clear title -> must restore "actionable".
+    await page.locator(".game-card a.card-link").first().click();
+    await page.locator(".game-compatibility .evidence-badge").waitFor({ state: "visible" });
+    await page.locator("a.back-link").click();
+    await page.locator(".game-card").first().waitFor({ state: "visible" });
+    assert.equal(await page.locator("#title-query").inputValue(), "4000");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.locator(".game-card").first().waitFor({ state: "visible" });
+    assert.equal(await page.locator("#title-query").inputValue(), "4000");
     const clearTitle = waitForGames(page, (p) => p.get("title") === "" && p.get("view") === "actionable");
     await page.locator('#active-filters button[aria-label^="Remove title search"]').click();
     await clearTitle;
     assert.equal(await page.locator("#view").inputValue(), "actionable");
     checks.modePreservationAndTitleSearch = {
-      passed: true, preservedViewOnGenreClick: "actionable",
-      knownFailure4000Verdict: gmodCardVerdict, restoredViewAfterTitleClear: "actionable",
+      passed: true, nonRecommendedHeadings: nonRecHeadings, preservedViewOnGenreClick: "actionable",
+      knownFailure4000Verdict: gmodCardVerdict, restoredViewAfterDetailAndReload: "actionable",
     };
 
     // 7. Multi-preference, year validation, quick-sort, active filter chips, pagination to last page,
     //    detail agreement, back navigation, and CSV / JSON / Discord export agreement.
+    await page.locator("#hardware-options > summary").click();
     await page.locator("#ram").selectOption("16");
     const ram16 = waitForGames(page, (p) => p.get("ram") === "16");
     await page.locator("#find").click();
