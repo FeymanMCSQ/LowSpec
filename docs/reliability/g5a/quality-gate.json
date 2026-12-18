@@ -1,8 +1,7 @@
 {
   "gate": "G5A",
-  "version": 1,
+  "version": 2,
   "mode": "full",
-  "passed": true,
   "thresholds": {
     "minCatalogueGames": 154152,
     "minCpus": 1000,
@@ -11,250 +10,285 @@
     "maxInvalidH4Bounds": 0,
     "maxMandatoryViolations": 0,
     "maxPrivacyLeaks": 0,
-    "maxColdMedianMs": 5000,
-    "maxWarmRepeatMedianMs": 1500,
-    "maxWarmFilteredMedianMs": 1000
+    "maxColdMedianMs": 3500,
+    "maxWarmRepeatMedianMs": 900,
+    "maxWarmFilteredMedianMs": 500
   },
-  "checks": {
-    "bundleIntegrity": {
-      "snapshot": "921589ebd591759d3b42c295",
-      "games": 154152,
-      "bundle": "eeeb7a5144e99a2ad43e6c6f1086605fcc70a0df09cae99436d02ea033264166",
-      "frontend": "179ecb0ae56bf6c60406d6442ba686cb393facaca1e7e28db207c4d445f4ef44",
-      "readOnly": true,
-      "completeCatalogue": true,
-      "gameMetadata": true,
-      "cpuOptions": 2625,
-      "gpuOptions": 1365,
-      "preferencesCount": 15,
-      "passed": true
-    },
-    "hardwareIntegrity": {
-      "h4": {
-        "pairsChecked": 62732,
-        "invalidRanges": 0,
+  "engineeringChecks": {
+    "status": "passed",
+    "passed": true,
+    "checks": {
+      "bundleIntegrity": {
+        "snapshot": "921589ebd591759d3b42c295",
+        "games": 154152,
+        "bundle": "eeeb7a5144e99a2ad43e6c6f1086605fcc70a0df09cae99436d02ea033264166",
+        "frontend": "179ecb0ae56bf6c60406d6442ba686cb393facaca1e7e28db207c4d445f4ef44",
+        "readOnly": true,
+        "completeCatalogue": true,
+        "gameMetadata": true,
+        "cpuOptions": 2625,
+        "gpuOptions": 1365,
+        "preferencesCount": 15,
         "passed": true
       },
-      "fixedProfilesCount": 20,
-      "n100ResolvedGpu": "Intel UHD Graphics 24EU",
-      "irisResolvedGpu": "Intel Iris Xe · 80 EU",
-      "bareRtx4060RequiresVariant": true,
-      "passed": true
-    },
-    "mandatoryConstraints": {
-      "controls": [
-        {
-          "id": "ram_shortfall",
-          "type": "below",
-          "actionable": false,
+      "hardwareIntegrity": {
+        "h4": {
+          "pairsChecked": 62732,
+          "invalidRanges": 0,
           "passed": true
         },
-        {
-          "id": "dedicated_vram_on_igpu",
+        "fixedProfilesCount": 20,
+        "n100ResolvedGpu": "Intel UHD Graphics 24EU",
+        "irisResolvedGpu": "Intel Iris Xe · 80 EU",
+        "bareRtx4060RequiresVariant": true,
+        "passed": true
+      },
+      "mandatoryConstraints": {
+        "controls": [
+          {
+            "id": "ram_shortfall",
+            "type": "below",
+            "actionable": false,
+            "passed": true
+          },
+          {
+            "id": "dedicated_vram_on_igpu",
+            "type": "below",
+            "actionable": false,
+            "passed": true
+          },
+          {
+            "id": "insufficient_cpu_cores",
+            "type": "below",
+            "actionable": false,
+            "passed": true
+          },
+          {
+            "id": "unsupported_avx2",
+            "state": "below",
+            "evidence": "unsupported_instruction_set",
+            "passed": true
+          }
+        ],
+        "violations": 0,
+        "passed": true,
+        "knownFailure4000": {
+          "appid": 4000,
           "type": "below",
-          "actionable": false,
-          "passed": true
-        },
-        {
-          "id": "insufficient_cpu_cores",
-          "type": "below",
-          "actionable": false,
-          "passed": true
-        },
-        {
-          "id": "unsupported_avx2",
-          "state": "below",
-          "evidence": "unsupported_instruction_set",
-          "passed": true
+          "verdict": "Known incompatibility",
+          "excludedFromBest": true,
+          "detailAgrees": true
         }
-      ],
-      "violations": 0,
-      "passed": true,
-      "knownFailure4000": {
-        "appid": 4000,
-        "type": "below",
-        "verdict": "Known incompatibility",
-        "excludedFromBest": true,
-        "detailAgrees": true
+      },
+      "discoveryAndRanking": {
+        "fullHashComparisons": 2,
+        "totalAndFirst5Comparisons": 4,
+        "checks": [
+          {
+            "id": "xe16:Sandbox",
+            "comparisonScope": "full_exhaustive_sha256",
+            "expectedTotal": 310,
+            "actualTotal": 310,
+            "uniqueIds": 310,
+            "pages": 13,
+            "sha256Match": true,
+            "first5Match": true
+          },
+          {
+            "id": "xe16:Crafting",
+            "comparisonScope": "full_exhaustive_sha256",
+            "expectedTotal": 149,
+            "actualTotal": 149,
+            "uniqueIds": 149,
+            "pages": 7,
+            "sha256Match": true,
+            "first5Match": true
+          },
+          {
+            "id": "C002:popular",
+            "comparisonScope": "total_and_first5",
+            "expectedTotal": 18638,
+            "actualTotal": 18638,
+            "first5Match": true
+          },
+          {
+            "id": "C002:rated",
+            "comparisonScope": "total_and_first5",
+            "expectedTotal": 18638,
+            "actualTotal": 18638,
+            "first5Match": true
+          },
+          {
+            "id": "C002:gems",
+            "comparisonScope": "total_and_first5",
+            "expectedTotal": 18638,
+            "actualTotal": 18638,
+            "first5Match": true
+          },
+          {
+            "id": "C002:newest",
+            "comparisonScope": "total_and_first5",
+            "expectedTotal": 11721,
+            "actualTotal": 11721,
+            "first5Match": true
+          }
+        ],
+        "passed": true
+      },
+      "workflowExportsPrivacy": {
+        "noSilentFallback": true,
+        "filteredRows": 88,
+        "filteredPages": 4,
+        "paginatedCsvJsonIdsMatch": true,
+        "csvJsonVerdictsMatch": true,
+        "detailAndDiscordAgreement": true,
+        "discordCatalogueLength": 1481,
+        "formulaSafeCsv": true,
+        "privacyLeaks": 0,
+        "readOnlyWritesBlocked": true,
+        "passed": true
+      },
+      "latency": {
+        "protocol": "Matched G0 xe16 in-process Worker + SQLite including JSON decode; fresh DB handle per cold sample",
+        "node": "v24.24.0",
+        "platform": "win32",
+        "profile": "xe16",
+        "samples": 5,
+        "errors": 0,
+        "coldFirstUnfilteredMs": {
+          "n": 5,
+          "min": 1717.63,
+          "median": 1877.15,
+          "p95": 2008.05,
+          "max": 2008.05,
+          "raw": [
+            2008.05,
+            1956.37,
+            1717.63,
+            1877.15,
+            1830.05
+          ]
+        },
+        "warmRepeatUnfilteredMs": {
+          "n": 5,
+          "min": 415.29,
+          "median": 462.09,
+          "p95": 504.17,
+          "max": 504.17,
+          "raw": [
+            504.17,
+            462.09,
+            415.29,
+            473.14,
+            457.23
+          ]
+        },
+        "warmFilteredQueryMs": {
+          "n": 40,
+          "min": 108.07,
+          "median": 175,
+          "p95": 335.59,
+          "max": 392.85,
+          "raw": [
+            132.57,
+            188.71,
+            153.98,
+            214.92,
+            139.07,
+            392.85,
+            298.53,
+            143.75,
+            137.4,
+            174.53,
+            175.46,
+            228.95,
+            131.3,
+            330.02,
+            236.84,
+            132.28,
+            138.16,
+            171.55,
+            185.53,
+            192.27,
+            127.73,
+            304.34,
+            274.06,
+            123.99,
+            152.18,
+            196.77,
+            173.56,
+            214.93,
+            122.51,
+            335.59,
+            233.28,
+            108.07,
+            123.14,
+            181.5,
+            152.89,
+            196.81,
+            121.88,
+            345.2,
+            268.1,
+            131.99
+          ]
+        },
+        "g0Baseline": {
+          "reference": "docs/reliability/HANDOFF.md",
+          "coldFirstUnfilteredMs": [
+            1683,
+            1798
+          ],
+          "warmRepeatUnfilteredMs": [
+            411,
+            464
+          ],
+          "note": "In-process Worker + SQLite including JSON decoding on xe16; excludes network and browser time."
+        },
+        "g3MatchedBaseline": {
+          "reference": "27a1bc6 interleaved matched benchmark (xe16, Node 24.24.0, n=5 cold/repeat, n=40 warm)",
+          "coldFirstUnfilteredMedianMs": 2385.71,
+          "warmRepeatUnfilteredMedianMs": 1080.75,
+          "warmFilteredMedianMs": 179.3,
+          "warmFilteredP95Ms": 590.26
+        },
+        "budgetsMs": {
+          "coldMedian": 3500,
+          "warmRepeatMedian": 900,
+          "warmFilteredMedian": 500
+        },
+        "passed": true
       }
-    },
-    "discoveryAndRanking": {
-      "checks": [
-        {
-          "id": "xe16:Sandbox",
-          "expectedTotal": 310,
-          "actualTotal": 310,
-          "uniqueIds": 310,
-          "pages": 13,
-          "sha256Match": true,
-          "first5Match": true
-        },
-        {
-          "id": "xe16:Crafting",
-          "expectedTotal": 149,
-          "actualTotal": 149,
-          "uniqueIds": 149,
-          "pages": 7,
-          "sha256Match": true,
-          "first5Match": true
-        },
-        {
-          "id": "C002:popular",
-          "expectedTotal": 18638,
-          "actualTotal": 18638,
-          "first5Match": true
-        },
-        {
-          "id": "C002:rated",
-          "expectedTotal": 18638,
-          "actualTotal": 18638,
-          "first5Match": true
-        },
-        {
-          "id": "C002:gems",
-          "expectedTotal": 18638,
-          "actualTotal": 18638,
-          "first5Match": true
-        },
-        {
-          "id": "C002:newest",
-          "expectedTotal": 11721,
-          "actualTotal": 11721,
-          "first5Match": true
-        }
-      ],
-      "passed": true
-    },
-    "workflowExportsPrivacy": {
-      "noSilentFallback": true,
-      "filteredRows": 88,
-      "filteredPages": 4,
-      "paginatedCsvJsonIdsMatch": true,
-      "csvJsonVerdictsMatch": true,
-      "detailAndDiscordAgreement": true,
-      "discordCatalogueLength": 1481,
-      "formulaSafeCsv": true,
-      "privacyLeaks": 0,
-      "readOnlyWritesBlocked": true,
-      "passed": true
-    },
-    "latency": {
-      "protocol": "Matched G0 xe16 in-process Worker + SQLite including JSON decode; fresh DB handle per cold sample",
-      "node": "v24.24.0",
-      "platform": "win32",
-      "profile": "xe16",
-      "samples": 5,
-      "errors": 0,
-      "coldFirstUnfilteredMs": {
-        "n": 5,
-        "min": 2327.95,
-        "median": 2364.81,
-        "p95": 2775.69,
-        "max": 2775.69,
-        "raw": [
-          2775.69,
-          2327.95,
-          2339.09,
-          2364.81,
-          2550.56
-        ]
-      },
-      "warmRepeatUnfilteredMs": {
-        "n": 5,
-        "min": 991.51,
-        "median": 1032.98,
-        "p95": 1044.74,
-        "max": 1044.74,
-        "raw": [
-          1032.98,
-          991.51,
-          1002.13,
-          1044.74,
-          1042.92
-        ]
-      },
-      "warmFilteredQueryMs": {
-        "n": 40,
-        "min": 60.14,
-        "median": 211.74,
-        "p95": 592.77,
-        "max": 735.87,
-        "raw": [
-          133.12,
-          234.32,
-          242.03,
-          383.28,
-          155.64,
-          620.81,
-          423.8,
-          117.27,
-          118.38,
-          192.91,
-          178.37,
-          317.95,
-          123.33,
-          592.77,
-          404.26,
-          159.34,
-          118.48,
-          221.54,
-          209.46,
-          348.49,
-          131.71,
-          735.87,
-          405.62,
-          143.16,
-          149.79,
-          214.02,
-          189.78,
-          294.38,
-          121.88,
-          585.13,
-          347.44,
-          117.5,
-          157.61,
-          250.62,
-          242.55,
-          354.39,
-          86.2,
-          306.39,
-          145.48,
-          60.14
-        ]
-      },
-      "g0Baseline": {
-        "reference": "docs/reliability/HANDOFF.md",
-        "coldFirstUnfilteredMs": [
-          1683,
-          1798
-        ],
-        "warmRepeatUnfilteredMs": [
-          411,
-          464
-        ],
-        "note": "In-process Worker + SQLite including JSON decoding on xe16; excludes network and browser time."
-      },
-      "budgetsMs": {
-        "coldMedian": 5000,
-        "warmRepeatMedian": 1500,
-        "warmFilteredMedian": 1000
-      },
-      "passed": true
     }
   },
-  "releaseBlockers": {
-    "historical_rebuild_mismatch": {
-      "status": "open_release_blocker",
-      "titlesChanged": 1484,
-      "approvedDigest": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e",
-      "reference": "docs/reliability/g2a/history.json"
-    },
-    "g0_a01_independent_evidence": {
-      "status": "open_evidence_gap",
-      "independentGameplayObserved": 0,
-      "independentHumanWorkflowObserved": 0,
+  "evidenceGaps": {
+    "g0_a01_independent_gameplay": {
+      "status": "unresolved",
+      "observed": 0,
+      "provisionalTarget": 200,
+      "betaLimitation": true,
       "reference": "docs/reliability/ISSUES.md"
     },
-    "g5b_release_ready": false
+    "g0_a01_independent_human_workflow": {
+      "status": "unresolved",
+      "observed": 0,
+      "betaLimitation": true,
+      "reference": "docs/reliability/ISSUES.md"
+    },
+    "historical_rebuild_mismatch": {
+      "status": "deferred_for_mvp_beta",
+      "titlesChanged": 1484,
+      "approvedDigest": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e",
+      "ownerDecision": "accepted_as_deferred_technical_debt_for_mvp_beta_only",
+      "reference": "docs/reliability/g2a/history.json"
+    }
+  },
+  "releaseAuthorisation": {
+    "status": "awaiting_independent_g5a_audit",
+    "authorisedForG5b": false,
+    "engineeringPassed": true,
+    "mandatoryClear": true,
+    "unwaivedTechnicalBlockers": [],
+    "independentG5aAudit": "pending",
+    "ownerG5bAuthorisation": "pending"
   }
 }

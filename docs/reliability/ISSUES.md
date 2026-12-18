@@ -125,8 +125,10 @@ The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. 
 
 ## G5A review · 2026-12-18
 
-- **E2 · addressed in candidate `3ebba23` (pending independent G5A audit).** Added machine-readable `npm run quality:gate` ([quality-gate.mjs](../../scripts/reliability/quality-gate.mjs)) integrated into [prepare-release.mjs](../../scripts/prepare-release.mjs) covering bundle integrity, 62,732 H4 CPU pairs, mandatory controls, frozen G3 SHA-256 checks, G4 cross-surface export/privacy agreement, and matched-protocol latency ([quality-gate.json](g5a/quality-gate.json)). Unfiltered G3 ranking latency delta (`2,365 ms` cold / `1,033 ms` warm repeat vs G0 `1,683–1,798` / `411–464 ms`; warm filtered `212 ms`) flagged explicitly for review.
-- **Open release blockers preserved.** The [1,484-title historical rebuild discrepancy](g2a/history.json) and G0-A01 (0 independent gameplay / human workflow observations) remain open and explicitly reported as blocking automated G5B readiness. E3 (read-only production feedback boundary) remains unchanged at zero spend.
+- **E2 · addressed in candidate `3ebba23` and follow-up `3fc99da`.** Machine-readable `npm run quality:gate` ([quality-gate.mjs](../../scripts/reliability/quality-gate.mjs)) is integrated into [prepare-release.mjs](../../scripts/prepare-release.mjs) and separates `engineeringChecks`, `evidenceGaps`, and dynamically evaluated `releaseAuthorisation`, distinguishing 2 full-hash vs 4 total/first-5 ranking comparisons.
+- **Unfiltered latency regression · recovered in `3fc99da`.** Pure SQL optimisation in [full-discovery.mjs](../../web/full-discovery.mjs) preserved bit-identical ranking and eligibility across all 154,152 titles while reducing warm repeat unfiltered median from `1,080.8 ms` (G3) to `462.1 ms` (matching G0 `411–464 ms`) and cold unfiltered median from `2,385.7 ms` to `1,877.2 ms`.
+- **Historical rebuild discrepancy · deferred for MVP beta only.** Owner accepted the [1,484-title historical rebuild discrepancy](g2a/history.json) as deferred technical debt for this MVP beta release only; the approved public release database (`eeeb7a51...`) remains unchanged.
+- **G0-A01 & E3 · preserved.** Independent gameplay (0/200) and human workflow comprehension (0) remain unresolved empirical beta limitations; E3 (read-only production feedback boundary) remains unchanged at zero spend.
 
 ## Ongoing intake
 
