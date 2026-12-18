@@ -38,5 +38,28 @@ test("CSV downloads include every matching game and the complete hardware lists"
   const field = (name) => filtered[0].indexOf(name);
   expect(filtered.slice(1).map((row) => row[field("price_usd")])).toEqual(["0.00", "0.00"]);
   expect(filtered.slice(1).map((row) => row[field("genre_filter")])).toEqual(["Puzzle", "Puzzle"]);
+  const jsonButton = page.getByRole("button", { name: "Export JSON", exact: true });
+  const [jsonDownload] = await Promise.all([page.waitForEvent("download"), jsonButton.click()]);
+  expect(jsonDownload.suggestedFilename()).toBe("lowspec-games.json");
+  const exportedJson = JSON.parse(await readFile(await jsonDownload.path(), "utf8"));
+  expect(exportedJson.format).toBe("lowspec-games-export-v1");
+  expect(exportedJson.total_rows).toBe(2);
+  expect(exportedJson.games.map((g) => String(g.appid))).toEqual(filtered.slice(1).map((row) => row[field("appid")]));
+  expect(exportedJson.games.map((g) => g.verdict_label)).toEqual(filtered.slice(1).map((row) => row[field("verdict_label")]));
+  await page.evaluate(() => {
+    window.__copiedText = "";
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async (text) => { window.__copiedText = text; } },
+    });
+  });
+  await page.getByRole("button", { name: "Copy for Discord", exact: true }).click();
+  await expect(page.locator("#export-status")).toContainText("Copied top 2 games for Discord");
+  const discordText = await page.evaluate(() => window.__copiedText);
+  expect(discordText.length).toBeLessThanOrEqual(2000);
+  for (const game of exportedJson.games) {
+    expect(discordText).toContain(game.name);
+    expect(discordText).toContain(game.verdict_label);
+  }
   await expect(page.getByRole("combobox", { name: "Processor", exact: true })).toHaveValue("Intel Core i5-8250U");
 });

@@ -9,7 +9,7 @@ const sourceLabels = {
 
 const submittedFeedback = new Set();
 
-function componentMessage(check) {
+export function componentMessage(check) {
   if (!check) return "No published value in this snapshot.";
   if (check.checks) return check.checks.map(componentMessage).join(" ");
   const comparisons = {
@@ -33,7 +33,19 @@ function componentMessage(check) {
     listed_model: `Matches the listed ${check.model} model.`,
     listed_ram: `${number.format(check.required_mib * check.ratio / 1024)} GiB selected · ${number.format(check.required_mib / 1024)} GiB minimum.`,
     listed_hardware_thresholds: "The stated hardware check is satisfied.",
+    listed_cpu_family: "Matches the listed processor family, without a model-level performance comparison.",
+    listed_instruction_set: `Supports the required ${check.required} processor instruction set.`,
+    unsupported_instruction_set: `Does not support the required ${check.required} processor instruction set.`,
+    unassessed_instruction_set: "Required processor instruction set support could not be verified.",
     listed_gpu_directx_api: `Supports the listed DirectX ${check.required} graphics API.`,
+    listed_directx_runtime: `Windows DirectX ${check.required} runtime is enabled.`,
+    inferred_legacy_directx_runtime: `DirectX ${check.required} is a legacy runtime; Windows 10/11 compatibility may require extra setup.`,
+    integrated_graphics_listed: "The publisher allows integrated graphics.",
+    listed_opengl_support: `Supports the listed OpenGL ${check.required} requirement.`,
+    unassessed_opengl: "OpenGL support could not be verified for this graphics card.",
+    unassessed_vulkan: "Vulkan support could not be verified for this graphics card.",
+    insufficient_shader_model: `Falls below the stated Shader Model ${check.required} minimum.`,
+    unassessed_shader_model: "The required Shader Model could not be verified.",
     legacy_cpu_clock_estimate: "Estimated CPU throughput using older desktop processors as a reference. Laptop clocks may vary.",
     cpu_family_estimate: "Estimated against documented processors in the listed family.",
     shared_graphics_memory_estimate: "Graphics memory is estimated from shared system RAM. Driver limits and memory use can affect availability.",
@@ -49,6 +61,9 @@ function componentMessage(check) {
     missing_or_unrecognized_hardware: "Hardware identity is unresolved.",
     missing_or_unsupported_requirement: "This requirement is missing or cannot be evaluated.",
     missing_or_conditional_ram_requirement: "No unconditional memory requirement is available.",
+    missing_profile_ram: "System memory was not provided.",
+    unparsed_cpu_clause: "Additional processor wording could not be verified automatically.",
+    unparsed_graphics_clause: "Additional graphics wording could not be verified automatically.",
     unresolved_alternative: "No documented alternative can be confirmed.",
     unassessed_video_memory: "The video memory requirement needs more evidence.",
     unassessed_directx_runtime: "The required DirectX runtime is unverified for this setup.",

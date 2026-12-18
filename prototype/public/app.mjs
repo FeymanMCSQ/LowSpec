@@ -1,6 +1,6 @@
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
-import { collectGameCsv, saveCsv, wireHardwareExports } from "./exports.mjs";
+import { collectGameCsv, collectGameJson, copyText, formatDiscordCatalogue, saveCsv, saveJson, wireHardwareExports } from "./exports.mjs";
 import {
   artwork, create, hardwareCoverageNote, number, option, post, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel,
 } from "./game-ui.mjs";
@@ -24,11 +24,13 @@ const browseReturnKey = "lowspec-browse-return";
 const spotlightKey = "lowspec-spotlight";
 let spotlightGames = [];
 let featuredGame;
-const collectionButtons = [...$("collections").querySelectorAll("button")];
+const collectionButtons = [...$("collections").querySelectorAll("button[data-collection]")];
+const quickSortButtons = [...$("quick-sort").querySelectorAll("button[data-sort]")];
 let options;
 let active = null;
 let activeFilters = { genre: "", budget: "any" };
 let titleQuery = "";
+let viewBeforeTitle = null;
 const sortNotes = {
   best: "Matches your interests first, with reviews and hardware fit as supporting signals.",
   popular: "Most Steam reviews first.",
@@ -36,20 +38,53 @@ const sortNotes = {
   newest: "Latest release dates first.",
   gems: "Well-rated games with fewer reviews.",
 };
+const sortLabels = {
+  best: "Best Match",
+  popular: "Most Popular",
+  rated: "Highest Rated",
+  newest: "Newest",
+  gems: "Hidden Gems",
+};
+const budgetLabels = new Map([...$("budget").options].map(({ value, textContent }) => [value, textContent]));
+function syncQuickSort(sort) {
+  for (const button of quickSortButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.sort === sort));
+  }
+}
+function validateYears() {
+  const from = $("fromYear").value.trim();
+  const to = $("toYear").value.trim();
+  const error = $("ranking-error");
+  if ((from && (!/^\d{4}$/.test(from) || Number(from) < 1900)) || (to && (!/^\d{4}$/.test(to) || Number(to) < 1900))) {
+    error.textContent = "Enter a 4-digit release year from 1900 onward.";
+    error.hidden = false;
+    return false;
+  }
+  if (from && to && Number(from) > Number(to)) {
+    error.textContent = "From year must be earlier than or equal to Through year.";
+    error.hidden = false;
+    return false;
+  }
+  error.hidden = true;
+  return true;
+}
 function readFilters() {
   const base = { genre: $("genre").value, budget: $("budget").value };
   if ($("ranking").hidden) return base;
   const sort = $("sort").value;
   $("sort-note").textContent = sortNotes[sort];
-  const prefer = [...$("interests").querySelectorAll("input:checked")].map(el => el.value).join(",");
-  return { ...base, sort, prefer, fromYear: $("fromYear").value, toYear: $("toYear").value };
+  syncQuickSort(sort);
+  const prefer = [...$("interests").querySelectorAll("input:checked")].map((el) => el.value).join(",");
+  return { ...base, sort, prefer, fromYear: $("fromYear").value.trim(), toYear: $("toYear").value.trim() };
 }
 function setRanking(saved = {}) {
   $("sort").value = Object.hasOwn(sortNotes, saved.sort) ? saved.sort : "best";
   $("fromYear").value = saved.fromYear ?? "";
   $("toYear").value = saved.toYear ?? "";
+  $("ranking-error").hidden = true;
   for (const box of $("interests").querySelectorAll("input")) box.checked = (saved.prefer || "").split(",").includes(box.value);
   $("sort-note").textContent = sortNotes[$("sort").value];
+  syncQuickSort($("sort").value);
 }
 let isSample = false;
 let result;
@@ -57,31 +92,56 @@ let pending;
 let resultQuery;
 let exportRequest;
 
-$("cancel-export").addEventListener("click", () => exportRequest?.abort());
-$("export-games").addEventListener("click", async () => {
+function setExportControls() {
+  const busy = document.querySelector(".results").getAttribute("aria-busy") === "true";
+  const unavailable = !resultQuery || !result?.shown || busy || Boolean(exportRequest);
+  $("export-games").disabled = unavailable;
+  $("export-json").disabled = unavailable;
+  $("copy-discord").disabled = !result?.items?.length || busy;
+}
+
+async function runExport(format) {
   if (!resultQuery || !result?.shown || exportRequest) return;
   const request = new AbortController();
   exportRequest = request;
-  $("export-games").disabled = true;
+  setExportControls();
   $("cancel-export").hidden = false;
   const status = $("export-status");
   status.hidden = false;
-  status.textContent = "Preparing CSV…";
+  const upper = format.toUpperCase();
+  status.textContent = `Preparing ${upper}…`;
   try {
-    const output = await collectGameCsv(resultQuery, {
+    const collector = format === "csv" ? collectGameCsv : collectGameJson;
+    const output = await collector(resultQuery, {
       signal: request.signal, expectedRows: result.shown,
       onProgress: (done, total) => { status.textContent = `Exporting ${number.format(done)} of ${number.format(total)} ${total === 1 ? "game" : "games"}…`; },
     });
     request.signal.throwIfAborted();
-    saveCsv(output.parts, "lowspec-games.csv");
-    status.textContent = `Exported ${number.format(output.rows)} ${output.rows === 1 ? "game" : "games"} as CSV.`;
+    if (format === "csv") saveCsv(output.parts, "lowspec-games.csv");
+    else saveJson(output.payload, "lowspec-games.json");
+    status.textContent = `Exported ${number.format(output.rows)} ${output.rows === 1 ? "game" : "games"} as ${upper}.`;
   } catch (error) {
     status.textContent = request.signal.aborted ? "Export cancelled." : error.message;
   } finally {
     exportRequest = null;
     $("cancel-export").hidden = true;
-    $("export-games").disabled = !resultQuery || !result?.shown || document.querySelector(".results").getAttribute("aria-busy") === "true";
+    setExportControls();
   }
+}
+
+$("cancel-export").addEventListener("click", () => exportRequest?.abort());
+$("export-games").addEventListener("click", () => runExport("csv"));
+$("export-json").addEventListener("click", () => runExport("json"));
+$("copy-discord").addEventListener("click", async () => {
+  if (!result?.items?.length) return;
+  const status = $("export-status");
+  status.hidden = false;
+  const text = formatDiscordCatalogue(result, activeFilters, { titleQuery });
+  const copied = await copyText(text);
+  const shownCount = Math.min(result.items.length, 10);
+  status.textContent = copied
+    ? `Copied ${shownCount === 1 ? "1 game" : `top ${shownCount} games`} for Discord.`
+    : "Could not copy automatically. Check browser clipboard permissions.";
 });
 function readHardwareReport() {
   const prefix = "#lowspec-hardware?";
@@ -132,7 +192,7 @@ function applyHardwareReport(report) {
       button.type = "button";
       button.addEventListener("click", () => {
         select(gpu);
-        $("gpu").focus();
+        (gpu.model ? $("find") : $("gpu")).focus();
       });
       choices.append(button);
     }
@@ -305,7 +365,97 @@ function populateGenreTiles(collections) {
       group.append(create("h3", label), ...groups.get(kind));
       return group;
     }));
+  $("genre-list").append(create("p", "No matching genres.", "form-note genre-empty"));
+  $("genre-list").querySelector(".genre-empty").hidden = true;
   $("more-genres").hidden = !groups.size;
+}
+
+function filterGenreList(query) {
+  const needle = query.trim().toLowerCase();
+  let visible = 0;
+  for (const group of $("genre-list").querySelectorAll(".genre-group")) {
+    let groupMatches = 0;
+    for (const button of group.querySelectorAll("button[data-genre]")) {
+      const match = !needle || button.dataset.genre.toLowerCase().includes(needle);
+      button.hidden = !match;
+      if (match) groupMatches++;
+    }
+    group.hidden = groupMatches === 0;
+    visible += groupMatches;
+  }
+  const emptyNote = $("genre-list").querySelector(".genre-empty");
+  if (emptyNote) emptyNote.hidden = visible > 0;
+}
+
+function renderActiveFilters() {
+  const bar = $("active-filters");
+  const chips = [];
+  const addChip = (label, removeLabel, onRemove) => {
+    const button = create("button", null, "filter-chip");
+    button.type = "button";
+    button.setAttribute("aria-label", removeLabel);
+    button.append(create("span", label), create("span", "×", "chip-remove"));
+    button.addEventListener("click", onRemove);
+    chips.push(button);
+  };
+  if (titleQuery) {
+    addChip(`Title: ${titleQuery}`, `Remove title search ${titleQuery}`, () => {
+      titleQuery = "";
+      $("title-query").value = "";
+      if (viewBeforeTitle) {
+        $("view").value = viewBeforeTitle;
+        viewBeforeTitle = null;
+      }
+      search();
+    });
+  }
+  if (activeFilters.genre) {
+    addChip(`Genre: ${activeFilters.genre}`, `Remove genre ${activeFilters.genre}`, () => {
+      $("genre").value = "";
+      activeFilters = readFilters();
+      search();
+    });
+  }
+  if (activeFilters.budget && activeFilters.budget !== "any") {
+    const label = budgetLabels.get(activeFilters.budget) ?? activeFilters.budget;
+    addChip(`Budget: ${label}`, `Remove budget ${label}`, () => {
+      $("budget").value = "any";
+      activeFilters = readFilters();
+      search();
+    });
+  }
+  if (activeFilters.fromYear || activeFilters.toYear) {
+    const range = activeFilters.fromYear && activeFilters.toYear
+      ? `${activeFilters.fromYear}–${activeFilters.toYear}`
+      : activeFilters.fromYear ? `From ${activeFilters.fromYear}` : `Through ${activeFilters.toYear}`;
+    addChip(`Years: ${range}`, `Remove release year filter ${range}`, () => {
+      $("fromYear").value = "";
+      $("toYear").value = "";
+      $("ranking-error").hidden = true;
+      activeFilters = readFilters();
+      search();
+    });
+  }
+  if (activeFilters.sort && activeFilters.sort !== "best") {
+    const label = sortLabels[activeFilters.sort] ?? activeFilters.sort;
+    addChip(`Sort: ${label}`, `Reset sort ${label} to Best Match`, () => {
+      $("sort").value = "best";
+      activeFilters = readFilters();
+      search();
+    });
+  }
+  if (activeFilters.prefer) {
+    for (const pref of activeFilters.prefer.split(",")) {
+      addChip(`Prefer: ${pref}`, `Remove preference ${pref}`, () => {
+        const box = [...$("interests").querySelectorAll("input")].find((el) => el.value === pref);
+        if (box) box.checked = false;
+        activeFilters = readFilters();
+        search();
+      });
+    }
+  }
+  bar.replaceChildren(...chips);
+  bar.hidden = !chips.length;
 }
 
 function genreButton(genre, className) {
@@ -319,10 +469,12 @@ function empty(title, message, error = false) {
   $("empty").hidden = false;
   $("empty-title").textContent = title;
   $("empty-copy").textContent = message;
+  $("show-borderline").hidden = true;
+  $("show-all-evidence").hidden = true;
   $("retry").hidden = !error;
-  $("clear").hidden = error || (!titleQuery && !activeFilters.genre && !activeFilters.fromYear && !activeFilters.toYear && activeFilters.budget === "any");
+  $("clear").hidden = error || (!titleQuery && !activeFilters.genre && !activeFilters.fromYear && !activeFilters.toYear && activeFilters.budget === "any" && !activeFilters.prefer);
   $("clear").textContent = titleQuery ? "Clear search and filters"
-    : activeFilters.fromYear || activeFilters.toYear ? "Clear filters" : "Clear genre and budget";
+    : activeFilters.fromYear || activeFilters.toYear || activeFilters.prefer ? "Clear filters" : "Clear genre and budget";
   $("empty-sample").hidden = error || isSample;
 }
 
@@ -351,10 +503,20 @@ function render(data, returning) {
   }
   view.value = data.view;
   showCollection(data.view);
+  renderActiveFilters();
   const switched = data.view !== data.requestedView;
   const notice = $("evidence-notice");
-  notice.hidden = !switched;
-  notice.textContent = switched ? `${noEvidence[data.requestedView]} Showing all evidence for these games instead.` : "";
+  const nonRecommendedNotes = {
+    all: "Showing all evidence for these filters, including uncertain titles and known incompatibilities. Check each verdict label before deciding.",
+    unknown: "Showing games with uncertain or unassessed evidence. These are not recommendations.",
+    below: "Showing games with documented hardware incompatibilities. These are not recommended for this setup.",
+    estimated: "Showing games where hardware estimates fall below the listed minimum. Actual playability at lower settings is unknown.",
+  };
+  const noticeText = switched
+    ? `${noEvidence[data.requestedView]} Showing all evidence for these games instead.`
+    : (data.profile && data.shown > 0 ? nonRecommendedNotes[data.view] ?? "" : "");
+  notice.hidden = !noticeText;
+  notice.textContent = noticeText;
   $("result-caption").textContent = !data.profile ? `${number.format(data.total)} ${data.total === 1 ? "game" : "games"}`
     : data.view === "best"
     ? `${number.format(data.actionable)} recommended, ${number.format(data.counts.borderline)} ${complete ? "worth trying" : "near minimum"}`
@@ -384,8 +546,26 @@ function render(data, returning) {
   $("empty").hidden = true;
   if (!data.items.length) {
     if (titleQuery && !data.total) empty("No games match this search", "Check the title or clear your genre and budget filters.");
-    else if (filtered && !data.total) empty("No games match these filters", "Try another genre or broaden your budget.");
-    else if (complete) empty("No games in this view", "Choose All games to browse the full catalogue.");
+    else if (filtered && !data.total) empty("No games match these filters", "Try another genre, release year, or budget.");
+    else if (data.profile && data.total > 0) {
+      const breakdown = [
+        data.counts.borderline && `${number.format(data.counts.borderline)} ${complete ? "worth trying" : "near minimum"}`,
+        data.counts.unknown && `${number.format(data.counts.unknown)} ${complete ? "uncertain or unassessed" : "unknown"}`,
+        data.counts.estimated && `${number.format(data.counts.estimated)} below estimated requirements`,
+        data.counts.below && `${number.format(data.counts.below)} ${complete ? "known incompatibilities" : "below minimum"}`,
+      ].filter(Boolean);
+      const summary = breakdown.length ? ` (${breakdown.join(", ")})` : "";
+      empty(
+        noEvidence[data.view] || "No games in this compatibility view",
+        `${number.format(data.total)} ${data.total === 1 ? "game matches" : "games match"} these filters in other evidence${summary}. LowSpec keeps uncertain and incompatible titles out of recommendations unless you choose to view them.`,
+      );
+      if (data.view === "actionable" && data.counts.borderline > 0) {
+        $("show-borderline").textContent = `Show ${number.format(data.counts.borderline)} ${complete ? "Worth trying" : "Near minimum"}`;
+        $("show-borderline").hidden = false;
+      }
+      $("show-all-evidence").textContent = `Show all ${number.format(data.total)} ${data.total === 1 ? "game" : "games"} (all evidence)`;
+      $("show-all-evidence").hidden = false;
+    } else if (complete) empty("No games in this view", "Choose All games to browse the full catalogue.");
     else empty("No games in this shortlist", "Check your hardware or try the example setup.");
   }
   $("pagination").hidden = data.pages < 2;
@@ -409,7 +589,7 @@ async function search(page = 1, scroll = false, returning = null) {
   if (!active && !options.completeCatalogue) return;
   exportRequest?.abort();
   resultQuery = null;
-  $("export-games").disabled = true;
+  setExportControls();
   pending?.abort();
   const request = new AbortController();
   pending = request;
@@ -422,7 +602,7 @@ async function search(page = 1, scroll = false, returning = null) {
   $("evidence-notice").hidden = true;
   $("hardware-coverage").hidden = true;
   const query = new URLSearchParams({
-    ...(active ? { ...active, modernDirectX: active.modernDirectX ? "1" : "0", view: $("view").value, fallback: "1" }
+    ...(active ? { ...active, modernDirectX: active.modernDirectX ? "1" : "0", view: $("view").value, fallback: "0" }
       : { browse: "1" }),
     ...activeFilters, page: String(page), title: titleQuery,
   });
@@ -446,7 +626,7 @@ async function search(page = 1, scroll = false, returning = null) {
   } finally {
     if (pending === request) {
       document.querySelector(".results").setAttribute("aria-busy", "false");
-      $("export-games").disabled = !resultQuery || !result?.shown || Boolean(exportRequest);
+      setExportControls();
     }
   }
 }
@@ -464,7 +644,9 @@ function restoreBrowse() {
       titleQuery = saved.title.slice(0, 100);
       $("title-query").value = titleQuery;
     }
-    if (viewLabels.has(saved.view) && (saved.view !== "estimated" || options.completeCatalogue)) $("view").value = saved.view;
+    if (saved.profile === JSON.stringify(active) && viewLabels.has(saved.view) && (saved.view !== "estimated" || options.completeCatalogue)) {
+      $("view").value = saved.view;
+    }
     if (Number.isSafeInteger(saved.page) && saved.page >= 1) return saved;
   } catch {
     // A new search is still available with blocked or cleared tab storage.
@@ -503,6 +685,7 @@ function useSample() {
   $("genre").value = "";
   $("budget").value = "any";
   titleQuery = "";
+  viewBeforeTitle = null;
   $("title-query").value = "";
   $("view").value = options.demo ? "actionable" : "best";
   $("field-error").hidden = true;
@@ -533,27 +716,70 @@ $("profile-form").addEventListener("submit", (event) => {
     return;
   }
   $("field-error").hidden = true;
+  const wasConfigured = Boolean(active);
   selector.cpu.set(cpu);
   selector.gpu.set(gpu);
   active = { cpu, gpu, ram: Number($("ram").value), modernDirectX: $("directx").checked };
+  if (!$("ranking").hidden && !validateYears()) return;
   activeFilters = readFilters();
   isSample = false;
   saveProfile(active, isSample);
-  $("view").value = titleQuery ? "all" : options.demo ? "actionable" : "best";
+  if (titleQuery) $("view").value = "all";
+  else if (!wasConfigured) $("view").value = options.demo ? "actionable" : "best";
   search(1, true);
 });
-$("view").addEventListener("change", () => search());
+$("view").addEventListener("change", () => {
+  viewBeforeTitle = null;
+  search();
+});
 for (const id of ["genre", "budget", "sort", "fromYear", "toYear", "interests"]) {
   $(id).addEventListener("change", () => {
     if (id === "interests") $("sort").value = "best";
+    if (!$("ranking").hidden && !validateYears()) return;
     activeFilters = readFilters();
     if (options) search();
   });
 }
+for (const button of quickSortButtons) {
+  button.addEventListener("click", () => {
+    if (!$("ranking").hidden && !validateYears()) return;
+    $("sort").value = button.dataset.sort;
+    activeFilters = readFilters();
+    if (options) search();
+  });
+}
+$("recent-games").addEventListener("click", () => {
+  $("fromYear").value = "2020";
+  $("toYear").value = "";
+  $("sort").value = "newest";
+  $("ranking-error").hidden = true;
+  activeFilters = readFilters();
+  if (options) search();
+});
 $("reset-ranking").addEventListener("click", () => {
   setRanking();
   activeFilters = readFilters();
   search();
+});
+$("show-borderline").addEventListener("click", () => {
+  $("view").value = "borderline";
+  search();
+});
+$("show-all-evidence").addEventListener("click", () => {
+  $("view").value = "all";
+  search();
+});
+$("genre-filter").addEventListener("input", (event) => filterGenreList(event.currentTarget.value));
+$("more-genres").addEventListener("toggle", () => {
+  if (!$("more-genres").open) {
+    $("genre-filter").value = "";
+    filterGenreList("");
+  }
+});
+$("more-genres").addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !$("more-genres").open) return;
+  $("more-genres").open = false;
+  $("more-genres").querySelector("summary").focus();
 });
 
 function openCollection({ genre = "", budget = "any", view = active ? "best" : "all" }, fromGenre = false) {
@@ -561,6 +787,7 @@ function openCollection({ genre = "", budget = "any", view = active ? "best" : "
   $("budget").value = budget;
   activeFilters = readFilters();
   titleQuery = $("title-query").value = "";
+  viewBeforeTitle = null;
   $("view").value = view;
   $("filters").open = false;
   if (fromGenre) $("results-title").focus({ preventScroll: true });
@@ -581,7 +808,7 @@ $("genre-collections").addEventListener("click", (event) => {
   const tile = event.target.closest("button[data-genre]");
   if (tile) {
     $("more-genres").open = false;
-    openCollection({ genre: tile.dataset.genre, budget: $("budget").value }, true);
+    openCollection({ genre: tile.dataset.genre, budget: $("budget").value, view: active ? $("view").value : "all" }, true);
   }
 });
 $("filters").addEventListener("keydown", (event) => {
@@ -591,8 +818,18 @@ $("filters").addEventListener("keydown", (event) => {
 });
 $("title-search").addEventListener("submit", (event) => {
   event.preventDefault();
-  titleQuery = $("title-query").value.trim();
-  $("view").value = titleQuery || !active ? "all" : "best";
+  const nextQuery = $("title-query").value.trim();
+  const wasEmpty = !titleQuery;
+  titleQuery = nextQuery;
+  if (titleQuery) {
+    if (wasEmpty && active) viewBeforeTitle = $("view").value;
+    $("view").value = "all";
+  } else if (viewBeforeTitle && active) {
+    $("view").value = viewBeforeTitle;
+    viewBeforeTitle = null;
+  } else {
+    $("view").value = active ? (options.demo ? "actionable" : "best") : "all";
+  }
   search();
 });
 $("sample").addEventListener("click", useSample);
@@ -607,6 +844,10 @@ $("clear").addEventListener("click", () => {
   $("budget").value = "any";
   titleQuery = "";
   $("title-query").value = "";
+  if (viewBeforeTitle && active) {
+    $("view").value = viewBeforeTitle;
+    viewBeforeTitle = null;
+  }
   setRanking();
   activeFilters = readFilters();
   search();
@@ -683,6 +924,13 @@ window.addEventListener("storage", (event) => {
   applySavedProfile(saved);
   search();
 });
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted || !options) return;
+  const saved = readProfile();
+  if (JSON.stringify(saved?.hardware ?? null) === JSON.stringify(active)) return;
+  if (saved) applySavedProfile(saved);
+  search(result?.page ?? 1);
+});
 
 async function initialize() {
   try {
@@ -700,6 +948,7 @@ async function initialize() {
     for (const ram of options.ram) option($("ram"), String(ram), `${ram} GiB`);
     for (const genre of options.genres) option($("genre"), genre, genre);
     $("ranking").hidden = !options.preferences?.length;
+    $("quick-sort").hidden = $("ranking").hidden;
     for (const name of options.preferences ?? []) {
       const label = create("label");
       const box = document.createElement("input");

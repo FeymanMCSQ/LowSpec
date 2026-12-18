@@ -1,8 +1,8 @@
-import { details } from "./evidence.mjs";
+import { componentMessage, details } from "./evidence.mjs";
 import { artwork, compatibilityReason, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
-import { makeCombobox, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
+import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
-import { wireHardwareExports } from "./exports.mjs";
+import { copyText, formatDiscordGame, wireHardwareExports } from "./exports.mjs";
 
 const status = document.getElementById("game-status");
 const container = document.getElementById("game");
@@ -36,10 +36,23 @@ function compatibility(game, sample) {
   section.append(create("p", compatibilityReason(game), "form-note"));
   const coverage = hardwareCoverageNote(game.profile);
   if (coverage) section.append(create("p", coverage, "form-note"));
+  const actions = create("div", null, "compatibility-actions");
   const edit = create("button", "Change specs", "text-button");
   edit.type = "button";
   edit.addEventListener("click", openPicker);
-  section.append(edit);
+  const copy = create("button", "Copy for Discord", "text-button");
+  copy.id = "copy-game-discord";
+  copy.type = "button";
+  const copyStatus = create("span", "", "copy-status");
+  copyStatus.setAttribute("role", "status");
+  copy.addEventListener("click", async () => {
+    const notes = [["cpu", "CPU"], ["gpu", "Graphics"], ["ram", "Memory"]]
+      .map(([key, label]) => `${label}: ${componentMessage(game.tier?.components?.[key])}`);
+    const copied = await copyText(formatDiscordGame(game, notes));
+    copyStatus.textContent = copied ? "Copied for Discord." : "Could not copy automatically.";
+  });
+  actions.append(edit, copy, copyStatus);
+  section.append(actions);
   const evidence = create("details", null, "technical-evidence");
   evidence.append(create("summary", "Technical evidence"), details(game));
   section.append(evidence);
@@ -226,7 +239,12 @@ document.getElementById("game-profile-form").addEventListener("submit", async (e
   const cpu = selectors.cpu.value() ?? cpuInput.value.trim();
   const gpu = selectors.gpu.value() ?? hostGraphics(gpuInput.value, hardwareOptions.cpus.find(({ id }) => id === cpu)) ?? gpuInput.value.trim();
   const hardware = { cpu, gpu, ram: Number(memory.value), modernDirectX: directx.checked };
-  if (!cpu || !gpu || !Number.isInteger(hardware.ram) || hardware.ram < 1) return;
+  if (!cpu || !gpu || !Number.isInteger(hardware.ram) || hardware.ram < 1) {
+    pickerError.textContent = "Enter a processor, graphics card, and system memory.";
+    pickerError.hidden = false;
+    (!cpu ? cpuInput : !gpu ? gpuInput : memory).focus();
+    return;
+  }
   saveProfile(hardware, false);
   const submit = document.getElementById("check-game");
   submit.disabled = true;
@@ -260,26 +278,45 @@ document.getElementById("game-dxdiag").addEventListener("change", async (event) 
     const report = parseDxDiag(await file.arrayBuffer());
     if (!report) throw new Error("Choose an English DxDiag text report or enter your specs.");
     const cpu = findReportedModel(report.cpu, hardwareOptions.cpus);
-    selectors.cpu.set(cpu?.id ?? report.cpu);
+    selectors.cpu.prefill(cpu ? "" : report.cpu);
+    if (cpu) selectors.cpu.set(cpu.id);
     const gpus = reportedAdapters(report.gpus, cpu, hardwareOptions.gpus);
+    const irisXeReported = report.gpus.some((name) => modelKey(name) === "intelirisxe");
     const select = ({ name, model }) => model ? selectors.gpu.set(model.id) : selectors.gpu.prefill(name);
     if (gpus.length === 1) {
       select(gpus[0]);
     } else {
       selectors.gpu.prefill("");
-      for (const gpu of gpus) {
-        const button = create("button", gpu.name, "secondary");
-        button.type = "button";
-        button.addEventListener("click", () => { select(gpu); gpuInput.focus(); });
-        choices.append(button);
+      if (gpus.length > 1) {
+        for (const gpu of gpus) {
+          const button = create("button", gpu.model?.label ?? gpu.name, "secondary");
+          button.type = "button";
+          button.addEventListener("click", () => {
+            select(gpu);
+            (gpu.model ? document.getElementById("check-game") : gpuInput).focus();
+          });
+          choices.append(button);
+        }
+        choices.hidden = false;
       }
-      choices.hidden = false;
     }
-    if (report.ram) setMemory(report.ram);
+    const memoryKnown = Number.isInteger(report.ram) && report.ram >= 1 && report.ram <= 1024;
+    if (memoryKnown) setMemory(report.ram);
     else memory.value = "";
-    pickerStatus.textContent = report.gpus.length > 1
-      ? `Choose the graphics card used for games. Your report lists ${report.gpus.join(" and ")}.`
-      : "Review your specs, then select Check compatibility.";
+    const missing = [
+      !cpu && "processor",
+      !gpus.some(({ model }) => model) && "graphics card",
+      !memoryKnown && "system memory",
+    ].filter(Boolean);
+    const reportedGraphics = report.gpus.length > 1 ? ` Your report lists ${report.gpus.join(" and ")}.` : "";
+    const variantHint = irisXeReported && !hostGraphics("Intel Iris Xe Graphics", cpu)
+      ? " Windows reported Iris Xe without the variant. Search for Iris Xe to see the 80 EU and 96 EU choices."
+      : "";
+    pickerStatus.textContent = missing.length
+      ? `LowSpec couldn’t match the reported ${missing.join(", ")}. Check the fields before checking compatibility.${reportedGraphics}${variantHint}`
+      : report.gpus.length > 1
+        ? `Choose the graphics card used for games.${reportedGraphics}`
+        : "Review your specs, then select Check compatibility.";
   } catch (error) {
     pickerError.textContent = error.message;
     pickerError.hidden = false;

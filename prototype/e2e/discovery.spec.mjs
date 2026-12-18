@@ -18,6 +18,8 @@ test("typed hardware can browse with the available checks", async ({ page }) => 
   await page.getByRole("button", { name: "Find games" }).click();
   await expect(page.locator("#hardware-coverage")).toContainText("Processor name isn’t recognised");
   await expect(page.locator("#hardware-coverage")).toContainText("Graphics card identified, with incomplete performance data");
+  await expect(page.locator(".game-card")).toHaveCount(0);
+  await page.getByRole("button", { name: /Show all .* games/ }).click();
   await expect(page.locator(".game-card").first()).toBeVisible();
 });
 
@@ -97,7 +99,7 @@ test("budget and genre filters plus borderline results", async ({ page }) => {
   await expect(page.locator(".game-card .price")).toHaveText(["Free to play", "Free to play"]);
 });
 
-test("a shortlist with no recommendations still shows evidence and filter counts", async ({ page }) => {
+test("a shortlist with no recommendations preserves view mode and requires explicit broadening", async ({ page }) => {
   await page.goto("/");
   const evidence = page.getByLabel("Compatibility", { exact: true });
   await expect(evidence).toBeDisabled();
@@ -105,10 +107,16 @@ test("a shortlist with no recommendations still shows evidence and filter counts
   await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
   await page.getByLabel("System memory").selectOption("2");
   await page.getByRole("button", { name: "Find games" }).click();
-  await expect(evidence).toHaveValue("all");
+  await expect(evidence).toHaveValue("actionable");
+  await expect(page.locator(".game-card")).toHaveCount(0);
   await expect(page.getByText("No strong matches for this setup", { exact: false })).toBeVisible();
   await expect(page.getByRole("option", { name: "Tested on matching hardware (0)" })).toBeDisabled();
   await expect(page.getByRole("option", { name: "All evidence (13)" })).toBeAttached();
+  const broaden = page.getByRole("button", { name: /Show all 13 games/ });
+  await expect(broaden).toBeVisible();
+  await broaden.click();
+  await expect(evidence).toHaveValue("all");
+  await expect(page.locator("#evidence-notice")).toContainText("Showing all evidence");
   await expect(page.locator(".game-card").first()).toBeVisible();
 });
 
@@ -228,4 +236,37 @@ test("a 12th-generation Intel report resolves the Iris Xe variant from the proce
   await page.getByRole("button", { name: "Find games" }).click();
   await expect(page.getByRole("heading", { name: "Game recommendations" })).toBeVisible();
   await expect(page.locator(".game-card").first()).toBeVisible();
+});
+
+test("game-page DxDiag dual-GPU import uses resolved labels and copies Discord summary", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__copied = "";
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async (text) => { window.__copied = text; } },
+    });
+  });
+  await page.goto("/game/1");
+  await page.getByRole("button", { name: "Check my PC", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Check this game on your PC" });
+  await expect(dialog.getByLabel("Or import a DxDiag text report")).toBeEnabled();
+  await dialog.getByLabel("Or import a DxDiag text report").setInputFiles({
+    name: "DxDiag.txt", mimeType: "text/plain",
+    buffer: Buffer.from([
+      "Processor: 12th Gen Intel(R) Core(TM) i5-1240P (16 CPUs), ~1.7GHz",
+      "Memory: 16384MB RAM",
+      "Card name: Intel(R) Iris(R) Xe Graphics",
+      "Card name: NVIDIA GeForce RTX 4060 Laptop GPU",
+    ].join("\r\n")),
+  });
+  await expect(dialog.getByRole("button", { name: "Intel Iris Xe · 80 EU", exact: true })).toBeVisible();
+  await dialog.getByRole("button", { name: "Intel Iris Xe · 80 EU", exact: true }).click();
+  await dialog.getByRole("button", { name: "Check compatibility", exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  const verdict = await page.locator(".game-compatibility .evidence-badge").innerText();
+  await page.getByRole("button", { name: "Copy for Discord", exact: true }).click();
+  await expect(page.locator(".copy-status")).toHaveText("Copied for Discord.");
+  const copied = await page.evaluate(() => window.__copied);
+  expect(copied.length).toBeLessThanOrEqual(2000);
+  expect(copied).toContain(`Verdict: **${verdict}**`);
 });
