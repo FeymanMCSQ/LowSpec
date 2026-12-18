@@ -4,16 +4,24 @@ export const MODEL_VERSION = reference.version;
 export const HARDWARE_REFERENCE = reference;
 
 const GTX_1050 = "nvidia gtx 1050";
+const LEGACY_GPU_ALIASES = {
+  "nvidia gt 8800": "nvidia geforce 8800 gt",
+  "nvidia gt 9600": "nvidia geforce 9600 gt",
+  "nvidia gt 9800": "nvidia geforce 9800 gt",
+  "nvidia gt 8600": "nvidia geforce 8600 gt",
+  "nvidia gts 8800": "nvidia geforce 8800 gts",
+};
 const GPU_FACTORS = { sweep: 2, sameArchitecture: 1 };
 const INTENSITY = [16, 64];
 const DEFAULT_GPU_MODEL = "roofline-plus-resource-check";
 
 function variants(id, profile) {
-  const gpu = reference.gpu[id];
+  const canonicalId = LEGACY_GPU_ALIASES[id] ?? id;
+  const gpu = reference.gpu[canonicalId];
   if (!gpu) return [];
   // The discovery profile's existing GTX 1050 label explicitly selects the
   // desktop 2 GB SKU. A game's bare name leaves the retail variant open.
-  if (id === GTX_1050 && profile?.gpuAdapters?.some((part) => part.model === id && part.vram_mib === 2048)) {
+  if (canonicalId === GTX_1050 && profile?.gpuAdapters?.some((part) => part.model === canonicalId && part.vram_mib === 2048)) {
     return reference.gpu["nvidia gtx 1050 2gb"].variants;
   }
   if (profile?.cpu && gpu.hosts?.[profile.cpu]) {
@@ -32,8 +40,10 @@ export function hasGpuEstimate(id, profile) {
 export function gpuCapabilities(id, profile) {
   const parts = variants(id, profile);
   if (!parts.length) return {};
+  const architectures = new Set(parts.map((part) => part.architecture).filter(Boolean));
   return {
     memory: parts[0].memory,
+    ...(architectures.size === 1 ? { architecture: [...architectures][0] } : {}),
     featureLevel: parts.map((part) => part.featureLevel).sort()[0],
     featureLevelIsFloor: parts.some((part) => part.featureLevelIsFloor),
     ...(parts.every((part) => part.vramMiB) ? {

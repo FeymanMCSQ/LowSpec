@@ -1,6 +1,6 @@
 import { checkHardware, decodeTier, withMeasurements } from "../../runtime/compatibility.mjs";
 import { discoveryProfile } from "../hardware.mjs";
-import { compareHardware, HARDWARE_REFERENCE, hasGpuEstimate, modelComparator } from "./model.mjs";
+import { compareHardware, gpuCapabilities, HARDWARE_REFERENCE, hasGpuEstimate, modelComparator } from "./model.mjs";
 
 export const ASSESSMENT_VERSION = 3;
 export const ASSESSED_TYPES = ["tested", "minimum", "likely", "borderline", "unknown", "estimated", "below"];
@@ -10,9 +10,46 @@ const CLASSIFICATION = {
 };
 const MS_FEATURE_LEVELS = "https://learn.microsoft.com/en-us/windows/win32/direct3d11/overviews-direct3d-11-devices-downlevel-intro";
 const MS_SHARED_MEMORY = "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/calculating-graphics-memory";
+const INTEL_API_SUPPORT = "https://www.intel.com/content/www/us/en/support/articles/000005524/graphics.html";
+const AMD_API_SUPPORT = "https://www.amd.com/en/products/specifications/graphics.html";
+const NVIDIA_OPENGL_SUPPORT = "https://developer.nvidia.com/opengl-driver";
+const NVIDIA_VULKAN_SUPPORT = "https://developer.nvidia.com/vulkan-driver";
 const GPU_MANUFACTURER = {
   "intel iris xe 80 eu": "https://www.intel.com/content/www/us/en/products/sku/132221/intel-core-i51240p-processor-12m-cache-up-to-4-40-ghz/specifications.html",
   "intel iris xe 96 eu": "https://www.intel.com/content/www/us/en/products/sku/208921/intel-core-i71165g7-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+  "intel uhd graphics 620": "https://www.intel.com/content/www/us/en/products/sku/124967/specifications.html",
+  "intel hd graphics 4000": "https://www.intel.com/content/www/us/en/products/sku/65707/specifications.html",
+};
+const GPU_ARCHITECTURE_APIS = {
+  gen6: { opengl: 3.1, vulkan: null, openglSource: INTEL_API_SUPPORT, vulkanSource: INTEL_API_SUPPORT },
+  gen7: { opengl: 4.0, vulkan: null, openglSource: INTEL_API_SUPPORT, vulkanSource: INTEL_API_SUPPORT },
+  gen75: { opengl: 4.3, vulkan: null, openglSource: INTEL_API_SUPPORT, vulkanSource: INTEL_API_SUPPORT },
+  gen8: { opengl: 4.4, vulkan: null, openglSource: INTEL_API_SUPPORT, vulkanSource: INTEL_API_SUPPORT },
+  gen9: { opengl: 4.6, vulkan: 1.3, openglSource: INTEL_API_SUPPORT, vulkanSource: INTEL_API_SUPPORT },
+  gen95: { opengl: 4.6, vulkan: 1.3, openglSource: INTEL_API_SUPPORT, vulkanSource: INTEL_API_SUPPORT },
+  "xe-lp": { opengl: 4.6, vulkan: 1.3, openglSource: INTEL_API_SUPPORT, vulkanSource: INTEL_API_SUPPORT },
+  "xe-hpg": { opengl: 4.6, vulkan: 1.3, openglSource: INTEL_API_SUPPORT, vulkanSource: INTEL_API_SUPPORT },
+  terascale1: { opengl: 3.3, vulkan: null, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  terascale2: { opengl: 4.4, vulkan: null, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  terascale3: { opengl: 4.4, vulkan: null, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  gcn1: { opengl: 4.6, vulkan: 1.2, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  gcn2: { opengl: 4.6, vulkan: 1.2, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  gcn3: { opengl: 4.6, vulkan: 1.2, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  polaris: { opengl: 4.6, vulkan: 1.3, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  vega: { opengl: 4.6, vulkan: 1.3, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  rdna1: { opengl: 4.6, vulkan: 1.3, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  rdna2: { opengl: 4.6, vulkan: 1.3, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  rdna3: { opengl: 4.6, vulkan: 1.3, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  rdna35: { opengl: 4.6, vulkan: 1.3, openglSource: AMD_API_SUPPORT, vulkanSource: AMD_API_SUPPORT },
+  tesla: { opengl: 3.3, vulkan: null, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
+  fermi: { opengl: 4.6, vulkan: null, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
+  kepler: { opengl: 4.6, vulkan: 1.2, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
+  maxwell1: { opengl: 4.6, vulkan: 1.3, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
+  maxwell2: { opengl: 4.6, vulkan: 1.3, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
+  pascal: { opengl: 4.6, vulkan: 1.3, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
+  turing: { opengl: 4.6, vulkan: 1.3, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
+  ampere: { opengl: 4.6, vulkan: 1.3, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
+  ada: { opengl: 4.6, vulkan: 1.3, openglSource: NVIDIA_OPENGL_SUPPORT, vulkanSource: NVIDIA_VULKAN_SUPPORT },
 };
 const INTEL_E5200 = "https://cdrdv2-public.intel.com/840305/320469.pdf#page=16";
 const NO_RENDERING_BENCHMARKS = new Map();
@@ -116,13 +153,44 @@ function graphicsChecks(requirement, adapter, profile) {
     });
     else checks.push(unknown("unassessed_shader_model"));
   }
+  const caps = gpuCapabilities(adapter.model, profile);
+  const apiSupport = caps.architecture ? GPU_ARCHITECTURE_APIS[caps.architecture] : null;
   if (requirement.opengl) {
-    const source = GPU_MANUFACTURER[adapter.model];
-    checks.push(source && Number(requirement.opengl) <= 4.6
-      ? meets("listed_opengl_support", { required: requirement.opengl, sources: [source], capabilityOnly: true })
-      : unknown("unassessed_opengl"));
+    const required = Number(requirement.opengl);
+    const source = GPU_MANUFACTURER[adapter.model] || apiSupport?.openglSource;
+    const maxOpenGL = apiSupport?.opengl ?? (GPU_MANUFACTURER[adapter.model] ? 4.6 : null);
+    if (maxOpenGL != null && source && Number.isFinite(required)) {
+      if (required <= maxOpenGL) {
+        checks.push(meets("listed_opengl_support", { required: requirement.opengl, actual: maxOpenGL, sources: [source], capabilityOnly: true }));
+      } else {
+        checks.push({
+          state: "below", evidence: "insufficient_opengl", required: requirement.opengl, actual: maxOpenGL,
+          sources: [source], capabilityOnly: true,
+        });
+      }
+    } else {
+      checks.push(unknown("unassessed_opengl"));
+    }
   }
-  if (requirement.vulkan) checks.push(unknown("unassessed_vulkan"));
+  if (requirement.vulkan) {
+    const required = typeof requirement.vulkan === "boolean" ? 1.0 : Number(requirement.vulkan);
+    if (apiSupport && Number.isFinite(required)) {
+      if (apiSupport.vulkan != null && required <= apiSupport.vulkan) {
+        checks.push(meets("listed_vulkan_support", {
+          required: requirement.vulkan, actual: apiSupport.vulkan, sources: [apiSupport.vulkanSource], capabilityOnly: true,
+        }));
+      } else if (apiSupport.vulkan === null || required > apiSupport.vulkan) {
+        checks.push({
+          state: "below", evidence: "unsupported_vulkan", required: requirement.vulkan, actual: apiSupport.vulkan,
+          sources: [apiSupport.vulkanSource], capabilityOnly: true,
+        });
+      } else {
+        checks.push(unknown("unassessed_vulkan"));
+      }
+    } else {
+      checks.push(unknown("unassessed_vulkan"));
+    }
+  }
   return checks;
 }
 

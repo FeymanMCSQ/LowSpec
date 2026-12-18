@@ -40,6 +40,7 @@ GPU_FAMILIES = {
     "gtx 1060": ["gtx 1060 3gb", "gtx 1060 6gb"],
     "gtx 1050": ["gtx 1050 2gb", "gtx 1050 3gb"],
     "gt 1030": ["gt 1030 gddr5", "gt 1030 ddr4"],
+    "radeon hd 2600": ["radeon hd 2600 pro", "radeon hd 2600 xt"],
 }
 PAIRED_HOSTS = [
     ("hd graphics 4000", "i5-3317u", 350, 1050, [1333, 1600], [17, 17], "ark:65707"),

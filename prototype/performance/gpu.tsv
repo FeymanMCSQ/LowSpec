@@ -128,3 +128,17 @@ hd graphics 2000|gen6|24|||650:1350|1333:1333||35:95|10_1|intelgpu
 radeon rx 5500xt|rdna1|1408|88|32|1607:1845|224||130|12_1|amd
 radeon vega 7|vega|448|28||:2000|2400:4267||10:65|12_1|amdigpu
 radeon vega 10|vega|640|40||:1400|2133:2400||12:35|12_1|amdigpu
+arc a580|xe-hpg|3072|192|96|1700:2400|512||185|12_2|intelgpu
+arc a770|xe-hpg|4096|256|128|2100:2400|512:560||225|12_2|intelgpu
+arc a310|xe-hpg|768|48|24|2000:2450|124||75|12_2|intelgpu
+uhd graphics 730|xe-lp|192|||300:1450|3200:4800||35:65|12_1|intelgpu
+gt 420|fermi|48|8|4|700|28.8|1400|50|11_0|nvidia
+geforce 8800 gts|tesla|96|24|20|500|64|1200|143|10_0|nvidia
+geforce 8800 gts|tesla|128|64|16|650|62.1|1625|135|10_0|nvidia
+radeon hd 3850|terascale1|320|16|16|668|53.1:57.6||75|10_1|amd
+radeon hd 2600 pro|terascale1|120|8|4|600|12.8:22.4||35|10_0|amd
+radeon hd 2900 xt|terascale1|320|16|16|743|105.6||215|10_0|amd
+radeon hd 4870|terascale1|800|40|16|750|115.2||150|10_1|amd
+radeon hd 4830|terascale1|640|32|16|575|57.6||95|10_1|amd
+radeon hd 6950|terascale3|1408|88|32|800|160||200|11_0|amd
+radeon hd 6970|terascale3|1536|96|32|880|176||250|11_0|amd
