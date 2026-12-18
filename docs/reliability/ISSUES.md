@@ -115,6 +115,13 @@ The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. 
 
 **D1, D2 and C002** — [Discovery evidence](g3/HANDOFF.md) covers combined preferences, dates, rankings and exhaustive retrieval. Assess the change in compatibility mix, lower group diversity at 20 and non-game software among popular results. Independent human usefulness and gameplay precision are unresolved. Favourite similarity remains out of scope.
 
+## G4 review · 2026-12-18
+
+- **U1 · addressed in candidate `5c55de8` (pending review & production verification).** Client no longer sends `fallback=1`; zero-match compatibility views preserve the user's chosen mode, display zero cards, explain available evidence counts, and require explicit opt-in broadening. Non-recommended views (`all`, `unknown`, `below`, `estimated`) show an explicit notice.
+- **U2 · addressed in candidate `5c55de8`.** `Sandbox` remains visible before menu scroll in `More genres`, is filterable via the new `#genre-filter` search input, and is selectable in `Genre` and `Prefer in Best Match`. Quick-sort controls, active-filter chips, inline year validation and a `Recent releases (2020+)` shortcut expose G3/C002 controls without vertical bloat at 1366×768.
+- **U3 · addressed in candidate `5c55de8`.** Added paginated `format=json` export (`lowspec-games-export-v1`), `verdict_label` in CSV/JSON, and `Copy for Discord` (catalogue + game detail), sharing one verdict/reason source with cards and detail pages while retaining cancellation, snapshot checks, formula-safe CSV cells and privacy.
+- **C001, C002 & G0-A01 · open for human observation and production verification.** [G4 workflow evidence](g4/workflow.json) records C001 (142 Sandbox 2020+ Best matches, 0 unknown/failed) and C002 (exact match to G3 popular/rated/gems/recent2020 counts and top-5 IDs) across 1440×900, 1366×768 and 390×844. Independent human comprehension and task completion remain open under G0-A01.
+
 ## Ongoing intake
 
 Append an anonymous ID, configuration, preferences, expected and observed behaviour, release marker if known, permissions, sanitised evidence and reproduction, severity, affected subsystem, hypotheses, confirmed cause, regression ID, assigned gate, correction and production verification status. Never attach raw reports, identifying data or private correspondence. Reproduce recurring and consequential cases, search for affected cohorts and measure before and after. Record review separately and only close after authorised production verification. Escalate priority changes to Safi.

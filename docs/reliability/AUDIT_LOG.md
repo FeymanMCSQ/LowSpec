@@ -99,3 +99,15 @@ Safi relayed acceptance of the [76e2147 implementation and Worth trying trade-of
 Safi instructed a push and deployment through G3. Main advanced from `13984c39a024fa756dcd559a1f8a3b920aa7ba94` to [e361bc3](https://github.com/FeymanMCSQ/LowSpec/commit/e361bc3f11cc9b39fd26f3b27c6a205812a50a7c). [Production](https://lowspec-azure.vercel.app/release.json) matched the commit, approved snapshot `921589ebd591759d3b42c295` (154,152 titles), bundle `eeeb7a5144e99a2ad43e6c6f1086605fcc70a0df09cae99436d02ea033264166` and frontend `edbf121b80abac8d6bccd2e70cb9af1d1e1f6ea35370899ef706b2acf0ffb0e0`.
 
 `npm run prepare:release` passed 64 Python, 84 Node, 26 browser and five parity tests. `npm run prepare:release -- --live` passed five parity tests including desktop and mobile. Both skipped the duplicate mobile API run. [C001 Best Match and four C002 sorts](g3/coverage.json) matched live totals, first five IDs and page eligibility. No rollback indicated. The approved catalogue was reused. Preserve the historical rebuild discrepancy and all outstanding empirical and independent review requirements.
+
+## G3 · CONDITIONAL PASS · CLOSED · 2026-12-18
+
+Safi relayed the independent technical auditor's conditional pass for G3 (`3fcf091` / `e361bc3`, with owner-directed production release recorded at `27a1bc6`). Keep G3 ranking and G2b prediction logic fixed. Preserve all earlier empirical limitations, closed holdouts, G0-A01, C002 gameplay calibration and the historical rebuild discrepancy.
+
+## Owner authorisation · G4 · 2026-12-18
+
+Safi separately authorised G4 — Customer Workflow on a new local development branch starting from `reliability/g3-discovery` at `27a1bc6`, with automatic deployment disabled, preserving G3 ranking and G2b prediction logic. No deployment, push, expenditure or G5 progression authorised.
+
+## G4 · READY_FOR_INDEPENDENT_REVIEW · 2026-12-18
+
+[Implementer handoff for 5c55de8](g4/HANDOFF.md) on local branch `reliability/g4-workflow` (`vercel.json` deployment disabled). Preserved G3 ranking and G2b prediction logic with zero diff and exact 154,152-title `g3_coverage.mjs` agreement. Eliminated silent fallback (U1) in favour of mode preservation and explicit broadening, added quick-sort, active filter chips, year validation, recent-releases shortcut and genre filter (U2/C002), implemented paginated JSON export and Discord-friendly copy agreeing across cards, detail, CSV and JSON (U3), aligned verdict explanations and fixed mobile dual-GPU selection focus overlap. `npm run prepare:release` passed 64 Python, 87 Node, 28 E2E and 5/6 parity tests (1 intentional skip); [workflow harness](g4/workflow.json) passed 27/27 desktop, laptop and mobile checks. Independent human usability and comprehension remain open under G0-A01. No push, deploy, spend or G5 progression.

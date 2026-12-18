@@ -1,0 +1,451 @@
+{
+  "gate": "G4",
+  "protocol": "Protocol F — scripted browser workflow verification (human comprehension remains open under G0-A01)",
+  "bundle": {
+    "snapshot": "921589ebd591759d3b42c295",
+    "games": 154152,
+    "bundle": "eeeb7a5144e99a2ad43e6c6f1086605fcc70a0df09cae99436d02ea033264166"
+  },
+  "results": [
+    {
+      "device": "Desktop Chrome 1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "initialAndMethod": {
+          "passed": true,
+          "noHorizontalOverflow": true,
+          "firstRowVisible": true
+        },
+        "sandboxDiscoverability": {
+          "passed": true,
+          "visibleBeforeMenuScroll": true
+        },
+        "manualAndAmbiguity": {
+          "passed": true,
+          "variantBlocked": true,
+          "hostResolvedGpu": "Intel UHD Graphics 24EU"
+        },
+        "dxdiagDualGpu": {
+          "passed": true,
+          "choicesPresented": [
+            "Intel Iris Xe · 80 EU",
+            "NVIDIA GeForce RTX 4060 Laptop GPU"
+          ],
+          "selectedGpu": "Intel Iris Xe · 80 EU"
+        },
+        "noSilentFallback": {
+          "passed": true,
+          "preservedView": "best",
+          "emptyCardCount": 0,
+          "broadenedTotal": 1764,
+          "nonRecommendedNoticeShown": true
+        },
+        "modePreservationAndTitleSearch": {
+          "passed": true,
+          "preservedViewOnGenreClick": "actionable",
+          "knownFailure4000Verdict": "Known incompatibility",
+          "restoredViewAfterTitleClear": "actionable"
+        },
+        "preferencesExportsAndBackNav": {
+          "passed": true,
+          "filteredTotal": 203,
+          "lastPage": 9,
+          "csvRows": 203,
+          "jsonRows": 203,
+          "discordCatalogueLength": 1493,
+          "discordDetailLength": 657,
+          "cardDetailExportAgreement": true,
+          "backNavigationPreservedPageAndFilters": true
+        },
+        "c001": {
+          "passed": true,
+          "view": "best",
+          "shown": 142,
+          "actionable": 27,
+          "borderline": 115,
+          "top5": [
+            [
+              833360,
+              "Star Valor",
+              "Worth trying"
+            ],
+            [
+              1902640,
+              "Ruins of Majika",
+              "Worth trying"
+            ],
+            [
+              1169040,
+              "Necesse",
+              "Worth trying"
+            ],
+            [
+              2617700,
+              "Tinkerlands",
+              "Worth trying"
+            ],
+            [
+              1500760,
+              "Scraplers",
+              "Likely playable"
+            ]
+          ],
+          "zeroUnknownOrFailedInBest": true
+        },
+        "c002": {
+          "passed": true,
+          "popular": {
+            "shown": 18638,
+            "top5": [
+              105600,
+              431960,
+              413150,
+              227300,
+              322330
+            ]
+          },
+          "rated": {
+            "shown": 18638,
+            "top5": [
+              2070550,
+              1089980,
+              620,
+              1118200,
+              413150
+            ]
+          },
+          "gems": {
+            "shown": 18638,
+            "top5": [
+              1668190,
+              2857730,
+              2781210,
+              2769210,
+              2736480
+            ]
+          },
+          "recent2020": {
+            "shown": 11721,
+            "top5": [
+              2698140,
+              3788110,
+              3911720,
+              4359360,
+              1802240
+            ]
+          },
+          "noHorizontalOverflow": true
+        }
+      }
+    },
+    {
+      "device": "Desktop 1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "checks": {
+        "initialAndMethod": {
+          "passed": true,
+          "noHorizontalOverflow": true,
+          "firstRowVisible": true
+        },
+        "sandboxDiscoverability": {
+          "passed": true,
+          "visibleBeforeMenuScroll": true
+        },
+        "manualAndAmbiguity": {
+          "passed": true,
+          "variantBlocked": true,
+          "hostResolvedGpu": "Intel UHD Graphics 24EU"
+        },
+        "dxdiagDualGpu": {
+          "passed": true,
+          "choicesPresented": [
+            "Intel Iris Xe · 80 EU",
+            "NVIDIA GeForce RTX 4060 Laptop GPU"
+          ],
+          "selectedGpu": "Intel Iris Xe · 80 EU"
+        },
+        "noSilentFallback": {
+          "passed": true,
+          "preservedView": "best",
+          "emptyCardCount": 0,
+          "broadenedTotal": 1764,
+          "nonRecommendedNoticeShown": true
+        },
+        "modePreservationAndTitleSearch": {
+          "passed": true,
+          "preservedViewOnGenreClick": "actionable",
+          "knownFailure4000Verdict": "Known incompatibility",
+          "restoredViewAfterTitleClear": "actionable"
+        },
+        "preferencesExportsAndBackNav": {
+          "passed": true,
+          "filteredTotal": 203,
+          "lastPage": 9,
+          "csvRows": 203,
+          "jsonRows": 203,
+          "discordCatalogueLength": 1493,
+          "discordDetailLength": 657,
+          "cardDetailExportAgreement": true,
+          "backNavigationPreservedPageAndFilters": true
+        },
+        "c001": {
+          "passed": true,
+          "view": "best",
+          "shown": 142,
+          "actionable": 27,
+          "borderline": 115,
+          "top5": [
+            [
+              833360,
+              "Star Valor",
+              "Worth trying"
+            ],
+            [
+              1902640,
+              "Ruins of Majika",
+              "Worth trying"
+            ],
+            [
+              1169040,
+              "Necesse",
+              "Worth trying"
+            ],
+            [
+              2617700,
+              "Tinkerlands",
+              "Worth trying"
+            ],
+            [
+              1500760,
+              "Scraplers",
+              "Likely playable"
+            ]
+          ],
+          "zeroUnknownOrFailedInBest": true
+        },
+        "c002": {
+          "passed": true,
+          "popular": {
+            "shown": 18638,
+            "top5": [
+              105600,
+              431960,
+              413150,
+              227300,
+              322330
+            ]
+          },
+          "rated": {
+            "shown": 18638,
+            "top5": [
+              2070550,
+              1089980,
+              620,
+              1118200,
+              413150
+            ]
+          },
+          "gems": {
+            "shown": 18638,
+            "top5": [
+              1668190,
+              2857730,
+              2781210,
+              2769210,
+              2736480
+            ]
+          },
+          "recent2020": {
+            "shown": 11721,
+            "top5": [
+              2698140,
+              3788110,
+              3911720,
+              4359360,
+              1802240
+            ]
+          },
+          "noHorizontalOverflow": true
+        }
+      }
+    },
+    {
+      "device": "Mobile Pixel 7 390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "initialAndMethod": {
+          "passed": true,
+          "noHorizontalOverflow": true,
+          "firstRowVisible": true
+        },
+        "sandboxDiscoverability": {
+          "passed": true,
+          "visibleBeforeMenuScroll": true
+        },
+        "manualAndAmbiguity": {
+          "passed": true,
+          "variantBlocked": true,
+          "hostResolvedGpu": "Intel UHD Graphics 24EU"
+        },
+        "dxdiagDualGpu": {
+          "passed": true,
+          "choicesPresented": [
+            "Intel Iris Xe · 80 EU",
+            "NVIDIA GeForce RTX 4060 Laptop GPU"
+          ],
+          "selectedGpu": "Intel Iris Xe · 80 EU"
+        },
+        "noSilentFallback": {
+          "passed": true,
+          "preservedView": "best",
+          "emptyCardCount": 0,
+          "broadenedTotal": 1764,
+          "nonRecommendedNoticeShown": true
+        },
+        "modePreservationAndTitleSearch": {
+          "passed": true,
+          "preservedViewOnGenreClick": "actionable",
+          "knownFailure4000Verdict": "Known incompatibility",
+          "restoredViewAfterTitleClear": "actionable"
+        },
+        "preferencesExportsAndBackNav": {
+          "passed": true,
+          "filteredTotal": 203,
+          "lastPage": 9,
+          "csvRows": 203,
+          "jsonRows": 203,
+          "discordCatalogueLength": 1493,
+          "discordDetailLength": 657,
+          "cardDetailExportAgreement": true,
+          "backNavigationPreservedPageAndFilters": true
+        },
+        "c001": {
+          "passed": true,
+          "view": "best",
+          "shown": 142,
+          "actionable": 27,
+          "borderline": 115,
+          "top5": [
+            [
+              833360,
+              "Star Valor",
+              "Worth trying"
+            ],
+            [
+              1902640,
+              "Ruins of Majika",
+              "Worth trying"
+            ],
+            [
+              1169040,
+              "Necesse",
+              "Worth trying"
+            ],
+            [
+              2617700,
+              "Tinkerlands",
+              "Worth trying"
+            ],
+            [
+              1500760,
+              "Scraplers",
+              "Likely playable"
+            ]
+          ],
+          "zeroUnknownOrFailedInBest": true
+        },
+        "c002": {
+          "passed": true,
+          "popular": {
+            "shown": 18638,
+            "top5": [
+              105600,
+              431960,
+              413150,
+              227300,
+              322330
+            ]
+          },
+          "rated": {
+            "shown": 18638,
+            "top5": [
+              2070550,
+              1089980,
+              620,
+              1118200,
+              413150
+            ]
+          },
+          "gems": {
+            "shown": 18638,
+            "top5": [
+              1668190,
+              2857730,
+              2781210,
+              2769210,
+              2736480
+            ]
+          },
+          "recent2020": {
+            "shown": 11721,
+            "top5": [
+              2698140,
+              3788110,
+              3911720,
+              4359360,
+              1802240
+            ]
+          },
+          "noHorizontalOverflow": true
+        }
+      }
+    }
+  ],
+  "c001Probes": [
+    {
+      "appid": 105600,
+      "name": "Terraria",
+      "type": "borderline",
+      "verdict": "Worth trying"
+    },
+    {
+      "appid": 413150,
+      "name": "Stardew Valley",
+      "type": "borderline",
+      "verdict": "Worth trying"
+    },
+    {
+      "appid": 1169040,
+      "name": "Necesse",
+      "type": "borderline",
+      "verdict": "Worth trying"
+    },
+    {
+      "appid": 2373630,
+      "name": "Moonring",
+      "type": "unknown",
+      "verdict": "Compatibility uncertain"
+    },
+    {
+      "appid": 333640,
+      "name": "Caves of Qud",
+      "type": "unknown",
+      "verdict": "Compatibility uncertain"
+    },
+    {
+      "appid": 1621690,
+      "name": "Core Keeper",
+      "type": "estimated",
+      "verdict": "Below estimated requirements"
+    }
+  ]
+}
