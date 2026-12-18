@@ -121,6 +121,7 @@ The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. 
 - **U2 · addressed in candidate `5c55de8`.** `Sandbox` remains visible before menu scroll in `More genres`, is filterable via the new `#genre-filter` search input, and is selectable in `Genre` and `Prefer in Best Match`. Quick-sort controls, active-filter chips, inline year validation and a `Recent releases (2020+)` shortcut expose G3/C002 controls without vertical bloat at 1366×768.
 - **U3 · addressed in candidate `5c55de8`.** Added paginated `format=json` export (`lowspec-games-export-v1`), `verdict_label` in CSV/JSON, and `Copy for Discord` (catalogue + game detail), sharing one verdict/reason source with cards and detail pages while retaining cancellation, snapshot checks, formula-safe CSV cells and privacy.
 - **C001, C002 & G0-A01 · open for human observation and production verification.** [G4 workflow evidence](g4/workflow.json) records C001 (142 Sandbox 2020+ Best matches, 0 unknown/failed) and C002 (exact match to G3 popular/rated/gems/recent2020 counts and top-5 IDs) across 1440×900, 1366×768 and 390×844. Independent human comprehension and task completion remain open under G0-A01.
+- **G4 audit corrections (`6905a50`) · verified.** Corrected `showCollection()` so `unknown`, `below`, and `estimated` views use accurate mode-specific headings and never `"Game recommendations"`, and persisted `viewBeforeTitle` across `browse-return` session storage, `restoreBrowse()`, and full page reloads, verified on desktop and mobile.
 
 ## Ongoing intake
 

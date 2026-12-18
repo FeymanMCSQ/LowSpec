@@ -2,7 +2,7 @@
 
 [Product contract](../PRODUCT_SPEC.md) · [Protocol](../RECOMMENDATION_EVALUATION.md) · [State](STATE.md) · [Issues](ISSUES.md) · [Audit log](AUDIT_LOG.md)
 
-**G4 alone is authorised.** G3 received a conditional pass after owner-directed production release at `27a1bc6`. Keep G3 ranking and G2b predictions fixed and previous holdouts closed. G5A and G5B require explicit progression. Preserve historical evidence, use approved data in shared production paths and keep cost at zero.
+**G5A alone is authorised.** G4 completed independent audit with two bounded corrections verified at `6905a50`. Keep G3 ranking and G2b predictions fixed and previous holdouts closed. G5B requires separate independent G5A review and explicit release authorisation. Preserve historical evidence, use approved data in shared production paths and keep cost at zero.
 
 At each stop, freeze a candidate SHA and data hashes. Compare it with G0 and the last approved candidate on identical inputs, including losses, subgroup results and failed cases. Publish permitted evidence, test and skip counts, open issues and a reproduction guide on an authorised branch. Record the independent outcome and owner decision separately. Block on a mandatory violation, data leak, inaccessible eligible titles or unreviewed material regression. Insufficient labels means insufficient evidence for a quality claim.
 

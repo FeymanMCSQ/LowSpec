@@ -45,9 +45,14 @@
         },
         "modePreservationAndTitleSearch": {
           "passed": true,
+          "nonRecommendedHeadings": {
+            "unknown": "Uncertain or unassessed",
+            "below": "Known incompatibilities",
+            "estimated": "Below estimated requirements"
+          },
           "preservedViewOnGenreClick": "actionable",
           "knownFailure4000Verdict": "Known incompatibility",
-          "restoredViewAfterTitleClear": "actionable"
+          "restoredViewAfterDetailAndReload": "actionable"
         },
         "preferencesExportsAndBackNav": {
           "passed": true,
@@ -179,9 +184,14 @@
         },
         "modePreservationAndTitleSearch": {
           "passed": true,
+          "nonRecommendedHeadings": {
+            "unknown": "Uncertain or unassessed",
+            "below": "Known incompatibilities",
+            "estimated": "Below estimated requirements"
+          },
           "preservedViewOnGenreClick": "actionable",
           "knownFailure4000Verdict": "Known incompatibility",
-          "restoredViewAfterTitleClear": "actionable"
+          "restoredViewAfterDetailAndReload": "actionable"
         },
         "preferencesExportsAndBackNav": {
           "passed": true,
@@ -313,9 +323,14 @@
         },
         "modePreservationAndTitleSearch": {
           "passed": true,
+          "nonRecommendedHeadings": {
+            "unknown": "Uncertain or unassessed",
+            "below": "Known incompatibilities",
+            "estimated": "Below estimated requirements"
+          },
           "preservedViewOnGenreClick": "actionable",
           "knownFailure4000Verdict": "Known incompatibility",
-          "restoredViewAfterTitleClear": "actionable"
+          "restoredViewAfterDetailAndReload": "actionable"
         },
         "preferencesExportsAndBackNav": {
           "passed": true,

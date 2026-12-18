@@ -60,3 +60,13 @@ npm run prepare:release
 node --experimental-sqlite scripts/reliability/g4.mjs --check
 node --experimental-sqlite scripts/reliability/g3_coverage.mjs
 ```
+
+## Independent audit corrections (`6905a5003be08b808cb006bc0a3829be5446467e`)
+
+The independent audit of `5c55de8` identified two bounded defects:
+1. `showCollection()` in [app.mjs](../../../prototype/public/app.mjs) fell back to `"Game recommendations"` for `unknown`, `below`, and `estimated` views. Corrected with explicit mode-specific headings (`Uncertain or unassessed` / `Compatibility unknown`, `Known incompatibilities` / `Below stated minimum`, `Below estimated requirements`).
+2. `viewBeforeTitle` was not saved in `browse-return` session storage or restored by `restoreBrowse()`. Corrected by saving `viewBeforeTitle` in `lowspec-browse-return` and active-title `lowspec-title-return` session storage and restoring it in `restoreBrowse()` across navigation and full page reload.
+
+- **Corrected frontend digest:** `179ecb0ae56bf6c60406d6442ba686cb393facaca1e7e28db207c4d445f4ef44`
+- **Updated [workflow.json](workflow.json) (LF) SHA-256:** `67ee738bb6d6caa637bd48acf8ba09cf724aad5c85eb14bc23a6783a49222988`
+- **Verified regressions:** Desktop and mobile regressions passed in [discovery.spec.mjs](../../../prototype/e2e/discovery.spec.mjs), [release.spec.mjs](../../../prototype/parity/release.spec.mjs), and all 3 viewports of [g4.mjs](../../../scripts/reliability/g4.mjs). G3 ranking and G2b predictions remain unchanged.

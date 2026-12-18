@@ -111,3 +111,18 @@ Safi separately authorised G4 — Customer Workflow on a new local development b
 ## G4 · READY_FOR_INDEPENDENT_REVIEW · 2026-12-18
 
 [Implementer handoff for 5c55de8](g4/HANDOFF.md) on local branch `reliability/g4-workflow` (`vercel.json` deployment disabled). Preserved G3 ranking and G2b prediction logic with zero diff and exact 154,152-title `g3_coverage.mjs` agreement. Eliminated silent fallback (U1) in favour of mode preservation and explicit broadening, added quick-sort, active filter chips, year validation, recent-releases shortcut and genre filter (U2/C002), implemented paginated JSON export and Discord-friendly copy agreeing across cards, detail, CSV and JSON (U3), aligned verdict explanations and fixed mobile dual-GPU selection focus overlap. `npm run prepare:release` passed 64 Python, 87 Node, 28 E2E and 5/6 parity tests (1 intentional skip); [workflow harness](g4/workflow.json) passed 27/27 desktop, laptop and mobile checks. Independent human usability and comprehension remain open under G0-A01. No push, deploy, spend or G5 progression.
+
+## G4 · Independent audit findings & bounded corrections · 2026-12-18
+
+Safi relayed the independent technical audit of `5c55de8` / `ee9c4e1`, requiring two bounded corrections before G5A:
+1. `showCollection()` in [app.mjs](../../prototype/public/app.mjs) could assign the heading `"Game recommendations"` to `unknown`, `below`, and `estimated` views.
+2. `viewBeforeTitle` was not persisted through `browse-return` session storage and `restoreBrowse()`, so `Recommended` → title search → game detail → `Browse games` → clear title lost `Recommended`.
+
+**Correction (`6905a5003be08b808cb006bc0a3829be5446467e`):**
+- Added explicit mode-specific headings in `showCollection()` so `unknown`, `below`, and `estimated` never display `"Game recommendations"` (`Uncertain or unassessed` / `Compatibility unknown`, `Known incompatibilities` / `Below stated minimum`, `Below estimated requirements`).
+- Persisted `viewBeforeTitle` in `browse-return` session storage (`lowspec-browse-return`), added reload-safe `lowspec-title-return` session persistence while a title search is active, and restored `viewBeforeTitle` in `restoreBrowse()` across navigation and full page reloads.
+- Verified desktop and mobile regression tests in `discovery.spec.mjs`, `release.spec.mjs` (full catalogue + reload), and refreshed [workflow.json](g4/workflow.json) across 1440×900, 1366×768, and 390×844 (frontend digest `179ecb0ae56bf6c60406d6442ba686cb393facaca1e7e28db207c4d445f4ef44`, workflow SHA-256 `67ee738bb6d6caa637bd48acf8ba09cf724aad5c85eb14bc23a6783a49222988`). Preserved G3 ranking and G2b predictions with zero diff.
+
+## Owner authorisation · G5A · 2026-12-18
+
+Safi separately authorised progression to G5A — Integration and Verification upon completion and verification of the two bounded G4 corrections, with a push to a deployment-disabled review branch for independent audit. No production merge, deployment, spending or G5B authorised.
