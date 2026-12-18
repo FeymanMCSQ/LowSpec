@@ -25,9 +25,9 @@ export async function discoveryFeatures(db) {
   }
 }
 
-function genrePredicate(genreBit) {
-  return genreBit ? "d.appid IN (SELECT appid FROM discovery_genre_members WHERE mask & ? <> 0)"
-    : "(i.genre = '' OR EXISTS (SELECT 1 FROM json_each(d.genres) WHERE value = i.genre))";
+function genrePredicate(genreBit, hasGenre) {
+  if (genreBit) return "d.appid IN (SELECT appid FROM discovery_genre_members WHERE mask & ? <> 0)";
+  return hasGenre ? "EXISTS (SELECT 1 FROM json_each(d.genres) WHERE value = i.genre)" : "1";
 }
 
 // Only fixed SQL fragments and local bit offsets enter the query text.
@@ -35,8 +35,9 @@ function genrePredicate(genreBit) {
 function ordering(config, hardware) {
   const { ranked, prefer, sort, fromYear, toYear } = config;
   if (!ranked) return {
-    join: "", fields: "0 AS priority", dates: "", args: [],
+    join: "", fields: ", 0 AS priority", visibleJoin: "", visibleFields: "", dates: "", args: [],
     order: hardware ? "v.grade, v.actionable DESC, v.rank, v.position, v.appid" : "position, appid",
+    visibleOrder: hardware ? "v.grade, v.actionable DESC, v.rank, v.position, v.appid" : "position, appid",
   };
   const rating = "(coalesce(idx.positive,0)+30.0)/(coalesce(idx.volume,0)+50)";
   const popularity = "log10(1+coalesce(idx.volume,0))";
@@ -52,48 +53,59 @@ function ordering(config, hardware) {
     gems: `CASE WHEN idx.volume > 0 THEN ${rating} - 0.12 * max(0,${popularity}-2) END`,
   }[sort];
   const grade = hardware && sort === "best";
+  const dates = (fromYear ? " AND idx.released >= ?" : "") + (toYear ? " AND idx.released <= ?" : "");
+  const deferJoin = hardware && !dates;
+  const orderFor = (expr) => grade
+    ? `CASE WHEN v.actionable OR v.grade=3 THEN 0 ELSE 1 END, (${expr} + 0.14*v.actionable - 0.012*(v.rank%10)) DESC, v.rank, v.position, v.appid`
+    : hardware ? `${expr} DESC, v.position, v.appid` : "priority DESC, position, appid";
   return {
-    join: "LEFT JOIN discovery_genre_members idx ON idx.appid = d.appid",
-    fields: priority + " AS priority",
-    dates: (fromYear ? " AND idx.released >= ?" : "") + (toYear ? " AND idx.released <= ?" : ""),
+    join: deferJoin ? "" : "LEFT JOIN discovery_genre_members idx ON idx.appid = d.appid",
+    fields: deferJoin ? "" : `, ${priority} AS priority`,
+    visibleJoin: deferJoin ? "LEFT JOIN discovery_genre_members idx ON idx.appid = v.appid" : "",
+    visibleFields: deferJoin ? `, ${priority} AS priority` : "",
+    dates,
     args: [...(fromYear ? [Number(fromYear) * 10000 + 101] : []), ...(toYear ? [Number(toYear) * 10000 + 1231] : [])],
-    order: grade
-      ? "CASE WHEN v.actionable OR v.grade=3 THEN 0 ELSE 1 END, (v.priority + 0.14*v.actionable - 0.012*(v.rank%10)) DESC, v.rank, v.position, v.appid"
-      : hardware ? "v.priority DESC, v.position, v.appid" : "priority DESC, position, appid",
+    visibleOrder: orderFor(deferJoin ? priority : "v.priority"),
+    order: orderFor("v.priority"),
   };
 }
 
-const selectPage = (genreBit, plan) => `
+const selectPage = (genreBit, plan, { hasGenre, hasTitle }) => `
 WITH input AS (
   SELECT ? AS cpu, ? AS gpu, ? AS ram_mib, ? AS genre, ? AS budget, ? AS cap,
     ? AS requested_view, ? AS requested_page, ? AS fallback, CAST(? AS INTEGER) AS page_size, ? AS title
 ), grades AS MATERIALIZED (
   SELECT CAST(key AS INTEGER) + 1 AS group_id, CAST(value AS INTEGER) AS rank
   FROM json_each(?)
-), candidates AS MATERIALIZED (
-  SELECT d.appid, d.position, grades.rank, m.observation, ${plan.fields},
-    CASE WHEN i.title <> '' AND (d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title) THEN 0 ELSE 1 END AS exact_match,
-    CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN 0 ELSE grades.rank / 10 END AS grade,
-    CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN
-           coalesce(json_array_length(m.observation, '$.runs'), 0) > 0 AND NOT EXISTS (
-             SELECT 1 FROM json_each(m.observation, '$.runs')
-             WHERE coalesce(json_type(value, '$.average_fps'), '') NOT IN ('integer','real')
-                OR json_extract(value, '$.average_fps') < 30)
-         ELSE grades.rank / 10 IN (1, 2) END AS actionable
-  FROM grades JOIN discovery_titles d USING (group_id)
-  ${plan.join}
-  CROSS JOIN input i
-  LEFT JOIN measurements m ON m.appid = d.appid AND m.cpu = i.cpu AND m.gpu = i.gpu AND m.ram_mib = i.ram_mib
-  WHERE ${genrePredicate(genreBit)} ${plan.dates}
-    AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
-    AND (i.title = '' OR instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)
+), measured AS MATERIALIZED (
+  SELECT m.appid, m.observation,
+    coalesce(json_array_length(m.observation, '$.runs'), 0) > 0 AND NOT EXISTS (
+      SELECT 1 FROM json_each(m.observation, '$.runs')
+      WHERE coalesce(json_type(value, '$.average_fps'), '') NOT IN ('integer','real')
+         OR json_extract(value, '$.average_fps') < 30) AS measured_actionable
+  FROM measurements m CROSS JOIN input i
+  WHERE m.cpu = i.cpu AND m.gpu = i.gpu AND m.ram_mib = i.ram_mib
 ), filtered AS MATERIALIZED (
-  SELECT candidates.*, CASE requested_view
-    WHEN 'all' THEN 1 WHEN 'best' THEN actionable OR grade = 3 WHEN 'actionable' THEN actionable
-    WHEN 'tested' THEN grade = 0 WHEN 'minimum' THEN grade = 1 WHEN 'likely' THEN grade = 2
-    WHEN 'borderline' THEN grade = 3 WHEN 'unknown' THEN grade = 4 WHEN 'estimated' THEN grade = 5
-    WHEN 'below' THEN grade = 6 ELSE 0 END AS matches_view
-  FROM candidates CROSS JOIN input
+  SELECT base.*,
+    CASE requested_view
+      WHEN 'all' THEN 1 WHEN 'best' THEN actionable OR grade = 3 WHEN 'actionable' THEN actionable
+      WHEN 'tested' THEN grade = 0 WHEN 'minimum' THEN grade = 1 WHEN 'likely' THEN grade = 2
+      WHEN 'borderline' THEN grade = 3 WHEN 'unknown' THEN grade = 4 WHEN 'estimated' THEN grade = 5
+      WHEN 'below' THEN grade = 6 ELSE 0 END AS matches_view
+  FROM (
+    SELECT d.appid, d.position, grades.rank, m.observation, i.requested_view${plan.fields},
+      ${hasTitle ? "CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END" : "1"} AS exact_match,
+      CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN 0 ELSE grades.rank / 10 END AS grade,
+      CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN m.measured_actionable
+           ELSE grades.rank / 10 IN (1, 2) END AS actionable
+    FROM grades JOIN discovery_titles d USING (group_id)
+    ${plan.join}
+    CROSS JOIN input i
+    LEFT JOIN measured m ON m.appid = d.appid
+    WHERE ${genrePredicate(genreBit, hasGenre)} ${plan.dates}
+      AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
+      ${hasTitle ? "AND (instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)" : ""}
+  ) base
 ), totals AS (
   SELECT count(*) AS total, count(*) FILTER (WHERE actionable) AS actionable,
     count(*) FILTER (WHERE grade = 0) AS tested, count(*) FILTER (WHERE grade = 1) AS minimum,
@@ -111,10 +123,11 @@ WITH input AS (
     min(requested_page, max(1, (shown + page_size - 1) / page_size)) AS page
   FROM selected
 ), visible AS (
-  SELECT v.*
+  SELECT v.*${plan.visibleFields}
   FROM filtered v CROSS JOIN nav n
+  ${plan.visibleJoin}
   WHERE v.matches_view OR n.view = 'all'
-  ORDER BY exact_match, ${plan.order}
+  ORDER BY v.exact_match, ${plan.visibleOrder}
   LIMIT (SELECT page_size FROM nav) OFFSET (SELECT (page - 1) * page_size FROM nav)
 )
 SELECT n.*, t.*, v.observation, r.era
@@ -194,12 +207,12 @@ export async function browseCatalogue(db, config, genreBit, size = PAGE_SIZE) {
   const { results } = await db.prepare(`
     WITH input AS (SELECT ? AS genre, ? AS budget, ? AS cap, ? AS title, ? AS requested_page, CAST(? AS INTEGER) AS page_size),
     candidates AS MATERIALIZED (
-      SELECT d.appid, d.position, ${plan.fields},
-        CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END AS exact_match
+      SELECT d.appid, d.position${plan.fields},
+        ${title ? "CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END" : "1"} AS exact_match
       FROM discovery_titles d ${plan.join} CROSS JOIN input i
-      WHERE ${genrePredicate(genreBit)} ${plan.dates}
+      WHERE ${genrePredicate(genreBit, Boolean(genre))} ${plan.dates}
         AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
-        AND (i.title = '' OR instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)
+        ${title ? "AND (instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)" : ""}
     ), totals AS (
       SELECT c.total, (c.total + i.page_size - 1) / i.page_size AS pages, i.requested_page, i.page_size
       FROM (SELECT count(*) AS total FROM candidates) c CROSS JOIN input i
@@ -226,7 +239,7 @@ export async function searchCatalogue(db, info, config, genreBit, size = PAGE_SI
   const grades = await groupGrades(db, info, config, assess);
   const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
   const plan = ordering(config, true);
-  const { results } = await db.prepare(selectPage(genreBit, plan)).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
+  const { results } = await db.prepare(selectPage(genreBit, plan, { hasGenre: Boolean(genre), hasTitle: Boolean(title) })).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
     view, page, Number(browseFallback), size, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : []), ...plan.args).all();
   const summary = results[0];
   return {

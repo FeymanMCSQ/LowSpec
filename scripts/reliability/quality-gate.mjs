@@ -5,7 +5,6 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve as absolutePath } from "node:path";
 import { fileURLToPath } from "node:url";
-import { discoveryProfile } from "../../prototype/hardware.mjs";
 import { assessmentFor } from "../../prototype/performance/assessment.mjs";
 import { HARDWARE_REFERENCE, compareHardware } from "../../prototype/performance/model.mjs";
 import { checkHardware, makeProfile } from "../../runtime/compatibility.mjs";
@@ -28,9 +27,9 @@ const THRESHOLDS = {
   maxInvalidH4Bounds: 0,
   maxMandatoryViolations: 0,
   maxPrivacyLeaks: 0,
-  maxColdMedianMs: 5000,
-  maxWarmRepeatMedianMs: 1500,
-  maxWarmFilteredMedianMs: 1000,
+  maxColdMedianMs: 3500,
+  maxWarmRepeatMedianMs: 900,
+  maxWarmFilteredMedianMs: 500,
 };
 
 const G0_LATENCY_BASELINE = {
@@ -39,6 +38,44 @@ const G0_LATENCY_BASELINE = {
   warmRepeatUnfilteredMs: [411, 464],
   note: "In-process Worker + SQLite including JSON decoding on xe16; excludes network and browser time.",
 };
+
+const G3_MATCHED_LATENCY_BASELINE = {
+  reference: "27a1bc6 interleaved matched benchmark (xe16, Node 24.24.0, n=5 cold/repeat, n=40 warm)",
+  coldFirstUnfilteredMedianMs: 2385.71,
+  warmRepeatUnfilteredMedianMs: 1080.75,
+  warmFilteredMedianMs: 179.3,
+  warmFilteredP95Ms: 590.26,
+};
+
+export function evaluateReleaseAuthorisation({ engineeringChecks, mandatoryConstraints, evidenceGaps, auditState = {} }) {
+  const engineeringPassed = engineeringChecks?.passed === true;
+  const mandatoryClear = mandatoryConstraints?.passed === true && mandatoryConstraints?.violations === 0;
+  const unwaivedTechnicalBlockers = [];
+  if (!engineeringPassed) unwaivedTechnicalBlockers.push("engineering_checks_failed");
+  if (!mandatoryClear) unwaivedTechnicalBlockers.push("mandatory_constraint_violation");
+  const rebuildStatus = evidenceGaps?.historical_rebuild_mismatch?.status;
+  if (rebuildStatus !== "resolved" && rebuildStatus !== "deferred_for_mvp_beta") {
+    unwaivedTechnicalBlockers.push("historical_rebuild_mismatch");
+  }
+  const independentG5aAudit = auditState.independentG5aAudit ?? "pending";
+  const ownerG5bAuthorisation = auditState.ownerG5bAuthorisation ?? "pending";
+
+  let status;
+  if (unwaivedTechnicalBlockers.length > 0) status = "blocked_engineering";
+  else if (independentG5aAudit !== "accepted") status = "awaiting_independent_g5a_audit";
+  else if (ownerG5bAuthorisation !== "authorised") status = "awaiting_owner_g5b_authorisation";
+  else status = "authorised_for_g5b";
+
+  return {
+    status,
+    authorisedForG5b: status === "authorised_for_g5b",
+    engineeringPassed,
+    mandatoryClear,
+    unwaivedTechnicalBlockers,
+    independentG5aAudit,
+    ownerG5bAuthorisation,
+  };
+}
 
 const digest = (ids) => createHash("sha256").update(JSON.stringify(ids)).digest("hex");
 
@@ -180,6 +217,7 @@ async function measureLatency(directory, sampleCount) {
     warmRepeatUnfilteredMs,
     warmFilteredQueryMs,
     g0Baseline: G0_LATENCY_BASELINE,
+    g3MatchedBaseline: G3_MATCHED_LATENCY_BASELINE,
     budgetsMs: {
       coldMedian: THRESHOLDS.maxColdMedianMs,
       warmRepeatMedian: THRESHOLDS.maxWarmRepeatMedianMs,
@@ -285,6 +323,7 @@ export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_D
       const sha256 = digest(ids);
       g3Checks.push({
         id: `xe16:${genre}`,
+        comparisonScope: "full_exhaustive_sha256",
         expectedTotal: ref.n,
         actualTotal: first.shown,
         uniqueIds: unique,
@@ -303,12 +342,15 @@ export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_D
       const page1 = await getJson(`/api/games?${q}`);
       g3Checks.push({
         id: `C002:${sort}`,
+        comparisonScope: "total_and_first5",
         expectedTotal: ref.n,
         actualTotal: page1.shown,
         first5Match: JSON.stringify(page1.items.slice(0, 5).map((g) => g.appid)) === JSON.stringify(ref.first),
       });
     }
     const discoveryAndRanking = {
+      fullHashComparisons: g3Checks.filter((c) => c.comparisonScope === "full_exhaustive_sha256").length,
+      totalAndFirst5Comparisons: g3Checks.filter((c) => c.comparisonScope === "total_and_first5").length,
       checks: g3Checks,
       passed: g3Checks.every((c) => c.actualTotal === c.expectedTotal && c.first5Match && (c.sha256Match ?? true) && (c.uniqueIds == null || c.uniqueIds === c.expectedTotal)),
     };
@@ -385,19 +427,16 @@ export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_D
     // 6. Matched-protocol cold and warm latency benchmark.
     const latency = await measureLatency(directory, sampleCount);
 
-    const passed = bundleIntegrity.passed
+    const engineeringPassed = bundleIntegrity.passed
       && hardwareIntegrity.passed
       && mandatoryConstraints.passed
       && discoveryAndRanking.passed
       && workflowExportsPrivacy.passed
       && latency.passed;
 
-    return {
-      gate: "G5A",
-      version: 1,
-      mode: quick ? "quick" : "full",
-      passed,
-      thresholds: THRESHOLDS,
+    const engineeringChecks = {
+      status: engineeringPassed ? "passed" : "failed",
+      passed: engineeringPassed,
       checks: {
         bundleIntegrity,
         hardwareIntegrity,
@@ -406,21 +445,49 @@ export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_D
         workflowExportsPrivacy,
         latency,
       },
-      releaseBlockers: {
-        historical_rebuild_mismatch: {
-          status: "open_release_blocker",
-          titlesChanged: g2aHistory.comparisons.approvedToFreshG0.changed,
-          approvedDigest: g2aHistory.approved,
-          reference: "docs/reliability/g2a/history.json",
-        },
-        g0_a01_independent_evidence: {
-          status: "open_evidence_gap",
-          independentGameplayObserved: 0,
-          independentHumanWorkflowObserved: 0,
-          reference: "docs/reliability/ISSUES.md",
-        },
-        g5b_release_ready: false,
+    };
+
+    const evidenceGaps = {
+      g0_a01_independent_gameplay: {
+        status: "unresolved",
+        observed: 0,
+        provisionalTarget: 200,
+        betaLimitation: true,
+        reference: "docs/reliability/ISSUES.md",
       },
+      g0_a01_independent_human_workflow: {
+        status: "unresolved",
+        observed: 0,
+        betaLimitation: true,
+        reference: "docs/reliability/ISSUES.md",
+      },
+      historical_rebuild_mismatch: {
+        status: "deferred_for_mvp_beta",
+        titlesChanged: g2aHistory.comparisons.approvedToFreshG0.changed,
+        approvedDigest: g2aHistory.approved,
+        ownerDecision: "accepted_as_deferred_technical_debt_for_mvp_beta_only",
+        reference: "docs/reliability/g2a/history.json",
+      },
+    };
+
+    const releaseAuthorisation = evaluateReleaseAuthorisation({
+      engineeringChecks,
+      mandatoryConstraints,
+      evidenceGaps,
+      auditState: {
+        independentG5aAudit: "pending",
+        ownerG5bAuthorisation: "pending",
+      },
+    });
+
+    return {
+      gate: "G5A",
+      version: 2,
+      mode: quick ? "quick" : "full",
+      thresholds: THRESHOLDS,
+      engineeringChecks,
+      evidenceGaps,
+      releaseAuthorisation,
     };
   } finally {
     db.close();
@@ -443,11 +510,11 @@ async function main() {
   if (writePath) {
     await mkdir(dirname(writePath), { recursive: true });
     await writeFile(writePath, text);
-    console.log(`Quality gate (${report.mode}): passed=${report.passed}. Wrote ${writePath}`);
+    console.log(`Quality gate (${report.mode}): engineering=${report.engineeringChecks.status}, release=${report.releaseAuthorisation.status}. Wrote ${writePath}`);
   } else {
     process.stdout.write(text);
   }
-  if (!report.passed) process.exitCode = 1;
+  if (!report.engineeringChecks.passed) process.exitCode = 1;
 }
 
 if (process.argv[1] && absolutePath(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
