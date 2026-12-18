@@ -105,6 +105,12 @@ The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. 
 - **R1** now compares records within AppID, platform and tier. The primary survives any disagreement. One Windows minimum changed source under the strict whole-record rule. Review that choice and disagreements involving historical or undated evidence. Matching hardware is evidence of similarity, with no guarantee of a common game build.
 - **R2** now tracks clause scope, optional values, conflicts and memory type in the shared parser. The [authored controls](g2a/controls.json) measure parser behaviour. The [catalogue replay](g2a/catalogue.json) counts losses as well as gains. Missing minima, mixed free text and complex cross-component conditions remain unresolved. Independently adjudicated publisher accuracy and scope are still open under G0-A01.
 
+## G2b review · 2026-12-18
+
+- **R2** — [G2a closed conditionally](AUDIT_LOG.md). Preserve empirical limitations and the historical release blocker.
+- **C1, C001, C002 and G0-A01** — [Development replay](g2b/HANDOFF.md) expands qualified coverage with one new false positive. Strict recall, the reported Outlast 2 disagreement and independent iGPU validation remain unresolved. No customer or production verification.
+- **C2** — Candidate preserves the runs in all three measured groups. Two straddle the threshold. The approved cache retains legacy single observations. Await review and separately authorised data refresh.
+
 ## Ongoing intake
 
 Append an anonymous ID, configuration, preferences, expected and observed behaviour, release marker if known, permissions, sanitised evidence and reproduction, severity, affected subsystem, hypotheses, confirmed cause, regression ID, assigned gate, correction and production verification status. Never attach raw reports, identifying data or private correspondence. Reproduce recurring and consequential cases, search for affected cohorts and measure before and after. Record review separately and only close after authorised production verification. Escalate priority changes to Safi.

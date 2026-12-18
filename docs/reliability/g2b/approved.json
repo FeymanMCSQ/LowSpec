@@ -1,0 +1,1094 @@
+{
+  "g0": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "prior": "0a56a9681db0a5fc8242b86727b11c8002af8403",
+  "snapshot": "921589ebd591759d3b42c295",
+  "split": "exposed development",
+  "sha256LF": {
+    "validation/low-end.json": "bdac28fb68935538e318759f94d0b94a72ae4b23ea0e64df0af7869a356de218",
+    "scripts/reliability/cases.json": "6a8cc5176ec313cd84b55674925a9535c95b324962b05bd7414013df4bbefee2",
+    "docs/reliability/g1b/C001.json": "11c857397f26a09cbe77125c81ceff6a128e2fa2bf529560b60669f8c8f8257c",
+    "docs/reliability/g1b/C002.json": "3ddccb7bc8558ccacef1c480725a6df03beaa42489cab46060a0e1f8621e5604"
+  },
+  "bundle": {
+    "snapshot": "921589ebd591759d3b42c295",
+    "games": 154152,
+    "bundle": "fe3b2e7730b31f414c2864721860e4b2253543ab66723907e5ecd59ef0e509ab"
+  },
+  "ambiguity": {
+    "distinctInputs": 11,
+    "contradictoryInputs": 2,
+    "observationsInContradictoryInputs": 4,
+    "maxRecallAtZeroFalsePositives": {
+      "numerator": 5,
+      "denominator": 7,
+      "value": 0.71429
+    }
+  },
+  "columns": [
+    "TP",
+    "FP",
+    "TN",
+    "FN",
+    "A+",
+    "A-",
+    "precision",
+    "recall",
+    "coverage"
+  ],
+  "all": {
+    "g0": [
+      0,
+      0,
+      3,
+      2,
+      5,
+      3,
+      null,
+      0,
+      0.38462
+    ],
+    "prior": [
+      0,
+      0,
+      3,
+      2,
+      5,
+      3,
+      null,
+      0,
+      0.38462
+    ],
+    "candidate": [
+      0,
+      0,
+      2,
+      1,
+      6,
+      4,
+      null,
+      0,
+      0.23077
+    ],
+    "g0Inclusive": [
+      3,
+      2,
+      3,
+      2,
+      2,
+      1,
+      0.6,
+      0.42857,
+      0.76923
+    ],
+    "priorInclusive": [
+      3,
+      2,
+      3,
+      2,
+      2,
+      1,
+      0.6,
+      0.42857,
+      0.76923
+    ],
+    "candidateInclusive": [
+      5,
+      3,
+      2,
+      1,
+      1,
+      1,
+      0.625,
+      0.71429,
+      0.84615
+    ],
+    "ram": [
+      6,
+      5,
+      0,
+      0,
+      1,
+      1,
+      0.54545,
+      0.85714,
+      0.84615
+    ],
+    "exact": [
+      0,
+      0,
+      0,
+      0,
+      7,
+      6,
+      null,
+      0,
+      0
+    ],
+    "point": [
+      1,
+      0,
+      2,
+      3,
+      3,
+      4,
+      1,
+      0.14286,
+      0.46154
+    ],
+    "benchmark": [
+      0,
+      0,
+      0,
+      0,
+      7,
+      6,
+      null,
+      0,
+      0
+    ]
+  },
+  "integrated": {
+    "g0": [
+      0,
+      0,
+      2,
+      1,
+      4,
+      3,
+      null,
+      0,
+      0.3
+    ],
+    "prior": [
+      0,
+      0,
+      2,
+      1,
+      4,
+      3,
+      null,
+      0,
+      0.3
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      5,
+      4,
+      null,
+      0,
+      0.1
+    ],
+    "g0Inclusive": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      1,
+      0.5,
+      0.4,
+      0.7
+    ],
+    "priorInclusive": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      1,
+      0.5,
+      0.4,
+      0.7
+    ],
+    "candidateInclusive": [
+      4,
+      3,
+      1,
+      0,
+      1,
+      1,
+      0.57143,
+      0.8,
+      0.8
+    ],
+    "ram": [
+      4,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0.5,
+      0.8,
+      0.8
+    ],
+    "exact": [
+      0,
+      0,
+      0,
+      0,
+      5,
+      5,
+      null,
+      0,
+      0
+    ],
+    "point": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      null,
+      0,
+      0.3
+    ],
+    "benchmark": [
+      0,
+      0,
+      0,
+      0,
+      5,
+      5,
+      null,
+      0,
+      0
+    ]
+  },
+  "discrete": {
+    "g0": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      null,
+      0,
+      0.66667
+    ],
+    "prior": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      null,
+      0,
+      0.66667
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      null,
+      0,
+      0.66667
+    ],
+    "g0Inclusive": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      1
+    ],
+    "priorInclusive": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      1
+    ],
+    "candidateInclusive": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      1
+    ],
+    "ram": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.66667,
+      1,
+      1
+    ],
+    "exact": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      null,
+      0,
+      0
+    ],
+    "point": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      1
+    ],
+    "benchmark": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      null,
+      0,
+      0
+    ]
+  },
+  "paired": {
+    "seed": 20261218,
+    "draws": 2000,
+    "game": {
+      "clusters": 5,
+      "deltas": {
+        "prior.precision": [
+          0,
+          null,
+          null
+        ],
+        "prior.recall": [
+          2000,
+          0,
+          0
+        ],
+        "prior.coverage": [
+          2000,
+          -0.4,
+          0
+        ],
+        "g0.precision": [
+          0,
+          null,
+          null
+        ],
+        "g0.recall": [
+          2000,
+          0,
+          0
+        ],
+        "g0.coverage": [
+          2000,
+          -0.4,
+          0
+        ],
+        "priorInclusive.precision": [
+          1862,
+          -0.25,
+          0.02777
+        ],
+        "priorInclusive.recall": [
+          2000,
+          0,
+          0.6
+        ],
+        "priorInclusive.coverage": [
+          2000,
+          0,
+          0.2
+        ],
+        "g0Inclusive.precision": [
+          1862,
+          -0.25,
+          0.02777
+        ],
+        "g0Inclusive.recall": [
+          2000,
+          0,
+          0.6
+        ],
+        "g0Inclusive.coverage": [
+          2000,
+          0,
+          0.2
+        ]
+      }
+    },
+    "machine": {
+      "clusters": 10,
+      "deltas": {
+        "prior.precision": [
+          0,
+          null,
+          null
+        ],
+        "prior.recall": [
+          2000,
+          0,
+          0
+        ],
+        "prior.coverage": [
+          2000,
+          -0.41666,
+          0
+        ],
+        "g0.precision": [
+          0,
+          null,
+          null
+        ],
+        "g0.recall": [
+          2000,
+          0,
+          0
+        ],
+        "g0.coverage": [
+          2000,
+          -0.41666,
+          0
+        ],
+        "priorInclusive.precision": [
+          1997,
+          -0.28571,
+          0.375
+        ],
+        "priorInclusive.recall": [
+          2000,
+          0,
+          0.75
+        ],
+        "priorInclusive.coverage": [
+          2000,
+          0,
+          0.21429
+        ],
+        "g0Inclusive.precision": [
+          1997,
+          -0.28571,
+          0.375
+        ],
+        "g0Inclusive.recall": [
+          2000,
+          0,
+          0.75
+        ],
+        "g0Inclusive.coverage": [
+          2000,
+          0,
+          0.21429
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "GP-4faacfca5dce6f1f",
+      "category": "integrated",
+      "positive": false,
+      "g0": "borderline",
+      "prior": "borderline",
+      "candidate": "borderline",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-85e973599e0dd3fd",
+      "category": "integrated",
+      "positive": true,
+      "g0": "borderline",
+      "prior": "borderline",
+      "candidate": "borderline",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-16176de1d1b119b9",
+      "category": "integrated",
+      "positive": true,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "unknown",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "abstain"
+    },
+    {
+      "id": "GP-c410cf542687b65e",
+      "category": "integrated",
+      "positive": false,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "unknown",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "abstain"
+    },
+    {
+      "id": "GP-01bb0ebd86d6e5f1",
+      "category": "integrated",
+      "positive": false,
+      "g0": "borderline",
+      "prior": "borderline",
+      "candidate": "borderline",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-7b6d87ec6b59a21e",
+      "category": "integrated",
+      "positive": true,
+      "g0": "borderline",
+      "prior": "borderline",
+      "candidate": "borderline",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-e17dafcf7ab8e78d",
+      "category": "integrated",
+      "positive": false,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "borderline",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-97495bb33ce50f14",
+      "category": "integrated",
+      "positive": true,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "borderline",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-58282964e6738b51",
+      "category": "integrated",
+      "positive": false,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "estimated",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-90d3db6088c4d5ba",
+      "category": "integrated",
+      "positive": true,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "borderline",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-fae8bcbd475e2316",
+      "category": "discrete",
+      "positive": true,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "estimated",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-17836845ecaf122b",
+      "category": "discrete",
+      "positive": false,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "estimated",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-74c64d73a1c9286c",
+      "category": "discrete",
+      "positive": true,
+      "g0": "borderline",
+      "prior": "borderline",
+      "candidate": "borderline",
+      "point": "try",
+      "exact": "abstain",
+      "ram": "try"
+    }
+  ],
+  "customers": {
+    "C001": [
+      {
+        "appid": 105600,
+        "g0": "unknown",
+        "prior": "borderline",
+        "candidate": "borderline"
+      },
+      {
+        "appid": 413150,
+        "g0": "unknown",
+        "prior": "borderline",
+        "candidate": "borderline"
+      },
+      {
+        "appid": 1169040,
+        "g0": "unknown",
+        "prior": "borderline",
+        "candidate": "borderline"
+      },
+      {
+        "appid": 2373630,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "unknown"
+      },
+      {
+        "appid": 333640,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "unknown"
+      },
+      {
+        "appid": 1621690,
+        "g0": "unknown",
+        "prior": "estimated",
+        "candidate": "estimated"
+      }
+    ],
+    "C002": [
+      {
+        "appid": 238320,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "unknown"
+      },
+      {
+        "appid": 414700,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "estimated"
+      },
+      {
+        "appid": 1304930,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "unknown"
+      }
+    ]
+  },
+  "panel": [
+    {
+      "id": "hd4",
+      "counts": [
+        2061,
+        14696,
+        2061,
+        14704,
+        2063,
+        14769
+      ],
+      "changes": {
+        "unknown>estimated": 257,
+        "borderline>likely": 2,
+        "unknown>borderline": 113,
+        "borderline>estimated": 45,
+        "borderline>unknown": 10,
+        "estimated>borderline": 7
+      }
+    },
+    {
+      "id": "uhd8",
+      "counts": [
+        2217,
+        18153,
+        2220,
+        18226,
+        2227,
+        18490
+      ],
+      "changes": {
+        "unknown>borderline": 306,
+        "unknown>estimated": 339,
+        "borderline>unknown": 16,
+        "borderline>estimated": 37,
+        "borderline>likely": 5,
+        "estimated>borderline": 9,
+        "unknown>likely": 2
+      }
+    },
+    {
+      "id": "xe8",
+      "counts": [
+        2216,
+        21681,
+        2216,
+        21764,
+        2251,
+        23446
+      ],
+      "changes": {
+        "estimated>borderline": 553,
+        "unknown>borderline": 1134,
+        "borderline>likely": 19,
+        "unknown>estimated": 248,
+        "unknown>likely": 16,
+        "borderline>estimated": 18,
+        "borderline>unknown": 3
+      }
+    },
+    {
+      "id": "vega8",
+      "counts": [
+        3696,
+        25553,
+        3702,
+        25641,
+        3734,
+        27952
+      ],
+      "changes": {
+        "estimated>borderline": 1221,
+        "unknown>borderline": 1078,
+        "borderline>likely": 6,
+        "unknown>estimated": 195,
+        "unknown>likely": 26,
+        "borderline>unknown": 4,
+        "borderline>estimated": 10
+      }
+    },
+    {
+      "id": "gt8",
+      "counts": [
+        3865,
+        29510,
+        3930,
+        29608,
+        4039,
+        30058
+      ],
+      "changes": {
+        "unknown>borderline": 431,
+        "unknown>likely": 42,
+        "unknown>estimated": 222,
+        "borderline>likely": 67,
+        "borderline>estimated": 16,
+        "borderline>unknown": 7
+      }
+    },
+    {
+      "id": "gtx8",
+      "counts": [
+        6758,
+        37398,
+        6836,
+        37524,
+        6964,
+        37924
+      ],
+      "changes": {
+        "unknown>likely": 69,
+        "unknown>estimated": 71,
+        "unknown>borderline": 333,
+        "borderline>likely": 59,
+        "borderline>estimated": 1,
+        "borderline>unknown": 1
+      }
+    },
+    {
+      "id": "xe16",
+      "counts": [
+        2472,
+        22870,
+        2472,
+        22955,
+        2508,
+        24955
+      ],
+      "changes": {
+        "estimated>borderline": 719,
+        "unknown>borderline": 1306,
+        "unknown>estimated": 453,
+        "borderline>unknown": 23,
+        "borderline>likely": 19,
+        "unknown>likely": 17,
+        "borderline>estimated": 19
+      }
+    },
+    {
+      "id": "C001",
+      "counts": [
+        0,
+        0,
+        3399,
+        15331,
+        3427,
+        15717
+      ],
+      "changes": {
+        "unknown>borderline": 370,
+        "unknown>estimated": 466,
+        "unknown>likely": 25,
+        "borderline>estimated": 9,
+        "borderline>likely": 3
+      }
+    },
+    {
+      "id": "n100",
+      "counts": [
+        0,
+        0,
+        511,
+        7191,
+        511,
+        7306
+      ],
+      "changes": {
+        "unknown>borderline": 137,
+        "unknown>estimated": 344,
+        "borderline>estimated": 16,
+        "borderline>unknown": 6
+      }
+    },
+    {
+      "id": "uhd630",
+      "counts": [
+        3519,
+        22271,
+        3522,
+        22343,
+        3534,
+        22727
+      ],
+      "changes": {
+        "unknown>borderline": 377,
+        "unknown>likely": 9,
+        "unknown>estimated": 376,
+        "estimated>borderline": 40,
+        "borderline>estimated": 40,
+        "borderline>unknown": 2,
+        "borderline>likely": 3
+      }
+    },
+    {
+      "id": "apu",
+      "counts": [
+        3495,
+        24992,
+        3497,
+        25082,
+        3509,
+        26704
+      ],
+      "changes": {
+        "estimated>borderline": 390,
+        "unknown>borderline": 1243,
+        "unknown>estimated": 491,
+        "borderline>likely": 6,
+        "unknown>likely": 6,
+        "borderline>unknown": 2,
+        "borderline>estimated": 15
+      }
+    },
+    {
+      "id": "vega16",
+      "counts": [
+        2209,
+        22240,
+        2212,
+        22331,
+        2230,
+        24674
+      ],
+      "changes": {
+        "estimated>borderline": 1255,
+        "unknown>borderline": 1099,
+        "unknown>estimated": 341,
+        "borderline>likely": 14,
+        "unknown>likely": 4,
+        "borderline>unknown": 5,
+        "borderline>estimated": 10
+      }
+    },
+    {
+      "id": "rdna2",
+      "counts": [
+        3746,
+        32009,
+        3751,
+        32131,
+        3767,
+        34896
+      ],
+      "changes": {
+        "unknown>borderline": 2748,
+        "unknown>estimated": 179,
+        "unknown>likely": 13,
+        "borderline>likely": 3,
+        "estimated>borderline": 4
+      }
+    },
+    {
+      "id": "rdna3",
+      "counts": [
+        3976,
+        35635,
+        3981,
+        35762,
+        4000,
+        38030
+      ],
+      "changes": {
+        "estimated>borderline": 691,
+        "unknown>borderline": 1564,
+        "unknown>estimated": 138,
+        "unknown>likely": 13,
+        "borderline>likely": 6
+      }
+    },
+    {
+      "id": "gt-ddr4",
+      "counts": [
+        856,
+        26341,
+        861,
+        26421,
+        877,
+        26832
+      ],
+      "changes": {
+        "unknown>borderline": 483,
+        "unknown>estimated": 495,
+        "unknown>likely": 9,
+        "borderline>estimated": 73,
+        "borderline>likely": 7,
+        "borderline>unknown": 8
+      }
+    },
+    {
+      "id": "mobile",
+      "counts": [
+        5036,
+        37185,
+        5106,
+        37316,
+        5197,
+        37792
+      ],
+      "changes": {
+        "unknown>estimated": 153,
+        "unknown>likely": 58,
+        "unknown>borderline": 419,
+        "borderline>likely": 33,
+        "borderline>estimated": 1
+      }
+    },
+    {
+      "id": "polaris",
+      "counts": [
+        5414,
+        47838,
+        5506,
+        48085,
+        5551,
+        48433
+      ],
+      "changes": {
+        "unknown>borderline": 351,
+        "borderline>likely": 35,
+        "unknown>estimated": 55,
+        "borderline>estimated": 8,
+        "unknown>likely": 10,
+        "borderline>unknown": 5
+      }
+    },
+    {
+      "id": "entry",
+      "counts": [
+        5537,
+        48248,
+        5628,
+        48503,
+        5710,
+        49032
+      ],
+      "changes": {
+        "unknown>borderline": 520,
+        "borderline>likely": 59,
+        "unknown>estimated": 33,
+        "unknown>likely": 23,
+        "borderline>unknown": 7,
+        "borderline>estimated": 7
+      }
+    },
+    {
+      "id": "ampere",
+      "counts": [
+        5853,
+        48677,
+        5945,
+        48928,
+        6049,
+        49371
+      ],
+      "changes": {
+        "unknown>borderline": 404,
+        "unknown>likely": 52,
+        "unknown>estimated": 21,
+        "borderline>likely": 52,
+        "borderline>unknown": 6,
+        "borderline>estimated": 7
+      }
+    },
+    {
+      "id": "ada",
+      "counts": [
+        13168,
+        50243,
+        13285,
+        50504,
+        13442,
+        50928
+      ],
+      "changes": {
+        "unknown>borderline": 361,
+        "unknown>likely": 63,
+        "borderline>likely": 94,
+        "unknown>estimated": 1
+      }
+    }
+  ]
+}

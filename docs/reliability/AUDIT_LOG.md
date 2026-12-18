@@ -81,3 +81,7 @@ Safi relayed the re-audit of [84c0fe6](g2a/clauses/HANDOFF.md). The auditor inde
 ## G2a · CONDITIONAL PASS · CLOSED · 2026-12-17
 
 Safi relayed the final independent verdict on [0a56a96](g2a/slashes/HANDOFF.md) with evidence at [25a9504](https://github.com/FeymanMCSQ/LowSpec/commit/25a9504c1b4d836f76415cf3a78366579f8dd3d1). Preserve earlier empirical limitations, closed holdouts and the historical reconstruction blocker. Safi authorised G2b only. No production deployment, merge or spending.
+
+## G2b · READY_FOR_INDEPENDENT_REVIEW · 2026-12-18
+
+[Implementer handoff for 76e2147](g2b/HANDOFF.md). Safi approved the exact native 720p Low target, ≥30 FPS average with no scaling or frame generation, provisional recall 80% and precision 90%, and a review push with deployment disabled. Strict recall stayed zero on exposed cases. With G2a held fixed, inclusive improved recall and lost precision. Independent gameplay evidence and a verdict remain outstanding. No permission to advance.

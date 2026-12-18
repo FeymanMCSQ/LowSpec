@@ -1,0 +1,727 @@
+{
+  "g0": "f30bf5a287d317ce7847d9bc51caa00fd84cf63d",
+  "prior": "0a56a9681db0a5fc8242b86727b11c8002af8403",
+  "snapshot": "921589ebd591759d3b42c295",
+  "split": "exposed development",
+  "sha256LF": {
+    "validation/low-end.json": "bdac28fb68935538e318759f94d0b94a72ae4b23ea0e64df0af7869a356de218",
+    "scripts/reliability/cases.json": "6a8cc5176ec313cd84b55674925a9535c95b324962b05bd7414013df4bbefee2",
+    "docs/reliability/g1b/C001.json": "11c857397f26a09cbe77125c81ceff6a128e2fa2bf529560b60669f8c8f8257c",
+    "docs/reliability/g1b/C002.json": "3ddccb7bc8558ccacef1c480725a6df03beaa42489cab46060a0e1f8621e5604"
+  },
+  "restricted": {
+    "parsedSHA256": "479ad39121c8ef4a8c8d74720cc7ca4648302344ed9f4a1e47012e87867c23bd",
+    "runsSHA256": "ea72277143963577bcfda7c0252f5ff0d454ae8de57c7fac045ce8c60355075a",
+    "retained": [
+      56,
+      34,
+      45
+    ],
+    "atLeast30": [
+      46,
+      34,
+      34
+    ]
+  },
+  "bundle": {
+    "snapshot": "921589ebd591759d3b42c295",
+    "games": 154152,
+    "bundle": "fe3b2e7730b31f414c2864721860e4b2253543ab66723907e5ecd59ef0e509ab"
+  },
+  "ambiguity": {
+    "distinctInputs": 11,
+    "contradictoryInputs": 2,
+    "observationsInContradictoryInputs": 4,
+    "maxRecallAtZeroFalsePositives": {
+      "numerator": 5,
+      "denominator": 7,
+      "value": 0.71429
+    }
+  },
+  "columns": [
+    "TP",
+    "FP",
+    "TN",
+    "FN",
+    "A+",
+    "A-",
+    "precision",
+    "recall",
+    "coverage"
+  ],
+  "all": {
+    "g0": [
+      0,
+      0,
+      3,
+      2,
+      5,
+      3,
+      null,
+      0,
+      0.38462
+    ],
+    "prior": [
+      0,
+      0,
+      3,
+      2,
+      5,
+      3,
+      null,
+      0,
+      0.38462
+    ],
+    "candidate": [
+      0,
+      0,
+      2,
+      1,
+      6,
+      4,
+      null,
+      0,
+      0.23077
+    ],
+    "g0Inclusive": [
+      1,
+      0,
+      3,
+      2,
+      4,
+      3,
+      1,
+      0.14286,
+      0.46154
+    ],
+    "priorInclusive": [
+      1,
+      0,
+      3,
+      2,
+      4,
+      3,
+      1,
+      0.14286,
+      0.46154
+    ],
+    "candidateInclusive": [
+      3,
+      1,
+      2,
+      1,
+      3,
+      3,
+      0.75,
+      0.42857,
+      0.53846
+    ],
+    "ram": [
+      6,
+      5,
+      0,
+      0,
+      1,
+      1,
+      0.54545,
+      0.85714,
+      0.84615
+    ],
+    "exact": [
+      0,
+      0,
+      0,
+      0,
+      7,
+      6,
+      null,
+      0,
+      0
+    ],
+    "point": [
+      1,
+      0,
+      2,
+      3,
+      3,
+      4,
+      1,
+      0.14286,
+      0.46154
+    ],
+    "benchmark": [
+      0,
+      0,
+      0,
+      0,
+      7,
+      6,
+      null,
+      0,
+      0
+    ]
+  },
+  "integrated": {
+    "g0": [
+      0,
+      0,
+      2,
+      1,
+      4,
+      3,
+      null,
+      0,
+      0.3
+    ],
+    "prior": [
+      0,
+      0,
+      2,
+      1,
+      4,
+      3,
+      null,
+      0,
+      0.3
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      5,
+      4,
+      null,
+      0,
+      0.1
+    ],
+    "g0Inclusive": [
+      0,
+      0,
+      2,
+      1,
+      4,
+      3,
+      null,
+      0,
+      0.3
+    ],
+    "priorInclusive": [
+      0,
+      0,
+      2,
+      1,
+      4,
+      3,
+      null,
+      0,
+      0.3
+    ],
+    "candidateInclusive": [
+      2,
+      1,
+      1,
+      0,
+      3,
+      3,
+      0.66667,
+      0.4,
+      0.4
+    ],
+    "ram": [
+      4,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0.5,
+      0.8,
+      0.8
+    ],
+    "exact": [
+      0,
+      0,
+      0,
+      0,
+      5,
+      5,
+      null,
+      0,
+      0
+    ],
+    "point": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      null,
+      0,
+      0.3
+    ],
+    "benchmark": [
+      0,
+      0,
+      0,
+      0,
+      5,
+      5,
+      null,
+      0,
+      0
+    ]
+  },
+  "discrete": {
+    "g0": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      null,
+      0,
+      0.66667
+    ],
+    "prior": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      null,
+      0,
+      0.66667
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      null,
+      0,
+      0.66667
+    ],
+    "g0Inclusive": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      1
+    ],
+    "priorInclusive": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      1
+    ],
+    "candidateInclusive": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      1
+    ],
+    "ram": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0.66667,
+      1,
+      1
+    ],
+    "exact": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      null,
+      0,
+      0
+    ],
+    "point": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      1
+    ],
+    "benchmark": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      null,
+      0,
+      0
+    ]
+  },
+  "paired": {
+    "seed": 20261218,
+    "draws": 2000,
+    "game": {
+      "clusters": 5,
+      "deltas": {
+        "prior.precision": [
+          0,
+          null,
+          null
+        ],
+        "prior.recall": [
+          2000,
+          0,
+          0
+        ],
+        "prior.coverage": [
+          2000,
+          -0.4,
+          0
+        ],
+        "g0.precision": [
+          0,
+          null,
+          null
+        ],
+        "g0.recall": [
+          2000,
+          0,
+          0
+        ],
+        "g0.coverage": [
+          2000,
+          -0.4,
+          0
+        ],
+        "priorInclusive.precision": [
+          1367,
+          -0.25,
+          -0.25
+        ],
+        "priorInclusive.recall": [
+          2000,
+          0,
+          0.6
+        ],
+        "priorInclusive.coverage": [
+          2000,
+          0,
+          0.2
+        ],
+        "g0Inclusive.precision": [
+          1367,
+          -0.25,
+          -0.25
+        ],
+        "g0Inclusive.recall": [
+          2000,
+          0,
+          0.6
+        ],
+        "g0Inclusive.coverage": [
+          2000,
+          0,
+          0.2
+        ]
+      }
+    },
+    "machine": {
+      "clusters": 10,
+      "deltas": {
+        "prior.precision": [
+          0,
+          null,
+          null
+        ],
+        "prior.recall": [
+          2000,
+          0,
+          0
+        ],
+        "prior.coverage": [
+          2000,
+          -0.41666,
+          0
+        ],
+        "g0.precision": [
+          0,
+          null,
+          null
+        ],
+        "g0.recall": [
+          2000,
+          0,
+          0
+        ],
+        "g0.coverage": [
+          2000,
+          -0.41666,
+          0
+        ],
+        "priorInclusive.precision": [
+          1318,
+          -0.66667,
+          0
+        ],
+        "priorInclusive.recall": [
+          2000,
+          0,
+          0.75
+        ],
+        "priorInclusive.coverage": [
+          2000,
+          0,
+          0.21429
+        ],
+        "g0Inclusive.precision": [
+          1318,
+          -0.66667,
+          0
+        ],
+        "g0Inclusive.recall": [
+          2000,
+          0,
+          0.75
+        ],
+        "g0Inclusive.coverage": [
+          2000,
+          0,
+          0.21429
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "GP-4faacfca5dce6f1f",
+      "category": "integrated",
+      "positive": false,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "unknown",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-85e973599e0dd3fd",
+      "category": "integrated",
+      "positive": true,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "unknown",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-16176de1d1b119b9",
+      "category": "integrated",
+      "positive": true,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "unknown",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "abstain"
+    },
+    {
+      "id": "GP-c410cf542687b65e",
+      "category": "integrated",
+      "positive": false,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "unknown",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "abstain"
+    },
+    {
+      "id": "GP-01bb0ebd86d6e5f1",
+      "category": "integrated",
+      "positive": false,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "unknown",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-7b6d87ec6b59a21e",
+      "category": "integrated",
+      "positive": true,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "unknown",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-e17dafcf7ab8e78d",
+      "category": "integrated",
+      "positive": false,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "borderline",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-97495bb33ce50f14",
+      "category": "integrated",
+      "positive": true,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "borderline",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-58282964e6738b51",
+      "category": "integrated",
+      "positive": false,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "estimated",
+      "point": "abstain",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-90d3db6088c4d5ba",
+      "category": "integrated",
+      "positive": true,
+      "g0": "unknown",
+      "prior": "unknown",
+      "candidate": "borderline",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-fae8bcbd475e2316",
+      "category": "discrete",
+      "positive": true,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "estimated",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-17836845ecaf122b",
+      "category": "discrete",
+      "positive": false,
+      "g0": "estimated",
+      "prior": "estimated",
+      "candidate": "estimated",
+      "point": "below",
+      "exact": "abstain",
+      "ram": "try"
+    },
+    {
+      "id": "GP-74c64d73a1c9286c",
+      "category": "discrete",
+      "positive": true,
+      "g0": "borderline",
+      "prior": "borderline",
+      "candidate": "borderline",
+      "point": "try",
+      "exact": "abstain",
+      "ram": "try"
+    }
+  ],
+  "customers": {
+    "C001": [
+      {
+        "appid": 105600,
+        "g0": "unknown",
+        "prior": "borderline",
+        "candidate": "borderline"
+      },
+      {
+        "appid": 413150,
+        "g0": "unknown",
+        "prior": "borderline",
+        "candidate": "borderline"
+      },
+      {
+        "appid": 1169040,
+        "g0": "unknown",
+        "prior": "borderline",
+        "candidate": "borderline"
+      },
+      {
+        "appid": 2373630,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "unknown"
+      },
+      {
+        "appid": 333640,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "unknown"
+      },
+      {
+        "appid": 1621690,
+        "g0": "unknown",
+        "prior": "estimated",
+        "candidate": "estimated"
+      }
+    ],
+    "C002": [
+      {
+        "appid": 238320,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "unknown"
+      },
+      {
+        "appid": 414700,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "estimated"
+      },
+      {
+        "appid": 1304930,
+        "g0": "unknown",
+        "prior": "unknown",
+        "candidate": "unknown"
+      }
+    ]
+  }
+}

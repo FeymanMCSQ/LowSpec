@@ -1,9 +1,9 @@
-# G2b — IN PROGRESS
+# G2b — READY_FOR_INDEPENDENT_REVIEW
 
-2026-12-18 · [G2a closed](AUDIT_LOG.md) on 0a56a96. Safi authorised the review branch with deployment disabled. Preserve the [historical rebuild blocker](g2a/history.json), G0-A01 and both closed holdouts.
+2026-12-18 · [Candidate 76e2147 and handoff](g2b/HANDOFF.md) on `reliability/g2b-prediction`. G2a received a final conditional pass and is closed. Preserve previous holdouts and the [historical rebuild blocker](g2a/history.json).
 
-[Protocol D](../RECOMMENDATION_EVALUATION.md) primary is strict actionable. Retain strict thresholds, protect mandatory failures and require consistent measured runs. Secondary includes Worth trying for complete, compute-capable shared graphics near the existing scenario floor, accepting possible extra false positives for review. Development only. Safi agreed exact native 1280×720 Low without scaling or frame generation, average ≥30 FPS, provisional recall 80% and precision 90%. Leave fresh cases unscored for the auditor.
+Strict recommendations missed all seven exposed playable cases. On fixed G2a inputs inclusive recovered two and added one false positive. Await independent review of this trade-off. No fresh eligible 720p Low population or independent iGPU calibration. G0-A01 remains open.
 
-No G3, production merge, deployment, new release data or spend.
+Safi authorised this review push with deployment disabled. Stop here. No G3, production merge, deployment, new release data or spending.
 
 At session start and after compaction read [AGENTS](../../AGENTS.md), the [product specification](../PRODUCT_SPEC.md), [roadmap](ROADMAP.md), this file and open [audit findings](AUDIT_LOG.md). Check Safi’s authorisation and the [evaluation protocol](../RECOMMENDATION_EVALUATION.md) before resuming.
