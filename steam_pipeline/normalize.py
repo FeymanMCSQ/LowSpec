@@ -4,13 +4,14 @@ import html
 import json
 import re
 import unicodedata
+from decimal import Decimal
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 
 from .constraints import (
     EQUIVALENT, MEMORY, MEMORY_PREFIX, RAM_SUFFIX, alternatives, directx_constraint,
-    encode_options, memory_mib, memory_threshold,
+    encode_options, memory_mib, memory_threshold, merge_gpu_constraints,
 )
 from .scoped import extract, apply_scope
 
@@ -90,30 +91,20 @@ def normalized_text(value):
 @lru_cache(maxsize=16000)
 def model(name, kind):
     value = normalized_text(name).lower()
-    value = re.sub(r"\((?:r|tm)\)|[®™]", "", value).replace("–", "-").replace("‑", "-").replace("—", "-")
+    value = re.sub(r"\((?:r|tm)\)|[®™]", "", value).replace("–", "-").replace("‑", "-")
     value = SPACES.sub(" ", value).strip()
     if kind == "cpu":
         value = re.sub(r"^\d{1,2}(?:st|nd|rd|th) gen ", "", value)
         value = re.sub(r"^intel cpu ", "intel ", value)
-        value = re.sub(r"\bryzen\s*([3579])\s*-?\s*(\d{4}[a-z]*)\b", r"ryzen \1 \2", value)
         value = re.sub(r"\bcore\s*2\s*(duo|quad)\b", r"core 2 \1", value)
         value = re.sub(r"\b(i[3579])\s+[mM](\d{3})\b", r"\1-\2m", value)
-        value = re.sub(r"\b(i[3579])\s*-\s*(\d{3,5}[a-z]*)\b", r"\1-\2", value)
         value = re.sub(r"\b(i[3579])\s+(\d{3,5}[a-z]*)\b", r"\1-\2", value)
         value = re.sub(r"\s+(?:intel|amd)$", "", value)
         value = re.sub(r"(?: @ \d+(?:\.\d+)?\s*(?:ghz|mhz))$", "", value)
         value = re.sub(r" (?:(?:with|w/) (?:amd )?radeon(?: [a-z0-9]+)? graphics|"
                        r"(?:(?:\d+|six|eight|twelve|sixteen)[ -]core )?processor|cpu)$", "", value)
     else:
-        value = re.sub(r"\b(?:gforce|gefoce|gefroce)\b", "geforce", value)
-        value = re.sub(r"\b(?:nividia|nvida)\b", "nvidia", value)
-        value = re.sub(r"\b(?:radoen|readon)\b", "radeon", value)
         value = re.sub(r"^(nvidia|amd|intel) gpu ", r"\1 ", value)
-        value = re.sub(r"^(?:amd|ati)\s+(hd\s*\d{4}[a-z]*|r[579]\s*\d{3}[a-z]*)\b", r"amd radeon \1", value)
-        value = re.sub(r"^(?:nvidia\s+)?(?:geforce\s+)?([89][4568]00)\s*(gt|gts|gtx\+?)\b", r"nvidia geforce \1 \2", value)
-        value = re.sub(r"^(?:nvidia\s+)?geforce\s+(4[678]0|5[5678]0|6[5678]0|7[5678]0|9[5678]0)\b", r"nvidia gtx \1", value)
-        value = re.sub(r"^(?:nvidia\s+)?geforce\s+450\b", "nvidia gts 450", value)
-        value = re.sub(r"\b(gtx|rtx|gt|gts|rx)\s*(\d{3,4})\s*(ti|super)\b", r"\1 \2 \3", value)
         value = re.sub(r"^(nvidia|geforce|nvidia geforce)\s+(\d{3})\s+(gt|gts|gtx|rtx)\b", r"\1 \3 \2", value)
         value = re.sub(r"(?: /pcie/sse2|/pcie/sse2| \(display\))$", "", value)
         value = re.sub(r" (?:mobile|notebook|laptop|\((?:mobile|notebook|laptop)\))$", " laptop gpu", value)
@@ -123,6 +114,30 @@ def model(name, kind):
             result = re.sub(r"\$(\d)", lambda m: match[int(m[1])] or "", replacement)
             return SPACES.sub(" ", result).strip()
     return None
+
+
+@lru_cache(maxsize=16000)
+def scoped_model(name, kind):
+    """Scoped model normalization preserving the frozen historical model() comparator."""
+    direct = model(name, kind)
+    if direct:
+        return direct
+    value = normalized_text(name).lower()
+    value = re.sub(r"\((?:r|tm)\)|[®™]", "", value).replace("–", "-").replace("‑", "-").replace("—", "-")
+    value = SPACES.sub(" ", value).strip()
+    if kind == "cpu":
+        value = re.sub(r"\bryzen\s*([3579])\s*-?\s*(\d{4}[a-z]*)\b", r"ryzen \1 \2", value)
+        value = re.sub(r"\b(i[3579])\s*-\s*(\d{3,5}[a-z]*)\b", r"\1-\2", value)
+    else:
+        value = re.sub(r"\b(?:gforce|gefoce|gefroce)\b", "geforce", value)
+        value = re.sub(r"\b(?:nividia|nvida)\b", "nvidia", value)
+        value = re.sub(r"\b(?:radoen|readon)\b", "radeon", value)
+        value = re.sub(r"^(?:amd|ati)\s+(hd\s*\d{4}[a-z]*|r[579]\s*\d{3}[a-z]*)\b", r"amd radeon \1", value)
+        value = re.sub(r"^(?:nvidia\s+)?(?:geforce\s+)?([89][4568]00)\s*(gt|gts|gtx\+?)\b", r"nvidia geforce \1 \2", value)
+        value = re.sub(r"^(?:nvidia\s+)?geforce\s+(4[678]0|5[5678]0|6[5678]0|7[5678]0|9[5678]0)\b", r"nvidia gtx \1", value)
+        value = re.sub(r"^(?:nvidia\s+)?geforce\s+450\b", "nvidia gts 450", value)
+        value = re.sub(r"\b(gtx|rtx|gt|gts|rx)\s*(\d{3,4})\s*(ti|super)\b", r"\1 \2 \3", value)
+    return model(value, kind)
 
 
 OS_RAM_CLAUSE = re.compile(
@@ -215,7 +230,7 @@ def parse_requirements(text):
 
 
 def analyse(text):
-    fields, labelled, evidence = extract(text, LABEL, model)
+    fields, labelled, evidence = extract(text, LABEL, scoped_model)
     result = _parse_fields(text, fields, labelled, scoped=True)
     apply_scope(result, evidence)
     return result, evidence
@@ -256,16 +271,18 @@ def _parse_fields(text, fields, labelled, scoped=False):
             for part in cpu_text.split(";"):
                 s = part.strip()
                 if sm := re.fullmatch(r"shader\s+model\s+([2-6](?:\.[0-9])?)[ab]?\s*[+]?", s, re.I):
-                    transferred_gpu["shader_model"] = sm[1]
+                    if "shader_model" not in transferred_gpu or Decimal(sm[1]) > Decimal(transferred_gpu["shader_model"]):
+                        transferred_gpu["shader_model"] = sm[1]
                 elif s:
                     kept_cpu.append(s)
             if transferred_gpu:
                 cpu_text = " ; ".join(kept_cpu)
-    cpu, cpu_unparsed, _ = alternatives(cpu_text, "cpu", model, scoped)
-    gpu, gpu_unparsed, vram_condition = alternatives(gpu_text, "gpu", model, scoped)
+    model_fn = scoped_model if scoped else model
+    cpu, cpu_unparsed, _ = alternatives(cpu_text, "cpu", model_fn, scoped)
+    gpu, gpu_unparsed, vram_condition = alternatives(gpu_text, "gpu", model_fn, scoped)
     if transferred_gpu:
         if gpu:
-            gpu = [{**item, **transferred_gpu} for item in gpu]
+            gpu = [merge_gpu_constraints(item, transferred_gpu) for item in gpu]
         else:
             gpu = [transferred_gpu]
     directx = directx_constraint(fields.get("directx", ""))

@@ -1,5 +1,6 @@
 {
   "phase": "Phase 1",
+  "baseCommit": "3d3d21e4f436795796eb9e4536eb5196911fde42",
   "candidateDb": "web/releases/catalogue.sqlite",
   "catalogueTitles": 154152,
   "candidateTitles": 154152,
@@ -74,9 +75,9 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 8,
+          "unknown": 97,
           "estimated": 3,
-          "below": 0,
-          "unknown": 97
+          "below": 0
         },
         "existingChanges": {},
         "existingChangedTotal": 0
@@ -100,9 +101,9 @@
         "unknownTo": {
           "recommended": 2,
           "borderline": 27,
+          "unknown": 707,
           "estimated": 12,
-          "below": 0,
-          "unknown": 707
+          "below": 0
         },
         "existingChanges": {},
         "existingChangedTotal": 0
@@ -126,74 +127,14 @@
         "unknownTo": {
           "recommended": 7,
           "borderline": 38,
+          "unknown": 3017,
           "estimated": 8,
-          "below": 0,
-          "unknown": 3017
+          "below": 0
         },
         "existingChanges": {
           "borderline->recommended": 1
         },
         "existingChangedTotal": 1
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 2338,
-          "borderline": 20783,
-          "unknown": 101866,
-          "estimated": 21633,
-          "below": 344
-        },
-        "after": {
-          "recommended": 2376,
-          "borderline": 21273,
-          "unknown": 101225,
-          "estimated": 21746,
-          "below": 344
-        },
-        "unknownTo": {
-          "recommended": 29,
-          "borderline": 491,
-          "estimated": 124,
-          "below": 0,
-          "unknown": 101222
-        },
-        "existingChanges": {
-          "estimated->borderline": 11,
-          "borderline->recommended": 9,
-          "borderline->unknown": 3
-        },
-        "existingChangedTotal": 23
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 2508,
-          "borderline": 22447,
-          "unknown": 105792,
-          "estimated": 23048,
-          "below": 357
-        },
-        "after": {
-          "recommended": 2556,
-          "borderline": 23009,
-          "unknown": 105046,
-          "estimated": 23184,
-          "below": 357
-        },
-        "unknownTo": {
-          "recommended": 38,
-          "borderline": 564,
-          "estimated": 147,
-          "below": 0,
-          "unknown": 105043
-        },
-        "existingChanges": {
-          "borderline->recommended": 10,
-          "estimated->borderline": 11,
-          "borderline->unknown": 3
-        },
-        "existingChangedTotal": 24
       }
     },
     "uhd8": {
@@ -216,9 +157,9 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 5,
+          "unknown": 87,
           "estimated": 7,
-          "below": 0,
-          "unknown": 87
+          "below": 0
         },
         "existingChanges": {
           "borderline->estimated": 1
@@ -244,13 +185,13 @@
         "unknownTo": {
           "recommended": 1,
           "borderline": 34,
+          "unknown": 641,
           "estimated": 24,
-          "below": 0,
-          "unknown": 641
+          "below": 0
         },
         "existingChanges": {
-          "borderline->recommended": 2,
-          "borderline->estimated": 6
+          "borderline->estimated": 6,
+          "borderline->recommended": 2
         },
         "existingChangedTotal": 8
       },
@@ -273,77 +214,15 @@
         "unknownTo": {
           "recommended": 4,
           "borderline": 148,
+          "unknown": 2742,
           "estimated": 34,
-          "below": 0,
-          "unknown": 2742
+          "below": 0
         },
         "existingChanges": {
-          "borderline->estimated": 11,
-          "borderline->recommended": 2
+          "borderline->recommended": 2,
+          "borderline->estimated": 11
         },
         "existingChangedTotal": 13
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 2093,
-          "borderline": 15132,
-          "unknown": 97037,
-          "estimated": 28698,
-          "below": 4004
-        },
-        "after": {
-          "recommended": 2183,
-          "borderline": 17010,
-          "unknown": 94720,
-          "estimated": 29047,
-          "below": 4004
-        },
-        "unknownTo": {
-          "recommended": 19,
-          "borderline": 1975,
-          "estimated": 325,
-          "below": 0,
-          "unknown": 94718
-        },
-        "existingChanges": {
-          "borderline->recommended": 71,
-          "borderline->estimated": 28,
-          "estimated->borderline": 4,
-          "borderline->unknown": 2
-        },
-        "existingChangedTotal": 105
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 2227,
-          "borderline": 16263,
-          "unknown": 100764,
-          "estimated": 30626,
-          "below": 4272
-        },
-        "after": {
-          "recommended": 2326,
-          "borderline": 18306,
-          "unknown": 98190,
-          "estimated": 31058,
-          "below": 4272
-        },
-        "unknownTo": {
-          "recommended": 24,
-          "borderline": 2162,
-          "estimated": 390,
-          "below": 0,
-          "unknown": 98188
-        },
-        "existingChanges": {
-          "borderline->estimated": 46,
-          "borderline->recommended": 75,
-          "estimated->borderline": 4,
-          "borderline->unknown": 2
-        },
-        "existingChangedTotal": 127
       }
     },
     "hd4": {
@@ -366,9 +245,9 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 5,
+          "unknown": 53,
           "estimated": 4,
-          "below": 0,
-          "unknown": 53
+          "below": 0
         },
         "existingChanges": {
           "borderline->estimated": 1
@@ -394,9 +273,9 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 31,
+          "unknown": 456,
           "estimated": 18,
-          "below": 1,
-          "unknown": 456
+          "below": 1
         },
         "existingChanges": {
           "borderline->estimated": 6,
@@ -423,83 +302,15 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 138,
+          "unknown": 2201,
           "estimated": 34,
-          "below": 1,
-          "unknown": 2201
+          "below": 1
         },
         "existingChanges": {
-          "borderline->estimated": 9,
-          "borderline->recommended": 1
+          "borderline->recommended": 1,
+          "borderline->estimated": 9
         },
         "existingChangedTotal": 10
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 1944,
-          "borderline": 11884,
-          "unknown": 85144,
-          "estimated": 18603,
-          "below": 29389
-        },
-        "after": {
-          "recommended": 1984,
-          "borderline": 13547,
-          "unknown": 82809,
-          "estimated": 18902,
-          "below": 29722
-        },
-        "unknownTo": {
-          "recommended": 3,
-          "borderline": 1721,
-          "estimated": 300,
-          "below": 318,
-          "unknown": 82802
-        },
-        "existingChanges": {
-          "borderline->recommended": 37,
-          "estimated->below": 11,
-          "borderline->estimated": 18,
-          "estimated->borderline": 6,
-          "borderline->unknown": 5,
-          "borderline->below": 4,
-          "estimated->unknown": 2
-        },
-        "existingChangedTotal": 83
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 2063,
-          "borderline": 12706,
-          "unknown": 88086,
-          "estimated": 19587,
-          "below": 31710
-        },
-        "after": {
-          "recommended": 2104,
-          "borderline": 14526,
-          "unknown": 85519,
-          "estimated": 19957,
-          "below": 32046
-        },
-        "unknownTo": {
-          "recommended": 3,
-          "borderline": 1895,
-          "estimated": 356,
-          "below": 320,
-          "unknown": 85512
-        },
-        "existingChanges": {
-          "borderline->estimated": 34,
-          "estimated->below": 12,
-          "borderline->recommended": 38,
-          "estimated->borderline": 6,
-          "borderline->unknown": 5,
-          "borderline->below": 4,
-          "estimated->unknown": 2
-        },
-        "existingChangedTotal": 101
       }
     },
     "n100": {
@@ -522,9 +333,9 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 3,
+          "unknown": 98,
           "estimated": 8,
-          "below": 0,
-          "unknown": 98
+          "below": 0
         },
         "existingChanges": {
           "borderline->estimated": 1
@@ -550,9 +361,9 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 28,
+          "unknown": 761,
           "estimated": 28,
-          "below": 0,
-          "unknown": 761
+          "below": 0
         },
         "existingChanges": {
           "borderline->estimated": 4
@@ -578,81 +389,17 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 102,
+          "unknown": 3242,
           "estimated": 34,
-          "below": 0,
-          "unknown": 3242
+          "below": 0
         },
         "existingChanges": {
           "borderline->estimated": 10,
-          "estimated->unknown": 7,
+          "estimated->borderline": 1,
           "borderline->recommended": 1,
-          "estimated->borderline": 1
+          "estimated->unknown": 7
         },
         "existingChangedTotal": 19
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 487,
-          "borderline": 6365,
-          "unknown": 105337,
-          "estimated": 30771,
-          "below": 4004
-        },
-        "after": {
-          "recommended": 490,
-          "borderline": 8570,
-          "unknown": 102723,
-          "estimated": 31177,
-          "below": 4004
-        },
-        "unknownTo": {
-          "recommended": 0,
-          "borderline": 2224,
-          "estimated": 401,
-          "below": 0,
-          "unknown": 102712
-        },
-        "existingChanges": {
-          "borderline->recommended": 3,
-          "borderline->estimated": 21,
-          "estimated->borderline": 8,
-          "estimated->unknown": 8,
-          "borderline->unknown": 3
-        },
-        "existingChangedTotal": 43
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 511,
-          "borderline": 6795,
-          "unknown": 109641,
-          "estimated": 32933,
-          "below": 4272
-        },
-        "after": {
-          "recommended": 515,
-          "borderline": 9118,
-          "unknown": 106831,
-          "estimated": 33416,
-          "below": 4272
-        },
-        "unknownTo": {
-          "recommended": 0,
-          "borderline": 2357,
-          "estimated": 471,
-          "below": 0,
-          "unknown": 106813
-        },
-        "existingChanges": {
-          "borderline->estimated": 36,
-          "estimated->unknown": 15,
-          "borderline->recommended": 4,
-          "estimated->borderline": 9,
-          "borderline->unknown": 3
-        },
-        "existingChangedTotal": 67
       }
     },
     "vega8": {
@@ -675,9 +422,9 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 10,
+          "unknown": 88,
           "estimated": 1,
-          "below": 0,
-          "unknown": 88
+          "below": 0
         },
         "existingChanges": {},
         "existingChangedTotal": 0
@@ -701,9 +448,9 @@
         "unknownTo": {
           "recommended": 1,
           "borderline": 56,
+          "unknown": 662,
           "estimated": 6,
-          "below": 0,
-          "unknown": 662
+          "below": 0
         },
         "existingChanges": {},
         "existingChangedTotal": 0
@@ -727,76 +474,15 @@
         "unknownTo": {
           "recommended": 7,
           "borderline": 186,
+          "unknown": 2809,
           "estimated": 4,
-          "below": 0,
-          "unknown": 2809
+          "below": 0
         },
         "existingChanges": {
           "borderline->recommended": 3,
           "estimated->unknown": 1
         },
         "existingChangedTotal": 4
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 3546,
-          "borderline": 22536,
-          "unknown": 99081,
-          "estimated": 18330,
-          "below": 3471
-        },
-        "after": {
-          "recommended": 3672,
-          "borderline": 25469,
-          "unknown": 95930,
-          "estimated": 18422,
-          "below": 3471
-        },
-        "unknownTo": {
-          "recommended": 34,
-          "borderline": 3016,
-          "estimated": 103,
-          "below": 0,
-          "unknown": 95928
-        },
-        "existingChanges": {
-          "borderline->recommended": 92,
-          "estimated->borderline": 11,
-          "borderline->unknown": 2
-        },
-        "existingChangedTotal": 105
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 3734,
-          "borderline": 24218,
-          "unknown": 102911,
-          "estimated": 19573,
-          "below": 3716
-        },
-        "after": {
-          "recommended": 3871,
-          "borderline": 27400,
-          "unknown": 99490,
-          "estimated": 19675,
-          "below": 3716
-        },
-        "unknownTo": {
-          "recommended": 42,
-          "borderline": 3268,
-          "estimated": 114,
-          "below": 0,
-          "unknown": 99487
-        },
-        "existingChanges": {
-          "borderline->recommended": 95,
-          "estimated->unknown": 1,
-          "estimated->borderline": 11,
-          "borderline->unknown": 2
-        },
-        "existingChangedTotal": 109
       }
     },
     "gt8": {
@@ -819,9 +505,9 @@
         "unknownTo": {
           "recommended": 2,
           "borderline": 7,
+          "unknown": 92,
           "estimated": 2,
-          "below": 0,
-          "unknown": 92
+          "below": 0
         },
         "existingChanges": {},
         "existingChangedTotal": 0
@@ -845,9 +531,9 @@
         "unknownTo": {
           "recommended": 8,
           "borderline": 46,
+          "unknown": 656,
           "estimated": 7,
-          "below": 0,
-          "unknown": 656
+          "below": 0
         },
         "existingChanges": {
           "borderline->recommended": 6
@@ -873,75 +559,15 @@
         "unknownTo": {
           "recommended": 16,
           "borderline": 171,
+          "unknown": 2734,
           "estimated": 3,
-          "below": 0,
-          "unknown": 2734
+          "below": 0
         },
         "existingChanges": {
           "borderline->recommended": 11,
           "estimated->borderline": 1
         },
         "existingChangedTotal": 12
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 3764,
-          "borderline": 24296,
-          "unknown": 94054,
-          "estimated": 19765,
-          "below": 5085
-        },
-        "after": {
-          "recommended": 4047,
-          "borderline": 26909,
-          "unknown": 91078,
-          "estimated": 19845,
-          "below": 5085
-        },
-        "unknownTo": {
-          "recommended": 206,
-          "borderline": 2680,
-          "estimated": 90,
-          "below": 0,
-          "unknown": 91078
-        },
-        "existingChanges": {
-          "borderline->recommended": 70,
-          "estimated->borderline": 3,
-          "estimated->recommended": 7
-        },
-        "existingChangedTotal": 80
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 4039,
-          "borderline": 26019,
-          "unknown": 97798,
-          "estimated": 20876,
-          "below": 5420
-        },
-        "after": {
-          "recommended": 4365,
-          "borderline": 28840,
-          "unknown": 94560,
-          "estimated": 20967,
-          "below": 5420
-        },
-        "unknownTo": {
-          "recommended": 232,
-          "borderline": 2904,
-          "estimated": 102,
-          "below": 0,
-          "unknown": 94560
-        },
-        "existingChanges": {
-          "borderline->recommended": 87,
-          "estimated->borderline": 4,
-          "estimated->recommended": 7
-        },
-        "existingChangedTotal": 98
       }
     }
   },
@@ -1302,54 +928,6 @@
           "xe16": "borderline",
           "vega8": "borderline"
         }
-      },
-      {
-        "appid": 225840,
-        "name": "Sven Co-op",
-        "reviews": 31316,
-        "profiles": {
-          "uhd8": "borderline",
-          "hd4": "borderline",
-          "n100": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 280790,
-        "name": "Creativerse",
-        "reviews": 30975,
-        "profiles": {
-          "xe16": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 413410,
-        "name": "Danganronpa: Trigger Happy Havoc",
-        "reviews": 30431,
-        "profiles": {
-          "n100": "borderline"
-        }
-      },
-      {
-        "appid": 2378900,
-        "name": "The Coffin of Andy and Leyley",
-        "reviews": 30157,
-        "profiles": {
-          "n100": "borderline"
-        }
-      },
-      {
-        "appid": 220440,
-        "name": "DmC: Devil May Cry",
-        "reviews": 29984,
-        "profiles": {
-          "xe16": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
       }
     ],
     "P2": [
@@ -1515,6 +1093,56 @@
           "vega8": "borderline",
           "gt8": "borderline"
         }
+      },
+      {
+        "appid": 1349230,
+        "name": "5D Chess With Multiverse Time Travel",
+        "reviews": 8199,
+        "profiles": {
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 45740,
+        "name": "Dead Rising® 2",
+        "reviews": 8100,
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 236370,
+        "name": "Interstellar Marines",
+        "reviews": 7864,
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 404790,
+        "name": "Godot Engine",
+        "reviews": 7806,
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 207230,
+        "name": "ArcheBlade™",
+        "reviews": 7647,
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
       }
     ]
   },
@@ -1544,11 +1172,11 @@
       ],
       "P1": [
         {
-          "appid": 881100,
-          "name": "Noita",
-          "reviews": 78477,
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
           "before": "borderline",
-          "after": "recommended"
+          "after": "estimated"
         },
         {
           "appid": 200260,
@@ -1558,23 +1186,9 @@
           "after": "estimated"
         },
         {
-          "appid": 274170,
-          "name": "Hotline Miami 2: Wrong Number",
-          "reviews": 66634,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
           "appid": 209000,
           "name": "Batman™: Arkham Origins",
           "reviews": 57263,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 260230,
-          "name": "Valiant Hearts: The Great War™ / Soldats Inconnus : Mémoires de la Grande Guerre™",
-          "reviews": 26043,
           "before": "borderline",
           "after": "estimated"
         },
@@ -1586,11 +1200,18 @@
           "after": "estimated"
         },
         {
-          "appid": 65930,
-          "name": "The Bureau: XCOM Declassified",
-          "reviews": 11786,
+          "appid": 260230,
+          "name": "Valiant Hearts: The Great War™ / Soldats Inconnus : Mémoires de la Grande Guerre™",
+          "reviews": 26043,
           "before": "borderline",
           "after": "estimated"
+        },
+        {
+          "appid": 274170,
+          "name": "Hotline Miami 2: Wrong Number",
+          "reviews": 66634,
+          "before": "borderline",
+          "after": "recommended"
         },
         {
           "appid": 814370,
@@ -1598,9 +1219,30 @@
           "reviews": 11439,
           "before": "borderline",
           "after": "estimated"
+        },
+        {
+          "appid": 881100,
+          "name": "Noita",
+          "reviews": 78477,
+          "before": "borderline",
+          "after": "recommended"
         }
       ],
       "P2": [
+        {
+          "appid": 93200,
+          "name": "Revenge of the Titans",
+          "reviews": 1227,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 200010,
+          "name": "Quantum Conundrum",
+          "reviews": 1764,
+          "before": "borderline",
+          "after": "estimated"
+        },
         {
           "appid": 215280,
           "name": "Secret World Legends",
@@ -1616,37 +1258,9 @@
           "after": "estimated"
         },
         {
-          "appid": 522210,
-          "name": "Serial Cleaner",
-          "reviews": 3770,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 249650,
-          "name": "Blackguards",
-          "reviews": 3745,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 447150,
-          "name": "APE OUT",
-          "reviews": 3526,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1209490,
-          "name": "Exit the Gungeon",
-          "reviews": 3525,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 255070,
-          "name": "Abyss Odyssey",
-          "reviews": 2513,
+          "appid": 215690,
+          "name": "Zeno Clash 2",
+          "reviews": 1371,
           "before": "borderline",
           "after": "estimated"
         },
@@ -1658,9 +1272,23 @@
           "after": "estimated"
         },
         {
-          "appid": 200010,
-          "name": "Quantum Conundrum",
-          "reviews": 1764,
+          "appid": 249650,
+          "name": "Blackguards",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 262120,
+          "name": "Toy Soldiers: Complete",
+          "reviews": 1213,
           "before": "borderline",
           "after": "estimated"
         },
@@ -1672,23 +1300,23 @@
           "after": "estimated"
         },
         {
-          "appid": 215690,
-          "name": "Zeno Clash 2",
-          "reviews": 1371,
+          "appid": 447150,
+          "name": "APE OUT",
+          "reviews": 3526,
           "before": "borderline",
           "after": "estimated"
         },
         {
-          "appid": 93200,
-          "name": "Revenge of the Titans",
-          "reviews": 1227,
+          "appid": 522210,
+          "name": "Serial Cleaner",
+          "reviews": 3770,
           "before": "borderline",
-          "after": "recommended"
+          "after": "estimated"
         },
         {
-          "appid": 262120,
-          "name": "Toy Soldiers: Complete",
-          "reviews": 1213,
+          "appid": 1209490,
+          "name": "Exit the Gungeon",
+          "reviews": 3525,
           "before": "borderline",
           "after": "estimated"
         }
@@ -1706,6 +1334,13 @@
       ],
       "P1": [
         {
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
           "appid": 200260,
           "name": "Batman: Arkham City - Game of the Year Edition",
           "reviews": 68636,
@@ -1720,11 +1355,11 @@
           "after": "estimated"
         },
         {
-          "appid": 1451940,
-          "name": "NEEDY STREAMER OVERLOAD",
-          "reviews": 47205,
-          "before": "estimated",
-          "after": "below"
+          "appid": 244160,
+          "name": "Homeworld Remastered Collection",
+          "reviews": 12032,
+          "before": "borderline",
+          "after": "estimated"
         },
         {
           "appid": 260230,
@@ -1734,62 +1369,27 @@
           "after": "estimated"
         },
         {
-          "appid": 244160,
-          "name": "Homeworld Remastered Collection",
-          "reviews": 12032,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 65930,
-          "name": "The Bureau: XCOM Declassified",
-          "reviews": 11786,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
           "appid": 814370,
           "name": "Monster Sanctuary",
           "reviews": 11439,
           "before": "borderline",
           "after": "estimated"
+        },
+        {
+          "appid": 1451940,
+          "name": "NEEDY STREAMER OVERLOAD",
+          "reviews": 47205,
+          "before": "estimated",
+          "after": "below"
         }
       ],
       "P2": [
         {
-          "appid": 215280,
-          "name": "Secret World Legends",
-          "reviews": 9060,
+          "appid": 93200,
+          "name": "Revenge of the Titans",
+          "reviews": 1227,
           "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 522210,
-          "name": "Serial Cleaner",
-          "reviews": 3770,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 447150,
-          "name": "APE OUT",
-          "reviews": 3526,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 255070,
-          "name": "Abyss Odyssey",
-          "reviews": 2513,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 243950,
-          "name": "Divinity: Dragon Commander",
-          "reviews": 2379,
-          "before": "borderline",
-          "after": "estimated"
+          "after": "recommended"
         },
         {
           "appid": 200010,
@@ -1799,9 +1399,9 @@
           "after": "estimated"
         },
         {
-          "appid": 331690,
-          "name": "Crossing Souls",
-          "reviews": 1480,
+          "appid": 215280,
+          "name": "Secret World Legends",
+          "reviews": 9060,
           "before": "borderline",
           "after": "estimated"
         },
@@ -1813,16 +1413,44 @@
           "after": "estimated"
         },
         {
-          "appid": 93200,
-          "name": "Revenge of the Titans",
-          "reviews": 1227,
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
           "before": "borderline",
-          "after": "recommended"
+          "after": "estimated"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated"
         },
         {
           "appid": 262120,
           "name": "Toy Soldiers: Complete",
           "reviews": 1213,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 331690,
+          "name": "Crossing Souls",
+          "reviews": 1480,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 447150,
+          "name": "APE OUT",
+          "reviews": 3526,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 522210,
+          "name": "Serial Cleaner",
+          "reviews": 3770,
           "before": "borderline",
           "after": "estimated"
         }
@@ -1870,104 +1498,6 @@
       ],
       "P2": [
         {
-          "appid": 215280,
-          "name": "Secret World Legends",
-          "reviews": 9060,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1173770,
-          "name": "FINAL FANTASY",
-          "reviews": 6813,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 215470,
-          "name": "Primal Carnage",
-          "reviews": 5833,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1173820,
-          "name": "FINAL FANTASY VI",
-          "reviews": 3811,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 447150,
-          "name": "APE OUT",
-          "reviews": 3526,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1209490,
-          "name": "Exit the Gungeon",
-          "reviews": 3525,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 233840,
-          "name": "Worms Clan Wars",
-          "reviews": 3139,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 1173780,
-          "name": "FINAL FANTASY II",
-          "reviews": 2646,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 255070,
-          "name": "Abyss Odyssey",
-          "reviews": 2513,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 243950,
-          "name": "Divinity: Dragon Commander",
-          "reviews": 2379,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1173800,
-          "name": "FINAL FANTASY IV",
-          "reviews": 2367,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 220160,
-          "name": "Trials Evolution: Gold Edition",
-          "reviews": 2302,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 1173790,
-          "name": "FINAL FANTASY III",
-          "reviews": 2219,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1173810,
-          "name": "FINAL FANTASY V",
-          "reviews": 1935,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
           "appid": 200010,
           "name": "Quantum Conundrum",
           "reviews": 1764,
@@ -1975,9 +1505,16 @@
           "after": "estimated"
         },
         {
-          "appid": 331690,
-          "name": "Crossing Souls",
-          "reviews": 1480,
+          "appid": 215280,
+          "name": "Secret World Legends",
+          "reviews": 9060,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 215470,
+          "name": "Primal Carnage",
+          "reviews": 5833,
           "before": "borderline",
           "after": "estimated"
         },
@@ -1989,9 +1526,100 @@
           "after": "estimated"
         },
         {
+          "appid": 220160,
+          "name": "Trials Evolution: Gold Edition",
+          "reviews": 2302,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 233840,
+          "name": "Worms Clan Wars",
+          "reviews": 3139,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
           "appid": 262120,
           "name": "Toy Soldiers: Complete",
           "reviews": 1213,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 331690,
+          "name": "Crossing Souls",
+          "reviews": 1480,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 447150,
+          "name": "APE OUT",
+          "reviews": 3526,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 1173770,
+          "name": "FINAL FANTASY",
+          "reviews": 6813,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1173780,
+          "name": "FINAL FANTASY II",
+          "reviews": 2646,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1173790,
+          "name": "FINAL FANTASY III",
+          "reviews": 2219,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1173800,
+          "name": "FINAL FANTASY IV",
+          "reviews": 2367,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1173810,
+          "name": "FINAL FANTASY V",
+          "reviews": 1935,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1173820,
+          "name": "FINAL FANTASY VI",
+          "reviews": 3811,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1209490,
+          "name": "Exit the Gungeon",
+          "reviews": 3525,
           "before": "borderline",
           "after": "estimated"
         },
@@ -2009,9 +1637,9 @@
       "P1": [],
       "P2": [
         {
-          "appid": 894940,
-          "name": "Littlewood",
-          "reviews": 6679,
+          "appid": 93200,
+          "name": "Revenge of the Titans",
+          "reviews": 1227,
           "before": "borderline",
           "after": "recommended"
         },
@@ -2030,9 +1658,9 @@
           "after": "unknown"
         },
         {
-          "appid": 93200,
-          "name": "Revenge of the Titans",
-          "reviews": 1227,
+          "appid": 894940,
+          "name": "Littlewood",
+          "reviews": 6679,
           "before": "borderline",
           "after": "recommended"
         }
@@ -2042,16 +1670,16 @@
       "P0": [],
       "P1": [
         {
-          "appid": 683320,
-          "name": "GRIS",
-          "reviews": 83448,
+          "appid": 236430,
+          "name": "DARK SOULS™ II",
+          "reviews": 44324,
           "before": "borderline",
           "after": "recommended"
         },
         {
-          "appid": 236430,
-          "name": "DARK SOULS™ II",
-          "reviews": 44324,
+          "appid": 244160,
+          "name": "Homeworld Remastered Collection",
+          "reviews": 12032,
           "before": "borderline",
           "after": "recommended"
         },
@@ -2070,9 +1698,9 @@
           "after": "recommended"
         },
         {
-          "appid": 244160,
-          "name": "Homeworld Remastered Collection",
-          "reviews": 12032,
+          "appid": 683320,
+          "name": "GRIS",
+          "reviews": 83448,
           "before": "borderline",
           "after": "recommended"
         },
@@ -2086,30 +1714,9 @@
       ],
       "P2": [
         {
-          "appid": 1473480,
-          "name": "A.V.A Global",
-          "reviews": 7604,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 384490,
-          "name": "NECROPOLIS: BRUTAL EDITION",
-          "reviews": 4633,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 447150,
-          "name": "APE OUT",
-          "reviews": 3526,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 1209490,
-          "name": "Exit the Gungeon",
-          "reviews": 3525,
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
           "before": "borderline",
           "after": "recommended"
         },
@@ -2121,23 +1728,30 @@
           "after": "recommended"
         },
         {
-          "appid": 1176710,
-          "name": "Space Crew: Legendary Edition",
-          "reviews": 2915,
+          "appid": 331690,
+          "name": "Crossing Souls",
+          "reviews": 1480,
           "before": "borderline",
           "after": "recommended"
         },
         {
-          "appid": 243950,
-          "name": "Divinity: Dragon Commander",
-          "reviews": 2379,
+          "appid": 384490,
+          "name": "NECROPOLIS: BRUTAL EDITION",
+          "reviews": 4633,
           "before": "borderline",
           "after": "recommended"
         },
         {
-          "appid": 1268960,
-          "name": "pureya",
-          "reviews": 2348,
+          "appid": 413710,
+          "name": "Blood and Gold: Caribbean!",
+          "reviews": 1256,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 447150,
+          "name": "APE OUT",
+          "reviews": 3526,
           "before": "borderline",
           "after": "recommended"
         },
@@ -2156,20 +1770,63 @@
           "after": "recommended"
         },
         {
-          "appid": 331690,
-          "name": "Crossing Souls",
-          "reviews": 1480,
+          "appid": 1176710,
+          "name": "Space Crew: Legendary Edition",
+          "reviews": 2915,
           "before": "borderline",
           "after": "recommended"
         },
         {
-          "appid": 413710,
-          "name": "Blood and Gold: Caribbean!",
-          "reviews": 1256,
-          "before": "estimated",
-          "after": "borderline"
+          "appid": 1209490,
+          "name": "Exit the Gungeon",
+          "reviews": 3525,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 1268960,
+          "name": "pureya",
+          "reviews": 2348,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 1473480,
+          "name": "A.V.A Global",
+          "reviews": 7604,
+          "before": "borderline",
+          "after": "recommended"
         }
       ]
+    }
+  },
+  "hd4P1BelowToBorderline": [],
+  "hd4ClockControlAudit": {
+    "221680": {
+      "appid": 221680,
+      "name": "Rocksmith® 2014 Edition REMASTERED LEARN & PLAY",
+      "reviews": 23850,
+      "before": "below",
+      "beforeEvidence": "insufficient_clock_mhz",
+      "beforeCpu": "{\"options\": [{\"clock_mhz\": 2660, \"unparsed\": true}, {\"clock_mhz\": 2800, \"unparsed\": true}], \"unparsed_alternative\": false}",
+      "after": "below",
+      "afterEvidence": "insufficient_clock_mhz",
+      "afterCpu": "{\"options\": [{\"clock_mhz\": 2660, \"unparsed\": true}, {\"clock_mhz\": 2800, \"unparsed\": true}], \"unparsed_alternative\": false}",
+      "changedComponent": "none",
+      "reason": "insufficient_clock_mhz"
+    },
+    "233270": {
+      "appid": 233270,
+      "name": "Far Cry 3 - Blood Dragon",
+      "reviews": 17734,
+      "before": "below",
+      "beforeEvidence": "insufficient_clock_mhz",
+      "beforeCpu": "{\"options\": [{\"clock_mhz\": 2660, \"unparsed\": true}, {\"clock_mhz\": 3000, \"unparsed\": true}], \"unparsed_alternative\": false}",
+      "after": "below",
+      "afterEvidence": "insufficient_clock_mhz",
+      "afterCpu": "{\"options\": [{\"clock_mhz\": 2660, \"unparsed\": true}, {\"clock_mhz\": 3000, \"unparsed\": true}], \"unparsed_alternative\": false}",
+      "changedComponent": "none",
+      "reason": "insufficient_clock_mhz"
     }
   }
 }

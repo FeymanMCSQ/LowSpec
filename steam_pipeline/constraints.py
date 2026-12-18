@@ -37,11 +37,51 @@ CPU_FAMILY = re.compile(r"(?:intel\s+)?(?:core\s*)?i[3579]|(?:amd\s+)?ryzen\s+[3
                         r"(?:intel\s+)?core\s*2\s*(?:duo|quad)|(?:amd\s+)?athlon(?:\s+xp)?|"
                         r"(?:intel\s+)?(?:celeron|pentium(?:\s+[34]|\s+ii|\s+iii|\s+iv)?)", re.I)
 VRAM_ONLY = re.compile(MEMORY_PREFIX + MEMORY + r"\s*\+?" + VRAM_SUFFIX, re.I)
-VRAM_LAST = re.compile(
+VRAM_LAST = re.compile(r"(?:\s+with\s+|\s+|\s*\()(" + MEMORY_PREFIX + MEMORY +
+                       r"\s*\+?" + VRAM_SUFFIX + r")\)?$", re.I)
+VRAM_LAST_SCOPED = re.compile(
     r"(?:\s+with\s+(?:a\s+minimum\s+of\s+)?|\s+@\s*|\s+|\s*\(\s*(?:vram\s+)?)("
     + MEMORY_PREFIX + MEMORY + r"\s*\+?" + VRAM_SUFFIX + r")\)?$",
     re.I,
 )
+LEADING_CLOCK = re.compile(r"^" + CLOCK.pattern + r"\s+", re.I)
+INLINE_CLOCK = re.compile(r"\s+@?\s*" + CLOCK.pattern, re.I)
+PAREN_CORES = re.compile(
+    r"\(\s*(\d{1,2})\s*(?:cpus?|cores?)(?:\s*,\s*(\d{1,2})\s*threads?)?\s*\)",
+    re.I,
+)
+PAREN_THREADS = re.compile(r"\(\s*(\d{1,2})\s*threads?\s*\)", re.I)
+WORD_CORES = re.compile(
+    r"\b(single|dual|quad|hexa|octa|six|eight|\d{1,2})[- ]?core\s+processor\b",
+    re.I,
+)
+
+
+def _clock_constraint(match):
+    frequency = Decimal(match[2].replace(",", "."))
+    if match[3].lower() == "ghz":
+        frequency *= 1000
+    if not 0 < frequency <= 12000:
+        return None, None
+    field = "base_mhz" if (match[1] or "").lower().startswith("base") else "clock_mhz"
+    return field, int(frequency.to_integral_value(rounding=ROUND_CEILING))
+
+
+def merge_gpu_constraints(item, extra):
+    """Combine simultaneous GPU minima using the stricter constraint."""
+    merged = dict(item)
+    for key, value in extra.items():
+        if key == "vram_mib" and key in merged:
+            merged[key] = max(merged[key], value)
+        elif key == "dedicated_memory":
+            if value or merged.get(key):
+                merged[key] = True
+        elif key == "shader_model" and key in merged:
+            if Decimal(value) > Decimal(merged[key]):
+                merged[key] = value
+        else:
+            merged[key] = value
+    return merged
 
 
 def memory_mib(match):
@@ -133,20 +173,53 @@ def scoped_cpu(value, model):
     item = cpu_option(cleaned, model)
     if item and item.get("model"):
         return item
-    # Recover named CPU models wrapped with inline clock/core/thread annotations while preserving explicit thread/core counts.
+    # Recover named CPU models wrapped with inline clock/core/thread annotations
+    # while strictly preserving every clock, core and thread threshold.
     extra = {}
     candidate = cleaned
     if m := re.match(r"^(\d{1,2})\s+hardware\s+cpu\s+(threads?|cores?)\s*[-–:]\s*(.+)$", candidate, re.I):
-        extra["threads" if m[2].lower().startswith("thread") else "cores"] = int(m[1])
+        count = int(m[1])
+        if not 1 <= count <= 128:
+            return item
+        field = "threads" if m[2].lower().startswith("thread") else "cores"
+        extra[field] = max(extra.get(field, 0), count)
         candidate = m[3].strip()
-    candidate = re.sub(r"^\d+(?:[.,]\d+)?\s*(?:ghz|mhz)\s+", "", candidate, flags=re.I)
-    for cm in re.finditer(r"\(\s*(\d{1,2})\s*(?:cpus?|cores?)(?:\s*,\s*(\d{1,2})\s*threads?)?\s*\)", candidate, re.I):
-        extra.setdefault("cores", int(cm[1]))
+    if m := LEADING_CLOCK.match(candidate):
+        field, mhz = _clock_constraint(m)
+        if not field:
+            return item
+        extra[field] = max(extra.get(field, 0), mhz)
+        candidate = candidate[m.end():].strip()
+    for cm in PAREN_CORES.finditer(candidate):
+        cores = int(cm[1])
+        if not 1 <= cores <= 128:
+            return item
+        extra["cores"] = max(extra.get("cores", 0), cores)
         if cm[2]:
-            extra.setdefault("threads", int(cm[2]))
-    candidate = re.sub(r"\(\s*\d{1,2}\s*(?:cpus?|cores?)(?:\s*,\s*\d{1,2}\s*threads?)?\s*\)", "", candidate, flags=re.I)
-    candidate = re.sub(r"\s+@?\s*\d+(?:[.,]\d+)?\s*(?:ghz|mhz)\b", "", candidate, flags=re.I)
-    candidate = re.sub(r"\b(?:quad[- ]?core|dual[- ]?core|hexa[- ]?core|octa[- ]?core)\s+processor\b", "", candidate, flags=re.I)
+            threads = int(cm[2])
+            if not 1 <= threads <= 128:
+                return item
+            extra["threads"] = max(extra.get("threads", 0), threads)
+    candidate = PAREN_CORES.sub("", candidate)
+    for tm in PAREN_THREADS.finditer(candidate):
+        threads = int(tm[1])
+        if not 1 <= threads <= 128:
+            return item
+        extra["threads"] = max(extra.get("threads", 0), threads)
+    candidate = PAREN_THREADS.sub("", candidate)
+    for cm in INLINE_CLOCK.finditer(candidate):
+        field, mhz = _clock_constraint(cm)
+        if not field:
+            return item
+        extra[field] = max(extra.get(field, 0), mhz)
+    candidate = INLINE_CLOCK.sub("", candidate)
+    for wm in WORD_CORES.finditer(candidate):
+        label = wm[1].lower()
+        cores = int(label) if label.isdigit() else CORE_NUMBERS[label]
+        if not 1 <= cores <= 128:
+            return item
+        extra["cores"] = max(extra.get("cores", 0), cores)
+    candidate = WORD_CORES.sub("", candidate)
     candidate = re.sub(r"\bcpu\b", "", candidate, flags=re.I)
     candidate = re.sub(r"\s+", " ", candidate).strip(" ,;-")
     if key := model(candidate, "cpu"):
@@ -154,7 +227,7 @@ def scoped_cpu(value, model):
     return item
 
 
-def gpu_option(value, model):
+def gpu_option(value, model, scoped=False):
     value = re.sub(r"\b(?:min(?:imum)?\s+)?\d{3,4}\s*x\s*\d{3,4}(?:\s+minimum)?\s+resolution\b", "", value, flags=re.I)
     value = re.sub(r"\band recommended\b.*$", "", value, flags=re.I).strip()
     value = re.sub(r"\b(video card|graphics card)\s+must be\s+(" + MEMORY + r")\b",
@@ -163,7 +236,8 @@ def gpu_option(value, model):
         return {"model": key}
     if memory := memory_threshold(value):
         return {"vram_mib": memory, **({"dedicated_memory": True} if re.search(r"\bdedicated\b", value, re.I) else {})}
-    if match := VRAM_LAST.search(value):
+    vram_last = VRAM_LAST_SCOPED if scoped else VRAM_LAST
+    if match := vram_last.search(value):
         key = model(value[:match.start()].strip(), "gpu")
         quantity = memory_threshold(match[1])
         if key and quantity:
@@ -180,10 +254,11 @@ def gpu_option(value, model):
         rest = pattern.sub("", rest, count=1)
     if memory and memory.re is GRAPHICS_MEMORY_PREFIX:
         rest = GRAPHICS_MEMORY_PREFIX.sub("", rest, count=1)
-    name = re.sub(r"\b(?:or (?:better|more|higher|greater|faster)|with|and|compatible|capable)\b", "", rest).strip(" ,;()")
+    strip_words = r"\b(?:or (?:better|more|higher|greater|faster)|with|and|compatible|capable)\b" if scoped else r"\b(?:or (?:better|more|higher|greater|faster)|with|and)\b"
+    name = re.sub(strip_words, "", rest).strip(" ,;()")
     remaining_model = model(name, "gpu")
     trailing_vram = None
-    if not remaining_model and (vm := VRAM_LAST.search(name)):
+    if scoped and not remaining_model and (vm := vram_last.search(name)):
         remaining_model = model(name[:vm.start()].strip(), "gpu")
         if remaining_model:
             trailing_vram = (memory_threshold(vm[1]), bool(re.search(r"\bdedicated\b", vm[1], re.I)))
@@ -192,13 +267,13 @@ def gpu_option(value, model):
     result = {}
     if remaining_model:
         result["model"] = remaining_model
-        if trailing_vram and trailing_vram[0] and not memory:
+        if trailing_vram and trailing_vram[0]:
             result["vram_mib"] = trailing_vram[0]
             if trailing_vram[1]:
                 result["dedicated_memory"] = True
         rest = ""
     if memory and (quantity := memory_mib(memory)):
-        result["vram_mib"] = quantity
+        result["vram_mib"] = max(result.get("vram_mib", 0), quantity)
         if "dedicated" in memory[0]:
             result["dedicated_memory"] = True
     if api:
@@ -223,11 +298,11 @@ def scoped_gpu(value, model):
     # Keep the memory kind on this adapter only. A shared capacity is
     # distinct from a system RAM minimum.
     if not re.search(r"\bshared\b", value, re.I):
-        return gpu_option(value, model)
+        return gpu_option(value, model, scoped=True)
     # Give the existing GPU parser an explicit memory noun even when other
     # attributes follow it. Keep independent API evidence on partial rows.
     plain, count = re.subn(r"\bshared\s+(?:(?:video |graphics )?memory|vram)\b", "VRAM", value, flags=re.I)
-    item = gpu_option(plain, model)
+    item = gpu_option(plain, model, scoped=True)
     if (item and not item.get("unparsed") and count == 1 and "vram_mib" in item
             and len(re.findall(MEMORY, value, re.I)) == 1
             and not re.search(r"\bdedicated\b", value, re.I)):
@@ -406,7 +481,7 @@ def alternatives(value, kind, model, scoped=False):
             parts = candidates
     options = [parser(EQUIVALENT.sub("", item).strip(), model) for item in parts]
     if common_tail:
-        options = [{**item, **common_tail} if item else None for item in options]
+        options = [merge_gpu_constraints(item, common_tail) if item else None for item in options]
     # A slash between a standalone VRAM threshold and a different kind of
     # restriction is commonly a conjunction, e.g. "1GB VRAM / DirectX 10+".
     # Match the narrow two-clause form and abstain if the other clause is opaque.

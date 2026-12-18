@@ -1,0 +1,839 @@
+{
+  "profile": {
+    "id": "xe16",
+    "label": "Iris Xe 80 EU (i5-1240P, 16 GB)",
+    "cpu": "intel core i5-1240p",
+    "gpu": "intel iris xe 80 eu",
+    "ram": 16,
+    "modernDirectX": true
+  },
+  "baseCommit": "3d3d21e4f436795796eb9e4536eb5196911fde42",
+  "sampleSize": 100,
+  "evaluatedCount": 100,
+  "missingAppIds": [],
+  "noRequirementsAppIds": [
+    10190
+  ],
+  "dlcExclusionsNote": "Zero sample AppIDs are tagged DLC in catalogue preferences; no-requirements entries are listed separately in noRequirementsAppIds and excluded from compatibility recoveries.",
+  "beforeVerdictCounts": {
+    "recommended": 0,
+    "borderline": 0,
+    "unknown": 100,
+    "estimated": 0,
+    "below": 0
+  },
+  "afterVerdictCounts": {
+    "recommended": 0,
+    "borderline": 4,
+    "unknown": 87,
+    "estimated": 9,
+    "below": 0
+  },
+  "transitionCounts": {
+    "unknown->unknown": 87,
+    "unknown->borderline": 4,
+    "unknown->estimated": 9
+  },
+  "entries": [
+    {
+      "appid": 730,
+      "reviews": 8815087,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 570,
+      "reviews": 2844911,
+      "before": "unknown",
+      "after": "borderline",
+      "changedComponent": "gpu_model_eval",
+      "reason": "gpu:meets(listed_directx_runtime)->borderline(hardware_estimate)"
+    },
+    {
+      "appid": 271590,
+      "reviews": 1990556,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu+gpu",
+      "reason": "cpu:unresolved_alternative"
+    },
+    {
+      "appid": 252490,
+      "reviews": 1187798,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "gpu_model_eval",
+      "reason": "gpu:meets(listed_directx_runtime)->estimated_below(hardware_estimate)"
+    },
+    {
+      "appid": 440,
+      "reviews": 1161472,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unassessed_directx_runtime"
+    },
+    {
+      "appid": 550,
+      "reviews": 963983,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 1086940,
+      "reviews": 760662,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "gpu",
+      "reason": "gpu:borderline(shared_graphics_memory_estimate)->estimated_below(hardware_estimate)"
+    },
+    {
+      "appid": 236390,
+      "reviews": 757086,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 1938090,
+      "reviews": 714114,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "gpu_model_eval",
+      "reason": "gpu:meets(listed_directx_runtime)->estimated_below(hardware_estimate)"
+    },
+    {
+      "appid": 945360,
+      "reviews": 700785,
+      "before": "unknown",
+      "after": "borderline",
+      "changedComponent": "cpu_model_eval",
+      "reason": "cpu:unknown(no_shared_gaming_benchmark)->borderline(hardware_estimate)"
+    },
+    {
+      "appid": 230410,
+      "reviews": 626503,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu+gpu",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 252950,
+      "reviews": 583220,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "gpu",
+      "reason": "gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
+    },
+    {
+      "appid": 304930,
+      "reviews": 555368,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 1966720,
+      "reviews": 487160,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "cpu+gpu",
+      "reason": "cpu:unknown(unassessed_clock_threshold)->borderline(hardware_estimate); gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
+    },
+    {
+      "appid": 1097150,
+      "reviews": 473743,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 291550,
+      "reviews": 386456,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unresolved_alternative; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 108600,
+      "reviews": 377063,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 20920,
+      "reviews": 87064,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "ram",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 1366540,
+      "reviews": 85088,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative; extra_hardware_conditions"
+    },
+    {
+      "appid": 714010,
+      "reviews": 84332,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 20900,
+      "reviews": 82704,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu+ram",
+      "reason": "cpu:unresolved_alternative; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 815370,
+      "reviews": 80604,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "gpu",
+      "reason": "gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
+    },
+    {
+      "appid": 206440,
+      "reviews": 80261,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 2001120,
+      "reviews": 80229,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative; extra_hardware_conditions"
+    },
+    {
+      "appid": 1454400,
+      "reviews": 79892,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 1113000,
+      "reviews": 78346,
+      "before": "unknown",
+      "after": "borderline",
+      "changedComponent": "cpu+gpu",
+      "reason": "cpu:unknown(unresolved_alternative)->meets(hardware_estimate); gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
+    },
+    {
+      "appid": 1888160,
+      "reviews": 77042,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 397900,
+      "reviews": 76772,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "ram:missing_or_conditional_ram_requirement"
+    },
+    {
+      "appid": 602960,
+      "reviews": 75334,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 787860,
+      "reviews": 74620,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 620980,
+      "reviews": 74612,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unresolved_alternative"
+    },
+    {
+      "appid": 588430,
+      "reviews": 74448,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 223710,
+      "reviews": 74408,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 224260,
+      "reviews": 74253,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 657200,
+      "reviews": 36526,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 334230,
+      "reviews": 36409,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 8500,
+      "reviews": 36388,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative; ram:missing_or_conditional_ram_requirement"
+    },
+    {
+      "appid": 265630,
+      "reviews": 36262,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 704850,
+      "reviews": 35807,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 239820,
+      "reviews": 35783,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 250320,
+      "reviews": 35678,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu+extra_conditions",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 475150,
+      "reviews": 35521,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 40800,
+      "reviews": 35494,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 1296830,
+      "reviews": 35424,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unbounded_cpu_family"
+    },
+    {
+      "appid": 1135690,
+      "reviews": 35301,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "ram:missing_or_conditional_ram_requirement"
+    },
+    {
+      "appid": 992300,
+      "reviews": 35117,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 1241100,
+      "reviews": 35069,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unbounded_cpu_family"
+    },
+    {
+      "appid": 485510,
+      "reviews": 34892,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 10190,
+      "reviews": 34872,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "no_requirements"
+    },
+    {
+      "appid": 2679460,
+      "reviews": 34840,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative; extra_hardware_conditions"
+    },
+    {
+      "appid": 1703340,
+      "reviews": 34679,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu",
+      "reason": "cpu:unbounded_cpu_family"
+    },
+    {
+      "appid": 1102190,
+      "reviews": 21868,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unbounded_cpu_family; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 1022450,
+      "reviews": 21854,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 2066020,
+      "reviews": 21828,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unassessed_clock_threshold; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 1227890,
+      "reviews": 21799,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unbounded_cpu_family"
+    },
+    {
+      "appid": 1158160,
+      "reviews": 21728,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unbounded_cpu_family"
+    },
+    {
+      "appid": 1476970,
+      "reviews": 21716,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 374040,
+      "reviews": 21686,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 35720,
+      "reviews": 21679,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 1284210,
+      "reviews": 21543,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu",
+      "reason": "cpu:unresolved_alternative"
+    },
+    {
+      "appid": 1940340,
+      "reviews": 21539,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu+gpu",
+      "reason": "cpu:unresolved_alternative"
+    },
+    {
+      "appid": 1569040,
+      "reviews": 21460,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu",
+      "reason": "cpu:unassessed_clock_threshold"
+    },
+    {
+      "appid": 630,
+      "reviews": 21274,
+      "before": "unknown",
+      "after": "borderline",
+      "changedComponent": "ram",
+      "reason": "ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+    },
+    {
+      "appid": 774181,
+      "reviews": 21213,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unresolved_alternative"
+    },
+    {
+      "appid": 412830,
+      "reviews": 21078,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unresolved_alternative; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 1291340,
+      "reviews": 21028,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unresolved_alternative"
+    },
+    {
+      "appid": 24200,
+      "reviews": 21016,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 212500,
+      "reviews": 20995,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 39510,
+      "reviews": 15507,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 38410,
+      "reviews": 15434,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 428690,
+      "reviews": 15415,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unbounded_cpu_family"
+    },
+    {
+      "appid": 282440,
+      "reviews": 15377,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 1238820,
+      "reviews": 15360,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 35700,
+      "reviews": 15345,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu+gpu",
+      "reason": "ram:missing_or_conditional_ram_requirement"
+    },
+    {
+      "appid": 738520,
+      "reviews": 15320,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "cpu",
+      "reason": "cpu:unknown(unresolved_alternative)->borderline(cpu_family_estimate)"
+    },
+    {
+      "appid": 332310,
+      "reviews": 15303,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 1233570,
+      "reviews": 15297,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "gpu+cpu_model_eval",
+      "reason": "cpu:unknown(no_shared_gaming_benchmark)->borderline(hardware_estimate)"
+    },
+    {
+      "appid": 1239690,
+      "reviews": 15207,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unassessed_clock_threshold"
+    },
+    {
+      "appid": 812810,
+      "reviews": 15196,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unresolved_alternative; gpu:unresolved_alternative; ram:missing_or_conditional_ram_requirement"
+    },
+    {
+      "appid": 1275670,
+      "reviews": 15157,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unbounded_cpu_family; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 1850740,
+      "reviews": 15151,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 872410,
+      "reviews": 15111,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unassessed_clock_threshold"
+    },
+    {
+      "appid": 451340,
+      "reviews": 15071,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 356670,
+      "reviews": 14998,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 792300,
+      "reviews": 11355,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 239200,
+      "reviews": 11343,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "cpu+gpu",
+      "reason": "cpu:unresolved_alternative; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 398710,
+      "reviews": 11336,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 286940,
+      "reviews": 11316,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 2291760,
+      "reviews": 11314,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unassessed_clock_threshold"
+    },
+    {
+      "appid": 792220,
+      "reviews": 11302,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 732430,
+      "reviews": 11267,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "gpu",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 914800,
+      "reviews": 11267,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unassessed_clock_threshold; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 39120,
+      "reviews": 11243,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 2163330,
+      "reviews": 11213,
+      "before": "unknown",
+      "after": "estimated",
+      "changedComponent": "gpu",
+      "reason": "gpu:unknown(unresolved_alternative)->estimated_below(hardware_estimate)"
+    },
+    {
+      "appid": 4570,
+      "reviews": 11206,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unresolved_alternative"
+    },
+    {
+      "appid": 427100,
+      "reviews": 11185,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    },
+    {
+      "appid": 232770,
+      "reviews": 11023,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "gpu:unassessed_directx_runtime"
+    },
+    {
+      "appid": 396750,
+      "reviews": 11020,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unbounded_cpu_family"
+    },
+    {
+      "appid": 469820,
+      "reviews": 11004,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "cpu:unresolved_alternative; gpu:unresolved_alternative"
+    },
+    {
+      "appid": 2064650,
+      "reviews": 10970,
+      "before": "unknown",
+      "after": "unknown",
+      "changedComponent": "none",
+      "reason": "uncertain"
+    }
+  ]
+}

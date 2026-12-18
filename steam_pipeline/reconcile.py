@@ -53,28 +53,6 @@ def resolve(rows):
     return choice, reason, conflicts, additions
 
 
-def missing_ram_fill(rows):
-    """When primary genuinely omitted RAM (not conditional or unparsed), adopt an unambiguous secondary RAM."""
-    _, first, first_ev = rows[0]
-    if first.get("ram_mib") is not None:
-        return None, None
-    if "ram" in (first.get("unresolved_fields") or []) or first.get("extra_hardware_conditions"):
-        return None, None
-    if any(key == "ram" for key, *_ in (first_ev.get("spans") or [])):
-        return None, None
-    secondary_rams = []
-    for source, parsed, ev in rows[1:]:
-        ram = parsed.get("ram_mib")
-        if ram is not None and not parsed.get("extra_hardware_conditions") and not ev.get("versioned"):
-            secondary_rams.append((source, ram))
-    if not secondary_rams:
-        return None, None
-    values = {ram for _, ram in secondary_rams}
-    if len(values) != 1:
-        return None, None  # Conflicting secondary RAM values cannot be merged safely.
-    return secondary_rams[0]
-
-
 def reconcile(db, sources, report):
     order = {s["id"]: (PRIORITY[s["adapter"]], s["id"]) for s in sources if s["adapter"] in PRIORITY}
     records = db.execute("""
@@ -90,12 +68,6 @@ def reconcile(db, sources, report):
                       key=lambda row: order[row[0]])
         selected, reason, conflicts, additions = resolve(rows)
         primary = rows[0][0]
-        filled_ram_source, filled_ram = (None, None)
-        if selected == primary and reason != "superset":
-            filled_ram_source, filled_ram = missing_ram_fill(rows)
-            if filled_ram is not None:
-                reason = f"ram_fill:{filled_ram_source}"
-                additions = sorted(set(additions) | {"ram_mib"})
         db.execute("INSERT INTO requirement_resolution VALUES (?,?,?,?,?,?,?,?)",
                    (*key, primary, selected, reason, json.dumps(conflicts), json.dumps(additions)))
         if selected != primary:
@@ -107,6 +79,3 @@ def reconcile(db, sources, report):
             report[primary]["selected_records"][label] -= 1
             counts = report[selected]["selected_records"]
             counts[label] = counts.get(label, 0) + 1
-        elif filled_ram is not None:
-            db.execute("""UPDATE requirements SET ram_mib=? WHERE appid=? AND platform=? AND tier=?""",
-                       (filled_ram, *key))

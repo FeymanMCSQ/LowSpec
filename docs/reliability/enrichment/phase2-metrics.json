@@ -1,5 +1,6 @@
 {
   "phase": "Phase 1+2",
+  "baseCommit": "3d3d21e4f436795796eb9e4536eb5196911fde42",
   "candidateDb": ".dist/enrichment-candidate/catalogue.sqlite",
   "catalogueTitles": 154152,
   "candidateTitles": 154152,
@@ -74,15 +75,15 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 17,
+          "unknown": 76,
           "estimated": 14,
-          "below": 1,
-          "unknown": 76
+          "below": 1
         },
         "existingChanges": {
+          "borderline->unknown": 1,
           "estimated->borderline": 3,
           "borderline->recommended": 1,
-          "estimated->unknown": 1,
-          "borderline->unknown": 1
+          "estimated->unknown": 1
         },
         "existingChangedTotal": 6
       },
@@ -98,24 +99,24 @@
         "after": {
           "recommended": 35,
           "borderline": 378,
-          "unknown": 655,
-          "estimated": 386,
+          "unknown": 651,
+          "estimated": 390,
           "below": 3
         },
         "unknownTo": {
           "recommended": 2,
-          "borderline": 69,
+          "borderline": 68,
+          "unknown": 632,
           "estimated": 46,
-          "below": 0,
-          "unknown": 631
+          "below": 0
         },
         "existingChanges": {
-          "borderline->unknown": 10,
           "estimated->borderline": 4,
-          "estimated->unknown": 14,
-          "borderline->recommended": 2
+          "borderline->recommended": 2,
+          "borderline->unknown": 9,
+          "estimated->unknown": 10
         },
-        "existingChangedTotal": 30
+        "existingChangedTotal": 25
       },
       "P2": {
         "total": 5492,
@@ -128,101 +129,27 @@
         },
         "after": {
           "recommended": 151,
-          "borderline": 1387,
-          "unknown": 2915,
-          "estimated": 1029,
+          "borderline": 1390,
+          "unknown": 2888,
+          "estimated": 1053,
           "below": 10
         },
         "unknownTo": {
           "recommended": 15,
           "borderline": 130,
-          "estimated": 92,
-          "below": 1,
-          "unknown": 2832
+          "unknown": 2831,
+          "estimated": 93,
+          "below": 1
         },
         "existingChanges": {
-          "borderline->unknown": 48,
-          "estimated->unknown": 35,
-          "estimated->borderline": 6,
-          "borderline->recommended": 7,
+          "borderline->unknown": 45,
           "recommended->borderline": 6,
+          "estimated->unknown": 12,
+          "borderline->recommended": 7,
+          "estimated->borderline": 6,
           "borderline->estimated": 4
         },
-        "existingChangedTotal": 106
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 2338,
-          "borderline": 20783,
-          "unknown": 101866,
-          "estimated": 21633,
-          "below": 344
-        },
-        "after": {
-          "recommended": 2597,
-          "borderline": 21608,
-          "unknown": 99914,
-          "estimated": 22469,
-          "below": 376
-        },
-        "unknownTo": {
-          "recommended": 142,
-          "borderline": 1459,
-          "estimated": 1318,
-          "below": 31,
-          "unknown": 98916
-        },
-        "existingChanges": {
-          "borderline->unknown": 568,
-          "estimated->unknown": 427,
-          "borderline->recommended": 140,
-          "estimated->borderline": 72,
-          "borderline->estimated": 18,
-          "recommended->borderline": 21,
-          "recommended->unknown": 2,
-          "borderline->below": 1,
-          "below->unknown": 1,
-          "estimated->below": 1
-        },
-        "existingChangedTotal": 1251
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 2508,
-          "borderline": 22447,
-          "unknown": 105792,
-          "estimated": 23048,
-          "below": 357
-        },
-        "after": {
-          "recommended": 2788,
-          "borderline": 23434,
-          "unknown": 103562,
-          "estimated": 23977,
-          "below": 391
-        },
-        "unknownTo": {
-          "recommended": 159,
-          "borderline": 1675,
-          "estimated": 1470,
-          "below": 33,
-          "unknown": 102455
-        },
-        "existingChanges": {
-          "estimated->borderline": 85,
-          "borderline->recommended": 150,
-          "estimated->unknown": 477,
-          "borderline->unknown": 627,
-          "recommended->borderline": 27,
-          "borderline->estimated": 22,
-          "recommended->unknown": 2,
-          "borderline->below": 1,
-          "below->unknown": 1,
-          "estimated->below": 1
-        },
-        "existingChangedTotal": 1393
+        "existingChangedTotal": 80
       }
     },
     "uhd8": {
@@ -239,23 +166,23 @@
           "recommended": 4,
           "borderline": 35,
           "unknown": 70,
-          "estimated": 111,
-          "below": 19
+          "estimated": 110,
+          "below": 20
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 9,
+          "unknown": 68,
           "estimated": 21,
-          "below": 1,
-          "unknown": 68
+          "below": 1
         },
         "existingChanges": {
+          "borderline->unknown": 1,
           "estimated->below": 1,
           "estimated->unknown": 1,
-          "below->estimated": 2,
-          "borderline->unknown": 1
+          "below->estimated": 1
         },
-        "existingChangedTotal": 5
+        "existingChangedTotal": 4
       },
       "P1": {
         "total": 1457,
@@ -268,28 +195,27 @@
         },
         "after": {
           "recommended": 25,
-          "borderline": 262,
-          "unknown": 591,
-          "estimated": 495,
-          "below": 84
+          "borderline": 263,
+          "unknown": 586,
+          "estimated": 498,
+          "below": 85
         },
         "unknownTo": {
           "recommended": 1,
           "borderline": 59,
-          "estimated": 74,
-          "below": 0,
-          "unknown": 566
+          "unknown": 567,
+          "estimated": 73,
+          "below": 0
         },
         "existingChanges": {
-          "borderline->unknown": 7,
           "borderline->recommended": 3,
+          "borderline->unknown": 6,
           "borderline->estimated": 5,
-          "estimated->unknown": 17,
-          "estimated->below": 4,
+          "estimated->unknown": 13,
           "below->estimated": 2,
-          "below->unknown": 1
+          "estimated->below": 4
         },
-        "existingChangedTotal": 39
+        "existingChangedTotal": 33
       },
       "P2": {
         "total": 5492,
@@ -302,105 +228,29 @@
         },
         "after": {
           "recommended": 120,
-          "borderline": 1060,
-          "unknown": 2639,
-          "estimated": 1500,
-          "below": 173
+          "borderline": 1061,
+          "unknown": 2611,
+          "estimated": 1525,
+          "below": 175
         },
         "unknownTo": {
           "recommended": 10,
           "borderline": 214,
-          "estimated": 133,
-          "below": 3,
-          "unknown": 2568
+          "unknown": 2567,
+          "estimated": 134,
+          "below": 3
         },
         "existingChanges": {
-          "estimated->unknown": 46,
-          "borderline->estimated": 14,
-          "estimated->below": 6,
-          "borderline->unknown": 25,
+          "borderline->unknown": 24,
           "borderline->recommended": 6,
+          "borderline->estimated": 14,
           "recommended->borderline": 4,
+          "estimated->unknown": 20,
           "estimated->borderline": 1,
           "recommended->estimated": 1,
-          "below->estimated": 2
+          "estimated->below": 6
         },
-        "existingChangedTotal": 105
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 2093,
-          "borderline": 15132,
-          "unknown": 97037,
-          "estimated": 28698,
-          "below": 4004
-        },
-        "after": {
-          "recommended": 2324,
-          "borderline": 16990,
-          "unknown": 93463,
-          "estimated": 30119,
-          "below": 4068
-        },
-        "unknownTo": {
-          "recommended": 121,
-          "borderline": 2459,
-          "estimated": 1891,
-          "below": 82,
-          "unknown": 92484
-        },
-        "existingChanges": {
-          "borderline->unknown": 449,
-          "borderline->recommended": 125,
-          "estimated->unknown": 506,
-          "borderline->estimated": 44,
-          "below->unknown": 24,
-          "estimated->below": 50,
-          "recommended->borderline": 15,
-          "estimated->borderline": 8,
-          "below->estimated": 50,
-          "borderline->below": 6
-        },
-        "existingChangedTotal": 1277
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 2227,
-          "borderline": 16263,
-          "unknown": 100764,
-          "estimated": 30626,
-          "below": 4272
-        },
-        "after": {
-          "recommended": 2473,
-          "borderline": 18347,
-          "unknown": 96763,
-          "estimated": 32225,
-          "below": 4344
-        },
-        "unknownTo": {
-          "recommended": 132,
-          "borderline": 2741,
-          "estimated": 2119,
-          "below": 86,
-          "unknown": 95686
-        },
-        "existingChanges": {
-          "estimated->below": 61,
-          "estimated->unknown": 570,
-          "below->estimated": 56,
-          "borderline->unknown": 482,
-          "borderline->recommended": 134,
-          "borderline->estimated": 63,
-          "below->unknown": 25,
-          "recommended->borderline": 19,
-          "estimated->borderline": 9,
-          "recommended->estimated": 1,
-          "borderline->below": 6
-        },
-        "existingChangedTotal": 1426
+        "existingChangedTotal": 76
       }
     },
     "hd4": {
@@ -417,23 +267,23 @@
           "recommended": 4,
           "borderline": 22,
           "unknown": 48,
-          "estimated": 35,
-          "below": 130
+          "estimated": 34,
+          "below": 131
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 7,
+          "unknown": 45,
           "estimated": 10,
-          "below": 0,
-          "unknown": 45
+          "below": 0
         },
         "existingChanges": {
+          "borderline->unknown": 1,
           "borderline->estimated": 1,
-          "below->estimated": 2,
           "estimated->unknown": 2,
-          "borderline->unknown": 1
+          "below->estimated": 1
         },
-        "existingChangedTotal": 6
+        "existingChangedTotal": 5
       },
       "P1": {
         "total": 1457,
@@ -446,29 +296,28 @@
         },
         "after": {
           "recommended": 18,
-          "borderline": 178,
-          "unknown": 442,
-          "estimated": 219,
-          "below": 600
+          "borderline": 177,
+          "unknown": 435,
+          "estimated": 216,
+          "below": 611
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 42,
+          "unknown": 421,
           "estimated": 41,
-          "below": 3,
-          "unknown": 420
+          "below": 2
         },
         "existingChanges": {
-          "below->estimated": 7,
-          "below->unknown": 6,
-          "estimated->below": 4,
+          "borderline->unknown": 8,
           "borderline->estimated": 5,
-          "borderline->unknown": 9,
+          "estimated->below": 4,
+          "estimated->unknown": 5,
+          "below->estimated": 2,
           "recommended->borderline": 1,
-          "estimated->unknown": 7,
-          "below->borderline": 2
+          "below->unknown": 1
         },
-        "existingChangedTotal": 41
+        "existingChangedTotal": 26
       },
       "P2": {
         "total": 5492,
@@ -481,110 +330,31 @@
         },
         "after": {
           "recommended": 97,
-          "borderline": 807,
-          "unknown": 2171,
-          "estimated": 843,
-          "below": 1574
+          "borderline": 806,
+          "unknown": 2149,
+          "estimated": 853,
+          "below": 1587
         },
         "unknownTo": {
           "recommended": 5,
-          "borderline": 180,
+          "borderline": 179,
+          "unknown": 2102,
           "estimated": 81,
-          "below": 9,
-          "unknown": 2099
+          "below": 7
         },
         "existingChanges": {
-          "estimated->unknown": 34,
           "borderline->unknown": 20,
-          "recommended->borderline": 5,
-          "below->estimated": 12,
-          "borderline->estimated": 13,
-          "estimated->below": 13,
-          "below->unknown": 17,
-          "recommended->estimated": 1,
+          "below->unknown": 8,
           "borderline->recommended": 3,
-          "recommended->unknown": 1
-        },
-        "existingChangedTotal": 119
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 1944,
-          "borderline": 11884,
-          "unknown": 85144,
-          "estimated": 18603,
-          "below": 29389
-        },
-        "after": {
-          "recommended": 2104,
-          "borderline": 13445,
-          "unknown": 81783,
-          "estimated": 19858,
-          "below": 29774
-        },
-        "unknownTo": {
-          "recommended": 84,
-          "borderline": 2081,
-          "estimated": 1442,
-          "below": 535,
-          "unknown": 81002
-        },
-        "existingChanges": {
-          "borderline->unknown": 359,
-          "estimated->unknown": 306,
-          "below->unknown": 114,
-          "borderline->estimated": 70,
-          "estimated->below": 184,
-          "below->estimated": 240,
-          "borderline->below": 22,
-          "borderline->recommended": 103,
-          "recommended->borderline": 25,
-          "estimated->borderline": 7,
-          "below->borderline": 2,
-          "recommended->unknown": 2
-        },
-        "existingChangedTotal": 1434
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 2063,
-          "borderline": 12706,
-          "unknown": 88086,
-          "estimated": 19587,
-          "below": 31710
-        },
-        "after": {
-          "recommended": 2223,
-          "borderline": 14452,
-          "unknown": 84444,
-          "estimated": 20955,
-          "below": 32078
-        },
-        "unknownTo": {
-          "recommended": 89,
-          "borderline": 2310,
-          "estimated": 1574,
-          "below": 547,
-          "unknown": 83566
-        },
-        "existingChanges": {
-          "borderline->estimated": 89,
-          "below->estimated": 261,
-          "estimated->unknown": 349,
-          "borderline->unknown": 389,
-          "below->unknown": 137,
-          "estimated->below": 201,
-          "recommended->borderline": 31,
-          "below->borderline": 4,
+          "borderline->estimated": 13,
+          "recommended->borderline": 5,
+          "estimated->unknown": 18,
+          "recommended->unknown": 1,
           "recommended->estimated": 1,
-          "borderline->recommended": 106,
-          "recommended->unknown": 3,
-          "borderline->below": 22,
-          "estimated->borderline": 7
+          "estimated->below": 11,
+          "below->estimated": 4
         },
-        "existingChangedTotal": 1600
+        "existingChangedTotal": 84
       }
     },
     "n100": {
@@ -601,23 +371,23 @@
           "recommended": 0,
           "borderline": 16,
           "unknown": 83,
-          "estimated": 121,
-          "below": 19
+          "estimated": 120,
+          "below": 20
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 4,
+          "unknown": 82,
           "estimated": 22,
-          "below": 1,
-          "unknown": 82
+          "below": 1
         },
         "existingChanges": {
-          "estimated->below": 1,
+          "borderline->unknown": 1,
           "borderline->estimated": 1,
-          "below->estimated": 2,
-          "borderline->unknown": 1
+          "estimated->below": 1,
+          "below->estimated": 1
         },
-        "existingChangedTotal": 5
+        "existingChangedTotal": 4
       },
       "P1": {
         "total": 1457,
@@ -631,26 +401,25 @@
         "after": {
           "recommended": 5,
           "borderline": 92,
-          "unknown": 721,
-          "estimated": 555,
-          "below": 84
+          "unknown": 717,
+          "estimated": 558,
+          "below": 85
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 30,
-          "estimated": 88,
-          "below": 0,
-          "unknown": 699
+          "unknown": 700,
+          "estimated": 87,
+          "below": 0
         },
         "existingChanges": {
-          "estimated->unknown": 17,
           "borderline->unknown": 4,
           "borderline->estimated": 4,
-          "estimated->below": 4,
+          "estimated->unknown": 13,
           "below->estimated": 2,
-          "below->unknown": 1
+          "estimated->below": 4
         },
-        "existingChangedTotal": 32
+        "existingChangedTotal": 27
       },
       "P2": {
         "total": 5492,
@@ -663,100 +432,27 @@
         },
         "after": {
           "recommended": 21,
-          "borderline": 431,
-          "unknown": 3180,
-          "estimated": 1687,
-          "below": 173
+          "borderline": 432,
+          "unknown": 3150,
+          "estimated": 1714,
+          "below": 175
         },
         "unknownTo": {
           "recommended": 1,
-          "borderline": 114,
-          "estimated": 155,
-          "below": 3,
-          "unknown": 3105
+          "borderline": 115,
+          "unknown": 3102,
+          "estimated": 157,
+          "below": 3
         },
         "existingChanges": {
-          "estimated->unknown": 60,
           "borderline->estimated": 14,
-          "estimated->below": 6,
-          "borderline->unknown": 15,
-          "borderline->recommended": 1,
+          "estimated->unknown": 33,
           "estimated->borderline": 1,
-          "below->estimated": 2
+          "borderline->recommended": 1,
+          "borderline->unknown": 15,
+          "estimated->below": 6
         },
-        "existingChangedTotal": 99
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 487,
-          "borderline": 6365,
-          "unknown": 105337,
-          "estimated": 30771,
-          "below": 4004
-        },
-        "after": {
-          "recommended": 514,
-          "borderline": 8258,
-          "unknown": 101487,
-          "estimated": 32632,
-          "below": 4073
-        },
-        "unknownTo": {
-          "recommended": 22,
-          "borderline": 2365,
-          "estimated": 2317,
-          "below": 88,
-          "unknown": 100545
-        },
-        "existingChanges": {
-          "borderline->unknown": 417,
-          "estimated->unknown": 502,
-          "below->unknown": 23,
-          "estimated->below": 55,
-          "estimated->borderline": 14,
-          "borderline->recommended": 6,
-          "borderline->estimated": 64,
-          "below->estimated": 51,
-          "recommended->borderline": 1
-        },
-        "existingChangedTotal": 1133
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 511,
-          "borderline": 6795,
-          "unknown": 109641,
-          "estimated": 32933,
-          "below": 4272
-        },
-        "after": {
-          "recommended": 540,
-          "borderline": 8797,
-          "unknown": 105471,
-          "estimated": 34995,
-          "below": 4349
-        },
-        "unknownTo": {
-          "recommended": 23,
-          "borderline": 2513,
-          "estimated": 2582,
-          "below": 92,
-          "unknown": 104431
-        },
-        "existingChanges": {
-          "estimated->below": 66,
-          "borderline->estimated": 83,
-          "below->estimated": 57,
-          "borderline->unknown": 437,
-          "estimated->unknown": 579,
-          "below->unknown": 24,
-          "borderline->recommended": 7,
-          "estimated->borderline": 15,
-          "recommended->borderline": 1
-        },
-        "existingChangedTotal": 1269
+        "existingChangedTotal": 70
       }
     },
     "vega8": {
@@ -779,15 +475,15 @@
         "unknownTo": {
           "recommended": 0,
           "borderline": 17,
+          "unknown": 69,
           "estimated": 12,
-          "below": 1,
-          "unknown": 69
+          "below": 1
         },
         "existingChanges": {
-          "borderline->recommended": 1,
-          "estimated->unknown": 1,
           "borderline->unknown": 1,
-          "estimated->borderline": 2
+          "estimated->borderline": 2,
+          "borderline->recommended": 1,
+          "estimated->unknown": 1
         },
         "existingChangedTotal": 5
       },
@@ -803,25 +499,25 @@
         "after": {
           "recommended": 31,
           "borderline": 416,
-          "unknown": 611,
-          "estimated": 320,
+          "unknown": 608,
+          "estimated": 323,
           "below": 79
         },
         "unknownTo": {
           "recommended": 1,
-          "borderline": 103,
+          "borderline": 102,
+          "unknown": 590,
           "estimated": 32,
-          "below": 0,
-          "unknown": 589
+          "below": 0
         },
         "existingChanges": {
-          "borderline->unknown": 10,
-          "estimated->unknown": 12,
-          "recommended->borderline": 1,
           "borderline->recommended": 2,
-          "borderline->estimated": 1
+          "borderline->unknown": 9,
+          "estimated->unknown": 9,
+          "borderline->estimated": 1,
+          "recommended->borderline": 1
         },
-        "existingChangedTotal": 26
+        "existingChangedTotal": 22
       },
       "P2": {
         "total": 5492,
@@ -834,100 +530,28 @@
         },
         "after": {
           "recommended": 176,
-          "borderline": 1554,
-          "unknown": 2709,
-          "estimated": 902,
+          "borderline": 1560,
+          "unknown": 2675,
+          "estimated": 930,
           "below": 151
         },
         "unknownTo": {
           "recommended": 14,
           "borderline": 285,
-          "estimated": 76,
-          "below": 1,
-          "unknown": 2630
+          "unknown": 2628,
+          "estimated": 78,
+          "below": 1
         },
         "existingChanges": {
-          "borderline->unknown": 40,
-          "estimated->unknown": 39,
-          "estimated->borderline": 6,
-          "estimated->below": 1,
+          "borderline->unknown": 34,
           "borderline->recommended": 12,
+          "recommended->borderline": 5,
+          "estimated->borderline": 6,
+          "estimated->unknown": 13,
           "borderline->estimated": 6,
-          "recommended->borderline": 5
+          "estimated->below": 1
         },
-        "existingChangedTotal": 109
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 3546,
-          "borderline": 22536,
-          "unknown": 99081,
-          "estimated": 18330,
-          "below": 3471
-        },
-        "after": {
-          "recommended": 3957,
-          "borderline": 26344,
-          "unknown": 94048,
-          "estimated": 19065,
-          "below": 3550
-        },
-        "unknownTo": {
-          "recommended": 176,
-          "borderline": 4381,
-          "estimated": 1238,
-          "below": 72,
-          "unknown": 93214
-        },
-        "existingChanges": {
-          "borderline->unknown": 379,
-          "borderline->recommended": 254,
-          "estimated->unknown": 455,
-          "estimated->borderline": 76,
-          "borderline->estimated": 34,
-          "recommended->borderline": 19,
-          "estimated->below": 7,
-          "borderline->below": 1,
-          "below->estimated": 1
-        },
-        "existingChangedTotal": 1226
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 3734,
-          "borderline": 24218,
-          "unknown": 102911,
-          "estimated": 19573,
-          "below": 3716
-        },
-        "after": {
-          "recommended": 4169,
-          "borderline": 28372,
-          "unknown": 97439,
-          "estimated": 20374,
-          "below": 3798
-        },
-        "unknownTo": {
-          "recommended": 191,
-          "borderline": 4786,
-          "estimated": 1358,
-          "below": 74,
-          "unknown": 96502
-        },
-        "existingChanges": {
-          "borderline->recommended": 269,
-          "estimated->unknown": 507,
-          "borderline->unknown": 430,
-          "estimated->borderline": 84,
-          "recommended->borderline": 25,
-          "borderline->estimated": 41,
-          "estimated->below": 8,
-          "borderline->below": 1,
-          "below->estimated": 1
-        },
-        "existingChangedTotal": 1366
+        "existingChangedTotal": 77
       }
     },
     "gt8": {
@@ -950,14 +574,14 @@
         "unknownTo": {
           "recommended": 3,
           "borderline": 17,
+          "unknown": 73,
           "estimated": 8,
-          "below": 2,
-          "unknown": 73
+          "below": 2
         },
         "existingChanges": {
           "borderline->unknown": 3,
-          "estimated->below": 3,
           "estimated->borderline": 3,
+          "estimated->below": 3,
           "borderline->recommended": 1,
           "estimated->unknown": 1,
           "below->unknown": 1
@@ -975,30 +599,30 @@
         },
         "after": {
           "recommended": 68,
-          "borderline": 409,
-          "unknown": 602,
-          "estimated": 269,
+          "borderline": 411,
+          "unknown": 599,
+          "estimated": 270,
           "below": 109
         },
         "unknownTo": {
           "recommended": 8,
-          "borderline": 100,
+          "borderline": 99,
+          "unknown": 577,
           "estimated": 28,
-          "below": 5,
-          "unknown": 576
+          "below": 5
         },
         "existingChanges": {
-          "borderline->recommended": 9,
-          "borderline->unknown": 12,
-          "recommended->unknown": 1,
-          "below->unknown": 2,
-          "recommended->borderline": 5,
-          "estimated->unknown": 11,
-          "estimated->below": 2,
           "estimated->borderline": 4,
-          "below->estimated": 1
+          "borderline->unknown": 9,
+          "borderline->recommended": 9,
+          "recommended->borderline": 5,
+          "estimated->unknown": 10,
+          "estimated->below": 2,
+          "below->estimated": 1,
+          "recommended->unknown": 1,
+          "below->unknown": 2
         },
-        "existingChangedTotal": 47
+        "existingChangedTotal": 43
       },
       "P2": {
         "total": 5492,
@@ -1011,116 +635,36 @@
         },
         "after": {
           "recommended": 251,
-          "borderline": 1584,
-          "unknown": 2606,
-          "estimated": 829,
-          "below": 222
+          "borderline": 1586,
+          "unknown": 2597,
+          "estimated": 835,
+          "below": 223
         },
         "unknownTo": {
           "recommended": 23,
           "borderline": 274,
-          "estimated": 64,
-          "below": 12,
-          "unknown": 2551
+          "unknown": 2550,
+          "estimated": 65,
+          "below": 12
         },
         "existingChanges": {
-          "borderline->unknown": 35,
-          "estimated->unknown": 15,
-          "recommended->borderline": 9,
-          "estimated->below": 5,
+          "borderline->unknown": 33,
           "borderline->recommended": 27,
-          "estimated->borderline": 6,
-          "below->unknown": 3,
           "recommended->unknown": 2,
-          "borderline->estimated": 1
+          "recommended->borderline": 9,
+          "estimated->borderline": 6,
+          "estimated->unknown": 10,
+          "borderline->estimated": 1,
+          "estimated->below": 5,
+          "below->unknown": 2
         },
-        "existingChangedTotal": 103
-      },
-      "LongTail": {
-        "total": 146964,
-        "before": {
-          "recommended": 3764,
-          "borderline": 24296,
-          "unknown": 94054,
-          "estimated": 19765,
-          "below": 5085
-        },
-        "after": {
-          "recommended": 4283,
-          "borderline": 27878,
-          "unknown": 89039,
-          "estimated": 20482,
-          "below": 5282
-        },
-        "unknownTo": {
-          "recommended": 299,
-          "borderline": 4131,
-          "estimated": 1017,
-          "below": 133,
-          "unknown": 88474
-        },
-        "existingChanges": {
-          "borderline->recommended": 304,
-          "borderline->unknown": 382,
-          "recommended->borderline": 91,
-          "estimated->unknown": 145,
-          "estimated->below": 107,
-          "estimated->borderline": 58,
-          "borderline->estimated": 6,
-          "estimated->recommended": 10,
-          "below->unknown": 35,
-          "below->estimated": 14,
-          "borderline->below": 7,
-          "recommended->unknown": 3,
-          "below->borderline": 1
-        },
-        "existingChangedTotal": 1163
-      },
-      "ALL": {
-        "total": 154152,
-        "before": {
-          "recommended": 4039,
-          "borderline": 26019,
-          "unknown": 97798,
-          "estimated": 20876,
-          "below": 5420
-        },
-        "after": {
-          "recommended": 4612,
-          "borderline": 29931,
-          "unknown": 92325,
-          "estimated": 21645,
-          "below": 5639
-        },
-        "unknownTo": {
-          "recommended": 333,
-          "borderline": 4522,
-          "estimated": 1117,
-          "below": 152,
-          "unknown": 91674
-        },
-        "existingChanges": {
-          "borderline->unknown": 432,
-          "estimated->below": 117,
-          "estimated->borderline": 71,
-          "borderline->recommended": 341,
-          "estimated->unknown": 172,
-          "below->unknown": 41,
-          "recommended->unknown": 6,
-          "recommended->borderline": 105,
-          "below->estimated": 15,
-          "borderline->estimated": 7,
-          "estimated->recommended": 10,
-          "borderline->below": 7,
-          "below->borderline": 1
-        },
-        "existingChangedTotal": 1325
+        "existingChangedTotal": 95
       }
     }
   },
   "newlyActionableCounts": {
     "P0": 23,
-    "P1": 126,
+    "P1": 125,
     "P2": 329
   },
   "topNewlyActionable": {
@@ -1326,39 +870,6 @@
           "vega8": "borderline",
           "gt8": "borderline"
         }
-      },
-      {
-        "appid": 219740,
-        "name": "Don't Starve",
-        "reviews": 109816,
-        "profiles": {
-          "xe16": "borderline",
-          "uhd8": "borderline",
-          "hd4": "borderline",
-          "n100": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 779340,
-        "name": "Total War: THREE KINGDOMS",
-        "reviews": 103745,
-        "profiles": {
-          "xe16": "borderline",
-          "uhd8": "borderline",
-          "n100": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 359320,
-        "name": "Elite Dangerous",
-        "reviews": 100024,
-        "profiles": {
-          "gt8": "borderline"
-        }
       }
     ],
     "P1": [
@@ -1504,6 +1015,14 @@
         }
       },
       {
+        "appid": 214490,
+        "name": "Alien: Isolation",
+        "reviews": 60831,
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
         "appid": 274190,
         "name": "Broforce",
         "reviews": 58880,
@@ -1556,70 +1075,6 @@
           "xe16": "borderline",
           "uhd8": "borderline",
           "hd4": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 420530,
-        "name": "OneShot",
-        "reviews": 53704,
-        "profiles": {
-          "uhd8": "borderline",
-          "hd4": "borderline",
-          "n100": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 364360,
-        "name": "Total War: WARHAMMER",
-        "reviews": 52422,
-        "profiles": {
-          "xe16": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 470220,
-        "name": "UNO",
-        "reviews": 51518,
-        "profiles": {
-          "xe16": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 10090,
-        "name": "Call of Duty: World at War",
-        "reviews": 50549,
-        "profiles": {
-          "xe16": "borderline",
-          "uhd8": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 933110,
-        "name": "Age of Empires III: Definitive Edition",
-        "reviews": 48342,
-        "profiles": {
-          "xe16": "borderline",
-          "uhd8": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
-      },
-      {
-        "appid": 202970,
-        "name": "Call of Duty®: Black Ops II",
-        "reviews": 47017,
-        "profiles": {
-          "xe16": "borderline",
           "vega8": "borderline",
           "gt8": "borderline"
         }
@@ -1782,6 +1237,61 @@
         "profiles": {
           "gt8": "borderline"
         }
+      },
+      {
+        "appid": 2849080,
+        "name": "Kingdom Rush 5: Alliance TD",
+        "reviews": 8855,
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1615290,
+        "name": "Ravenous Devils",
+        "reviews": 8693,
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 704450,
+        "name": "Neverwinter Nights: Enhanced Edition",
+        "reviews": 8567,
+        "profiles": {
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 25000,
+        "name": "Overgrowth",
+        "reviews": 8563,
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 16450,
+        "name": "F.E.A.R. 2: Project Origin",
+        "reviews": 8549,
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
       }
     ]
   },
@@ -1789,9 +1299,16 @@
     "xe16": {
       "P0": [
         {
-          "appid": 381210,
-          "name": "Dead by Daylight",
-          "reviews": 797216,
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 107410,
+          "name": "Arma 3",
+          "reviews": 283264,
           "before": "estimated",
           "after": "borderline"
         },
@@ -1803,9 +1320,16 @@
           "after": "recommended"
         },
         {
-          "appid": 107410,
-          "name": "Arma 3",
-          "reviews": 283264,
+          "appid": 359320,
+          "name": "Elite Dangerous",
+          "reviews": 100024,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 381210,
+          "name": "Dead by Daylight",
+          "reviews": 797216,
           "before": "estimated",
           "after": "borderline"
         },
@@ -1815,34 +1339,48 @@
           "reviews": 214309,
           "before": "estimated",
           "after": "unknown"
-        },
-        {
-          "appid": 8870,
-          "name": "BioShock Infinite",
-          "reviews": 140682,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 359320,
-          "name": "Elite Dangerous",
-          "reviews": 100024,
-          "before": "estimated",
-          "after": "borderline"
         }
       ],
       "P1": [
         {
-          "appid": 550650,
-          "name": "Black Squad",
-          "reviews": 81714,
+          "appid": 2280,
+          "name": "DOOM + DOOM II",
+          "reviews": 24984,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 40100,
+          "name": "Supreme Commander 2",
+          "reviews": 12431,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 1466860,
-          "name": "Age of Empires IV: Anniversary Edition",
-          "reviews": 80870,
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 209000,
+          "name": "Batman™: Arkham Origins",
+          "reviews": 57263,
           "before": "borderline",
           "after": "unknown"
         },
@@ -1854,9 +1392,44 @@
           "after": "borderline"
         },
         {
-          "appid": 209000,
-          "name": "Batman™: Arkham Origins",
-          "reviews": 57263,
+          "appid": 313340,
+          "name": "Mountain",
+          "reviews": 16243,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 341940,
+          "name": "Hatred",
+          "reviews": 22121,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 350640,
+          "name": "Sherlock Holmes: The Devil's Daughter",
+          "reviews": 13788,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 352720,
+          "name": "The Universim",
+          "reviews": 10137,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 493490,
+          "name": "City Car Driving",
+          "reviews": 30176,
           "before": "borderline",
           "after": "unknown"
         },
@@ -1866,6 +1439,27 @@
           "reviews": 52618,
           "before": "borderline",
           "after": "unknown"
+        },
+        {
+          "appid": 550650,
+          "name": "Black Squad",
+          "reviews": 81714,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 582500,
+          "name": "We Were Here",
+          "reviews": 29997,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 609320,
+          "name": "FAR: Lone Sails",
+          "reviews": 22315,
+          "before": "estimated",
+          "after": "borderline"
         },
         {
           "appid": 621060,
@@ -1882,30 +1476,16 @@
           "after": "unknown"
         },
         {
-          "appid": 1876890,
-          "name": "Wandering Sword",
-          "reviews": 30920,
+          "appid": 865360,
+          "name": "We Were Here Together",
+          "reviews": 15929,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 493490,
-          "name": "City Car Driving",
-          "reviews": 30176,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 582500,
-          "name": "We Were Here",
-          "reviews": 29997,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 104900,
-          "name": "ORION: Prelude",
-          "reviews": 28485,
+          "appid": 1466860,
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reviews": 80870,
           "before": "borderline",
           "after": "unknown"
         },
@@ -1917,23 +1497,9 @@
           "after": "unknown"
         },
         {
-          "appid": 314160,
-          "name": "Microsoft Flight Simulator X: Steam Edition",
-          "reviews": 25603,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 2280,
-          "name": "DOOM + DOOM II",
-          "reviews": 24984,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 682990,
-          "name": "Drug Dealer Simulator",
-          "reviews": 24058,
+          "appid": 1876890,
+          "name": "Wandering Sword",
+          "reviews": 30920,
           "before": "estimated",
           "after": "unknown"
         },
@@ -1945,138 +1511,33 @@
           "after": "unknown"
         },
         {
-          "appid": 609320,
-          "name": "FAR: Lone Sails",
-          "reviews": 22315,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 341940,
-          "name": "Hatred",
-          "reviews": 22121,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 235600,
-          "name": "Tom Clancy’s Splinter Cell Blacklist",
-          "reviews": 19907,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 313340,
-          "name": "Mountain",
-          "reviews": 16243,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 865360,
-          "name": "We Were Here Together",
-          "reviews": 15929,
+          "appid": 2909110,
+          "name": "Nuclear Nightmare",
+          "reviews": 11504,
           "before": "estimated",
           "after": "unknown"
-        },
-        {
-          "appid": 1766740,
-          "name": "Choo-Choo Charles",
-          "reviews": 15665,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 350640,
-          "name": "Sherlock Holmes: The Devil's Daughter",
-          "reviews": 13788,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 320240,
-          "name": "We Happy Few",
-          "reviews": 13327,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 40100,
-          "name": "Supreme Commander 2",
-          "reviews": 12431,
-          "before": "borderline",
-          "after": "recommended"
         }
       ],
       "P2": [
         {
-          "appid": 1740720,
-          "name": "Have a Nice Death",
-          "reviews": 9939,
+          "appid": 7860,
+          "name": "NecroVision",
+          "reviews": 1430,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 677160,
-          "name": "We Were Here Too",
-          "reviews": 9925,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 248610,
-          "name": "Door Kickers",
-          "reviews": 9838,
+          "appid": 73010,
+          "name": "Cities in Motion",
+          "reviews": 1067,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 351290,
-          "name": "SURVIVAL: Postapocalypse Now",
-          "reviews": 8889,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 620590,
-          "name": "Ancestors Legacy",
-          "reviews": 8373,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 3108510,
-          "name": "FlyKnight",
-          "reviews": 8297,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 408900,
-          "name": "Unfortunate Spacemen",
-          "reviews": 7494,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1486920,
-          "name": "Tempest Rising",
-          "reviews": 7043,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 289950,
-          "name": "Construction Simulator 2015",
-          "reviews": 6771,
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
           "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1874490,
-          "name": "Potionomics",
-          "reviews": 6703,
-          "before": "estimated",
           "after": "unknown"
         },
         {
@@ -2087,37 +1548,23 @@
           "after": "unknown"
         },
         {
-          "appid": 2166060,
-          "name": "Amanda the Adventurer",
-          "reviews": 6384,
+          "appid": 230700,
+          "name": "La-Mulana",
+          "reviews": 2475,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
+          "appid": 235210,
+          "name": "STRIDER™ / ストライダー飛竜®",
+          "reviews": 4028,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 840800,
-          "name": "Outlaws of the Old West",
-          "reviews": 6248,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1995520,
-          "name": "Pax Dei",
-          "reviews": 6242,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 310370,
-          "name": "The Way of Life Free Edition",
-          "reviews": 6226,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1367590,
-          "name": "Tormented Souls",
-          "reviews": 6089,
+          "appid": 235620,
+          "name": "Small World",
+          "reviews": 1466,
           "before": "borderline",
           "after": "unknown"
         },
@@ -2129,6 +1576,41 @@
           "after": "recommended"
         },
         {
+          "appid": 248610,
+          "name": "Door Kickers",
+          "reviews": 9838,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 249650,
+          "name": "Blackguards",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 270850,
+          "name": "Car Mechanic Simulator 2014",
+          "reviews": 5091,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
           "appid": 271240,
           "name": "Offworld Trading Company",
           "reviews": 5580,
@@ -2136,9 +1618,23 @@
           "after": "unknown"
         },
         {
-          "appid": 1282690,
-          "name": "Crysis® 3",
-          "reviews": 5545,
+          "appid": 287630,
+          "name": "The Council",
+          "reviews": 5338,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
           "before": "borderline",
           "after": "unknown"
         },
@@ -2150,44 +1646,65 @@
           "after": "unknown"
         },
         {
-          "appid": 363930,
-          "name": "Dead Age",
-          "reviews": 5475,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 287630,
-          "name": "The Council",
-          "reviews": 5338,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 356650,
-          "name": "Death's Gambit: Afterlife",
-          "reviews": 5273,
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 1072390,
-          "name": "BirdGut",
-          "reviews": 5245,
+          "appid": 303610,
+          "name": "Suicide Guy",
+          "reviews": 2713,
           "before": "borderline",
-          "after": "recommended"
+          "after": "unknown"
         },
         {
-          "appid": 270850,
-          "name": "Car Mechanic Simulator 2014",
-          "reviews": 5091,
-          "before": "recommended",
-          "after": "borderline"
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 308600,
+          "name": "Skillshot City",
+          "reviews": 2439,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 324310,
+          "name": "Bus Simulator 16",
+          "reviews": 3708,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 341000,
+          "name": "Mad Games Tycoon",
+          "reviews": 4397,
+          "before": "borderline",
+          "after": "unknown"
         }
       ]
     },
     "uhd8": {
       "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown"
+        },
         {
           "appid": 292030,
           "name": "The Witcher 3: Wild Hunt",
@@ -2208,112 +1725,28 @@
           "reviews": 172193,
           "before": "below",
           "after": "estimated"
-        },
-        {
-          "appid": 8870,
-          "name": "BioShock Infinite",
-          "reviews": 140682,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1817070,
-          "name": "Marvel’s Spider-Man Remastered",
-          "reviews": 112392,
-          "before": "below",
-          "after": "estimated"
         }
       ],
       "P1": [
         {
-          "appid": 1466860,
-          "name": "Age of Empires IV: Anniversary Edition",
-          "reviews": 80870,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 881100,
-          "name": "Noita",
-          "reviews": 78477,
+          "appid": 40100,
+          "name": "Supreme Commander 2",
+          "reviews": 12431,
           "before": "borderline",
           "after": "recommended"
         },
         {
-          "appid": 200260,
-          "name": "Batman: Arkham City - Game of the Year Edition",
-          "reviews": 68636,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1774580,
-          "name": "STAR WARS Jedi: Survivor™",
-          "reviews": 67054,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 274170,
-          "name": "Hotline Miami 2: Wrong Number",
-          "reviews": 66634,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 752590,
-          "name": "A Plague Tale: Innocence",
-          "reviews": 63042,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 209000,
-          "name": "Batman™: Arkham Origins",
-          "reviews": 57263,
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 529340,
-          "name": "Victoria 3",
-          "reviews": 52618,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1817190,
-          "name": "Marvel’s Spider-Man: Miles Morales",
-          "reviews": 43681,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 621060,
-          "name": "PC Building Simulator",
-          "reviews": 42221,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1876890,
-          "name": "Wandering Sword",
-          "reviews": 30920,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 493490,
-          "name": "City Car Driving",
-          "reviews": 30176,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 582500,
-          "name": "We Were Here",
-          "reviews": 29997,
-          "before": "estimated",
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
           "after": "unknown"
         },
         {
@@ -2324,6 +1757,41 @@
           "after": "unknown"
         },
         {
+          "appid": 200260,
+          "name": "Batman: Arkham City - Game of the Year Edition",
+          "reviews": 68636,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 209000,
+          "name": "Batman™: Arkham Origins",
+          "reviews": 57263,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 238370,
+          "name": "Magicka 2",
+          "reviews": 13391,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 242640,
+          "name": "Styx: Master of Shadows",
+          "reviews": 10590,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 244160,
+          "name": "Homeworld Remastered Collection",
+          "reviews": 12032,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
           "appid": 260230,
           "name": "Valiant Hearts: The Great War™ / Soldats Inconnus : Mémoires de la Grande Guerre™",
           "reviews": 26043,
@@ -2331,11 +1799,11 @@
           "after": "estimated"
         },
         {
-          "appid": 1692250,
-          "name": "F1® 22",
-          "reviews": 25740,
-          "before": "estimated",
-          "after": "unknown"
+          "appid": 274170,
+          "name": "Hotline Miami 2: Wrong Number",
+          "reviews": 66634,
+          "before": "borderline",
+          "after": "recommended"
         },
         {
           "appid": 314160,
@@ -2345,16 +1813,16 @@
           "after": "unknown"
         },
         {
-          "appid": 682990,
-          "name": "Drug Dealer Simulator",
-          "reviews": 24058,
-          "before": "estimated",
-          "after": "unknown"
+          "appid": 350640,
+          "name": "Sherlock Holmes: The Devil's Daughter",
+          "reviews": 13788,
+          "before": "below",
+          "after": "estimated"
         },
         {
-          "appid": 2296990,
-          "name": "We Were Here Expeditions: The FriendShip",
-          "reviews": 22334,
+          "appid": 493490,
+          "name": "City Car Driving",
+          "reviews": 30176,
           "before": "estimated",
           "after": "unknown"
         },
@@ -2366,346 +1834,23 @@
           "after": "below"
         },
         {
+          "appid": 529340,
+          "name": "Victoria 3",
+          "reviews": 52618,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 582500,
+          "name": "We Were Here",
+          "reviews": 29997,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
           "appid": 606880,
           "name": "GreedFall",
           "reviews": 20102,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 235600,
-          "name": "Tom Clancy’s Splinter Cell Blacklist",
-          "reviews": 19907,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1128000,
-          "name": "Cube World",
-          "reviews": 18573,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 969990,
-          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
-          "reviews": 16681,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1341290,
-          "name": "We Were Here Forever",
-          "reviews": 16207,
-          "before": "estimated",
-          "after": "unknown"
-        }
-      ],
-      "P2": [
-        {
-          "appid": 1740720,
-          "name": "Have a Nice Death",
-          "reviews": 9939,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 677160,
-          "name": "We Were Here Too",
-          "reviews": 9925,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 215280,
-          "name": "Secret World Legends",
-          "reviews": 9060,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 351290,
-          "name": "SURVIVAL: Postapocalypse Now",
-          "reviews": 8889,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 719890,
-          "name": "Beasts of Bermuda",
-          "reviews": 8723,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 3108510,
-          "name": "FlyKnight",
-          "reviews": 8297,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 276810,
-          "name": "Mordheim: City of the Damned",
-          "reviews": 8061,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 408900,
-          "name": "Unfortunate Spacemen",
-          "reviews": 7494,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1898300,
-          "name": "ASKA",
-          "reviews": 7075,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 1486920,
-          "name": "Tempest Rising",
-          "reviews": 7043,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 289950,
-          "name": "Construction Simulator 2015",
-          "reviews": 6771,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 214730,
-          "name": "Space Rangers HD: A War Apart",
-          "reviews": 6666,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 2166060,
-          "name": "Amanda the Adventurer",
-          "reviews": 6384,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 840800,
-          "name": "Outlaws of the Old West",
-          "reviews": 6248,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 310370,
-          "name": "The Way of Life Free Edition",
-          "reviews": 6226,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 215470,
-          "name": "Primal Carnage",
-          "reviews": 5833,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1283220,
-          "name": "Devolverland Expo",
-          "reviews": 5726,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 243970,
-          "name": "Invisible, Inc.",
-          "reviews": 5607,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 271240,
-          "name": "Offworld Trading Company",
-          "reviews": 5580,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1282690,
-          "name": "Crysis® 3",
-          "reviews": 5545,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 356650,
-          "name": "Death's Gambit: Afterlife",
-          "reviews": 5273,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 270850,
-          "name": "Car Mechanic Simulator 2014",
-          "reviews": 5091,
-          "before": "recommended",
-          "after": "borderline"
-        },
-        {
-          "appid": 2084000,
-          "name": "Shogun Showdown",
-          "reviews": 4904,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 307670,
-          "name": "Hard West",
-          "reviews": 4763,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 301860,
-          "name": "Submerged",
-          "reviews": 4741,
-          "before": "estimated",
-          "after": "borderline"
-        }
-      ]
-    },
-    "hd4": {
-      "P0": [
-        {
-          "appid": 271590,
-          "name": "Grand Theft Auto V Legacy",
-          "reviews": 1990556,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1966720,
-          "name": "Lethal Company",
-          "reviews": 487160,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 700330,
-          "name": "SCP: Secret Laboratory",
-          "reviews": 214309,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 268910,
-          "name": "Cuphead",
-          "reviews": 186835,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 304390,
-          "name": "FOR HONOR™",
-          "reviews": 150256,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 8870,
-          "name": "BioShock Infinite",
-          "reviews": 140682,
-          "before": "borderline",
-          "after": "unknown"
-        }
-      ],
-      "P1": [
-        {
-          "appid": 241930,
-          "name": "Middle-earth™: Shadow of Mordor™",
-          "reviews": 90715,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 588430,
-          "name": "Fallout Shelter",
-          "reviews": 74448,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 218230,
-          "name": "PlanetSide 2",
-          "reviews": 73694,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 678950,
-          "name": "DRAGON BALL FighterZ",
-          "reviews": 72976,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 1238860,
-          "name": "Battlefield 4™",
-          "reviews": 71148,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 200260,
-          "name": "Batman: Arkham City - Game of the Year Edition",
-          "reviews": 68636,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 214490,
-          "name": "Alien: Isolation",
-          "reviews": 60831,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 209000,
-          "name": "Batman™: Arkham Origins",
-          "reviews": 57263,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 307780,
-          "name": "Mortal Kombat X",
-          "reviews": 56252,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 386940,
-          "name": "Ultimate Chicken Horse",
-          "reviews": 48300,
-          "before": "recommended",
-          "after": "borderline"
-        },
-        {
-          "appid": 1384160,
-          "name": "GUILTY GEAR -STRIVE-",
-          "reviews": 48205,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 1451940,
-          "name": "NEEDY STREAMER OVERLOAD",
-          "reviews": 47205,
           "before": "estimated",
           "after": "below"
         },
@@ -2717,12 +1862,265 @@
           "after": "unknown"
         },
         {
-          "appid": 242860,
-          "name": "Verdun",
-          "reviews": 37317,
-          "before": "below",
+          "appid": 752590,
+          "name": "A Plague Tale: Innocence",
+          "reviews": 63042,
+          "before": "estimated",
+          "after": "below"
+        },
+        {
+          "appid": 814370,
+          "name": "Monster Sanctuary",
+          "reviews": 11439,
+          "before": "borderline",
           "after": "estimated"
         },
+        {
+          "appid": 865360,
+          "name": "We Were Here Together",
+          "reviews": 15929,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 881100,
+          "name": "Noita",
+          "reviews": 78477,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 969990,
+          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+          "reviews": 16681,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1065310,
+          "name": "Evil West",
+          "reviews": 10241,
+          "before": "estimated",
+          "after": "below"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 7860,
+          "name": "NecroVision",
+          "reviews": 1430,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 93200,
+          "name": "Revenge of the Titans",
+          "reviews": 1227,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 200010,
+          "name": "Quantum Conundrum",
+          "reviews": 1764,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 214730,
+          "name": "Space Rangers HD: A War Apart",
+          "reviews": 6666,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 215280,
+          "name": "Secret World Legends",
+          "reviews": 9060,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 215470,
+          "name": "Primal Carnage",
+          "reviews": 5833,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 215690,
+          "name": "Zeno Clash 2",
+          "reviews": 1371,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 230700,
+          "name": "La-Mulana",
+          "reviews": 2475,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 243970,
+          "name": "Invisible, Inc.",
+          "reviews": 5607,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 249650,
+          "name": "Blackguards",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 262120,
+          "name": "Toy Soldiers: Complete",
+          "reviews": 1213,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 270850,
+          "name": "Car Mechanic Simulator 2014",
+          "reviews": 5091,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
+          "appid": 271240,
+          "name": "Offworld Trading Company",
+          "reviews": 5580,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 276810,
+          "name": "Mordheim: City of the Damned",
+          "reviews": 8061,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 301860,
+          "name": "Submerged",
+          "reviews": 4741,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown"
+        }
+      ]
+    },
+    "hd4": {
+      "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 271590,
+          "name": "Grand Theft Auto V Legacy",
+          "reviews": 1990556,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 304390,
+          "name": "FOR HONOR™",
+          "reviews": 150256,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 700330,
+          "name": "SCP: Secret Laboratory",
+          "reviews": 214309,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1966720,
+          "name": "Lethal Company",
+          "reviews": 487160,
+          "before": "below",
+          "after": "estimated"
+        }
+      ],
+      "P1": [
         {
           "appid": 12200,
           "name": "Bully: Scholarship Edition",
@@ -2731,44 +2129,16 @@
           "after": "unknown"
         },
         {
-          "appid": 394510,
-          "name": "HELLDIVERS™ Dive Harder Edition",
-          "reviews": 31519,
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 493490,
-          "name": "City Car Driving",
-          "reviews": 30176,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 2218750,
-          "name": "Halls of Torment",
-          "reviews": 29019,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 104900,
-          "name": "ORION: Prelude",
-          "reviews": 28485,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 260230,
-          "name": "Valiant Hearts: The Great War™ / Soldats Inconnus : Mémoires de la Grande Guerre™",
-          "reviews": 26043,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 314160,
-          "name": "Microsoft Flight Simulator X: Steam Edition",
-          "reviews": 25603,
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
           "before": "borderline",
           "after": "unknown"
         },
@@ -2780,255 +2150,9 @@
           "after": "unknown"
         },
         {
-          "appid": 221680,
-          "name": "Rocksmith® 2014 Edition REMASTERED LEARN & PLAY",
-          "reviews": 23850,
-          "before": "below",
-          "after": "borderline"
-        },
-        {
-          "appid": 527430,
-          "name": "Warhammer 40,000: Inquisitor - Martyr",
-          "reviews": 21150,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 235600,
-          "name": "Tom Clancy’s Splinter Cell Blacklist",
-          "reviews": 19907,
-          "before": "borderline",
-          "after": "unknown"
-        }
-      ],
-      "P2": [
-        {
-          "appid": 1740720,
-          "name": "Have a Nice Death",
-          "reviews": 9939,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 258970,
-          "name": "Gauntlet™ Slayer Edition",
-          "reviews": 9887,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 765410,
-          "name": "Bean Battles",
-          "reviews": 9817,
-          "before": "recommended",
-          "after": "borderline"
-        },
-        {
-          "appid": 633460,
-          "name": "Tannenberg",
-          "reviews": 9499,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 215280,
-          "name": "Secret World Legends",
-          "reviews": 9060,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 351290,
-          "name": "SURVIVAL: Postapocalypse Now",
-          "reviews": 8889,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1547000,
-          "name": "Grand Theft Auto: San Andreas – The Definitive Edition",
-          "reviews": 8865,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 595520,
-          "name": "FINAL FANTASY XII THE ZODIAC AGE",
-          "reviews": 8844,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 1090630,
-          "name": "Granblue Fantasy: Versus",
-          "reviews": 8539,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 276810,
-          "name": "Mordheim: City of the Damned",
-          "reviews": 8061,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 408900,
-          "name": "Unfortunate Spacemen",
-          "reviews": 7494,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 973230,
-          "name": "We Who Are About To Die",
-          "reviews": 7374,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 473950,
-          "name": "Manifold Garden",
-          "reviews": 7229,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 1898300,
-          "name": "ASKA",
-          "reviews": 7075,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 289950,
-          "name": "Construction Simulator 2015",
-          "reviews": 6771,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 214730,
-          "name": "Space Rangers HD: A War Apart",
-          "reviews": 6666,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 2166060,
-          "name": "Amanda the Adventurer",
-          "reviews": 6384,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 310370,
-          "name": "The Way of Life Free Edition",
-          "reviews": 6226,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 973810,
-          "name": "Journey To The Savage Planet",
-          "reviews": 6217,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 1265920,
-          "name": "Life is Strange Remastered",
-          "reviews": 6000,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 15120,
-          "name": "Tom Clancy's Rainbow Six® Vegas 2",
-          "reviews": 5732,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 1283220,
-          "name": "Devolverland Expo",
-          "reviews": 5726,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 271240,
-          "name": "Offworld Trading Company",
-          "reviews": 5580,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 2157560,
-          "name": "Granblue Fantasy Versus: Rising",
-          "reviews": 5557,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 299460,
-          "name": "Woodle Tree Adventures",
-          "reviews": 5517,
-          "before": "estimated",
-          "after": "unknown"
-        }
-      ]
-    },
-    "n100": {
-      "P0": [
-        {
-          "appid": 292030,
-          "name": "The Witcher 3: Wild Hunt",
-          "reviews": 835349,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 264710,
-          "name": "Subnautica",
-          "reviews": 313707,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 812140,
-          "name": "Assassin's Creed® Odyssey",
-          "reviews": 172193,
-          "before": "below",
-          "after": "estimated"
-        },
-        {
-          "appid": 8870,
-          "name": "BioShock Infinite",
-          "reviews": 140682,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1817070,
-          "name": "Marvel’s Spider-Man Remastered",
-          "reviews": 112392,
-          "before": "below",
-          "after": "estimated"
-        }
-      ],
-      "P1": [
-        {
-          "appid": 550650,
-          "name": "Black Squad",
-          "reviews": 81714,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1466860,
-          "name": "Age of Empires IV: Anniversary Edition",
-          "reviews": 80870,
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
           "before": "borderline",
           "after": "unknown"
         },
@@ -3040,20 +2164,6 @@
           "after": "estimated"
         },
         {
-          "appid": 1774580,
-          "name": "STAR WARS Jedi: Survivor™",
-          "reviews": 67054,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 752590,
-          "name": "A Plague Tale: Innocence",
-          "reviews": 63042,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
           "appid": 209000,
           "name": "Batman™: Arkham Origins",
           "reviews": 57263,
@@ -3061,51 +2171,37 @@
           "after": "unknown"
         },
         {
-          "appid": 1817190,
-          "name": "Marvel’s Spider-Man: Miles Morales",
-          "reviews": 43681,
+          "appid": 218230,
+          "name": "PlanetSide 2",
+          "reviews": 73694,
+          "before": "estimated",
+          "after": "below"
+        },
+        {
+          "appid": 238370,
+          "name": "Magicka 2",
+          "reviews": 13391,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 242640,
+          "name": "Styx: Master of Shadows",
+          "reviews": 10590,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 242860,
+          "name": "Verdun",
+          "reviews": 37317,
           "before": "below",
           "after": "estimated"
         },
         {
-          "appid": 621060,
-          "name": "PC Building Simulator",
-          "reviews": 42221,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1876890,
-          "name": "Wandering Sword",
-          "reviews": 30920,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 493490,
-          "name": "City Car Driving",
-          "reviews": 30176,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 582500,
-          "name": "We Were Here",
-          "reviews": 29997,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 104900,
-          "name": "ORION: Prelude",
-          "reviews": 28485,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 464920,
-          "name": "Surviving Mars",
-          "reviews": 26570,
+          "appid": 244160,
+          "name": "Homeworld Remastered Collection",
+          "reviews": 12032,
           "before": "borderline",
           "after": "estimated"
         },
@@ -3117,23 +2213,37 @@
           "after": "estimated"
         },
         {
-          "appid": 1692250,
-          "name": "F1® 22",
-          "reviews": 25740,
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 386940,
+          "name": "Ultimate Chicken Horse",
+          "reviews": 48300,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
+          "appid": 394510,
+          "name": "HELLDIVERS™ Dive Harder Edition",
+          "reviews": 31519,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 423230,
+          "name": "Furi",
+          "reviews": 12204,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 682990,
-          "name": "Drug Dealer Simulator",
-          "reviews": 24058,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 2296990,
-          "name": "We Were Here Expeditions: The FriendShip",
-          "reviews": 22334,
+          "appid": 493490,
+          "name": "City Car Driving",
+          "reviews": 30176,
           "before": "estimated",
           "after": "unknown"
         },
@@ -3145,9 +2255,388 @@
           "after": "below"
         },
         {
+          "appid": 621060,
+          "name": "PC Building Simulator",
+          "reviews": 42221,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 814370,
+          "name": "Monster Sanctuary",
+          "reviews": 11439,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 969990,
+          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+          "reviews": 16681,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1128000,
+          "name": "Cube World",
+          "reviews": 18573,
+          "before": "below",
+          "after": "estimated"
+        },
+        {
+          "appid": 1238860,
+          "name": "Battlefield 4™",
+          "reviews": 71148,
+          "before": "below",
+          "after": "unknown"
+        },
+        {
+          "appid": 1451940,
+          "name": "NEEDY STREAMER OVERLOAD",
+          "reviews": 47205,
+          "before": "estimated",
+          "after": "below"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 7860,
+          "name": "NecroVision",
+          "reviews": 1430,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 13540,
+          "name": "Tom Clancy's Rainbow Six® Vegas",
+          "reviews": 1491,
+          "before": "below",
+          "after": "unknown"
+        },
+        {
+          "appid": 13580,
+          "name": "Tom Clancy's Splinter Cell Double Agent®",
+          "reviews": 1684,
+          "before": "below",
+          "after": "unknown"
+        },
+        {
+          "appid": 15120,
+          "name": "Tom Clancy's Rainbow Six® Vegas 2",
+          "reviews": 5732,
+          "before": "below",
+          "after": "unknown"
+        },
+        {
+          "appid": 93200,
+          "name": "Revenge of the Titans",
+          "reviews": 1227,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 200010,
+          "name": "Quantum Conundrum",
+          "reviews": 1764,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 214730,
+          "name": "Space Rangers HD: A War Apart",
+          "reviews": 6666,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 215280,
+          "name": "Secret World Legends",
+          "reviews": 9060,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 215690,
+          "name": "Zeno Clash 2",
+          "reviews": 1371,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 230700,
+          "name": "La-Mulana",
+          "reviews": 2475,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 251170,
+          "name": "Damned",
+          "reviews": 3844,
+          "before": "below",
+          "after": "unknown"
+        },
+        {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "recommended",
+          "after": "unknown"
+        },
+        {
+          "appid": 258970,
+          "name": "Gauntlet™ Slayer Edition",
+          "reviews": 9887,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 262120,
+          "name": "Toy Soldiers: Complete",
+          "reviews": 1213,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 271240,
+          "name": "Offworld Trading Company",
+          "reviews": 5580,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 276810,
+          "name": "Mordheim: City of the Damned",
+          "reviews": 8061,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 299460,
+          "name": "Woodle Tree Adventures",
+          "reviews": 5517,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 303610,
+          "name": "Suicide Guy",
+          "reviews": 2713,
+          "before": "estimated",
+          "after": "unknown"
+        }
+      ]
+    },
+    "n100": {
+      "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 264710,
+          "name": "Subnautica",
+          "reviews": 313707,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 292030,
+          "name": "The Witcher 3: Wild Hunt",
+          "reviews": 835349,
+          "before": "estimated",
+          "after": "below"
+        },
+        {
+          "appid": 812140,
+          "name": "Assassin's Creed® Odyssey",
+          "reviews": 172193,
+          "before": "below",
+          "after": "estimated"
+        }
+      ],
+      "P1": [
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 200260,
+          "name": "Batman: Arkham City - Game of the Year Edition",
+          "reviews": 68636,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 209000,
+          "name": "Batman™: Arkham Origins",
+          "reviews": 57263,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 238370,
+          "name": "Magicka 2",
+          "reviews": 13391,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 260230,
+          "name": "Valiant Hearts: The Great War™ / Soldats Inconnus : Mémoires de la Grande Guerre™",
+          "reviews": 26043,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 350640,
+          "name": "Sherlock Holmes: The Devil's Daughter",
+          "reviews": 13788,
+          "before": "below",
+          "after": "estimated"
+        },
+        {
+          "appid": 464920,
+          "name": "Surviving Mars",
+          "reviews": 26570,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 493490,
+          "name": "City Car Driving",
+          "reviews": 30176,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 527430,
+          "name": "Warhammer 40,000: Inquisitor - Martyr",
+          "reviews": 21150,
+          "before": "estimated",
+          "after": "below"
+        },
+        {
+          "appid": 550650,
+          "name": "Black Squad",
+          "reviews": 81714,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 582500,
+          "name": "We Were Here",
+          "reviews": 29997,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
           "appid": 606880,
           "name": "GreedFall",
           "reviews": 20102,
+          "before": "estimated",
+          "after": "below"
+        },
+        {
+          "appid": 621060,
+          "name": "PC Building Simulator",
+          "reviews": 42221,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 752590,
+          "name": "A Plague Tale: Innocence",
+          "reviews": 63042,
+          "before": "estimated",
+          "after": "below"
+        },
+        {
+          "appid": 814370,
+          "name": "Monster Sanctuary",
+          "reviews": 11439,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 865360,
+          "name": "We Were Here Together",
+          "reviews": 15929,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 969990,
+          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+          "reviews": 16681,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1065310,
+          "name": "Evil West",
+          "reviews": 10241,
           "before": "estimated",
           "after": "below"
         },
@@ -3159,13 +2648,6 @@
           "after": "estimated"
         },
         {
-          "appid": 969990,
-          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
-          "reviews": 16681,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
           "appid": 1341290,
           "name": "We Were Here Forever",
           "reviews": 16207,
@@ -3173,39 +2655,46 @@
           "after": "unknown"
         },
         {
-          "appid": 865360,
-          "name": "We Were Here Together",
-          "reviews": 15929,
+          "appid": 1466860,
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reviews": 80870,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 1692250,
+          "name": "F1® 22",
+          "reviews": 25740,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 1766740,
-          "name": "Choo-Choo Charles",
-          "reviews": 15665,
+          "appid": 1774580,
+          "name": "STAR WARS Jedi: Survivor™",
+          "reviews": 67054,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 350640,
-          "name": "Sherlock Holmes: The Devil's Daughter",
-          "reviews": 13788,
-          "before": "below",
+          "appid": 1876890,
+          "name": "Wandering Sword",
+          "reviews": 30920,
+          "before": "estimated",
           "after": "unknown"
         }
       ],
       "P2": [
         {
-          "appid": 1740720,
-          "name": "Have a Nice Death",
-          "reviews": 9939,
-          "before": "estimated",
-          "after": "unknown"
+          "appid": 200010,
+          "name": "Quantum Conundrum",
+          "reviews": 1764,
+          "before": "borderline",
+          "after": "estimated"
         },
         {
-          "appid": 677160,
-          "name": "We Were Here Too",
-          "reviews": 9925,
+          "appid": 214730,
+          "name": "Space Rangers HD: A War Apart",
+          "reviews": 6666,
           "before": "estimated",
           "after": "unknown"
         },
@@ -3217,72 +2706,128 @@
           "after": "estimated"
         },
         {
-          "appid": 351290,
-          "name": "SURVIVAL: Postapocalypse Now",
-          "reviews": 8889,
+          "appid": 215470,
+          "name": "Primal Carnage",
+          "reviews": 5833,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 215690,
+          "name": "Zeno Clash 2",
+          "reviews": 1371,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 220160,
+          "name": "Trials Evolution: Gold Edition",
+          "reviews": 2302,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 222750,
+          "name": "Wargame: Airland Battle",
+          "reviews": 4406,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 719890,
-          "name": "Beasts of Bermuda",
-          "reviews": 8723,
-          "before": "estimated",
-          "after": "below"
+          "appid": 233840,
+          "name": "Worms Clan Wars",
+          "reviews": 3139,
+          "before": "borderline",
+          "after": "recommended"
         },
         {
-          "appid": 3108510,
-          "name": "FlyKnight",
-          "reviews": 8297,
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 243970,
+          "name": "Invisible, Inc.",
+          "reviews": 5607,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 408900,
-          "name": "Unfortunate Spacemen",
-          "reviews": 7494,
+          "appid": 254440,
+          "name": "Pool Nation",
+          "reviews": 2834,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 262120,
+          "name": "Toy Soldiers: Complete",
+          "reviews": 1213,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 271240,
+          "name": "Offworld Trading Company",
+          "reviews": 5580,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 1898300,
-          "name": "ASKA",
-          "reviews": 7075,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 1486920,
-          "name": "Tempest Rising",
-          "reviews": 7043,
+          "appid": 299460,
+          "name": "Woodle Tree Adventures",
+          "reviews": 5517,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 1173770,
-          "name": "FINAL FANTASY",
-          "reviews": 6813,
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 214730,
-          "name": "Space Rangers HD: A War Apart",
-          "reviews": 6666,
+          "appid": 303610,
+          "name": "Suicide Guy",
+          "reviews": 2713,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 2166060,
-          "name": "Amanda the Adventurer",
-          "reviews": 6384,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 840800,
-          "name": "Outlaws of the Old West",
-          "reviews": 6248,
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
           "before": "estimated",
           "after": "unknown"
         },
@@ -3294,100 +2839,30 @@
           "after": "unknown"
         },
         {
-          "appid": 215470,
-          "name": "Primal Carnage",
-          "reviews": 5833,
+          "appid": 324310,
+          "name": "Bus Simulator 16",
+          "reviews": 3708,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 331690,
+          "name": "Crossing Souls",
+          "reviews": 1480,
           "before": "borderline",
           "after": "estimated"
         },
         {
-          "appid": 1283220,
-          "name": "Devolverland Expo",
-          "reviews": 5726,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 243970,
-          "name": "Invisible, Inc.",
-          "reviews": 5607,
+          "appid": 335430,
+          "name": "Grimoire: Manastorm",
+          "reviews": 1017,
           "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 271240,
-          "name": "Offworld Trading Company",
-          "reviews": 5580,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 299460,
-          "name": "Woodle Tree Adventures",
-          "reviews": 5517,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 356650,
-          "name": "Death's Gambit: Afterlife",
-          "reviews": 5273,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 2084000,
-          "name": "Shogun Showdown",
-          "reviews": 4904,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 307670,
-          "name": "Hard West",
-          "reviews": 4763,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 342940,
-          "name": "Project: Gorgon",
-          "reviews": 4730,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1026680,
-          "name": "FINAL FANTASY VIII - REMASTERED",
-          "reviews": 4602,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1000010,
-          "name": "Crown Trick",
-          "reviews": 4511,
-          "before": "estimated",
-          "after": "unknown"
+          "after": "estimated"
         }
       ]
     },
     "vega8": {
       "P0": [
-        {
-          "appid": 322330,
-          "name": "Don't Starve Together",
-          "reviews": 499061,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 700330,
-          "name": "SCP: Secret Laboratory",
-          "reviews": 214309,
-          "before": "estimated",
-          "after": "unknown"
-        },
         {
           "appid": 8870,
           "name": "BioShock Infinite",
@@ -3403,33 +2878,54 @@
           "after": "borderline"
         },
         {
+          "appid": 322330,
+          "name": "Don't Starve Together",
+          "reviews": 499061,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
           "appid": 359320,
           "name": "Elite Dangerous",
           "reviews": 100024,
           "before": "estimated",
           "after": "borderline"
+        },
+        {
+          "appid": 700330,
+          "name": "SCP: Secret Laboratory",
+          "reviews": 214309,
+          "before": "estimated",
+          "after": "unknown"
         }
       ],
       "P1": [
         {
-          "appid": 550650,
-          "name": "Black Squad",
-          "reviews": 81714,
+          "appid": 40100,
+          "name": "Supreme Commander 2",
+          "reviews": 12431,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 1466860,
-          "name": "Age of Empires IV: Anniversary Edition",
-          "reviews": 80870,
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 1774580,
-          "name": "STAR WARS Jedi: Survivor™",
-          "reviews": 67054,
-          "before": "estimated",
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
           "after": "unknown"
         },
         {
@@ -3440,30 +2936,30 @@
           "after": "unknown"
         },
         {
-          "appid": 529340,
-          "name": "Victoria 3",
-          "reviews": 52618,
-          "before": "borderline",
+          "appid": 290080,
+          "name": "Life is Feudal: Your Own",
+          "reviews": 12000,
+          "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 621060,
-          "name": "PC Building Simulator",
-          "reviews": 42221,
-          "before": "estimated",
+          "appid": 313340,
+          "name": "Mountain",
+          "reviews": 16243,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
           "after": "unknown"
         },
         {
           "appid": 393420,
           "name": "Hurtworld",
           "reviews": 31158,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1876890,
-          "name": "Wandering Sword",
-          "reviews": 30920,
           "before": "estimated",
           "after": "unknown"
         },
@@ -3482,9 +2978,44 @@
           "after": "unknown"
         },
         {
-          "appid": 104900,
-          "name": "ORION: Prelude",
-          "reviews": 28485,
+          "appid": 529340,
+          "name": "Victoria 3",
+          "reviews": 52618,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 550650,
+          "name": "Black Squad",
+          "reviews": 81714,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 589360,
+          "name": "Ni no Kuni™ II: Revenant Kingdom",
+          "reviews": 10756,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 621060,
+          "name": "PC Building Simulator",
+          "reviews": 42221,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 969990,
+          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+          "reviews": 16681,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 1466860,
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reviews": 80870,
           "before": "borderline",
           "after": "unknown"
         },
@@ -3496,24 +3027,17 @@
           "after": "unknown"
         },
         {
-          "appid": 314160,
-          "name": "Microsoft Flight Simulator X: Steam Edition",
-          "reviews": 25603,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 682990,
-          "name": "Drug Dealer Simulator",
-          "reviews": 24058,
+          "appid": 1774580,
+          "name": "STAR WARS Jedi: Survivor™",
+          "reviews": 67054,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 235600,
-          "name": "Tom Clancy’s Splinter Cell Blacklist",
-          "reviews": 19907,
-          "before": "borderline",
+          "appid": 1876890,
+          "name": "Wandering Sword",
+          "reviews": 30920,
+          "before": "estimated",
           "after": "unknown"
         },
         {
@@ -3524,146 +3048,34 @@
           "after": "borderline"
         },
         {
-          "appid": 969990,
-          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
-          "reviews": 16681,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 313340,
-          "name": "Mountain",
-          "reviews": 16243,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 1766740,
-          "name": "Choo-Choo Charles",
-          "reviews": 15665,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 40100,
-          "name": "Supreme Commander 2",
-          "reviews": 12431,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 290080,
-          "name": "Life is Feudal: Your Own",
-          "reviews": 12000,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 65930,
-          "name": "The Bureau: XCOM Declassified",
-          "reviews": 11786,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
           "appid": 2909110,
           "name": "Nuclear Nightmare",
           "reviews": 11504,
           "before": "estimated",
           "after": "unknown"
-        },
-        {
-          "appid": 1030210,
-          "name": "Torchlight III",
-          "reviews": 11230,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 589360,
-          "name": "Ni no Kuni™ II: Revenant Kingdom",
-          "reviews": 10756,
-          "before": "borderline",
-          "after": "estimated"
         }
       ],
       "P2": [
         {
-          "appid": 1740720,
-          "name": "Have a Nice Death",
-          "reviews": 9939,
+          "appid": 7860,
+          "name": "NecroVision",
+          "reviews": 1430,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 351290,
-          "name": "SURVIVAL: Postapocalypse Now",
-          "reviews": 8889,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 3108510,
-          "name": "FlyKnight",
-          "reviews": 8297,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 408900,
-          "name": "Unfortunate Spacemen",
-          "reviews": 7494,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 333950,
-          "name": "Medieval Engineers",
-          "reviews": 7186,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 1898300,
-          "name": "ASKA",
-          "reviews": 7075,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 1486920,
-          "name": "Tempest Rising",
-          "reviews": 7043,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1342330,
-          "name": "Mad Games Tycoon 2",
-          "reviews": 7041,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 289950,
-          "name": "Construction Simulator 2015",
-          "reviews": 6771,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1874490,
-          "name": "Potionomics",
-          "reviews": 6703,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 894940,
-          "name": "Littlewood",
-          "reviews": 6679,
+          "appid": 93200,
+          "name": "Revenge of the Titans",
+          "reviews": 1227,
           "before": "borderline",
           "after": "recommended"
+        },
+        {
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
+          "before": "borderline",
+          "after": "unknown"
         },
         {
           "appid": 214730,
@@ -3673,45 +3085,10 @@
           "after": "unknown"
         },
         {
-          "appid": 2166060,
-          "name": "Amanda the Adventurer",
-          "reviews": 6384,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 840800,
-          "name": "Outlaws of the Old West",
-          "reviews": 6248,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 310370,
-          "name": "The Way of Life Free Edition",
-          "reviews": 6226,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 363680,
-          "name": "Battlefleet Gothic: Armada",
-          "reviews": 5821,
-          "before": "borderline",
-          "after": "estimated"
-        },
-        {
-          "appid": 1283220,
-          "name": "Devolverland Expo",
-          "reviews": 5726,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1053680,
-          "name": "Granny Simulator",
-          "reviews": 5706,
-          "before": "estimated",
+          "appid": 230700,
+          "name": "La-Mulana",
+          "reviews": 2475,
+          "before": "recommended",
           "after": "borderline"
         },
         {
@@ -3722,6 +3099,27 @@
           "after": "recommended"
         },
         {
+          "appid": 249650,
+          "name": "Blackguards",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
           "appid": 271240,
           "name": "Offworld Trading Company",
           "reviews": 5580,
@@ -3729,9 +3127,23 @@
           "after": "unknown"
         },
         {
-          "appid": 1282690,
-          "name": "Crysis® 3",
-          "reviews": 5545,
+          "appid": 287630,
+          "name": "The Council",
+          "reviews": 5338,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
           "before": "borderline",
           "after": "unknown"
         },
@@ -3743,30 +3155,107 @@
           "after": "unknown"
         },
         {
-          "appid": 363930,
-          "name": "Dead Age",
-          "reviews": 5475,
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 303610,
+          "name": "Suicide Guy",
+          "reviews": 2713,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 324310,
+          "name": "Bus Simulator 16",
+          "reviews": 3708,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 924980,
-          "name": "Trials of Mana",
-          "reviews": 5450,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 287630,
-          "name": "The Council",
-          "reviews": 5338,
+          "appid": 333950,
+          "name": "Medieval Engineers",
+          "reviews": 7186,
           "before": "estimated",
           "after": "borderline"
+        },
+        {
+          "appid": 338390,
+          "name": "The Technomancer",
+          "reviews": 2867,
+          "before": "borderline",
+          "after": "estimated"
+        },
+        {
+          "appid": 341000,
+          "name": "Mad Games Tycoon",
+          "reviews": 4397,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 342940,
+          "name": "Project: Gorgon",
+          "reviews": 4730,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 345390,
+          "name": "King's Quest",
+          "reviews": 2877,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
+          "appid": 363680,
+          "name": "Battlefleet Gothic: Armada",
+          "reviews": 5821,
+          "before": "borderline",
+          "after": "estimated"
         }
       ]
     },
     "gt8": {
       "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 107410,
+          "name": "Arma 3",
+          "reviews": 283264,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 244850,
+          "name": "Space Engineers",
+          "reviews": 101140,
+          "before": "estimated",
+          "after": "borderline"
+        },
         {
           "appid": 271590,
           "name": "Grand Theft Auto V Legacy",
@@ -3782,20 +3271,6 @@
           "after": "below"
         },
         {
-          "appid": 381210,
-          "name": "Dead by Daylight",
-          "reviews": 797216,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 1086940,
-          "name": "Baldur's Gate 3",
-          "reviews": 760662,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
           "appid": 322330,
           "name": "Don't Starve Together",
           "reviews": 499061,
@@ -3803,11 +3278,18 @@
           "after": "recommended"
         },
         {
-          "appid": 107410,
-          "name": "Arma 3",
-          "reviews": 283264,
+          "appid": 381210,
+          "name": "Dead by Daylight",
+          "reviews": 797216,
           "before": "estimated",
           "after": "borderline"
+        },
+        {
+          "appid": 477160,
+          "name": "Human Fall Flat",
+          "reviews": 213640,
+          "before": "borderline",
+          "after": "unknown"
         },
         {
           "appid": 594650,
@@ -3824,13 +3306,6 @@
           "after": "unknown"
         },
         {
-          "appid": 477160,
-          "name": "Human Fall Flat",
-          "reviews": 213640,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
           "appid": 812140,
           "name": "Assassin's Creed® Odyssey",
           "reviews": 172193,
@@ -3838,60 +3313,60 @@
           "after": "unknown"
         },
         {
-          "appid": 8870,
-          "name": "BioShock Infinite",
-          "reviews": 140682,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 244850,
-          "name": "Space Engineers",
-          "reviews": 101140,
+          "appid": 1086940,
+          "name": "Baldur's Gate 3",
+          "reviews": 760662,
           "before": "estimated",
-          "after": "borderline"
+          "after": "below"
         }
       ],
       "P1": [
         {
-          "appid": 683320,
-          "name": "GRIS",
-          "reviews": 83448,
+          "appid": 2280,
+          "name": "DOOM + DOOM II",
+          "reviews": 24984,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 221680,
+          "name": "Rocksmith® 2014 Edition REMASTERED LEARN & PLAY",
+          "reviews": 23850,
           "before": "borderline",
           "after": "recommended"
         },
         {
-          "appid": 550650,
-          "name": "Black Squad",
-          "reviews": 81714,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1466860,
-          "name": "Age of Empires IV: Anniversary Edition",
-          "reviews": 80870,
+          "appid": 226840,
+          "name": "Age of Wonders III",
+          "reviews": 12578,
           "before": "recommended",
-          "after": "unknown"
+          "after": "borderline"
         },
         {
-          "appid": 1774580,
-          "name": "STAR WARS Jedi: Survivor™",
-          "reviews": 67054,
-          "before": "below",
-          "after": "unknown"
-        },
-        {
-          "appid": 529340,
-          "name": "Victoria 3",
-          "reviews": 52618,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 386940,
-          "name": "Ultimate Chicken Horse",
-          "reviews": 48300,
+          "appid": 233290,
+          "name": "Murdered: Soul Suspect",
+          "reviews": 16651,
           "before": "recommended",
           "after": "borderline"
         },
@@ -3903,37 +3378,58 @@
           "after": "recommended"
         },
         {
-          "appid": 621060,
-          "name": "PC Building Simulator",
-          "reviews": 42221,
-          "before": "estimated",
-          "after": "unknown"
+          "appid": 244160,
+          "name": "Homeworld Remastered Collection",
+          "reviews": 12032,
+          "before": "borderline",
+          "after": "recommended"
         },
         {
-          "appid": 527230,
-          "name": "For The King",
-          "reviews": 41487,
-          "before": "recommended",
+          "appid": 290080,
+          "name": "Life is Feudal: Your Own",
+          "reviews": 12000,
+          "before": "estimated",
           "after": "borderline"
         },
         {
-          "appid": 704270,
-          "name": "Generation Zero®",
-          "reviews": 40504,
+          "appid": 297000,
+          "name": "Heroes® of Might & Magic® III - HD Edition",
+          "reviews": 22779,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 312670,
+          "name": "Strange Brigade",
+          "reviews": 10728,
           "before": "estimated",
           "after": "unknown"
         },
         {
-          "appid": 1462040,
-          "name": "FINAL FANTASY VII REMAKE INTERGRADE",
-          "reviews": 37307,
-          "before": "estimated",
-          "after": "below"
+          "appid": 313340,
+          "name": "Mountain",
+          "reviews": 16243,
+          "before": "borderline",
+          "after": "recommended"
         },
         {
-          "appid": 394510,
-          "name": "HELLDIVERS™ Dive Harder Edition",
-          "reviews": 31519,
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 350640,
+          "name": "Sherlock Holmes: The Devil's Daughter",
+          "reviews": 13788,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 386940,
+          "name": "Ultimate Chicken Horse",
+          "reviews": 48300,
           "before": "recommended",
           "after": "borderline"
         },
@@ -3945,10 +3441,24 @@
           "after": "borderline"
         },
         {
-          "appid": 1876890,
-          "name": "Wandering Sword",
-          "reviews": 30920,
-          "before": "below",
+          "appid": 394510,
+          "name": "HELLDIVERS™ Dive Harder Edition",
+          "reviews": 31519,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
+          "appid": 410340,
+          "name": "Liftoff®: FPV Drone Racing",
+          "reviews": 14114,
+          "before": "estimated",
+          "after": "unknown"
+        },
+        {
+          "appid": 423230,
+          "name": "Furi",
+          "reviews": 12204,
+          "before": "borderline",
           "after": "unknown"
         },
         {
@@ -3959,6 +3469,13 @@
           "after": "borderline"
         },
         {
+          "appid": 429660,
+          "name": "Tales of Berseria™",
+          "reviews": 18408,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
           "appid": 493490,
           "name": "City Car Driving",
           "reviews": 30176,
@@ -3966,159 +3483,26 @@
           "after": "unknown"
         },
         {
-          "appid": 582500,
-          "name": "We Were Here",
-          "reviews": 29997,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 104900,
-          "name": "ORION: Prelude",
-          "reviews": 28485,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1692250,
-          "name": "F1® 22",
-          "reviews": 25740,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 314160,
-          "name": "Microsoft Flight Simulator X: Steam Edition",
-          "reviews": 25603,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 2280,
-          "name": "DOOM + DOOM II",
-          "reviews": 24984,
-          "before": "estimated",
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "recommended",
           "after": "borderline"
         },
         {
-          "appid": 682990,
-          "name": "Drug Dealer Simulator",
-          "reviews": 24058,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 221680,
-          "name": "Rocksmith® 2014 Edition REMASTERED LEARN & PLAY",
-          "reviews": 23850,
+          "appid": 529340,
+          "name": "Victoria 3",
+          "reviews": 52618,
           "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 297000,
-          "name": "Heroes® of Might & Magic® III - HD Edition",
-          "reviews": 22779,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 2296990,
-          "name": "We Were Here Expeditions: The FriendShip",
-          "reviews": 22334,
-          "before": "estimated",
           "after": "unknown"
         }
       ],
       "P2": [
         {
-          "appid": 1740720,
-          "name": "Have a Nice Death",
-          "reviews": 9939,
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
           "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 677160,
-          "name": "We Were Here Too",
-          "reviews": 9925,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 258970,
-          "name": "Gauntlet™ Slayer Edition",
-          "reviews": 9887,
-          "before": "recommended",
-          "after": "borderline"
-        },
-        {
-          "appid": 765410,
-          "name": "Bean Battles",
-          "reviews": 9817,
-          "before": "recommended",
-          "after": "borderline"
-        },
-        {
-          "appid": 719890,
-          "name": "Beasts of Bermuda",
-          "reviews": 8723,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 1701520,
-          "name": "Afterimage",
-          "reviews": 8404,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 1473480,
-          "name": "A.V.A Global",
-          "reviews": 7604,
-          "before": "borderline",
-          "after": "recommended"
-        },
-        {
-          "appid": 333950,
-          "name": "Medieval Engineers",
-          "reviews": 7186,
-          "before": "estimated",
-          "after": "borderline"
-        },
-        {
-          "appid": 1898300,
-          "name": "ASKA",
-          "reviews": 7075,
-          "before": "estimated",
-          "after": "below"
-        },
-        {
-          "appid": 1486920,
-          "name": "Tempest Rising",
-          "reviews": 7043,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 1342330,
-          "name": "Mad Games Tycoon 2",
-          "reviews": 7041,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 289950,
-          "name": "Construction Simulator 2015",
-          "reviews": 6771,
-          "before": "borderline",
-          "after": "unknown"
-        },
-        {
-          "appid": 1874490,
-          "name": "Potionomics",
-          "reviews": 6703,
-          "before": "estimated",
           "after": "unknown"
         },
         {
@@ -4129,23 +3513,16 @@
           "after": "unknown"
         },
         {
-          "appid": 840800,
-          "name": "Outlaws of the Old West",
-          "reviews": 6248,
-          "before": "estimated",
-          "after": "unknown"
-        },
-        {
-          "appid": 310370,
-          "name": "The Way of Life Free Edition",
-          "reviews": 6226,
+          "appid": 235210,
+          "name": "STRIDER™ / ストライダー飛竜®",
+          "reviews": 4028,
           "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 604540,
-          "name": "Empire of Sin",
-          "reviews": 6014,
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
           "before": "borderline",
           "after": "recommended"
         },
@@ -4157,6 +3534,34 @@
           "after": "recommended"
         },
         {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "recommended",
+          "after": "unknown"
+        },
+        {
+          "appid": 258970,
+          "name": "Gauntlet™ Slayer Edition",
+          "reviews": 9887,
+          "before": "recommended",
+          "after": "borderline"
+        },
+        {
+          "appid": 260210,
+          "name": "Assassin’s Creed® Liberation HD",
+          "reviews": 2970,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
           "appid": 271240,
           "name": "Offworld Trading Company",
           "reviews": 5580,
@@ -4164,9 +3569,23 @@
           "after": "unknown"
         },
         {
-          "appid": 1282690,
-          "name": "Crysis® 3",
-          "reviews": 5545,
+          "appid": 287630,
+          "name": "The Council",
+          "reviews": 5338,
+          "before": "estimated",
+          "after": "borderline"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
           "before": "borderline",
           "after": "unknown"
         },
@@ -4178,34 +3597,112 @@
           "after": "unknown"
         },
         {
-          "appid": 363930,
-          "name": "Dead Age",
-          "reviews": 5475,
-          "before": "estimated",
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
+          "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 924980,
-          "name": "Trials of Mana",
-          "reviews": 5450,
-          "before": "estimated",
+          "appid": 301860,
+          "name": "Submerged",
+          "reviews": 4741,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 303610,
+          "name": "Suicide Guy",
+          "reviews": 2713,
+          "before": "borderline",
           "after": "unknown"
         },
         {
-          "appid": 287630,
-          "name": "The Council",
-          "reviews": 5338,
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 324510,
+          "name": "Boundless",
+          "reviews": 2745,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 331690,
+          "name": "Crossing Souls",
+          "reviews": 1480,
+          "before": "borderline",
+          "after": "recommended"
+        },
+        {
+          "appid": 333950,
+          "name": "Medieval Engineers",
+          "reviews": 7186,
           "before": "estimated",
           "after": "borderline"
         },
         {
-          "appid": 356650,
-          "name": "Death's Gambit: Afterlife",
-          "reviews": 5273,
+          "appid": 341000,
+          "name": "Mad Games Tycoon",
+          "reviews": 4397,
           "before": "borderline",
           "after": "unknown"
+        },
+        {
+          "appid": 342940,
+          "name": "Project: Gorgon",
+          "reviews": 4730,
+          "before": "borderline",
+          "after": "unknown"
+        },
+        {
+          "appid": 345350,
+          "name": "LIGHTNING RETURNS™: FINAL FANTASY® XIII",
+          "reviews": 4427,
+          "before": "recommended",
+          "after": "borderline"
         }
       ]
+    }
+  },
+  "hd4P1BelowToBorderline": [],
+  "hd4ClockControlAudit": {
+    "221680": {
+      "appid": 221680,
+      "name": "Rocksmith® 2014 Edition REMASTERED LEARN & PLAY",
+      "reviews": 23850,
+      "before": "below",
+      "beforeEvidence": "insufficient_clock_mhz",
+      "beforeCpu": "{\"options\": [{\"clock_mhz\": 2660, \"unparsed\": true}, {\"clock_mhz\": 2800, \"unparsed\": true}], \"unparsed_alternative\": false}",
+      "after": "below",
+      "afterEvidence": "insufficient_clock_mhz",
+      "afterCpu": "{\"options\": [{\"model\": \"intel core 2 duo e6750\", \"clock_mhz\": 2660}, {\"model\": \"amd athlon 64 x2 5600+\", \"clock_mhz\": 2800}], \"unparsed_alternative\": false}",
+      "changedComponent": "cpu+gpu",
+      "reason": "insufficient_clock_mhz"
+    },
+    "233270": {
+      "appid": 233270,
+      "name": "Far Cry 3 - Blood Dragon",
+      "reviews": 17734,
+      "before": "below",
+      "beforeEvidence": "insufficient_clock_mhz",
+      "beforeCpu": "{\"options\": [{\"clock_mhz\": 2660, \"unparsed\": true}, {\"clock_mhz\": 3000, \"unparsed\": true}], \"unparsed_alternative\": false}",
+      "after": "below",
+      "afterEvidence": "insufficient_clock_mhz",
+      "afterCpu": "{\"options\": [{\"model\": \"intel core 2 duo e6700\", \"clock_mhz\": 2660}, {\"model\": \"amd athlon 64 x2 6000+\", \"clock_mhz\": 3000}], \"unparsed_alternative\": false}",
+      "changedComponent": "cpu",
+      "reason": "insufficient_clock_mhz"
     }
   }
 }

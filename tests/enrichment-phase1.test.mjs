@@ -1,7 +1,29 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import test from "node:test";
 import { assessmentFor } from "../prototype/performance/assessment.mjs";
 import { HARDWARE_REFERENCE } from "../prototype/performance/model.mjs";
+
+function parseViaPython(text, mode = "scoped") {
+  const fn = mode === "primary" ? "parse_primary" : "parse_requirements";
+  const out = execFileSync("python", [
+    "-c",
+    `import json, sys; from steam_pipeline.normalize import ${fn}; print(json.dumps(${fn}(sys.stdin.read())))`,
+  ], { input: text, encoding: "utf8" });
+  return JSON.parse(out);
+}
+
+function servingRow(parsed, era = 2) {
+  return {
+    source_id: "steam-full-market",
+    cpu: parsed.cpu ? JSON.stringify(parsed.cpu) : null,
+    gpu: parsed.gpu ? JSON.stringify(parsed.gpu) : null,
+    ram_mib: parsed.ram_mib,
+    gpu_vram_condition: Number(Boolean(parsed.gpu_vram_condition)),
+    extra_hardware_conditions: Number(Boolean(parsed.extra_hardware_conditions)),
+    era,
+  };
+}
 
 test("Phase 1 per-model GPU capabilities enforce documented OpenGL and Vulkan ceilings strictly", () => {
   const uhd620 = assessmentFor({ cpu: "intel core i5-8250u", gpu: "intel uhd graphics 620", ram: 8, modernDirectX: true });
@@ -46,4 +68,84 @@ test("Phase 1 required-model hardware references include top P0/P1 missing GPUs 
   for (const cpu of ["amd phenom x3 8750", "intel core i3-2100t", "intel core 2 duo e8200", "intel core i3-6300", "intel core i3-4150"]) {
     assert.ok(HARDWARE_REFERENCE.cpu[cpu], `Missing CPU reference: ${cpu}`);
   }
+});
+
+test("Audit synthetic controls end-to-end (real scoped parser -> assessmentFor on i5-8250U, GTX 980, 8 GiB, era 2)", () => {
+  const evalControl = assessmentFor({
+    cpu: "intel core i5-8250u",
+    gpu: "nvidia gtx 980",
+    ram: 8,
+    modernDirectX: true,
+  });
+
+  // Control 1: Leading clock threshold must remain enforced as below / insufficient_clock_mhz.
+  const c1 = evalControl(servingRow(parseViaPython(
+    "CPU: 4.0 GHz Intel Core i5-750\nGraphics: GTX 460\nMemory: 4 GB RAM\n"
+  )));
+  assert.equal(c1.type, "below");
+  assert.equal(c1.tier.evidence, "insufficient_clock_mhz");
+
+  // Control 1b: Trailing clock alongside core annotation must also remain enforced.
+  const c1b = evalControl(servingRow(parseViaPython(
+    "CPU: Intel Core i5-750 (4 cores) @ 4.0 GHz\nGraphics: GTX 460\nMemory: 4 GB RAM\n"
+  )));
+  assert.equal(c1b.type, "below");
+  assert.equal(c1b.tier.evidence, "insufficient_clock_mhz");
+
+  // Control 2: Shared VRAM tail must not weaken 6 GB branch in either branch order.
+  const c2a = evalControl(servingRow(parseViaPython(
+    "CPU: Intel Core i5-750\nGraphics: GTX 1060 (6GB VRAM) or RTX 3080, with a minimum of 4GB of VRAM\nMemory: 4 GB RAM\n"
+  )));
+  const c2b = evalControl(servingRow(parseViaPython(
+    "CPU: Intel Core i5-750\nGraphics: RTX 3080 or GTX 1060 (6GB VRAM), with a minimum of 4GB of VRAM\nMemory: 4 GB RAM\n"
+  )));
+  assert.equal(c2a.type, "estimated");
+  assert.equal(c2b.type, "estimated");
+
+  // Control 3: Shader Model 5 must never be weakened to 3 in either order.
+  const c3aParsed = parseViaPython(
+    "CPU: Intel Core i5-750; Shader Model 3\nGraphics: GTX 460 Shader Model 5\nMemory: 4 GB RAM\n"
+  );
+  const c3bParsed = parseViaPython(
+    "CPU: Intel Core i5-750; Shader Model 5\nGraphics: GTX 460 Shader Model 3\nMemory: 4 GB RAM\n"
+  );
+  assert.equal(c3aParsed.gpu.options[0].shader_model, "5");
+  assert.equal(c3bParsed.gpu.options[0].shader_model, "5");
+  assert.equal(evalControl(servingRow(c3aParsed)).type, "borderline");
+  assert.equal(evalControl(servingRow(c3bParsed)).type, "borderline");
+
+  // Control 4: Real SQLite DB reconciliation rejects conflicting secondary 16 GB RAM and avoids false hard rejection.
+  const c4Row = JSON.parse(execFileSync("python", [
+    "-c",
+    `import json, sqlite3
+from pathlib import Path
+from steam_pipeline.normalize import analyse
+from steam_pipeline.reconcile import data_row, reconcile
+db = sqlite3.connect(":memory:")
+db.executescript(Path("steam_pipeline/schema.sql").read_text(encoding="utf-8"))
+db.executescript(Path("steam_pipeline/requirement-text.sql").read_text(encoding="utf-8"))
+db.execute("INSERT INTO snapshot VALUES ('test', 0)")
+db.execute("INSERT INTO sources VALUES ('steam-primary', 'r1', 'sha1', 'https://example.invalid/1', 'unknown', 'unverified')")
+db.execute("INSERT INTO sources VALUES ('backup-nik', 'r2', 'sha2', 'https://example.invalid/2', 'unknown', 'unverified')")
+db.execute("INSERT INTO games VALUES (999999, 'Synthetic Control', 1, 0, 0, 'steam-primary')")
+p_parsed, p_ev = analyse("CPU: Intel Core i5-750\\nGraphics: GTX 460\\n")
+b_parsed, b_ev = analyse("CPU: Intel Core i7-8700\\nGraphics: GTX 1080\\nMemory: 16 GB RAM\\n")
+db.execute("INSERT INTO requirement_analysis VALUES (?,?,?,?,?,?)", (999999, "windows", "minimum", "steam-primary", json.dumps(p_parsed), json.dumps(p_ev)))
+db.execute("INSERT INTO requirement_analysis VALUES (?,?,?,?,?,?)", (999999, "windows", "minimum", "backup-nik", json.dumps(b_parsed), json.dumps(b_ev)))
+db.execute("INSERT INTO requirements VALUES (?,?,?,?,?,?,?,?,?)", (999999, "windows", "minimum", *data_row("steam-primary", p_parsed)))
+reconcile(db, [{"id": "steam-primary", "adapter": "steam_full_market"}, {"id": "backup-nik", "adapter": "nik_davis"}], {"steam-primary": {"selected_records": {"windows_minimum": 1}}, "backup-nik": {"selected_records": {}}})
+row = db.execute("SELECT source_id, cpu, gpu, ram_mib, gpu_vram_condition, extra_hardware_conditions FROM requirements WHERE appid=999999").fetchone()
+res = db.execute("SELECT selected_source, reason, conflicts FROM requirement_resolution WHERE appid=999999").fetchone()
+print(json.dumps({"row": {"source_id": row[0], "cpu": row[1], "gpu": row[2], "ram_mib": row[3], "gpu_vram_condition": row[4], "extra_hardware_conditions": row[5], "era": 2}, "resolution": {"selected_source": res[0], "reason": res[1], "conflicts": json.loads(res[2])}}))`,
+  ], { encoding: "utf8" }));
+  assert.equal(c4Row.resolution.reason, "conflict");
+  assert.deepEqual(c4Row.resolution.conflicts, ["cpu", "gpu"]);
+  assert.equal(c4Row.row.ram_mib, null);
+  const c4 = evalControl(c4Row.row);
+  assert.equal(c4.type, "borderline");
+
+  // Control 5: Frozen parse_primary leaves GForce GTX 1050 and Ryzen3 1200 unresolved.
+  const c5 = parseViaPython("CPU: Ryzen3 1200\nGraphics: GForce GTX 1050\nMemory: 4 GB RAM\n", "primary");
+  assert.equal(c5.cpu, null);
+  assert.equal(c5.gpu, null);
 });

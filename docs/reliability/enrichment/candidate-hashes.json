@@ -1,14 +1,23 @@
 {
-  "candidate_titles": 154152,
-  "requirement_groups": 57891,
-  "compatibility_sha256": "f129c283f322b34bf8132ec1acbeb6966eece08d5c4486a6c4340fd5ddf6ad5a",
-  "catalogue_sha256": "67e6d1677e326fc5cd403e9a996cec3f33ad83cdcf05ddc59d71be51edef47a4",
-  "reconciliation_ram_fills": 166,
-  "reconciliation_supersets": 2,
-  "sources_breakdown": {
-    "null": 27580,
-    "nik-davis": 237,
-    "pc-game-benchmarks": 357,
-    "steam-full-market": 125978
-  }
+  "candidatePath": ".dist/enrichment-candidate/catalogue.sqlite",
+  "revision": "921589ebd591759d3b42c295",
+  "mode": "private",
+  "quickCheck": "ok",
+  "foreignKeyErrors": 0,
+  "titleCount": 154152,
+  "discoveryCount": 154152,
+  "requirementGroups": 58037,
+  "genreCardsExist": true,
+  "genreMembersExist": true,
+  "genreCardRows": 40,
+  "genreMemberRows": 154152,
+  "catalogueSha256": "5ee9f9950eab032345796289a7ba8e43cfaaca46749c9837d391e1bd4196f0a8",
+  "compatibilitySha256": "582bcf776eef6860fee3ea1e880692e5abb29cb72700b0b7c17eea00c3d21856",
+  "reconciliation": {
+    "ramFillCount": 0,
+    "supersetCount": 1,
+    "conflictCount": 13456
+  },
+  "approvedReleasesUntouched": true,
+  "passed": true
 }
