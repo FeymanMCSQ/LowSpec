@@ -122,6 +122,23 @@
               <option value="unknown">Unknown</option>
                   </select></div>
                 </div>
+                <div class="view-control" id="ranking" hidden>
+                  <label for="sort">Sort by</label>
+                  <div class="select-wrap"><select id="sort">
+                    <option value="best">Best Match</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="rated">Highest Rated</option>
+                    <option value="newest">Newest</option>
+                    <option value="gems">Hidden Gems</option>
+                  </select></div>
+                  <p class="form-note" id="sort-note"></p>
+                  <div class="year-range">
+                    <div><label for="fromYear">From year</label><input type="number" id="fromYear" min="1900" max="9999" placeholder="Any"></div>
+                    <div><label for="toYear">Through year</label><input type="number" id="toYear" min="1900" max="9999" placeholder="Any"></div>
+                  </div>
+                  <fieldset id="interests"><legend>Prefer in Best Match</legend></fieldset>
+                  <button type="button" class="secondary" id="reset-ranking">Reset sorting and preferences</button>
+                </div>
               </div>
             </details>
           </div>

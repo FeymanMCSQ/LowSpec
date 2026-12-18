@@ -1,9 +1,11 @@
-# G2b — READY_FOR_INDEPENDENT_REVIEW
+# G3 — IN PROGRESS
 
-2026-12-18 · [Candidate 76e2147 and handoff](g2b/HANDOFF.md) on `reliability/g2b-prediction`. G2a received a final conditional pass and is closed. Preserve previous holdouts and the [historical rebuild blocker](g2a/history.json).
+2026-12-18 · G2b implementation [conditionally accepted](AUDIT_LOG.md). Prediction stays at 76e2147. Safi authorised G3, two isolated blind AI judges and a review push with deployment disabled.
 
-Strict recommendations missed all seven exposed playable cases. On fixed G2a inputs inclusive recovered two and added one false positive. Await independent review of this trade-off. No fresh eligible 720p Low population or independent iGPU calibration. G0-A01 remains open.
+Freeze two exposed queries (sandbox character progression and survival crafting), first 20 per ordering on the same eligible pool, and include obscure and popular controls. Compare G0, G2b, volume, smoothed sentiment, log volume blend and Best Match. Require higher macro precision and NDCG at 10 and 20, no loss of pooled recall, useful-query rate or assessed coverage and flag any diversity loss. Independent human relevance and gameplay evidence remain open.
 
-Safi authorised this review push with deployment disabled. Stop here. No G3, production merge, deployment, new release data or spending.
+The two judges agreed on 108/115 cases. Adjudication and scoring are complete. Review the lower actionable share and diversity. Exhaustive pagination and local release checks passed.
+
+Keep previous holdouts closed. No G4, deployment, production merge or spend. Preserve the historical release blocker.
 
 At session start and after compaction read [AGENTS](../../AGENTS.md), the [product specification](../PRODUCT_SPEC.md), [roadmap](ROADMAP.md), this file and open [audit findings](AUDIT_LOG.md). Check Safi’s authorisation and the [evaluation protocol](../RECOMMENDATION_EVALUATION.md) before resuming.

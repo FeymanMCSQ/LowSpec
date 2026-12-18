@@ -85,3 +85,7 @@ Safi relayed the final independent verdict on [0a56a96](g2a/slashes/HANDOFF.md) 
 ## G2b · READY_FOR_INDEPENDENT_REVIEW · 2026-12-18
 
 [Implementer handoff for 76e2147](g2b/HANDOFF.md). Safi approved the exact native 720p Low target, ≥30 FPS average with no scaling or frame generation, provisional recall 80% and precision 90%, and a review push with deployment disabled. Strict recall stayed zero on exposed cases. With G2a held fixed, inclusive improved recall and lost precision. Independent gameplay evidence and a verdict remain outstanding. No permission to advance.
+
+## G2b · CONDITIONAL PASS on implementation · 2026-12-18
+
+Safi relayed acceptance of the [76e2147 implementation and Worth trying trade-off](g2b/HANDOFF.md). Gameplay calibration, C002, G0-A01 and the historical release blocker remain outstanding. Safi separately authorised G3 only, with fixed predictions, two isolated blind AI reviewers and a review branch with deployment disabled.

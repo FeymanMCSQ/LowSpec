@@ -1,4 +1,5 @@
 import { decodeTier, scoreTier, withMeasurements } from "../runtime/compatibility.mjs";
+import preferences from "./preferences.json" with { type: "json" };
 import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, desktopBoards, discoveryProfile, hardwareLabel, linkedGraphics, resolveGraphics } from "../prototype/hardware.mjs";
 import { HARDWARE_REFERENCE, MODEL_VERSION, hasGpuEstimate, modelComparator } from "../prototype/performance/model.mjs";
 import { HARDWARE_IDENTITIES, normalizeModel, readHardwareName } from "../runtime/hardware.mjs";
@@ -111,15 +112,25 @@ function resolveHardware(query) {
 }
 
 export function catalogueFilters(query, info) {
-  const genre = query.get("genre") || "";
+  const genres = [...new Set(query.getAll("genre").filter(Boolean))];
+  const genre = genres[0] ?? "";
+  const prefer = [...new Set(query.getAll("prefer").flatMap(s => s.split(",")).filter(Boolean))].sort();
+  const sort = query.get("sort") || "best";
+  const fromYear = query.get("fromYear") || "";
+  const toYear = query.get("toYear") || "";
+  if (![fromYear, toYear].every(year => !year || /^\d{4}$/.test(year) && Number(year) >= 1900) ||
+      (toYear && fromYear > toYear) || prefer.some(name => !preferences.includes(name)) ||
+      !["best", "popular", "rated", "newest", "gems"].includes(sort)) {
+    throw new RangeError("Check your preferences, sort order and release years.");
+  }
   const budget = query.get("budget") || "any";
   const title = (query.get("title") || "").trim().normalize("NFKC");
   const page = Number(query.get("page") || 1);
-  if ((genre && !info.genres.includes(genre)) || !BUDGET.has(budget) ||
+  if (genres.some(name => !info.genres.includes(name)) || !BUDGET.has(budget) ||
       title.length > 100 || !Number.isSafeInteger(page) || page < 1) {
     throw new RangeError("Check the genre, budget, title, or page selection.");
   }
-  return { genre, budget, title, page };
+  return { genre, genres, prefer, sort, fromYear, toYear, budget, title, page };
 }
 
 export function searchParams(query, info, measured) {

@@ -3,6 +3,7 @@ import {
   options, pageOf, pageSize, rankGames, searchParams,
 } from "./catalogue.mjs";
 import { searchIndexed } from "./indexed-search.mjs";
+import preferences from "./preferences.json" with { type: "json" };
 import { browseCatalogue, discoveryFeatures, searchCatalogue } from "./full-discovery.mjs";
 import { ASSESSMENT_VERSION } from "../prototype/performance/assessment.mjs";
 import { MODEL_VERSION } from "../prototype/performance/model.mjs";
@@ -135,6 +136,7 @@ export default {
           ...options(info, measured), gameMetadata, readOnly: env.READ_ONLY === true, completeCatalogue: complete,
           genres: [...new Set([...info.genres, ...collections.map(({ genre }) => genre)])].sort((a, b) => a.localeCompare(b, "en")),
           genreCollections: collections.map(({ bit, version, ...collection }) => collection),
+          preferences: complete && indexedGenres ? preferences : [],
         });
       }
       const detail = pathname === "/api/game";
@@ -158,22 +160,28 @@ export default {
       }
       const { complete, indexedGenres } = await discoveryFeatures(env.DB);
       if (browse && !complete) return json(request, 400, { error: "This catalogue requires a hardware setup." });
-      const genre = url.searchParams.get("genre");
-      const collection = genre && indexedGenres
-        ? (await genreCollections(env.DB, info, indexedGenres)).find((entry) => entry.genre === genre) : null;
-      if (collection && !info.genres.includes(genre)) info.genres.push(genre);
+      const collections = indexedGenres ? await genreCollections(env.DB, info, indexedGenres) : [];
+      info.genres.push(...collections.map(c => c.genre));
       const config = browse ? { ...catalogueFilters(url.searchParams, info), browse }
         : searchParams(url.searchParams, info, measured);
+      const selected = collections.filter(c => config.genres.includes(c.genre));
+      if ((!indexedGenres && (config.sort !== "best" || config.fromYear || config.toYear || config.prefer.length)) ||
+          (config.genres.length > 1 && selected.length !== config.genres.length)) {
+        throw new RangeError("These filters need indexed catalogue entries.");
+      }
+      // Genre bits extend beyond JavaScript's 32-bit bitwise operations.
+      const mask = selected.reduce((sum, c) => sum + c.bit, 0);
+      config.ranked = complete && indexedGenres;
       const cacheURL = new URL("/api/games", url);
       cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,
         version: env.CACHE_VERSION ?? "1", assessment: ASSESSMENT_VERSION, complete, hardwareModel: MODEL_VERSION,
-        genreIndex: collection?.version ?? "", ...config });
+        genreIndex: collections[0]?.version ?? "", ...config, genres: JSON.stringify(config.genres) });
       const edgeKey = new Request(cacheURL);
       const cache = info.mode === "private" || exportCSV ? undefined : globalThis.caches?.default;
       const hit = await cache?.match(edgeKey).catch(() => null);
       const data = hit ? await hit.json() : (
-        browse ? await browseCatalogue(env.DB, config, collection?.bit, exportCSV ? EXPORT_PAGE_SIZE : undefined)
-          : complete ? await searchCatalogue(env.DB, info, config, collection?.bit, exportCSV ? EXPORT_PAGE_SIZE : undefined)
+        browse ? await browseCatalogue(env.DB, config, mask, exportCSV ? EXPORT_PAGE_SIZE : undefined)
+          : complete ? await searchCatalogue(env.DB, info, config, mask, exportCSV ? EXPORT_PAGE_SIZE : undefined)
           : await searchIndexed(env.DB, info, config, exportCSV ? EXPORT_PAGE_SIZE : undefined)
             ?? pageOf(await cachedRanks(env.DB, info, config), config, exportCSV ? EXPORT_PAGE_SIZE : pageSize(info))
       );

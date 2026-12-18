@@ -2,7 +2,7 @@
 
 [Product contract](../PRODUCT_SPEC.md) · [Protocol](../RECOMMENDATION_EVALUATION.md) · [State](STATE.md) · [Issues](ISSUES.md) · [Audit log](AUDIT_LOG.md)
 
-G0 through G2a received conditional passes. **G1b and G2a are closed. G2b alone is authorised.** Preserve the [G1b replay](g1b/REPLAY.md) and [G2a evidence](g2a/slashes/HANDOFF.md) without rescoring. G3, G4, G5A and G5B each require explicit progression. Later acceptance criteria remain proposals. Keep changes in shared production paths, cost at zero, preserve historical evidence and obtain explicit permission for new release data, scope or deployment.
+**G3 alone is authorised.** G2b received a [conditional implementation pass](g2b/HANDOFF.md). Keep predictions fixed and previous holdouts closed. G4, G5A and G5B require explicit progression. Preserve historical evidence, use approved data in shared production paths and keep cost at zero.
 
 At each stop, freeze a candidate SHA and data hashes. Compare it with G0 and the last approved candidate on identical inputs, including losses, subgroup results and failed cases. Publish permitted evidence, test and skip counts, open issues and a reproduction guide on an authorised branch. Record the independent outcome and owner decision separately. Block on a mandatory violation, data leak, inaccessible eligible titles or unreviewed material regression. Insufficient labels means insufficient evidence for a quality claim.
 

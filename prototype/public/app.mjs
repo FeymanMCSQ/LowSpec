@@ -29,6 +29,28 @@ let options;
 let active = null;
 let activeFilters = { genre: "", budget: "any" };
 let titleQuery = "";
+const sortNotes = {
+  best: "Matches your interests first, with reviews and hardware fit as supporting signals.",
+  popular: "Most Steam reviews first.",
+  rated: "Positive reviews adjusted for the number of ratings.",
+  newest: "Latest release dates first.",
+  gems: "Well-rated games with fewer reviews.",
+};
+function readFilters() {
+  const base = { genre: $("genre").value, budget: $("budget").value };
+  if ($("ranking").hidden) return base;
+  const sort = $("sort").value;
+  $("sort-note").textContent = sortNotes[sort];
+  const prefer = [...$("interests").querySelectorAll("input:checked")].map(el => el.value).join(",");
+  return { ...base, sort, prefer, fromYear: $("fromYear").value, toYear: $("toYear").value };
+}
+function setRanking(saved = {}) {
+  $("sort").value = Object.hasOwn(sortNotes, saved.sort) ? saved.sort : "best";
+  $("fromYear").value = saved.fromYear ?? "";
+  $("toYear").value = saved.toYear ?? "";
+  for (const box of $("interests").querySelectorAll("input")) box.checked = (saved.prefer || "").split(",").includes(box.value);
+  $("sort-note").textContent = sortNotes[$("sort").value];
+}
 let isSample = false;
 let result;
 let pending;
@@ -298,15 +320,17 @@ function empty(title, message, error = false) {
   $("empty-title").textContent = title;
   $("empty-copy").textContent = message;
   $("retry").hidden = !error;
-  $("clear").hidden = error || (!titleQuery && !activeFilters.genre && activeFilters.budget === "any");
-  $("clear").textContent = titleQuery ? "Clear search and filters" : "Clear genre and budget";
+  $("clear").hidden = error || (!titleQuery && !activeFilters.genre && !activeFilters.fromYear && !activeFilters.toYear && activeFilters.budget === "any");
+  $("clear").textContent = titleQuery ? "Clear search and filters"
+    : activeFilters.fromYear || activeFilters.toYear ? "Clear filters" : "Clear genre and budget";
   $("empty-sample").hidden = error || isSample;
 }
 
 function render(data, returning) {
   result = data;
-  const filtered = Boolean(activeFilters.genre || activeFilters.budget !== "any");
-  const filterCount = Number(Boolean(activeFilters.genre)) + Number(activeFilters.budget !== "any");
+  const filterCount = [activeFilters.genre, activeFilters.budget !== "any", activeFilters.prefer,
+    activeFilters.fromYear, activeFilters.toYear, activeFilters.sort && activeFilters.sort !== "best"].filter(Boolean).length;
+  const filtered = filterCount > 0;
   $("filter-label").textContent = filtered ? `Filters (${filterCount})` : "Filters";
   const complete = data.scope === "catalogue";
   const view = $("view");
@@ -434,7 +458,8 @@ function restoreBrowse() {
     if (saved?.snapshot !== options.snapshot) return null;
     if (saved.genre && options.genres.includes(saved.genre)) $("genre").value = saved.genre;
     if ([...$("budget").options].some(({ value }) => value === saved.budget)) $("budget").value = saved.budget;
-    activeFilters = { genre: $("genre").value, budget: $("budget").value };
+    setRanking(saved);
+    activeFilters = readFilters();
     if (options.completeCatalogue && typeof saved.title === "string") {
       titleQuery = saved.title.slice(0, 100);
       $("title-query").value = titleQuery;
@@ -482,7 +507,8 @@ function useSample() {
   $("view").value = options.demo ? "actionable" : "best";
   $("field-error").hidden = true;
   active = { ...options.defaults };
-  activeFilters = { genre: "", budget: "any" };
+  setRanking();
+  activeFilters = readFilters();
   isSample = true;
   saveProfile(active, isSample);
   search();
@@ -510,24 +536,30 @@ $("profile-form").addEventListener("submit", (event) => {
   selector.cpu.set(cpu);
   selector.gpu.set(gpu);
   active = { cpu, gpu, ram: Number($("ram").value), modernDirectX: $("directx").checked };
-  activeFilters = { genre: $("genre").value, budget: $("budget").value };
+  activeFilters = readFilters();
   isSample = false;
   saveProfile(active, isSample);
   $("view").value = titleQuery ? "all" : options.demo ? "actionable" : "best";
   search(1, true);
 });
 $("view").addEventListener("change", () => search());
-for (const id of ["genre", "budget"]) {
+for (const id of ["genre", "budget", "sort", "fromYear", "toYear", "interests"]) {
   $(id).addEventListener("change", () => {
-    activeFilters = { genre: $("genre").value, budget: $("budget").value };
+    if (id === "interests") $("sort").value = "best";
+    activeFilters = readFilters();
     if (options) search();
   });
 }
+$("reset-ranking").addEventListener("click", () => {
+  setRanking();
+  activeFilters = readFilters();
+  search();
+});
 
 function openCollection({ genre = "", budget = "any", view = active ? "best" : "all" }, fromGenre = false) {
   $("genre").value = genre;
   $("budget").value = budget;
-  activeFilters = { genre: $("genre").value, budget: $("budget").value };
+  activeFilters = readFilters();
   titleQuery = $("title-query").value = "";
   $("view").value = view;
   $("filters").open = false;
@@ -575,7 +607,8 @@ $("clear").addEventListener("click", () => {
   $("budget").value = "any";
   titleQuery = "";
   $("title-query").value = "";
-  activeFilters = { genre: "", budget: "any" };
+  setRanking();
+  activeFilters = readFilters();
   search();
 });
 $("empty-sample").addEventListener("click", useSample);
@@ -666,6 +699,16 @@ async function initialize() {
     option($("ram"), "", "Choose RAM");
     for (const ram of options.ram) option($("ram"), String(ram), `${ram} GiB`);
     for (const genre of options.genres) option($("genre"), genre, genre);
+    $("ranking").hidden = !options.preferences?.length;
+    for (const name of options.preferences ?? []) {
+      const label = create("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = name;
+      label.append(box, name);
+      $("interests").append(label);
+    }
+    setRanking();
     showCollection("all");
     for (const id of ["cpu", "gpu", "ram", "find", "sample", "open-helper"]) $(id).disabled = false;
     document.querySelector(".results").setAttribute("aria-busy", "false");

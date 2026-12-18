@@ -178,6 +178,13 @@ select, .combobox > input, #page-number, .title-search input { appearance: none;
 .filter-menu[open] > summary::after { transform: translateY(1px) rotate(225deg); }
 .discovery-fields { position: absolute; z-index: 3; inset-inline-end: 0; inset-block-start: calc(100% + 8px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; width: min(335px, calc(100vw - 32px)); padding: 12px; background: var(--surface); border: 1px solid var(--field-line); border-radius: var(--radius); }
 .view-control { grid-column: 1 / -1; }
+.discovery-fields { max-height: min(66dvh, 620px); overflow-y: auto; }
+#ranking .year-range, #interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
+#ranking .year-range { margin-block: 10px; }
+#interests { border: 0; padding: 0; margin: 0 0 8px; }
+#interests legend { margin-bottom: 6px; font-size: 13px; font-weight: 650; }
+#interests label { display: flex; gap: 6px; align-items: center; min-height: 32px; margin: 0; cursor: pointer; }
+#interests input { width: 16px; min-height: 16px; height: 16px; accent-color: var(--accent); }
 #borderline-note, .evidence-notice { padding: 7px 10px; margin: 0 0 8px; background: var(--surface); font-size: 13px; }
 #borderline-note { color: var(--caution); }
 .result-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; padding-block-end: 9px; margin-block-end: 14px; border-block-end: 1px solid var(--line); color: var(--muted); font-size: 12px; }

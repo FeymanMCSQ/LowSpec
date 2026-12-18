@@ -1,9 +1,18 @@
 import unittest
 
-from web.genre_index import classify
+from web.genre_index import classify, release_key, signals
 
 
 class GenreClassificationTests(unittest.TestCase):
+    def test_release_date_and_graded_signals(self):
+        self.assertEqual(release_key("Feb 29, 2024"), 20240229)
+        for value in (None, "Coming soon", "Feb 29, 2025"):
+            self.assertIsNone(release_key(value))
+        self.assertEqual(signals(["Sandbox"], {}), 3)
+        self.assertEqual(signals(["Other"] * 10 + ["Sandbox"], {}), 1)
+        self.assertEqual(signals([], {"Sandbox": 5}), 2)
+        self.assertEqual(signals([], {}), 0)
+
     def test_primary_tags_fill_missing_broad_genres(self):
         labels = classify(["Indie"], ["Action RPG", "RPG", "Dungeon Crawler"], "")
         self.assertTrue({"RPG", "Action RPG", "Dungeon Crawler"} <= labels.keys())

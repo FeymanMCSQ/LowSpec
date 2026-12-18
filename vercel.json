@@ -4,7 +4,8 @@
     "deploymentEnabled": {
       "reliability/g1b-hardware": false,
       "reliability/g2a-requirements": false,
-      "reliability/g2b-prediction": false
+      "reliability/g2b-prediction": false,
+      "reliability/g3-discovery": false
     }
   },
   "framework": null,

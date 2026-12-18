@@ -24,8 +24,9 @@ function component({ state, evidence, incomplete, capabilityOnly, checks }) {
 }
 
 export async function replayCustomer() {
-  const bundle = await verifyBundle();
-  const db = await openReleaseDatabase(true);
+  const directory = process.env.LOWSPEC_RELEASE_DIR;
+  const bundle = await verifyBundle(directory);
+  const db = await openReleaseDatabase(true, directory);
   try {
     const env = { READ_ONLY: true, DB: sqliteBinding(() => db) };
     async function get(path, params) {

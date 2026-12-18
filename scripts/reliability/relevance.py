@@ -8,6 +8,7 @@ import re
 from statistics import mean
 import subprocess
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 from .frozen import G0, ROOT, original
 
@@ -37,6 +38,16 @@ def nomination_pools(matrix, template):
     (ROOT / ".dist").mkdir(exist_ok=True)
     with TemporaryDirectory(prefix="eligible-", dir=ROOT / ".dist") as target:
         original(G0, Path(target))
+        # G3 repacks the discovery index. Verify the actual historical bundle
+        # with its own preparation inputs, manifest and approval guards.
+        archive = Path(target) / "g0.zip"
+        subprocess.run(["git", "archive", "--format=zip", "-0", "-o", str(archive), G0,
+                        "scripts/release-bundle.mjs", "web/release-database.mjs", "web/releases",
+                        "steam_pipeline", "prototype/prepare_metadata.py", "prototype/game-metadata.sql",
+                        "prototype/discovery-schema.sql", "web/export_catalogue.py", "web/export_game_media.py",
+                        "web/schema.sql", "web/full-discovery.sql", "web/genre_index.py"], cwd=ROOT, check=True)
+        with ZipFile(archive) as source:
+            source.extractall(target)
         data = json.loads(subprocess.check_output(
             ["node", "--experimental-sqlite", str(HERE / "eligible.mjs"), target]))
     eligible = {key: set(ids) for key, ids in data["pools"].items()}

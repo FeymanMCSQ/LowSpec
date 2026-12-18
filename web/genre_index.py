@@ -8,6 +8,7 @@ import re
 import sqlite3
 from collections import Counter
 from contextlib import closing
+from datetime import date
 from pathlib import Path
 
 
@@ -74,6 +75,33 @@ DESCRIPTION = {name: re.compile(pattern) for name, pattern in {
 }.items()}
 CLASSES = tuple(dict.fromkeys((*BROAD, *TAGS)))
 BITS = {name: 1 << index for index, name in enumerate(CLASSES)}
+FACETS = Path(__file__).with_name("preferences.json")
+PREFERENCES = json.loads(FACETS.read_text("utf8"))
+MONTH = {name: i for i, name in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
+
+
+def release_key(value):
+    try:
+        month, day, year = (value or "").replace(",", "").split()
+        stamp = date(int(year), MONTH[month], int(day))
+        return stamp.year * 10000 + stamp.month * 100 + stamp.day
+    except (KeyError, ValueError):
+        return None
+
+
+def signals(tags, labels):
+    # Two bits per preference. Preserve weak evidence outside hard membership.
+    ranks = {tag.casefold(): i for i, tag in reversed(list(enumerate(tags)))}
+    packed = 0
+    for i, name in enumerate(PREFERENCES):
+        rank = ranks.get(name.casefold(), 100)
+        if name in ("Open World", "Survival", "Crafting"):
+            rank = min(rank, ranks.get("open world survival craft", 100))
+        strength = 3 if rank < 5 else 2 if rank < 10 or name in labels else int(rank < 100)
+        packed |= strength << (2 * i)
+    return packed
+
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS discovery_genre_cards (
     genre TEXT PRIMARY KEY, kind TEXT NOT NULL, bit INTEGER NOT NULL,
@@ -81,7 +109,8 @@ CREATE TABLE IF NOT EXISTS discovery_genre_cards (
     version TEXT NOT NULL
 ) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS discovery_genre_members (
-    appid INTEGER PRIMARY KEY REFERENCES titles(appid), mask INTEGER NOT NULL
+    appid INTEGER PRIMARY KEY REFERENCES titles(appid), mask INTEGER NOT NULL,
+    released INTEGER, signals INTEGER NOT NULL, volume INTEGER, positive INTEGER
 );
 """
 
@@ -127,14 +156,16 @@ def classify(genres, tags, description, ordered=True):
 
 
 def build(db, metadata_schema="main"):
-    version = hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]
+    version = hashlib.sha256(b"".join(p.read_bytes().replace(b"\r\n", b"\n")
+                                      for p in (Path(__file__), FACETS))).hexdigest()[:16]
     if db.execute("SELECT 1 FROM sqlite_schema WHERE name='discovery_genre_cards'").fetchone() and db.execute(
         "SELECT 1 FROM discovery_genre_cards WHERE version = ? LIMIT 1", (version,)
     ).fetchone():
         return
     db.executescript(SCHEMA)
     rows = db.execute(f"""
-        SELECT d.appid, d.genres, m.tags, substr(m.description, 1, 4000), m.header_image, d.position
+        SELECT d.appid, d.genres, m.tags, substr(m.description, 1, 4000), m.header_image, d.position,
+               m.release_date, m.positive + m.negative, m.positive
         FROM discovery_titles d JOIN {metadata_schema}.game_metadata m USING (appid)
         ORDER BY d.appid
     """)
@@ -143,9 +174,14 @@ def build(db, metadata_schema="main"):
     with db:
         db.execute("DELETE FROM discovery_genre_members")
         db.execute("DELETE FROM discovery_genre_cards")
+        columns = {row[1] for row in db.execute("PRAGMA table_info(discovery_genre_members)")}
+        for field in ("released", "signals", "volume", "positive"):
+            if field not in columns:
+                db.execute(f"ALTER TABLE discovery_genre_members ADD COLUMN {field} INTEGER")
         def members():
-            for appid, raw_genres, raw_tags, description, image, position in rows:
-                labels = classify(json.loads(raw_genres), json.loads(raw_tags), description)
+            for appid, raw_genres, raw_tags, description, image, position, released, volume, positive in rows:
+                tags = json.loads(raw_tags)
+                labels = classify(json.loads(raw_genres), tags, description)
                 counts.update(labels.keys())
                 for name, score in labels.items():
                     candidate = (score, -position, appid)
@@ -155,9 +191,9 @@ def build(db, metadata_schema="main"):
                             heapq.heappush(pool, candidate)
                         elif candidate > pool[0]:
                             heapq.heapreplace(pool, candidate)
-                if labels:
-                    yield appid, sum(BITS[name] for name in labels)
-        db.executemany("INSERT INTO discovery_genre_members VALUES (?, ?)", members())
+                yield (appid, sum(BITS[name] for name in labels), release_key(released),
+                       signals(tags, labels), volume, positive)
+        db.executemany("INSERT INTO discovery_genre_members VALUES (?, ?, ?, ?, ?, ?)", members())
         used = set()
         cards = []
         for name in CLASSES:

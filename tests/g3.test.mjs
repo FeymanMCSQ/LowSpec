@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { openReleaseDatabase } from "../web/release-database.mjs";
+import { sqliteBinding } from "../web/sqlite-binding.mjs";
+import worker from "../web/worker.mjs";
+
+test("combined preferences and year filters preserve eligibility and stable pages", async t => {
+  const db = await openReleaseDatabase(false, process.env.LOWSPEC_RELEASE_DIR);
+  t.after(() => db.close());
+  const env = { READ_ONLY: true, DB: sqliteBinding(() => db) };
+  const get = async (suffix, status = 200) => {
+    const response = await worker.fetch(new Request("https://test/api/games?browse=1&" + suffix), env);
+    assert.equal(response.status, status);
+    return response.json();
+  };
+  for (const invalid of ["sort=unknown", "prefer=invalid", "fromYear=20", "fromYear=2019&toYear=2015", "genre=RPG&genre=Nope"]) {
+    await get(invalid, 400);
+  }
+  const base = "genre=Crafting&genre=Sandbox&budget=free&fromYear=2020&toYear=2022";
+  const eligible = db.prepare(`SELECT d.appid FROM discovery_titles d JOIN discovery_genre_members m USING(appid)
+    WHERE price_cents=0 AND released BETWEEN 20200101 AND 20221231
+    AND EXISTS (SELECT 1 FROM discovery_genre_cards WHERE genre IN ('Crafting','Sandbox') AND m.mask & bit)`).all();
+  assert.ok(eligible.length > 24);
+  for (const sort of ["popular", "newest", "rated", "gems", "best"]) {
+    const query = base + "&prefer=Loot&prefer=RPG&sort=" + sort;
+    const first = await get(query);
+    assert.equal(first.shown, eligible.length);
+    const ids = first.items.map(g => g.appid);
+    for (let page = 2; page <= first.pages; page++) {
+      ids.push(...(await get(query + "&page=" + page)).items.map(g => g.appid));
+    }
+    assert.deepEqual(ids.toSorted((a,b) => a-b), eligible.map(g => g.appid).sort((a,b) => a-b));
+    assert.deepEqual(first, await get(base + "&prefer=RPG,Loot,RPG&sort=" + sort));
+  }
+  const exact = await get("title=413150&sort=popular&prefer=CRPG");
+  assert.equal(exact.items[0].appid, 413150);
+  assert.equal((await get("title=413150&fromYear=2020")).total, 0);
+});

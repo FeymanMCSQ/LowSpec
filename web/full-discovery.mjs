@@ -1,5 +1,6 @@
 import { ASSESSED_TYPES, assessmentFor } from "../prototype/performance/assessment.mjs";
 import { BUDGET, presentProfile } from "./catalogue.mjs";
+import preferences from "./preferences.json" with { type: "json" };
 
 const schemas = new WeakMap();
 const ranks = new WeakMap();
@@ -29,7 +30,40 @@ function genrePredicate(genreBit) {
     : "(i.genre = '' OR EXISTS (SELECT 1 FROM json_each(d.genres) WHERE value = i.genre))";
 }
 
-const selectPage = (genreBit) => `
+// Only fixed SQL fragments and local bit offsets enter the query text.
+// Explicit sorts never silently trade review volume or chronology for grade.
+function ordering(config, hardware) {
+  const { ranked, prefer, sort, fromYear, toYear } = config;
+  if (!ranked) return {
+    join: "", fields: "0 AS priority", dates: "", args: [],
+    order: hardware ? "v.grade, v.actionable DESC, v.rank, v.position, v.appid" : "position, appid",
+  };
+  const rating = "(coalesce(idx.positive,0)+30.0)/(coalesce(idx.volume,0)+50)";
+  const popularity = "log10(1+coalesce(idx.volume,0))";
+  const interests = prefer.map(name => {
+    const offset = 2 * preferences.indexOf(name);
+    return `(CASE ((idx.signals >> ${offset}) & 3) WHEN 3 THEN 1.30 WHEN 2 THEN 1.15 WHEN 1 THEN 1 ELSE 0 END)`;
+  });
+  const priority = {
+    best: [rating, `0.06 * ${popularity}`, ...interests].join(" + "),
+    popular: "idx.volume",
+    rated: "CASE WHEN idx.volume > 0 THEN " + rating + " END",
+    newest: "idx.released",
+    gems: `CASE WHEN idx.volume > 0 THEN ${rating} - 0.12 * max(0,${popularity}-2) END`,
+  }[sort];
+  const grade = hardware && sort === "best";
+  return {
+    join: "LEFT JOIN discovery_genre_members idx ON idx.appid = d.appid",
+    fields: priority + " AS priority",
+    dates: (fromYear ? " AND idx.released >= ?" : "") + (toYear ? " AND idx.released <= ?" : ""),
+    args: [...(fromYear ? [Number(fromYear) * 10000 + 101] : []), ...(toYear ? [Number(toYear) * 10000 + 1231] : [])],
+    order: grade
+      ? "CASE WHEN v.actionable OR v.grade=3 THEN 0 ELSE 1 END, (v.priority + 0.14*v.actionable - 0.012*(v.rank%10)) DESC, v.rank, v.position, v.appid"
+      : hardware ? "v.priority DESC, v.position, v.appid" : "priority DESC, position, appid",
+  };
+}
+
+const selectPage = (genreBit, plan) => `
 WITH input AS (
   SELECT ? AS cpu, ? AS gpu, ? AS ram_mib, ? AS genre, ? AS budget, ? AS cap,
     ? AS requested_view, ? AS requested_page, ? AS fallback, CAST(? AS INTEGER) AS page_size, ? AS title
@@ -37,7 +71,7 @@ WITH input AS (
   SELECT CAST(key AS INTEGER) + 1 AS group_id, CAST(value AS INTEGER) AS rank
   FROM json_each(?)
 ), candidates AS MATERIALIZED (
-  SELECT d.appid, d.position, grades.rank, m.observation,
+  SELECT d.appid, d.position, grades.rank, m.observation, ${plan.fields},
     CASE WHEN i.title <> '' AND (d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title) THEN 0 ELSE 1 END AS exact_match,
     CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN 0 ELSE grades.rank / 10 END AS grade,
     CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN
@@ -47,9 +81,10 @@ WITH input AS (
                 OR json_extract(value, '$.average_fps') < 30)
          ELSE grades.rank / 10 IN (1, 2) END AS actionable
   FROM grades JOIN discovery_titles d USING (group_id)
+  ${plan.join}
   CROSS JOIN input i
   LEFT JOIN measurements m ON m.appid = d.appid AND m.cpu = i.cpu AND m.gpu = i.gpu AND m.ram_mib = i.ram_mib
-  WHERE ${genrePredicate(genreBit)}
+  WHERE ${genrePredicate(genreBit)} ${plan.dates}
     AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
     AND (i.title = '' OR instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)
 ), filtered AS MATERIALIZED (
@@ -76,10 +111,10 @@ WITH input AS (
     min(requested_page, max(1, (shown + page_size - 1) / page_size)) AS page
   FROM selected
 ), visible AS (
-  SELECT f.appid, f.observation, f.grade, f.actionable, f.rank, f.position, f.exact_match
-  FROM filtered f CROSS JOIN nav n
-  WHERE f.matches_view OR n.view = 'all'
-  ORDER BY exact_match, f.grade, f.actionable DESC, f.rank, f.position, f.appid
+  SELECT v.*
+  FROM filtered v CROSS JOIN nav n
+  WHERE v.matches_view OR n.view = 'all'
+  ORDER BY exact_match, ${plan.order}
   LIMIT (SELECT page_size FROM nav) OFFSET (SELECT (page - 1) * page_size FROM nav)
 )
 SELECT n.*, t.*, v.observation, r.era
@@ -87,7 +122,7 @@ FROM nav n LEFT JOIN visible v ON 1=1
 LEFT JOIN titles t ON t.appid = v.appid
 LEFT JOIN discovery_titles d ON d.appid = v.appid
 LEFT JOIN requirement_groups r ON r.group_id = d.group_id
-ORDER BY v.exact_match, v.grade, v.actionable DESC, v.rank, v.position, v.appid
+ORDER BY v.exact_match, ${plan.order}
 `;
 
 function rankCode({ type, tier }) {
@@ -153,15 +188,16 @@ export function presentAssessment(row, info, assess) {
   return { ...presentTitle(row), ...assess(row), requirementsSource: row.source_id };
 }
 
-export async function browseCatalogue(db, { genre, budget, title, page }, genreBit, size = PAGE_SIZE) {
-  // Catalogue position is already ranked using the pinned review snapshot.
+export async function browseCatalogue(db, config, genreBit, size = PAGE_SIZE) {
+  const { genre, budget, title, page } = config;
+  const plan = ordering(config, false);
   const { results } = await db.prepare(`
     WITH input AS (SELECT ? AS genre, ? AS budget, ? AS cap, ? AS title, ? AS requested_page, CAST(? AS INTEGER) AS page_size),
     candidates AS MATERIALIZED (
-      SELECT d.appid, d.position,
+      SELECT d.appid, d.position, ${plan.fields},
         CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END AS exact_match
-      FROM discovery_titles d CROSS JOIN input i
-      WHERE ${genrePredicate(genreBit)}
+      FROM discovery_titles d ${plan.join} CROSS JOIN input i
+      WHERE ${genrePredicate(genreBit)} ${plan.dates}
         AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
         AND (i.title = '' OR instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)
     ), totals AS (
@@ -170,13 +206,13 @@ export async function browseCatalogue(db, { genre, budget, title, page }, genreB
     ), nav AS (
       SELECT total, pages, min(requested_page, max(1, pages)) AS page, page_size FROM totals
     ), visible AS (
-      SELECT * FROM candidates ORDER BY exact_match, position, appid
+      SELECT * FROM candidates ORDER BY exact_match, ${plan.order}
       LIMIT (SELECT page_size FROM nav) OFFSET (SELECT (page - 1) * page_size FROM nav)
     )
     SELECT nav.*, t.appid, t.name, t.genres, t.price_cents
     FROM nav LEFT JOIN visible ON 1=1 LEFT JOIN titles t ON t.appid = visible.appid
-    ORDER BY visible.exact_match, visible.position, visible.appid
-  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, size, ...(genreBit ? [genreBit] : [])).all();
+    ORDER BY visible.exact_match, visible.priority DESC, visible.position, visible.appid
+  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, size, ...(genreBit ? [genreBit] : []), ...plan.args).all();
   const summary = results[0];
   return {
     total: summary.total, shown: summary.total, page: summary.page, pages: summary.pages, pageSize: size,
@@ -189,8 +225,9 @@ export async function searchCatalogue(db, info, config, genreBit, size = PAGE_SI
   const assess = assessmentFor(config);
   const grades = await groupGrades(db, info, config, assess);
   const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
-  const { results } = await db.prepare(selectPage(genreBit)).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
-    view, page, Number(browseFallback), size, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : [])).all();
+  const plan = ordering(config, true);
+  const { results } = await db.prepare(selectPage(genreBit, plan)).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
+    view, page, Number(browseFallback), size, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : []), ...plan.args).all();
   const summary = results[0];
   return {
     counts: Object.fromEntries(ASSESSED_TYPES.map((type) => [type, summary[type]])),

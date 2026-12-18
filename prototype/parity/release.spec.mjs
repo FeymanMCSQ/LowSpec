@@ -45,7 +45,11 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
   for (const query of [
     { browse: "1" },
     { browse: "1", budget: "free", genre: "Indie", page: "2" },
-    { browse: "1", genre: "Puzzle" },
+    { browse: "1", genre: "Puzzle", sort: "rated" },
+    { browse: "1", fromYear: "2020", toYear: "2023", sort: "newest" },
+    { ...profile, genre: "Sandbox", prefer: "RPG,Building", view: "best" },
+    { ...profile, fromYear: "2020", sort: "popular", view: "best" },
+    { ...profile, sort: "gems", view: "best" },
     { browse: "1", genre: "Horror", title: "1454400" },
     { browse: "1", genre: "Horror", title: "698780" },
     { browse: "1", genre: "Visual Novel", title: "698780" },
@@ -81,8 +85,8 @@ test("public and private APIs agree on shared titles, hardware and evidence", as
       const items = publicGames.items;
       expect(items.some(({ actionable }) => actionable)).toBe(true);
       expect(items.every(({ tags }) => tags.some((tag) => /horror/i.test(tag)))).toBe(true);
-      const grades = items.map(({ type }) => ["tested", "minimum", "likely", "borderline"].indexOf(type));
-      expect(grades).toEqual([...grades].sort((a, b) => a - b));
+      // Best Match blends suitability and reviews across eligible tiers.
+      expect(items.every(game => game.actionable || game.type === "borderline")).toBe(true);
     }
     if (query.title === "1454400") expect(publicGames.total).toBe(0);
     if (query.title === "698780") expect(publicGames.items[0]?.appid).toBe(698780);
@@ -240,6 +244,15 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       await expect(page.getByRole("heading", { name: "Cooking games" })).toBeVisible();
       await page.getByRole("navigation", { name: "Browse collections" }).getByRole("button", { name: "All games" }).click();
       await expect(cards.locator("h3")).toHaveText(anonymousTitles);
+      await page.locator("#filters summary").click();
+      await page.getByRole("checkbox", { name: "Sandbox", exact: true }).check();
+      await page.getByRole("checkbox", { name: "RPG", exact: true }).check();
+      await expect(page.locator("#filter-label")).toHaveText("Filters (1)");
+      await page.getByLabel("Sort by").selectOption("newest");
+      await expect(page.locator("#filter-label")).toHaveText("Filters (2)");
+      await page.locator("#reset-ranking").click();
+      await expect(cards.locator("h3")).toHaveText(anonymousTitles);
+      await page.locator("#filters summary").click();
       await confirmArtwork(genreShelf.getByRole("button", { name: "Horror" }).locator("img"));
       if (testInfo.project.name === "desktop") {
         const spotlight = page.locator("#spotlight");
@@ -278,7 +291,7 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       await page.getByLabel("System memory").selectOption("16");
       await page.getByRole("button", { name: "Find games", exact: true }).click();
       await expect(page.getByRole("heading", { name: "Best for your PC" })).toBeVisible();
-      await expect(cards.first().locator(".evidence-badge")).toHaveText("Likely playable");
+      await expect(cards.locator(".evidence-badge")).toHaveText(Array(24).fill(/^(Likely playable|Worth trying|Strong match)$/));
       await expect(cards.first().locator(".rating strong")).toHaveText(/\d+%/);
       const counts = await page.locator("#result-caption").textContent();
       const recommendedTitles = await cards.locator("h3").allTextContents();

@@ -7,6 +7,7 @@ const columns = [
   "cpu_state", "cpu_evidence", "gpu_state", "gpu_evidence", "ram_state", "required_ram_mib", "requirements_source",
   "selected_cpu", "selected_gpu", "selected_ram_gib", "modern_directx", "genre_filter", "budget_filter", "title_search",
   "requested_view", "applied_view", "scope", "snapshot", "assessment_version", "header_image_url", "steam_url",
+  "preferences", "from_year", "to_year", "sort",
 ];
 const list = (values) => values == null ? "" : JSON.stringify(values);
 const evidence = (component) => component?.evidence ?? component?.checks?.map(({ evidence }) => evidence).filter(Boolean).join(" | ");
@@ -22,8 +23,9 @@ export function gameCsv(data, info, config, assessmentVersion) {
       suitability?.central, suitability?.lower, suitability?.upper,
       cpu?.state, evidence(cpu), gpu?.state, evidence(gpu), ram?.state, ram?.required_mib, game.requirementsSource,
       config.cpu, config.gpu, config.ram, config.browse ? null : config.modernDirectX,
-      config.genre, config.budget, config.title, data.requestedView, data.view, data.scope, info.revision, assessmentVersion,
+      config.genres?.join(" | ") ?? config.genre, config.budget, config.title, data.requestedView, data.view, data.scope, info.revision, assessmentVersion,
       game.headerImage, game.storeUrl,
+      config.prefer?.join(" | "), config.fromYear, config.toYear, config.sort,
     ];
   });
   return csvText(columns, rows, data.page === 1);

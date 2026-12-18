@@ -85,7 +85,7 @@ export async function createManifest(snapshot, directory) {
   const { compatibilityPath, mediaPath } = await approvals(snapshot);
   const [compatibility, media, preparation, genreIndex, files] = await Promise.all([
     readFile(compatibilityPath, "utf8"), readFile(mediaPath, "utf8"), preparationDigest(),
-    treeDigest(root, ["web/genre_index.py"], [".py"]), hashFiles(directory),
+    treeDigest(root, ["web/genre_index.py", "web/preferences.json"], [".py", ".json"]), hashFiles(directory),
   ]);
   return {
     format: 1, snapshot, preparation, genreIndex,
@@ -113,7 +113,7 @@ export async function verifyBundle(directory = releaseDirectory) {
     if (!games || countRows("discovery_titles") !== games || countRows("game_cards") !== games) {
       throw new Error("The bundle does not cover the same titles for search and artwork.");
     }
-    if (!countRows("discovery_genre_cards") || !countRows("discovery_genre_members") || db.prepare(`
+    if (!countRows("discovery_genre_cards") || countRows("discovery_genre_members") !== games || db.prepare(`
       SELECT 1 FROM discovery_genre_cards c
       LEFT JOIN discovery_genre_members m ON m.appid = c.cover_appid
       WHERE c.members <= 0 OR (c.cover_appid IS NOT NULL AND COALESCE(m.mask & c.bit, 0) = 0)
