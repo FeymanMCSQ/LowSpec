@@ -164,7 +164,7 @@ function checkMandatoryControls() {
   return { controls, violations, passed: violations <= THRESHOLDS.maxMandatoryViolations };
 }
 
-async function measureLatency(directory, sampleCount) {
+async function measureLatency(directory, sampleCount, enforceBudget = true) {
   const sampleProfile = cases.profiles.find((p) => p.id === cases.queryProfile);
   const coldTimes = [];
   const warmRepeatTimes = [];
@@ -201,10 +201,11 @@ async function measureLatency(directory, sampleCount) {
   const coldFirstUnfilteredMs = stats(coldTimes);
   const warmRepeatUnfilteredMs = stats(warmRepeatTimes);
   const warmFilteredQueryMs = stats(warmFilteredTimes);
-  const passed = errors === 0
-    && coldFirstUnfilteredMs.median <= THRESHOLDS.maxColdMedianMs
+  const passed = errors === 0 && (!enforceBudget || (
+    coldFirstUnfilteredMs.median <= THRESHOLDS.maxColdMedianMs
     && warmRepeatUnfilteredMs.median <= THRESHOLDS.maxWarmRepeatMedianMs
-    && warmFilteredQueryMs.median <= THRESHOLDS.maxWarmFilteredMedianMs;
+    && warmFilteredQueryMs.median <= THRESHOLDS.maxWarmFilteredMedianMs
+  ));
 
   return {
     protocol: "Matched G0 xe16 in-process Worker + SQLite including JSON decode; fresh DB handle per cold sample",
@@ -227,7 +228,7 @@ async function measureLatency(directory, sampleCount) {
   };
 }
 
-export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_DIR || releaseDirectory, quick = false, samples } = {}) {
+export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_DIR || releaseDirectory, quick = false, samples, enforceLatencyBudget = true } = {}) {
   const sampleCount = samples ?? (quick ? 1 : 5);
   const bundle = await verifyBundle(directory);
   const frontend = await frontendDigest();
@@ -425,7 +426,7 @@ export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_D
     };
 
     // 6. Matched-protocol cold and warm latency benchmark.
-    const latency = await measureLatency(directory, sampleCount);
+    const latency = await measureLatency(directory, sampleCount, enforceLatencyBudget);
 
     const engineeringPassed = bundleIntegrity.passed
       && hardwareIntegrity.passed
