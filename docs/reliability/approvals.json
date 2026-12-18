@@ -1,0 +1,24 @@
+{
+  "schema": "lowspec-reliability-approvals-v1",
+  "updatedAt": "2026-12-18",
+  "independentG5aAudit": {
+    "status": "accepted",
+    "verdict": "PASS_FOR_MVP_BETA",
+    "auditor": "Independent technical auditor (ChatGPT)",
+    "date": "2026-12-18",
+    "reference": "docs/reliability/AUDIT_LOG.md"
+  },
+  "ownerG5bAuthorisation": {
+    "status": "authorised",
+    "authorisedBy": "Safi",
+    "date": "2026-12-18",
+    "scope": "Final production verification under G5B without redeploying unchanged code",
+    "reference": "docs/reliability/AUDIT_LOG.md"
+  },
+  "historicalRebuildMismatch": {
+    "status": "deferred_for_mvp_beta",
+    "ownerDecision": "accepted_as_deferred_technical_debt_for_mvp_beta_only",
+    "date": "2026-12-18",
+    "reference": "docs/reliability/g2a/history.json"
+  }
+}

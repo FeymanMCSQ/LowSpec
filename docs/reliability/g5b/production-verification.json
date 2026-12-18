@@ -1,0 +1,231 @@
+{
+  "gate": "G5B",
+  "verifiedAt": "2026-12-18T15:25:30.573Z",
+  "publicSite": "https://lowspec-azure.vercel.app",
+  "overallPassed": true,
+  "releaseIdentity": {
+    "url": "https://lowspec-azure.vercel.app/release.json",
+    "live": {
+      "revision": "14a945c453c44f97172ae1713efa826310dc3c12",
+      "snapshot": "921589ebd591759d3b42c295",
+      "games": 154152,
+      "bundle": "eeeb7a5144e99a2ad43e6c6f1086605fcc70a0df09cae99436d02ea033264166",
+      "frontend": "56cabef1c6492814576a61534030ebc7270557e35eddf0fd68124f7b8b431f68"
+    },
+    "originMainSha": "14a945c453c44f97172ae1713efa826310dc3c12",
+    "commitsSinceD1b0dfa": [
+      "14a945c Separate missing Steam specs from unrecognised spec wording in uncertain UI copy",
+      "c3a3f24 Record live deployment of d1b0dfa partial-check UX clarification"
+    ],
+    "revisionMatchesOriginMain": true,
+    "snapshotMatchesApproved": true,
+    "bundleMatchesApproved": true,
+    "frontendMatchesLocal": true,
+    "passed": true
+  },
+  "apiIntegrity": {
+    "readOnly": true,
+    "completeCatalogue": true,
+    "gameMetadata": true,
+    "cpuOptions": 2625,
+    "gpuOptions": 1365,
+    "preferencesCount": 15,
+    "keyGenresPresent": true,
+    "feedbackPostStatus": 404,
+    "analyticsPostStatus": 404,
+    "passed": true
+  },
+  "liveRanking": {
+    "g3Checks": [
+      {
+        "id": "xe16:Sandbox",
+        "comparisonScope": "full_exhaustive_sha256",
+        "expectedTotal": 310,
+        "actualTotal": 310,
+        "uniqueIds": 310,
+        "pages": 13,
+        "sha256Match": true,
+        "first5Match": true
+      },
+      {
+        "id": "xe16:Crafting",
+        "comparisonScope": "full_exhaustive_sha256",
+        "expectedTotal": 149,
+        "actualTotal": 149,
+        "uniqueIds": 149,
+        "pages": 7,
+        "sha256Match": true,
+        "first5Match": true
+      },
+      {
+        "id": "C002:popular",
+        "comparisonScope": "total_and_first5",
+        "expectedTotal": 18638,
+        "actualTotal": 18638,
+        "first5Match": true
+      },
+      {
+        "id": "C002:rated",
+        "comparisonScope": "total_and_first5",
+        "expectedTotal": 18638,
+        "actualTotal": 18638,
+        "first5Match": true
+      },
+      {
+        "id": "C002:gems",
+        "comparisonScope": "total_and_first5",
+        "expectedTotal": 18638,
+        "actualTotal": 18638,
+        "first5Match": true
+      },
+      {
+        "id": "C002:newest",
+        "comparisonScope": "total_and_first5",
+        "expectedTotal": 11721,
+        "actualTotal": 11721,
+        "first5Match": true
+      }
+    ],
+    "c001Sandbox2020BestShown": 142,
+    "c001ZeroUnknownOrFailedOnPage1": true,
+    "c001Probes": [
+      {
+        "appid": 105600,
+        "name": "Terraria",
+        "type": "borderline",
+        "verdict": "Worth trying",
+        "catalogueDetailAgree": true
+      },
+      {
+        "appid": 413150,
+        "name": "Stardew Valley",
+        "type": "borderline",
+        "verdict": "Worth trying",
+        "catalogueDetailAgree": true
+      },
+      {
+        "appid": 1169040,
+        "name": "Necesse",
+        "type": "borderline",
+        "verdict": "Worth trying",
+        "catalogueDetailAgree": true
+      },
+      {
+        "appid": 2373630,
+        "name": "Moonring",
+        "type": "unknown",
+        "verdict": "Compatibility uncertain",
+        "catalogueDetailAgree": true
+      },
+      {
+        "appid": 333640,
+        "name": "Caves of Qud",
+        "type": "unknown",
+        "verdict": "Compatibility uncertain",
+        "catalogueDetailAgree": true
+      },
+      {
+        "appid": 1621690,
+        "name": "Core Keeper",
+        "type": "estimated",
+        "verdict": "Below estimated requirements",
+        "catalogueDetailAgree": true
+      }
+    ],
+    "passed": true
+  },
+  "liveExplanations": {
+    "n100ResolvedGpu": "Intel UHD Graphics 24EU",
+    "irisResolvedGpu": "Intel Iris Xe · 80 EU",
+    "mandatoryFailure4000": {
+      "type": "below",
+      "verdict": "Known incompatibility",
+      "excludedFromBest": true,
+      "detailAgrees": true
+    },
+    "lethalCompany1966720": {
+      "verdict": "Compatibility unassessed",
+      "cardSummary": "Specs incomplete or not recognised",
+      "componentLabels": [
+        "CPU: Spec not recognised",
+        "Graphics: Spec not recognised",
+        "Memory: Not listed on Steam"
+      ],
+      "reason": "LowSpec couldn't automatically read the listed processor and graphics wording, and Steam does not list memory requirements for this game.",
+      "catalogueDetailAgree": true
+    },
+    "lethalRunning645200": {
+      "verdict": "Compatibility uncertain",
+      "cardSummary": "✓ CPU · ✓ RAM · ? GPU spec not recognised",
+      "componentLabels": [
+        "CPU: Meets minimum",
+        "Graphics: Spec not recognised",
+        "Memory: Meets minimum"
+      ],
+      "reason": "Your processor and memory meet the listed minimum, but LowSpec couldn't automatically read the graphics requirement.",
+      "catalogueDetailAgree": true
+    },
+    "passed": true
+  },
+  "liveExports": {
+    "noSilentFallback": true,
+    "filteredRows": 88,
+    "filteredPages": 4,
+    "paginatedCsvJsonIdsMatch": true,
+    "csvJsonVerdictsMatch": true,
+    "detailAndDiscordAgreement": true,
+    "discordCatalogueLength": 1481,
+    "privacyLeaks": 0,
+    "passed": true
+  },
+  "browserChecks": [
+    {
+      "viewport": "desktop-1440",
+      "overflowHome": false,
+      "overflowDetail": false,
+      "firstRowVisible": true,
+      "chipCountAfterSort": 1,
+      "unknownHeading": "Uncertain or unassessed",
+      "partialCardChecksVisible": true,
+      "detailHeading": "Lethal Company",
+      "detailComponentsCount": 3,
+      "detailReason": "LowSpec couldn't automatically read the listed processor and graphics wording, and Steam does not list memory requirements for this game.",
+      "restoredViewAfterTitleReload": "actionable",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "viewport": "laptop-1366",
+      "overflowHome": false,
+      "overflowDetail": false,
+      "firstRowVisible": true,
+      "chipCountAfterSort": 1,
+      "unknownHeading": "Uncertain or unassessed",
+      "partialCardChecksVisible": true,
+      "detailHeading": "Lethal Company",
+      "detailComponentsCount": 3,
+      "detailReason": "LowSpec couldn't automatically read the listed processor and graphics wording, and Steam does not list memory requirements for this game.",
+      "restoredViewAfterTitleReload": "actionable",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "viewport": "mobile-390",
+      "overflowHome": false,
+      "overflowDetail": false,
+      "firstRowVisible": true,
+      "chipCountAfterSort": 1,
+      "unknownHeading": "Uncertain or unassessed",
+      "partialCardChecksVisible": true,
+      "detailHeading": "Lethal Company",
+      "detailComponentsCount": 3,
+      "detailReason": "LowSpec couldn't automatically read the listed processor and graphics wording, and Steam does not list memory requirements for this game.",
+      "restoredViewAfterTitleReload": "actionable",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "passed": true
+    }
+  ]
+}

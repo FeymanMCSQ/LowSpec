@@ -1,0 +1,295 @@
+{
+  "gate": "G5A",
+  "version": 2,
+  "mode": "full",
+  "thresholds": {
+    "minCatalogueGames": 154152,
+    "minCpus": 1000,
+    "minGpus": 500,
+    "expectedPreferences": 15,
+    "maxInvalidH4Bounds": 0,
+    "maxMandatoryViolations": 0,
+    "maxPrivacyLeaks": 0,
+    "maxColdMedianMs": 3500,
+    "maxWarmRepeatMedianMs": 900,
+    "maxWarmFilteredMedianMs": 500
+  },
+  "engineeringChecks": {
+    "status": "passed",
+    "passed": true,
+    "checks": {
+      "bundleIntegrity": {
+        "snapshot": "921589ebd591759d3b42c295",
+        "games": 154152,
+        "bundle": "eeeb7a5144e99a2ad43e6c6f1086605fcc70a0df09cae99436d02ea033264166",
+        "frontend": "56cabef1c6492814576a61534030ebc7270557e35eddf0fd68124f7b8b431f68",
+        "readOnly": true,
+        "completeCatalogue": true,
+        "gameMetadata": true,
+        "cpuOptions": 2625,
+        "gpuOptions": 1365,
+        "preferencesCount": 15,
+        "passed": true
+      },
+      "hardwareIntegrity": {
+        "h4": {
+          "pairsChecked": 62732,
+          "invalidRanges": 0,
+          "passed": true
+        },
+        "fixedProfilesCount": 20,
+        "n100ResolvedGpu": "Intel UHD Graphics 24EU",
+        "irisResolvedGpu": "Intel Iris Xe · 80 EU",
+        "bareRtx4060RequiresVariant": true,
+        "passed": true
+      },
+      "mandatoryConstraints": {
+        "controls": [
+          {
+            "id": "ram_shortfall",
+            "type": "below",
+            "actionable": false,
+            "passed": true
+          },
+          {
+            "id": "dedicated_vram_on_igpu",
+            "type": "below",
+            "actionable": false,
+            "passed": true
+          },
+          {
+            "id": "insufficient_cpu_cores",
+            "type": "below",
+            "actionable": false,
+            "passed": true
+          },
+          {
+            "id": "unsupported_avx2",
+            "state": "below",
+            "evidence": "unsupported_instruction_set",
+            "passed": true
+          }
+        ],
+        "violations": 0,
+        "passed": true,
+        "knownFailure4000": {
+          "appid": 4000,
+          "type": "below",
+          "verdict": "Known incompatibility",
+          "excludedFromBest": true,
+          "detailAgrees": true
+        }
+      },
+      "discoveryAndRanking": {
+        "fullHashComparisons": 2,
+        "totalAndFirst5Comparisons": 4,
+        "checks": [
+          {
+            "id": "xe16:Sandbox",
+            "comparisonScope": "full_exhaustive_sha256",
+            "expectedTotal": 310,
+            "actualTotal": 310,
+            "uniqueIds": 310,
+            "pages": 13,
+            "sha256Match": true,
+            "first5Match": true
+          },
+          {
+            "id": "xe16:Crafting",
+            "comparisonScope": "full_exhaustive_sha256",
+            "expectedTotal": 149,
+            "actualTotal": 149,
+            "uniqueIds": 149,
+            "pages": 7,
+            "sha256Match": true,
+            "first5Match": true
+          },
+          {
+            "id": "C002:popular",
+            "comparisonScope": "total_and_first5",
+            "expectedTotal": 18638,
+            "actualTotal": 18638,
+            "first5Match": true
+          },
+          {
+            "id": "C002:rated",
+            "comparisonScope": "total_and_first5",
+            "expectedTotal": 18638,
+            "actualTotal": 18638,
+            "first5Match": true
+          },
+          {
+            "id": "C002:gems",
+            "comparisonScope": "total_and_first5",
+            "expectedTotal": 18638,
+            "actualTotal": 18638,
+            "first5Match": true
+          },
+          {
+            "id": "C002:newest",
+            "comparisonScope": "total_and_first5",
+            "expectedTotal": 11721,
+            "actualTotal": 11721,
+            "first5Match": true
+          }
+        ],
+        "passed": true
+      },
+      "workflowExportsPrivacy": {
+        "noSilentFallback": true,
+        "filteredRows": 88,
+        "filteredPages": 4,
+        "paginatedCsvJsonIdsMatch": true,
+        "csvJsonVerdictsMatch": true,
+        "detailAndDiscordAgreement": true,
+        "discordCatalogueLength": 1481,
+        "formulaSafeCsv": true,
+        "privacyLeaks": 0,
+        "readOnlyWritesBlocked": true,
+        "passed": true
+      },
+      "latency": {
+        "protocol": "Matched G0 xe16 in-process Worker + SQLite including JSON decode; fresh DB handle per cold sample",
+        "node": "v24.24.0",
+        "platform": "win32",
+        "profile": "xe16",
+        "samples": 5,
+        "errors": 0,
+        "coldFirstUnfilteredMs": {
+          "n": 5,
+          "min": 1603.61,
+          "median": 1881.53,
+          "p95": 1971.27,
+          "max": 1971.27,
+          "raw": [
+            1943.6,
+            1881.53,
+            1635.73,
+            1971.27,
+            1603.61
+          ]
+        },
+        "warmRepeatUnfilteredMs": {
+          "n": 5,
+          "min": 398.13,
+          "median": 404.08,
+          "p95": 452.1,
+          "max": 452.1,
+          "raw": [
+            402.02,
+            446.97,
+            452.1,
+            398.13,
+            404.08
+          ]
+        },
+        "warmFilteredQueryMs": {
+          "n": 40,
+          "min": 100.01,
+          "median": 150.14,
+          "p95": 343.85,
+          "max": 365.12,
+          "raw": [
+            114.89,
+            150.31,
+            152.27,
+            172,
+            111.35,
+            365.12,
+            232.19,
+            149.96,
+            120.28,
+            149.17,
+            155.02,
+            221.32,
+            106.42,
+            343.85,
+            273.37,
+            102.03,
+            105.41,
+            169.31,
+            137.47,
+            167.74,
+            104.21,
+            299.94,
+            217.77,
+            124.23,
+            111.73,
+            152.03,
+            145.48,
+            200.7,
+            104.8,
+            357.33,
+            218.58,
+            100.01,
+            109.36,
+            149.46,
+            144.32,
+            176.76,
+            107.14,
+            314.48,
+            213.54,
+            137.45
+          ]
+        },
+        "g0Baseline": {
+          "reference": "docs/reliability/HANDOFF.md",
+          "coldFirstUnfilteredMs": [
+            1683,
+            1798
+          ],
+          "warmRepeatUnfilteredMs": [
+            411,
+            464
+          ],
+          "note": "In-process Worker + SQLite including JSON decoding on xe16; excludes network and browser time."
+        },
+        "g3MatchedBaseline": {
+          "reference": "27a1bc6 interleaved matched benchmark (xe16, Node 24.24.0, n=5 cold/repeat, n=40 warm)",
+          "coldFirstUnfilteredMedianMs": 2385.71,
+          "warmRepeatUnfilteredMedianMs": 1080.75,
+          "warmFilteredMedianMs": 179.3,
+          "warmFilteredP95Ms": 590.26
+        },
+        "budgetsMs": {
+          "coldMedian": 3500,
+          "warmRepeatMedian": 900,
+          "warmFilteredMedian": 500
+        },
+        "passed": true
+      }
+    }
+  },
+  "evidenceGaps": {
+    "g0_a01_independent_gameplay": {
+      "status": "unresolved",
+      "observed": 0,
+      "provisionalTarget": 200,
+      "betaLimitation": true,
+      "reference": "docs/reliability/ISSUES.md"
+    },
+    "g0_a01_independent_human_workflow": {
+      "status": "unresolved",
+      "observed": 0,
+      "betaLimitation": true,
+      "reference": "docs/reliability/ISSUES.md"
+    },
+    "historical_rebuild_mismatch": {
+      "status": "deferred_for_mvp_beta",
+      "titlesChanged": 1484,
+      "approvedDigest": "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e",
+      "ownerDecision": "accepted_as_deferred_technical_debt_for_mvp_beta_only",
+      "reference": "docs/reliability/g2a/history.json"
+    }
+  },
+  "releaseAuthorisation": {
+    "status": "authorised_for_g5b",
+    "authorisedForG5b": true,
+    "engineeringPassed": true,
+    "mandatoryClear": true,
+    "unwaivedTechnicalBlockers": [],
+    "independentG5aAudit": "accepted",
+    "ownerG5bAuthorisation": "authorised",
+    "auditStateSource": "docs/reliability/approvals.json"
+  }
+}

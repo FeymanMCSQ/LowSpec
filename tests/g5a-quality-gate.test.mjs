@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { evaluateReleaseAuthorisation, runQualityGate } from "../scripts/reliability/quality-gate.mjs";
+import { evaluateReleaseAuthorisation, loadRecordedApprovals, runQualityGate } from "../scripts/reliability/quality-gate.mjs";
 
-test("G5A quality gate separates engineering checks, evidence gaps and evaluated release authorisation", async () => {
+test("G5A quality gate separates engineering checks, evidence gaps and consumes recorded approval states", async () => {
   // Parallel node --test workers share CPU; isolated latency budgets are enforced by standalone quality:gate and prepare:release.
+  const recorded = await loadRecordedApprovals();
   const report = await runQualityGate({ quick: true, enforceLatencyBudget: false });
   assert.equal(report.gate, "G5A");
   assert.equal(report.engineeringChecks.status, "passed");
@@ -21,9 +22,12 @@ test("G5A quality gate separates engineering checks, evidence gaps and evaluated
   assert.equal(checks.latency.passed, true);
   assert.equal(report.evidenceGaps.g0_a01_independent_gameplay.status, "unresolved");
   assert.equal(report.evidenceGaps.g0_a01_independent_human_workflow.status, "unresolved");
-  assert.equal(report.evidenceGaps.historical_rebuild_mismatch.status, "deferred_for_mvp_beta");
-  assert.equal(report.releaseAuthorisation.status, "awaiting_independent_g5a_audit");
-  assert.equal(report.releaseAuthorisation.authorisedForG5b, false);
+  assert.equal(report.evidenceGaps.historical_rebuild_mismatch.status, recorded.historicalRebuildStatus);
+  assert.equal(report.releaseAuthorisation.independentG5aAudit, recorded.independentG5aAudit);
+  assert.equal(report.releaseAuthorisation.ownerG5bAuthorisation, recorded.ownerG5bAuthorisation);
+  assert.equal(report.releaseAuthorisation.auditStateSource, "docs/reliability/approvals.json");
+  assert.equal(report.releaseAuthorisation.status, "authorised_for_g5b");
+  assert.equal(report.releaseAuthorisation.authorisedForG5b, true);
 });
 
 test("release authorisation evaluation never bypasses mandatory checks, unwaived blockers or owner approval", () => {

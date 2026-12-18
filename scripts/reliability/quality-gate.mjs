@@ -47,6 +47,19 @@ const G3_MATCHED_LATENCY_BASELINE = {
   warmFilteredP95Ms: 590.26,
 };
 
+export const defaultApprovalsPath = fileURLToPath(new URL("../../docs/reliability/approvals.json", import.meta.url));
+
+export async function loadRecordedApprovals(path = defaultApprovalsPath) {
+  const raw = JSON.parse(await readFile(path, "utf8"));
+  return {
+    source: "docs/reliability/approvals.json",
+    independentG5aAudit: raw?.independentG5aAudit?.status ?? "pending",
+    ownerG5bAuthorisation: raw?.ownerG5bAuthorisation?.status ?? "pending",
+    historicalRebuildStatus: raw?.historicalRebuildMismatch?.status ?? "open_release_blocker",
+    historicalRebuildDecision: raw?.historicalRebuildMismatch?.ownerDecision ?? "pending",
+  };
+}
+
 export function evaluateReleaseAuthorisation({ engineeringChecks, mandatoryConstraints, evidenceGaps, auditState = {} }) {
   const engineeringPassed = engineeringChecks?.passed === true;
   const mandatoryClear = mandatoryConstraints?.passed === true && mandatoryConstraints?.violations === 0;
@@ -74,6 +87,7 @@ export function evaluateReleaseAuthorisation({ engineeringChecks, mandatoryConst
     unwaivedTechnicalBlockers,
     independentG5aAudit,
     ownerG5bAuthorisation,
+    ...(auditState.source ? { auditStateSource: auditState.source } : {}),
   };
 }
 
@@ -228,12 +242,23 @@ async function measureLatency(directory, sampleCount, enforceBudget = true) {
   };
 }
 
-export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_DIR || releaseDirectory, quick = false, samples, enforceLatencyBudget = true } = {}) {
+export async function runQualityGate({
+  directory = process.env.LOWSPEC_RELEASE_DIR || releaseDirectory,
+  quick = false,
+  samples,
+  enforceLatencyBudget = true,
+  approvalsPath = defaultApprovalsPath,
+  auditState,
+} = {}) {
   const sampleCount = samples ?? (quick ? 1 : 5);
   const bundle = await verifyBundle(directory);
   const frontend = await frontendDigest();
   const frozenG3 = JSON.parse(await readFile(new URL("../../docs/reliability/g3/coverage.json", import.meta.url), "utf8"));
   const g2aHistory = JSON.parse(await readFile(new URL("../../docs/reliability/g2a/history.json", import.meta.url), "utf8"));
+  const recordedApprovals = await loadRecordedApprovals(approvalsPath);
+  const effectiveAuditState = auditState
+    ? { ...recordedApprovals, ...auditState }
+    : recordedApprovals;
 
   const db = await openReleaseDatabase(true, directory);
   try {
@@ -463,10 +488,10 @@ export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_D
         reference: "docs/reliability/ISSUES.md",
       },
       historical_rebuild_mismatch: {
-        status: "deferred_for_mvp_beta",
+        status: effectiveAuditState.historicalRebuildStatus ?? "open_release_blocker",
         titlesChanged: g2aHistory.comparisons.approvedToFreshG0.changed,
         approvedDigest: g2aHistory.approved,
-        ownerDecision: "accepted_as_deferred_technical_debt_for_mvp_beta_only",
+        ownerDecision: effectiveAuditState.historicalRebuildDecision ?? "pending",
         reference: "docs/reliability/g2a/history.json",
       },
     };
@@ -475,10 +500,7 @@ export async function runQualityGate({ directory = process.env.LOWSPEC_RELEASE_D
       engineeringChecks,
       mandatoryConstraints,
       evidenceGaps,
-      auditState: {
-        independentG5aAudit: "pending",
-        ownerG5bAuthorisation: "pending",
-      },
+      auditState: effectiveAuditState,
     });
 
     return {
