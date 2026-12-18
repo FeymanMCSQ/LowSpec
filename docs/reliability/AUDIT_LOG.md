@@ -77,3 +77,7 @@ Safi relayed the re-audit of [84c0fe6](g2a/clauses/HANDOFF.md). The auditor inde
 ## G2a · slash correction submitted for re-audit · 2026-12-17
 
 [Candidate 0a56a96](g2a/slashes/HANDOFF.md) · [Public comparison](g2a/slashes/results.json). The implementer reproduced the three false compatibilities at 84c0fe6. All three now fail on the deficient hardware. All 128 public probe decisions matched expectations and all 30 optional extensions preserved their base parses. These results do not alter the sealed scores. R2 is pending independent review. The historical rebuild still blocks release.
+
+## G2a · CONDITIONAL PASS · CLOSED · 2026-12-17
+
+Safi relayed the final independent verdict on [0a56a96](g2a/slashes/HANDOFF.md) with evidence at [25a9504](https://github.com/FeymanMCSQ/LowSpec/commit/25a9504c1b4d836f76415cf3a78366579f8dd3d1). Preserve earlier empirical limitations, closed holdouts and the historical reconstruction blocker. Safi authorised G2b only. No production deployment, merge or spending.

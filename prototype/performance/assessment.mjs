@@ -1,8 +1,8 @@
-import { checkHardware, decodeTier } from "../../runtime/compatibility.mjs";
+import { checkHardware, decodeTier, withMeasurements } from "../../runtime/compatibility.mjs";
 import { discoveryProfile } from "../hardware.mjs";
 import { compareHardware, HARDWARE_REFERENCE, hasGpuEstimate, modelComparator } from "./model.mjs";
 
-export const ASSESSMENT_VERSION = 2;
+export const ASSESSMENT_VERSION = 3;
 export const ASSESSED_TYPES = ["tested", "minimum", "likely", "borderline", "unknown", "estimated", "below"];
 const CLASSIFICATION = {
   minimum: "documented_minimum", likely: "strong_estimated", borderline: "worth_trying",
@@ -203,7 +203,18 @@ function assess(row, profile, compare, memo) {
     && (performance(cpu) || !requirements.cpu) && gpu.state !== "unknown";
   const partialNamedGraphics = namedGraphics && gpu.state !== "unknown" && ram.state === "meets" && ram.required_mib <= 4096
     && (cpu.evidence === "listed_cpu_family" || !requirements.cpu);
+  // Shared bandwidth can pull the resource estimate below a named board
+  // even when compute is comparable. Reuse the existing scenario floor
+  // only for a qualified result, never to infer FPS or a channel layout.
+  const graphics = gpu.comparison;
+  const sharedTradeoff = !unresolved && ram.state === "meets" && performance(cpu)
+    && (cpu.comparison?.ratio.central ?? cpu.ratio) >= 1
+    && gpu.state === "borderline" && graphics?.sharedMemoryAssumption
+    && graphics.ratio.central >= 0.65 && graphics.ratio.central < 0.85
+    && graphics.axes.every(axis => axis.compute.point >= 1)
+    && gpuChecks.every(check => check === gpu || check.comparison === graphics || check.state === "meets");
   const status = hardFailure ? "below"
+    : sharedTradeoff ? "borderline"
     : checks.some((check) => check.state === "estimated_below") || (twoParts && hasEstimate && suitability.central < 0.75) ? "estimated"
     : !hasEstimate && !incomplete && twoParts ? "minimum"
     : twoParts && !unresolved && (!hasEstimate || (suitability.central >= 1.2 && suitability.lower >= 0.65)) ? "likely"
@@ -211,6 +222,7 @@ function assess(row, profile, compare, memo) {
       (!hasEstimate || suitability.central >= 0.85) ? "borderline" : "unknown";
   return grade(status, {
     status, score: null, evidence: hardFailure?.evidence ?? CLASSIFICATION[status], components, suitability,
+    ...(sharedTradeoff ? { sharedGraphicsRisk: true } : {}),
     confidence: {
       level: !useful.length ? "unassessed" : incomplete ? "limited" : hasEstimate ? "estimated" : "documented",
       assessedComponents: useful.length, incompleteComponents: Math.min(3, incomplete),
@@ -232,7 +244,6 @@ export function assessmentFor(config) {
   return (row) => {
     const assessment = assess(row, profile, compare, memo);
     if (!row.observation) return assessment;
-    const observation = JSON.parse(row.observation);
-    return { ...assessment, type: "tested", classification: "tested", actionable: observation.average_fps >= 30, observation };
+    return withMeasurements(assessment, JSON.parse(row.observation));
   };
 }

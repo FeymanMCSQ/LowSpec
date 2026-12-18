@@ -39,8 +39,12 @@ WITH input AS (
 ), candidates AS MATERIALIZED (
   SELECT d.appid, d.position, grades.rank, m.observation,
     CASE WHEN i.title <> '' AND (d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title) THEN 0 ELSE 1 END AS exact_match,
-    CASE WHEN m.observation IS NOT NULL THEN 0 ELSE grades.rank / 10 END AS grade,
-    CASE WHEN m.observation IS NOT NULL THEN json_extract(m.observation, '$.average_fps') >= 30
+    CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN 0 ELSE grades.rank / 10 END AS grade,
+    CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN
+           coalesce(json_array_length(m.observation, '$.runs'), 0) > 0 AND NOT EXISTS (
+             SELECT 1 FROM json_each(m.observation, '$.runs')
+             WHERE coalesce(json_type(value, '$.average_fps'), '') NOT IN ('integer','real')
+                OR json_extract(value, '$.average_fps') < 30)
          ELSE grades.rank / 10 IN (1, 2) END AS actionable
   FROM grades JOIN discovery_titles d USING (group_id)
   CROSS JOIN input i

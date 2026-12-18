@@ -1,4 +1,4 @@
-import { decodeTier, scoreTier } from "../runtime/compatibility.mjs";
+import { decodeTier, scoreTier, withMeasurements } from "../runtime/compatibility.mjs";
 import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, desktopBoards, discoveryProfile, hardwareLabel, linkedGraphics, resolveGraphics } from "../prototype/hardware.mjs";
 import { HARDWARE_REFERENCE, MODEL_VERSION, hasGpuEstimate, modelComparator } from "../prototype/performance/model.mjs";
 import { HARDWARE_IDENTITIES, normalizeModel, readHardwareName } from "../runtime/hardware.mjs";
@@ -149,15 +149,13 @@ export function searchParams(query, info, measured) {
 export function evidenceFor(row, profile, compareModels) {
   const tier = scoreTier(decodeTier(row), profile, undefined, compareModels);
   const observation = row.observation ? JSON.parse(row.observation) : null;
-  if (observation) return { type: "tested", classification: "tested", actionable: observation.average_fps >= 30,
-    tier, observation };
   const [type, classification] = {
     compatible: tier.evidence === "hardware_estimate" ? ["likely", "strong_estimated"] : ["minimum", "documented_minimum"],
     borderline: ["borderline", "borderline"],
     incompatible: ["below", "hard_failure"],
     estimated_below: ["unknown", "below_estimated"],
   }[tier.status] ?? ["unknown", "unknown"];
-  return { type, classification, actionable: type === "minimum" || type === "likely", tier };
+  return withMeasurements({ type, classification, actionable: type === "minimum" || type === "likely", tier }, observation);
 }
 
 export function presentProfile({ cpu, gpu, ram, memoryChannels }) {

@@ -166,7 +166,7 @@ export default {
         : searchParams(url.searchParams, info, measured);
       const cacheURL = new URL("/api/games", url);
       cacheURL.search = new URLSearchParams({ revision: info.revision, mode: info.mode,
-        version: env.CACHE_VERSION ?? "1", assessment: complete ? ASSESSMENT_VERSION : 0, hardwareModel: MODEL_VERSION,
+        version: env.CACHE_VERSION ?? "1", assessment: ASSESSMENT_VERSION, complete, hardwareModel: MODEL_VERSION,
         genreIndex: collection?.version ?? "", ...config });
       const edgeKey = new Request(cacheURL);
       const cache = info.mode === "private" || exportCSV ? undefined : globalThis.caches?.default;

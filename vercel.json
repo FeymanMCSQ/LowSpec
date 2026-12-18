@@ -3,7 +3,8 @@
   "git": {
     "deploymentEnabled": {
       "reliability/g1b-hardware": false,
-      "reliability/g2a-requirements": false
+      "reliability/g2a-requirements": false,
+      "reliability/g2b-prediction": false
     }
   },
   "framework": null,

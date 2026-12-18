@@ -68,21 +68,23 @@ export function details(game) {
   const panel = create("div", null, "card-evidence");
   panel.id = `details-${game.appid}`;
   if (game.observation) {
-    const point = game.observation;
-    const description = [`${number.format(point.average_fps)} FPS average`, point.resolution,
-      point.graphics_preset, point.upscaling, point.graphics_api, `build ${point.game_version}`].filter(Boolean);
-    panel.append(create("p", description.join(" · "), "note"));
-    const source = create("a", "Measured run →");
-    source.href = point.proof_url;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
+    for (const point of game.observation.runs ?? [game.observation]) {
+      const description = [`${number.format(point.average_fps)} FPS average`, point.scenario, point.resolution,
+        point.graphics_preset, point.upscaling, point.graphics_api, point.game_version && `build ${point.game_version}`];
+      panel.append(create("p", description.filter(Boolean).join(" · "), "note"));
+      const source = create("a", "Measured run →");
+      source.href = point.proof_url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      panel.append(source);
+    }
     const credit = create("p", null, "note");
     const publisher = create("a", "Open GPU Benchmarks");
     publisher.href = "https://opengpubenchmarks.com/";
     const license = create("a", "CC BY 4.0");
     license.href = "https://creativecommons.org/licenses/by/4.0/";
     credit.append(publisher, " · ", license);
-    panel.append(source, credit);
+    panel.append(credit);
   }
   const estimateSummary = {
     strong_estimated: "Strong estimated hardware match.",

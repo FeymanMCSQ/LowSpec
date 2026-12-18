@@ -10,9 +10,10 @@ WITH input AS (
   SELECT * FROM input i
   WHERE EXISTS (SELECT 1 FROM profile_matches p WHERE p.cpu = i.cpu AND p.gpu = i.gpu)
 ), measured AS (
-  SELECT m.appid, m.observation, json_extract(m.observation, '$.average_fps') >= 30 AS actionable
+  SELECT m.appid, m.observation, j.value AS decision
   FROM profile i
   JOIN measurements m ON m.cpu = i.cpu AND m.gpu = i.gpu AND m.ram_mib = i.ram_mib
+  JOIN json_each(?) j ON CAST(j.key AS INTEGER) = m.appid
 ), candidates AS (
   SELECT p.appid, p.grade + 1 AS grade, p.position, p.grade < 2 AS actionable, NULL AS observation
   FROM profile i
@@ -20,7 +21,7 @@ WITH input AS (
   JOIN titles t ON t.appid = p.appid
   WHERE t.ram_mib <= i.ram_mib AND NOT EXISTS (SELECT 1 FROM measured m WHERE m.appid = p.appid)
   UNION ALL
-  SELECT appid, 0, appid, actionable, observation FROM measured
+  SELECT appid, CASE WHEN decision < 0 THEN 6 ELSE 0 END, appid, decision > 0, observation FROM measured
 ), filtered AS (
   SELECT c.*, CASE i.requested_view
     WHEN 'all' THEN 1
@@ -30,6 +31,7 @@ WITH input AS (
     WHEN 'minimum' THEN c.grade = 1
     WHEN 'likely' THEN c.grade = 2
     WHEN 'borderline' THEN c.grade = 3
+    WHEN 'below' THEN c.grade = 6
     ELSE 0
   END AS matches_view
   FROM candidates c
@@ -42,7 +44,7 @@ WITH input AS (
   SELECT count(*) AS total, count(*) FILTER (WHERE actionable) AS actionable,
          count(*) FILTER (WHERE grade = 0) AS tested, count(*) FILTER (WHERE grade = 1) AS minimum,
          count(*) FILTER (WHERE grade = 2) AS likely, count(*) FILTER (WHERE grade = 3) AS borderline,
-         count(*) FILTER (WHERE matches_view) AS matched
+         count(*) FILTER (WHERE grade = 6) AS below, count(*) FILTER (WHERE matches_view) AS matched
   FROM filtered
 ), selected AS (
   SELECT t.*, CASE WHEN matched = 0 AND fallback = 1 THEN total ELSE matched END AS shown,
@@ -69,16 +71,23 @@ ORDER BY v.grade, v.actionable DESC, v.position, v.appid
 export async function searchIndexed(db, info, config, size = pageSize(info)) {
   if (!config.modernDirectX) return null;
   const { cpu, gpu, ram, genre, budget, view, page, browseFallback } = config;
+  // This legacy index stores positive matches only. Check measured titles
+  // against their actual requirements before choosing the page.
+  const present = gamePresenter(info, config);
+  const measured = await db.prepare(`SELECT t.*, m.observation FROM measurements m JOIN titles t USING(appid)
+    WHERE m.cpu = ? AND m.gpu = ? AND m.ram_mib = ?`).bind(cpu, gpu, ram * 1024).all();
+  const decisions = Object.fromEntries(measured.results.map(present).map(game =>
+    [game.appid, game.type === "below" ? -1 : Number(game.actionable)]));
   const { results } = await db.prepare(INDEXED_PAGE).bind(
     cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget), view, page, Number(browseFallback), size,
+    JSON.stringify(decisions),
   ).all();
   const summary = results[0];
   if (!summary.total) return null;
-  const present = gamePresenter(info, config);
   return {
     counts: {
       tested: summary.tested, minimum: summary.minimum, likely: summary.likely,
-      borderline: summary.borderline, below: 0, unknown: 0,
+      borderline: summary.borderline, below: summary.below, unknown: 0,
     },
     actionable: summary.actionable, total: summary.total, shown: summary.shown,
     page: summary.page, pages: summary.pages, pageSize: summary.page_size,

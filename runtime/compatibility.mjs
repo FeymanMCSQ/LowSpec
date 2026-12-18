@@ -226,7 +226,11 @@ function disjunction(results, hasUnparsedAlternative, partial = false) {
     results = [...results].sort((a, b) => Number(Boolean(a.incomplete)) - Number(Boolean(b.incomplete)) ||
       (b.comparison?.ratio?.central ?? b.ratio ?? 0) - (a.comparison?.ratio?.central ?? a.ratio ?? 0));
   }
+  // A runtime or memory check on an unresolved alternative cannot displace
+  // a complete, though uncertain, comparison against another listed model.
   const pass = results.find((result) => result.state === "meets" && !result.comparison && !result.incomplete)
+    ?? results.find((result) => result.state === "meets" && !result.incomplete)
+    ?? (partial && results.find((result) => result.state === "borderline" && !result.incomplete))
     ?? results.find((result) => result.state === "meets");
   if (pass) return pass;
   if (results.length && !hasUnparsedAlternative && results.every((result) => result.state === "below")) {
@@ -341,6 +345,17 @@ export function scoreTier(requirements, profile, benchmarks = new Map(), compare
   const evidence = checks.some((check) => check.evidence === "hardware_estimate")
     ? "hardware_estimate" : "listed_requirements";
   return { status: "compatible", score, components, evidence };
+}
+
+// Old bundles retained only the fastest observation. Keep that evidence
+// visible, but require a complete group for a settings-independent positive.
+export function withMeasurements(result, observation) {
+  if (!observation) return result;
+  if (result.type === "below") return { ...result, observation };
+  const runs = observation.runs;
+  const actionable = Array.isArray(runs) && runs.length > 0 &&
+    runs.every(run => Number.isFinite(run.average_fps) && run.average_fps >= 30);
+  return { ...result, type: "tested", classification: "tested", actionable, observation };
 }
 
 export function decodeTier(row) {

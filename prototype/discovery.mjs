@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 
 import { BENCHMARKS } from "../runtime/catalogue.mjs";
-import { decodeTier, indexBenchmarks, scoreTier } from "../runtime/compatibility.mjs";
+import { decodeTier, indexBenchmarks, scoreTier, withMeasurements } from "../runtime/compatibility.mjs";
 import { CPU_SPECS, GPU_SPECS, LOW_END_CONFIGS, discoveryProfile, hardwareLabel } from "./hardware.mjs";
 import { HARDWARE_REFERENCE, MODEL_VERSION, modelComparator } from "./performance/model.mjs";
 
@@ -53,18 +53,14 @@ function summarize(results, total) {
 
 export function classify(game, profile, renderingIndex, measured = [], comparator = modelComparator(profile)) {
   const tier = scoreTier(game.requirements, profile, renderingIndex, comparator);
-  if (measured.length) {
-    const observation = measured[0];
-    return { type: "tested", classification: "tested", actionable: observation.average_fps >= 30, observation, tier };
-  }
   const type = tier.status === "compatible"
     ? (tier.evidence === "hardware_estimate" ? "likely" : "minimum")
     : (tier.status === "incompatible" ? "below" : "unknown");
   const classifications = { likely: "strong_estimated", minimum: "documented_minimum", below: "hard_failure" };
-  return {
+  return withMeasurements({
     type, classification: classifications[type] ?? (tier.status === "estimated_below" ? "below_estimated" : tier.status),
     actionable: type === "minimum" || type === "likely", tier,
-  };
+  }, measured.length ? { runs: measured } : null);
 }
 
 function optionList(ids, kind) {
@@ -100,7 +96,8 @@ export function openDiscovery({ snapshotDirectory, metadataFile } = {}) {
       FROM gaming_observations
       WHERE platform = 'windows' AND cpu_model IS NOT NULL AND gpu_model IS NOT NULL
         AND json_extract(settings, '$.frame_generation') = 0 AND json_extract(settings, '$.overclocked') = 0
-      ORDER BY average_fps DESC, observation_id
+        AND proof_url LIKE 'https://%'
+      ORDER BY observation_id
     `).all();
     for (const observation of observations) {
       knownCPUs.add(observation.cpu_model);
@@ -134,7 +131,7 @@ export function openDiscovery({ snapshotDirectory, metadataFile } = {}) {
         if (row.cpu_model !== profile.cpu || !profile.gpus.includes(row.gpu_model) || row.ram_mib !== profile.ramMiB) continue;
         if (!measurements.has(row.appid)) measurements.set(row.appid, []);
         measurements.get(row.appid).push({
-          average_fps: row.average_fps, scenario: row.scenario, ...JSON.parse(row.settings),
+          ...JSON.parse(row.settings), average_fps: row.average_fps, scenario: row.scenario,
           proof_url: row.proof_url,
         });
       }

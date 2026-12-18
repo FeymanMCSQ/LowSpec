@@ -61,6 +61,26 @@ def compatibility_sha256(source, schema="compatibility"):
     return digest.hexdigest()
 
 
+def export_measurements(source, dest):
+    observations = source.execute("""
+        SELECT appid, cpu_model, gpu_model, ram_mib, scenario, average_fps, settings, proof_url
+        FROM gaming_observations
+        WHERE platform = 'windows' AND cpu_model IS NOT NULL AND gpu_model IS NOT NULL
+          AND json_extract(settings, '$.frame_generation') = 0
+          AND json_extract(settings, '$.overclocked') = 0
+          AND proof_url LIKE 'https://%'
+        ORDER BY appid, cpu_model, gpu_model, ram_mib, observation_id
+    """)
+    for key, rows in groupby(observations, key=lambda row: row[:4]):
+        runs = [{**json.loads(settings), "scenario": scenario, "average_fps": fps, "proof_url": url}
+                for _, _, _, _, scenario, fps, settings, url in rows]
+        observation = json.dumps({"runs": runs}, allow_nan=False)
+        dest.execute("""
+            INSERT INTO measurements
+            SELECT appid, ?, ?, ?, ? FROM titles WHERE appid = ?
+        """, (*key[1:], observation, key[0]))
+
+
 def build(source, dest, revision, mode, expanded_file=None, complete=False, compatibility=False):
     dest.executescript(SCHEMA.read_text(encoding="utf-8"))
     if expanded_file:
@@ -142,22 +162,7 @@ def build(source, dest, revision, mode, expanded_file=None, complete=False, comp
             for position, appid in enumerate(ids, 1)
         ))
 
-    observations = source.execute("""
-        SELECT appid, cpu_model, gpu_model, ram_mib, scenario, average_fps, settings, proof_url
-        FROM gaming_observations
-        WHERE platform = 'windows' AND cpu_model IS NOT NULL AND gpu_model IS NOT NULL
-          AND json_extract(settings, '$.frame_generation') = 0
-          AND json_extract(settings, '$.overclocked') = 0
-          AND proof_url LIKE 'https://%'
-        ORDER BY appid, cpu_model, gpu_model, ram_mib, average_fps DESC, observation_id
-    """)
-    for key, rows in groupby(observations, key=lambda row: row[:4]):
-        _, _, _, _, scenario, fps, settings, url = next(rows)
-        observation = json.dumps({**json.loads(settings), "scenario": scenario, "average_fps": fps, "proof_url": url})
-        dest.execute("""
-            INSERT INTO measurements
-            SELECT appid, ?, ?, ?, ? FROM titles WHERE appid = ?
-        """, (*key[1:], observation, key[0]))
+    export_measurements(source, dest)
 
     if expanded_file:
         dest.commit()

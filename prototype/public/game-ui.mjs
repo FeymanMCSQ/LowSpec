@@ -21,7 +21,10 @@ export function verdictLabel(game) {
 
 export function compatibilityReason(game) {
   if (game.type === "tested" && game.observation) {
-    return `A recorded run on matching hardware averaged ${number.format(game.observation.average_fps)} FPS. Its settings are listed in the evidence.`;
+    const { runs, average_fps } = game.observation;
+    if (!runs) return `One saved run averaged ${number.format(average_fps)} FPS. Other results are unavailable. Check its settings before deciding.`;
+    const passing = runs.filter(run => run.average_fps >= 30).length;
+    return `${passing} of ${runs.length} recorded runs averaged at least 30 FPS. Check the settings for each run.`;
   }
   const components = game.tier?.components;
   if (!components) return "The catalogue has no usable PC requirements for this game.";
@@ -33,13 +36,14 @@ export function compatibilityReason(game) {
     return "The listed minimum explicitly requires dedicated graphics memory.";
   }
   if (game.type === "below") return "A required hardware capability falls below the listed minimum. Open the evidence for the affected component.";
-  if (game.type === "estimated") return "The hardware estimate falls below the listed minimum. See the component comparison before choosing settings.";
+  if (game.type === "estimated") return "The hardware estimate falls below the listed minimum. Actual playability at lower settings is unknown.";
   if (game.type === "unknown") {
     const missing = [["cpu", "processor"], ["gpu", "graphics"], ["ram", "memory"]]
       .filter(([key]) => components[key]?.state === "unknown").map(([, name]) => name);
     return missing.length ? `The listed ${missing.join(" and ")} requirement could not be assessed for this setup.`
       : "Some requirements are only partially specified. The available checks are shown in the evidence.";
   }
+  if (game.tier?.sharedGraphicsRisk) return "Graphics compute looks sufficient, but shared memory may limit performance. Try low settings first.";
   if (game.type === "borderline") return "The available checks support trying this game. An estimate or a partially specified requirement lowers confidence.";
   return "Your selected hardware passes the available requirement checks.";
 }
