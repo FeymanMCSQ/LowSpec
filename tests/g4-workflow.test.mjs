@@ -185,8 +185,8 @@ test("verdict labels, reasons and component messages cover all G2a/G2b states wi
   assert.match(componentMessage({ state: "meets", evidence: "listed_opengl_support", required: "4.5" }), /OpenGL 4\.5/);
   assert.match(componentMessage({ state: "unknown", evidence: "unparsed_graphics_clause" }), /Additional graphics wording/);
 
-  // Partial-check card summaries & Steam-vs-data attribution on uncertain titles
-  const partialSteamGpu = {
+  // Partial-check card summaries & honest missing-vs-unparsed-vs-data attribution
+  const partialUnparsedGpu = {
     type: "unknown",
     tier: {
       confidence: { level: "limited" },
@@ -197,8 +197,26 @@ test("verdict labels, reasons and component messages cover all G2a/G2b states wi
       },
     },
   };
-  assert.equal(unknownCardSummary(partialSteamGpu), "✓ CPU · ✓ RAM · ? GPU unclear on Steam");
-  assert.match(compatibilityReason(partialSteamGpu), /processor and memory meet.*Steam does not publish clear graphics/i);
+  assert.equal(unknownCardSummary(partialUnparsedGpu), "✓ CPU · ✓ RAM · ? GPU spec not recognised");
+  assert.doesNotMatch(unknownCardSummary(partialUnparsedGpu), /Steam/);
+  assert.match(compatibilityReason(partialUnparsedGpu), /processor and memory meet.*couldn't automatically read the graphics/i);
+
+  const lethalCompanyShape = {
+    type: "unknown",
+    tier: {
+      confidence: { level: "unassessed" },
+      components: {
+        cpu: { state: "unknown", evidence: "unassessed_clock_threshold" },
+        gpu: { state: "unknown", evidence: "unresolved_alternative" },
+        ram: { state: "unknown", evidence: "missing_or_conditional_ram_requirement" },
+      },
+    },
+  };
+  assert.deepEqual(componentStatuses(lethalCompanyShape).map((p) => p.statusLabel), [
+    "Spec not recognised", "Spec not recognised", "Not listed on Steam",
+  ]);
+  assert.equal(unknownCardSummary(lethalCompanyShape), "Specs incomplete or not recognised");
+  assert.match(compatibilityReason(lethalCompanyShape), /couldn't automatically read.*processor and graphics.*Steam does not list memory/i);
 
   const partialBenchmarkGap = {
     type: "unknown",
@@ -226,10 +244,10 @@ test("verdict labels, reasons and component messages cover all G2a/G2b states wi
       },
     },
   };
-  assert.equal(unknownCardSummary(incompleteChecks), "✓ RAM · ? CPU & GPU unclear or unverified");
+  assert.equal(unknownCardSummary(incompleteChecks), "✓ RAM · ? CPU & GPU not fully verified");
   assert.deepEqual(componentStatuses(incompleteChecks).map((p) => p.status), ["partial", "partial", "meets"]);
 
   const noSteamSpecs = { type: "unknown", tier: { confidence: { level: "unassessed" }, components: null } };
   assert.equal(unknownCardSummary(noSteamSpecs), "No PC specs published on Steam");
-  assert.equal(unknownCardSummary({ type: "likely", tier: { components: partialSteamGpu.tier.components } }), "");
+  assert.equal(unknownCardSummary({ type: "likely", tier: { components: partialUnparsedGpu.tier.components } }), "");
 });

@@ -1,23 +1,19 @@
 export const number = new Intl.NumberFormat("en-US");
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-const STEAM_SPEC_GAPS = new Set([
-  "no_requirements",
-  "missing_or_unsupported_requirement",
-  "missing_or_conditional_ram_requirement",
-  "unresolved_alternative",
-  "unparsed_cpu_clause",
-  "unparsed_graphics_clause",
-  "unbounded_cpu_family",
-  "unassessed_clock_threshold",
-  "native_platform_not_listed",
-]);
-
 const MISSING_SPEC_EVIDENCE = new Set([
   "no_requirements",
   "missing_or_unsupported_requirement",
   "missing_or_conditional_ram_requirement",
   "native_platform_not_listed",
+]);
+
+const UNPARSED_SPEC_EVIDENCE = new Set([
+  "unresolved_alternative",
+  "unparsed_cpu_clause",
+  "unparsed_graphics_clause",
+  "unbounded_cpu_family",
+  "unassessed_clock_threshold",
 ]);
 
 const COMPONENT_DEFS = [
@@ -49,7 +45,7 @@ export function componentStatuses(game) {
   if (!components) {
     if (game?.type !== "unknown") return [];
     return COMPONENT_DEFS.map(([key, label, shortLabel, prose]) => ({
-      key, label, shortLabel, prose, status: "steam_gap", cause: "steam", missingSpec: true,
+      key, label, shortLabel, prose, status: "steam_gap", cause: "missing", missingSpec: true,
       statusLabel: "Not published on Steam",
     }));
   }
@@ -57,7 +53,7 @@ export function componentStatuses(game) {
     const check = components[key];
     if (!check) {
       return {
-        key, label, shortLabel, prose, status: "steam_gap", cause: "steam", missingSpec: true,
+        key, label, shortLabel, prose, status: "steam_gap", cause: "missing", missingSpec: true,
         statusLabel: "Not listed on Steam",
       };
     }
@@ -82,23 +78,29 @@ export function componentStatuses(game) {
     const leaves = leafChecks(check);
     const unresolvedLeaves = leaves.filter((leaf) => leaf.state === "unknown");
     const inspect = unresolvedLeaves.length ? unresolvedLeaves : leaves;
-    const isSteamGap = inspect.length > 0 && inspect.every((leaf) => STEAM_SPEC_GAPS.has(leaf.evidence));
     const isMissingSpec = inspect.length > 0 && inspect.every((leaf) => MISSING_SPEC_EVIDENCE.has(leaf.evidence));
+    const isUnparsedSpec = !isMissingSpec && inspect.length > 0 && inspect.every((leaf) => UNPARSED_SPEC_EVIDENCE.has(leaf.evidence) || MISSING_SPEC_EVIDENCE.has(leaf.evidence));
     const isUnrecognised = inspect.some((leaf) => leaf.evidence === "missing_or_unrecognized_hardware");
     const isBenchmarkGap = inspect.some((leaf) => leaf.evidence === "no_shared_gaming_benchmark" || leaf.evidence === "rendering_benchmark_only");
 
     if (check.state === "meets" && (check.incomplete || check.capabilityOnly)) {
       return {
         key, label, shortLabel, prose, status: "partial",
-        cause: isSteamGap ? "steam" : "data",
+        cause: isMissingSpec ? "missing" : isUnparsedSpec ? "unparsed" : "data",
         missingSpec: isMissingSpec,
-        statusLabel: isSteamGap ? "Partial · unclear on Steam" : "Partial · needs verification",
+        statusLabel: isUnparsedSpec ? "Partial · spec not recognised" : "Partial · needs verification",
       };
     }
-    if (isSteamGap) {
+    if (isMissingSpec) {
       return {
-        key, label, shortLabel, prose, status: "steam_gap", cause: "steam", missingSpec: isMissingSpec,
-        statusLabel: isMissingSpec ? "Not listed on Steam" : "Unclear on Steam",
+        key, label, shortLabel, prose, status: "steam_gap", cause: "missing", missingSpec: true,
+        statusLabel: "Not listed on Steam",
+      };
+    }
+    if (isUnparsedSpec) {
+      return {
+        key, label, shortLabel, prose, status: "steam_gap", cause: "unparsed", missingSpec: false,
+        statusLabel: "Spec not recognised",
       };
     }
     return {
@@ -124,26 +126,29 @@ export function unknownCardParts(game) {
     const gapText = "Partial check — see Technical evidence";
     return { passed: passed.map((p) => p.shortLabel), gapText, text: gapText };
   }
-  const allSteam = unresolved.every((part) => part.cause === "steam");
-  const allMissing = allSteam && unresolved.every((part) => part.missingSpec);
+  const allMissing = unresolved.every((part) => part.cause === "missing");
+  const allUnparsed = unresolved.every((part) => part.cause === "unparsed");
+  const allSpecGaps = unresolved.every((part) => part.cause === "missing" || part.cause === "unparsed");
   const allData = unresolved.every((part) => part.cause === "data");
   const allUnrecognised = allData && unresolved.every((part) => part.unrecognised);
   const allBenchmark = allData && unresolved.every((part) => part.benchmarkGap);
 
   if (!passed.length && unresolved.length === 3) {
-    const text = allMissing ? "No usable Steam specs published"
-      : allSteam ? "Incomplete Steam specs (CPU, GPU & RAM)"
-        : allUnrecognised ? "Entered hardware not recognised"
-          : "Steam specs incomplete or unverified";
+    const text = allMissing ? "No usable Steam specs listed"
+      : allUnparsed ? "Listed specs not recognised"
+        : allSpecGaps ? "Specs incomplete or not recognised"
+          : allUnrecognised ? "Entered hardware not recognised"
+            : "Specs couldn't be verified";
     return { passed: [], gapText: text, text };
   }
 
   const reason = allMissing ? "not listed on Steam"
-    : allSteam ? "unclear on Steam"
-      : allUnrecognised ? "unrecognised"
-        : allBenchmark ? "no benchmark yet"
-          : allData ? "needs verification"
-            : "unclear or unverified";
+    : allUnparsed ? "spec not recognised"
+      : allSpecGaps ? "not listed or not recognised"
+        : allUnrecognised ? "unrecognised"
+          : allBenchmark ? "no benchmark yet"
+            : allData ? "needs verification"
+              : "not fully verified";
   const gapText = `? ${joinList(unresolved.map((p) => p.shortLabel))} ${reason}`;
   const passedLabels = passed.map((p) => p.shortLabel);
   const text = passedLabels.length
@@ -216,31 +221,34 @@ export function compatibilityReason(game) {
     const passed = parts.filter((part) => part.status === "meets");
     const unresolved = parts.filter((part) => part.status !== "meets" && part.status !== "borderline");
     if (unresolved.length) {
+      const missingParts = unresolved.filter((part) => part.cause === "missing");
+      const unparsedParts = unresolved.filter((part) => part.cause === "unparsed");
+      const dataParts = unresolved.filter((part) => part.cause === "data");
       const unresolvedNames = joinProse(unresolved.map((part) => part.prose));
-      const allSteam = unresolved.every((part) => part.cause === "steam");
-      const allMissing = allSteam && unresolved.every((part) => part.missingSpec);
-      const allData = unresolved.every((part) => part.cause === "data");
       if (passed.length) {
         const passedNames = joinProse(passed.map((part) => part.prose));
         const verb = passed.length === 1 ? "meets" : "meet";
-        if (allMissing) {
+        if (missingParts.length === unresolved.length) {
           return `Your ${passedNames} ${verb} the listed minimum, but Steam does not list ${unresolvedNames} requirements for this game.`;
         }
-        if (allSteam) {
-          return `Your ${passedNames} ${verb} the listed minimum, but Steam does not publish clear ${unresolvedNames} requirements to verify.`;
+        if (unparsedParts.length === unresolved.length) {
+          return `Your ${passedNames} ${verb} the listed minimum, but LowSpec couldn't automatically read the ${unresolvedNames} requirement.`;
         }
-        if (allData) {
+        if (dataParts.length === unresolved.length) {
           return `Your ${passedNames} ${verb} the listed minimum, but ${unresolvedNames} could not be verified for this setup.`;
         }
-        return `Your ${passedNames} ${verb} the listed minimum, but ${unresolvedNames} requirements are incomplete or unverified.`;
+        return `Your ${passedNames} ${verb} the listed minimum, but ${unresolvedNames} requirements could not be verified automatically.`;
       }
-      if (allMissing) {
+      if (missingParts.length === unresolved.length) {
         return `Steam does not list usable ${unresolvedNames} requirements for this game.`;
       }
-      if (allSteam) {
-        return `Steam does not publish complete, verifiable ${unresolvedNames} requirements for this game.`;
+      if (unparsedParts.length === unresolved.length) {
+        return `LowSpec couldn't automatically read the listed ${unresolvedNames} wording for this game.`;
       }
-      return `Not enough verifiable ${unresolvedNames} requirement or hardware evidence to confirm compatibility.`;
+      if (unparsedParts.length && missingParts.length && !dataParts.length) {
+        return `LowSpec couldn't automatically read the listed ${joinProse(unparsedParts.map((p) => p.prose))} wording, and Steam does not list ${joinProse(missingParts.map((p) => p.prose))} requirements for this game.`;
+      }
+      return `LowSpec couldn't automatically verify ${unresolvedNames} requirements for this setup.`;
     }
     return "Some requirements are only partially specified. The available checks are shown in Technical evidence.";
   }

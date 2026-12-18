@@ -551,8 +551,8 @@ function render(data, returning) {
   const switched = data.view !== data.requestedView;
   const notice = $("evidence-notice");
   const nonRecommendedNotes = {
-    all: "Showing all evidence for these filters, including games with incomplete Steam specs or known incompatibilities. Uncertain cards show which parts passed instead of guessing.",
-    unknown: "Showing games with incomplete Steam specs or unverified hardware checks. These are not recommendations — each card shows which parts could be checked.",
+    all: "Showing all evidence for these filters, including uncertain titles and known incompatibilities. Uncertain cards show which parts passed instead of guessing.",
+    unknown: "Showing games with missing, unrecognised, or unverified requirements. These are not recommendations — each card shows which parts could be checked.",
     below: "Showing games with documented hardware incompatibilities. These are not recommended for this setup.",
     estimated: "Showing games where hardware estimates fall below the listed minimum. Actual playability at lower settings is unknown.",
   };
