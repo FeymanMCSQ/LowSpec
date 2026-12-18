@@ -126,3 +126,7 @@ Safi relayed the independent technical audit of `5c55de8` / `ee9c4e1`, requiring
 ## Owner authorisation · G5A · 2026-12-18
 
 Safi separately authorised progression to G5A — Integration and Verification upon completion and verification of the two bounded G4 corrections, with a push to a deployment-disabled review branch for independent audit. No production merge, deployment, spending or G5B authorised.
+
+## G5A · READY_FOR_INDEPENDENT_REVIEW · 2026-12-18
+
+[Implementer handoff for 3ebba23](g5a/HANDOFF.md) on deployment-disabled review branch `reliability/g5a-verification` (with G4 audit corrections verified at `6905a50`). Added machine-readable quality gate (`npm run quality:gate`, [quality-gate.mjs](../../scripts/reliability/quality-gate.mjs)), integrated `--quick` enforcement into [prepare-release.mjs](../../scripts/prepare-release.mjs), and ran full 5-sample matched-protocol latency verification ([quality-gate.json](g5a/quality-gate.json)). `npm run prepare:release` passed 64 Python, 88 Node, quality-gate quick, 30 E2E and 7/8 parity tests (1 intentional skip); G3 ranking and G2b predictions remain untouched. Warm filtered latency median is 212 ms; unfiltered cold/warm medians (2,365 / 1,033 ms vs G0 1,683–1,798 / 411–464 ms) reflect G3's unfiltered ranking join and are flagged for review. Open blockers (`historical_rebuild_mismatch` and `G0-A01`) remain explicitly recorded and unresolved. No production merge, deployment, spend or G5B.
