@@ -37,8 +37,11 @@ CPU_FAMILY = re.compile(r"(?:intel\s+)?(?:core\s*)?i[3579]|(?:amd\s+)?ryzen\s+[3
                         r"(?:intel\s+)?core\s*2\s*(?:duo|quad)|(?:amd\s+)?athlon(?:\s+xp)?|"
                         r"(?:intel\s+)?(?:celeron|pentium(?:\s+[34]|\s+ii|\s+iii|\s+iv)?)", re.I)
 VRAM_ONLY = re.compile(MEMORY_PREFIX + MEMORY + r"\s*\+?" + VRAM_SUFFIX, re.I)
-VRAM_LAST = re.compile(r"(?:\s+with\s+|\s+|\s*\()(" + MEMORY_PREFIX + MEMORY +
-                       r"\s*\+?" + VRAM_SUFFIX + r")\)?$", re.I)
+VRAM_LAST = re.compile(
+    r"(?:\s+with\s+(?:a\s+minimum\s+of\s+)?|\s+@\s*|\s+|\s*\(\s*(?:vram\s+)?)("
+    + MEMORY_PREFIX + MEMORY + r"\s*\+?" + VRAM_SUFFIX + r")\)?$",
+    re.I,
+)
 
 
 def memory_mib(match):
@@ -114,18 +117,41 @@ def directx_constraint(value):
 
 
 def scoped_cpu(value, model):
+    # Strip harmless informational notes like "(MORE DETAILS HERE)" without touching specs.
+    cleaned = re.sub(r"\(\s*more details here\s*\)", "", value, flags=re.I).strip()
     # A named model and an explicit instruction are conjuncts within
     # this branch. Do not attach either to the other alternatives.
-    if INSTRUCTION.search(value):
-        name = INSTRUCTION.sub("", value)
+    if INSTRUCTION.search(cleaned):
+        name = INSTRUCTION.sub("", cleaned)
         name = re.sub(r"\b(?:with|and|supports?|required)\b|[+,()]", "", name, flags=re.I).strip()
         if key := model(name, "cpu"):
-            return {"model": key, "instruction_sets": list(dict.fromkeys(INSTRUCTION.findall(value.lower())))}
-    if generation := GENERATION.search(value):
-        item = cpu_option(GENERATION.sub("", value).strip(), model)
+            return {"model": key, "instruction_sets": list(dict.fromkeys(INSTRUCTION.findall(cleaned.lower())))}
+    if generation := GENERATION.search(cleaned):
+        item = cpu_option(GENERATION.sub("", cleaned).strip(), model)
         if item and "family" in item:
             return {**item, "generation": int(generation[1])}
-    return cpu_option(value, model)
+    item = cpu_option(cleaned, model)
+    if item and item.get("model"):
+        return item
+    # Recover named CPU models wrapped with inline clock/core/thread annotations while preserving explicit thread/core counts.
+    extra = {}
+    candidate = cleaned
+    if m := re.match(r"^(\d{1,2})\s+hardware\s+cpu\s+(threads?|cores?)\s*[-–:]\s*(.+)$", candidate, re.I):
+        extra["threads" if m[2].lower().startswith("thread") else "cores"] = int(m[1])
+        candidate = m[3].strip()
+    candidate = re.sub(r"^\d+(?:[.,]\d+)?\s*(?:ghz|mhz)\s+", "", candidate, flags=re.I)
+    for cm in re.finditer(r"\(\s*(\d{1,2})\s*(?:cpus?|cores?)(?:\s*,\s*(\d{1,2})\s*threads?)?\s*\)", candidate, re.I):
+        extra.setdefault("cores", int(cm[1]))
+        if cm[2]:
+            extra.setdefault("threads", int(cm[2]))
+    candidate = re.sub(r"\(\s*\d{1,2}\s*(?:cpus?|cores?)(?:\s*,\s*\d{1,2}\s*threads?)?\s*\)", "", candidate, flags=re.I)
+    candidate = re.sub(r"\s+@?\s*\d+(?:[.,]\d+)?\s*(?:ghz|mhz)\b", "", candidate, flags=re.I)
+    candidate = re.sub(r"\b(?:quad[- ]?core|dual[- ]?core|hexa[- ]?core|octa[- ]?core)\s+processor\b", "", candidate, flags=re.I)
+    candidate = re.sub(r"\bcpu\b", "", candidate, flags=re.I)
+    candidate = re.sub(r"\s+", " ", candidate).strip(" ,;-")
+    if key := model(candidate, "cpu"):
+        return {"model": key, **extra}
+    return item
 
 
 def gpu_option(value, model):
@@ -154,13 +180,22 @@ def gpu_option(value, model):
         rest = pattern.sub("", rest, count=1)
     if memory and memory.re is GRAPHICS_MEMORY_PREFIX:
         rest = GRAPHICS_MEMORY_PREFIX.sub("", rest, count=1)
-    name = re.sub(r"\b(?:or (?:better|more|higher|greater|faster)|with|and)\b", "", rest).strip(" ,;()")
+    name = re.sub(r"\b(?:or (?:better|more|higher|greater|faster)|with|and|compatible|capable)\b", "", rest).strip(" ,;()")
     remaining_model = model(name, "gpu")
+    trailing_vram = None
+    if not remaining_model and (vm := VRAM_LAST.search(name)):
+        remaining_model = model(name[:vm.start()].strip(), "gpu")
+        if remaining_model:
+            trailing_vram = (memory_threshold(vm[1]), bool(re.search(r"\bdedicated\b", vm[1], re.I)))
     rest = re.sub(r"\b(?:graphics(?: card| adapter)?|gpu|video card|with|support(?:s|ing)?|"
                   r"compatible|capable|card|at least|hardware|and|accelerated|level|minimum|of)\b|[+(),;.-]", "", rest).strip()
     result = {}
     if remaining_model:
         result["model"] = remaining_model
+        if trailing_vram and trailing_vram[0] and not memory:
+            result["vram_mib"] = trailing_vram[0]
+            if trailing_vram[1]:
+                result["dedicated_memory"] = True
         rest = ""
     if memory and (quantity := memory_mib(memory)):
         result["vram_mib"] = quantity
@@ -297,13 +332,34 @@ def alternatives(value, kind, model, scoped=False):
             # text unresolved, without inventing an empty alternative.
             value = re.sub(r"\b(x86(?:[-_]64)?|x64)\s*/\s*(?=(?:x86(?:[-_]64)?|x64)\b)",
                            r"\1 ", value, flags=re.I)
+            if re.search(r"processor\s*\((?:amd|intel)\)\s*:", value, re.I):
+                value = re.sub(r"\s*processor\s*\((?:amd|intel)\)\s*:\s*", " or ", value, flags=re.I).strip()
+                value = re.sub(r"^or\s+", "", value, flags=re.I)
         if "|" in value:
             # A pipe also separates attributes. Never let a model bypass a
             # neighbouring capacity, instruction, core count or clock.
-            items = [parser(EQUIVALENT.sub("", part.strip()).strip(), model) for part in value.split("|")]
-            if not all(item and item.get("model") and not item.get("unparsed") for item in items):
+            raw_pipe_parts = [EQUIVALENT.sub("", part.strip()).strip() for part in value.split("|")]
+            items = [parser(part, model) for part in raw_pipe_parts]
+            if all(item and item.get("model") and not item.get("unparsed") for item in items):
+                value = re.sub(r"\s*\|\s*", " or ", value)
+            else:
+                # Only retain parsed model arms if NO unparsed arm looks like a mandatory attribute
+                # (VRAM, ISA, cores, threads, clock, DX/OpenGL/Vulkan/Shader).
+                valid_models = [item for item in items if item and item.get("model") and not item.get("unparsed")]
+                bad_parts = [part for part, item in zip(raw_pipe_parts, items) if not (item and item.get("model") and not item.get("unparsed"))]
+                has_mandatory_attr = any(
+                    re.search(MEMORY, bp, re.I) or INSTRUCTION.search(bp) or CPU_CORES.search(bp)
+                    or CLOCK.search(bp) or DX_API.search(bp) or DX_FEATURE.search(bp) or GL_API.search(bp) or SHADER.search(bp)
+                    for bp in bad_parts
+                )
+                if len(valid_models) >= 2 and not has_mandatory_attr:
+                    return valid_models, True, False
                 return [], True, kind == "gpu" and bool(re.search(MEMORY, value, re.I))
-            value = re.sub(r"\s*\|\s*", " or ", value)
+        if ";" in value and not re.search(r"\b(?:recommended|if|required for|depending)\b", value, re.I):
+            semi_parts = [EQUIVALENT.sub("", part.strip()).strip() for part in value.split(";") if part.strip()]
+            semi_items = [parser(part, model) for part in semi_parts]
+            if len(semi_parts) >= 2 and all(item and item.get("model") and not item.get("unparsed") for item in semi_items):
+                value = " or ".join(semi_parts)
     if scoped and "/" in value:
         arms = re.split(r"\s+or\s+(?![^()]*\))", value, flags=re.I)
         options = []
@@ -321,12 +377,36 @@ def alternatives(value, kind, model, scoped=False):
         return options, unclear, ambiguous
     # Preserve the historical parser for approved data.
     parts = re.split(r"(?:\s+or\s+|\s*/\s*)(?![^()]*\))", value, flags=re.I)
-    if len(parts) == 1 and "," in value:
+    common_tail = {}
+    if scoped and kind == "gpu" and len(parts) >= 2:
+        # Handle trailing shared VRAM clause like "GTX 1650 Super or RX 5500 XT, with a minimum of 4GB of VRAM".
+        if tm := re.search(r",\s*with\s+(?:a\s+minimum\s+of\s+)?(" + MEMORY_PREFIX + MEMORY + r"\s*\+?" + VRAM_SUFFIX + r")$", parts[-1], re.I):
+            if qty := memory_threshold(tm[1]):
+                common_tail["vram_mib"] = qty
+                if re.search(r"\bdedicated\b", tm[1], re.I):
+                    common_tail["dedicated_memory"] = True
+                parts[-1] = parts[-1][:tm.start()].strip()
+    if scoped and any("," in part for part in parts):
+        expanded = []
+        for part in parts:
+            if "," not in part:
+                expanded.append(part)
+                continue
+            candidates = [item.strip() for item in part.split(",") if item.strip()]
+            listed = [parser(EQUIVALENT.sub("", candidate).strip(), model) for candidate in candidates]
+            if len(candidates) >= 2 and all(item and item.get("model") and not item.get("unparsed") for item in listed):
+                expanded.extend(candidates)
+            else:
+                expanded.append(part)
+        parts = expanded
+    elif len(parts) == 1 and "," in value:
         candidates = [item.strip() for item in value.split(",")]
         listed = [parser(candidate, model) for candidate in candidates]
         if all(item and item.get("model") for item in listed):
             parts = candidates
     options = [parser(EQUIVALENT.sub("", item).strip(), model) for item in parts]
+    if common_tail:
+        options = [{**item, **common_tail} if item else None for item in options]
     # A slash between a standalone VRAM threshold and a different kind of
     # restriction is commonly a conjunction, e.g. "1GB VRAM / DirectX 10+".
     # Match the narrow two-clause form and abstain if the other clause is opaque.

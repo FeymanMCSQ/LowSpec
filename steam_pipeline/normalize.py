@@ -90,20 +90,30 @@ def normalized_text(value):
 @lru_cache(maxsize=16000)
 def model(name, kind):
     value = normalized_text(name).lower()
-    value = re.sub(r"\((?:r|tm)\)|[®™]", "", value).replace("–", "-").replace("‑", "-")
+    value = re.sub(r"\((?:r|tm)\)|[®™]", "", value).replace("–", "-").replace("‑", "-").replace("—", "-")
     value = SPACES.sub(" ", value).strip()
     if kind == "cpu":
         value = re.sub(r"^\d{1,2}(?:st|nd|rd|th) gen ", "", value)
         value = re.sub(r"^intel cpu ", "intel ", value)
+        value = re.sub(r"\bryzen\s*([3579])\s*-?\s*(\d{4}[a-z]*)\b", r"ryzen \1 \2", value)
         value = re.sub(r"\bcore\s*2\s*(duo|quad)\b", r"core 2 \1", value)
         value = re.sub(r"\b(i[3579])\s+[mM](\d{3})\b", r"\1-\2m", value)
+        value = re.sub(r"\b(i[3579])\s*-\s*(\d{3,5}[a-z]*)\b", r"\1-\2", value)
         value = re.sub(r"\b(i[3579])\s+(\d{3,5}[a-z]*)\b", r"\1-\2", value)
         value = re.sub(r"\s+(?:intel|amd)$", "", value)
         value = re.sub(r"(?: @ \d+(?:\.\d+)?\s*(?:ghz|mhz))$", "", value)
         value = re.sub(r" (?:(?:with|w/) (?:amd )?radeon(?: [a-z0-9]+)? graphics|"
                        r"(?:(?:\d+|six|eight|twelve|sixteen)[ -]core )?processor|cpu)$", "", value)
     else:
+        value = re.sub(r"\b(?:gforce|gefoce|gefroce)\b", "geforce", value)
+        value = re.sub(r"\b(?:nividia|nvida)\b", "nvidia", value)
+        value = re.sub(r"\b(?:radoen|readon)\b", "radeon", value)
         value = re.sub(r"^(nvidia|amd|intel) gpu ", r"\1 ", value)
+        value = re.sub(r"^(?:amd|ati)\s+(hd\s*\d{4}[a-z]*|r[579]\s*\d{3}[a-z]*)\b", r"amd radeon \1", value)
+        value = re.sub(r"^(?:nvidia\s+)?(?:geforce\s+)?([89][4568]00)\s*(gt|gts|gtx\+?)\b", r"nvidia geforce \1 \2", value)
+        value = re.sub(r"^(?:nvidia\s+)?geforce\s+(4[678]0|5[5678]0|6[5678]0|7[5678]0|9[5678]0)\b", r"nvidia gtx \1", value)
+        value = re.sub(r"^(?:nvidia\s+)?geforce\s+450\b", "nvidia gts 450", value)
+        value = re.sub(r"\b(gtx|rtx|gt|gts|rx)\s*(\d{3,4})\s*(ti|super)\b", r"\1 \2 \3", value)
         value = re.sub(r"^(nvidia|geforce|nvidia geforce)\s+(\d{3})\s+(gt|gts|gtx|rtx)\b", r"\1 \3 \2", value)
         value = re.sub(r"(?: /pcie/sse2|/pcie/sse2| \(display\))$", "", value)
         value = re.sub(r" (?:mobile|notebook|laptop|\((?:mobile|notebook|laptop)\))$", " laptop gpu", value)
@@ -115,14 +125,42 @@ def model(name, kind):
     return None
 
 
-def parse_memory(value):
+OS_RAM_CLAUSE = re.compile(
+    r"(?:^|[,/;(\s]+)" + MEMORY + RAM_SUFFIX
+    + r"\s*(?:\(?\s*(?:for\s+|on\s+)?(?:win(?:dows)?\s*)?(?:xp|vista|7|8|10|11)(?:\s*/\s*(?:win(?:dows)?\s*)?(?:vista|7|8|10|11))*\s*\)?)",
+    re.I,
+)
+
+
+def parse_memory(value, scoped=False):
     if len(value) > 256:
         return None
-    value = EQUIVALENT.sub("", value).strip()
-    match = re.fullmatch(MEMORY_PREFIX + MEMORY + r"\s*\+?" + RAM_SUFFIX + r"\s*\+?\.?", value, re.I)
-    if not match:
+    cleaned = EQUIVALENT.sub("", value).strip()
+    match = re.fullmatch(MEMORY_PREFIX + MEMORY + r"\s*\+?" + RAM_SUFFIX + r"\s*\+?\.?", cleaned, re.I)
+    if match:
+        return memory_mib(match)
+    if not scoped:
         return None
-    return memory_mib(match)
+    # Unambiguous modern-Windows RAM wrappers: "(64-bit)", "(X GB recommended)", repeated unit typos,
+    # "or more", or explicit XP-vs-Vista/Win7 pairs (always taking the conservative Vista/Win7+ maximum).
+    if re.search(r"\b(?:integrated|shared|vram|video|dedicated|server)\b", cleaned, re.I):
+        return None
+    normalized = re.sub(r"\bgigs?\s+of\s+ram\b", "GB RAM", cleaned, flags=re.I)
+    normalized = re.sub(r"\s*\(\s*64[- ]?bit(?:\s+os)?\s*\)\s*$", "", normalized, flags=re.I)
+    normalized = re.sub(r"\s*\([^()]*\brecommended\b[^()]*\)\s*$", "", normalized, flags=re.I)
+    normalized = re.sub(r"\s+or\s+more\s*$", "", normalized, flags=re.I)
+    normalized = re.sub(r"\b(gb|mb)\s+(?:ram\s+)?\1\s+ram\b", r"\1 RAM", normalized, flags=re.I)
+    normalized = re.sub(r"\bram\s+gb\s+ram\b", "GB RAM", normalized, flags=re.I)
+    match = re.fullmatch(MEMORY_PREFIX + MEMORY + r"\s*\+?" + RAM_SUFFIX + r"\s*\+?\.?", normalized.strip(), re.I)
+    if match:
+        return memory_mib(match)
+    # Explicit legacy OS-versioned pairs like "1GB Memory (2GB on Vista)" or "1.5 GB (Win XP), 2GB (Win Vista/Win 7)".
+    if re.search(r"\b(?:vista|windows\s*7|win\s*7)\b", normalized, re.I) and not re.search(r"\bif\b", normalized, re.I):
+        amounts = [memory_mib(m) for m in re.finditer(MEMORY, normalized, re.I)]
+        amounts = [a for a in amounts if a]
+        if len(amounts) == 2:
+            return max(amounts)
+    return None
 
 
 def tier_texts(minimum, recommended):
@@ -186,7 +224,7 @@ def analyse(text):
 def _parse_fields(text, fields, labelled, scoped=False):
     notes = fields.get("notes", "")
     extra_hardware_conditions = bool(CONDITIONAL_HARDWARE.search(notes))
-    ram = parse_memory(fields.get("ram", ""))
+    ram = parse_memory(fields.get("ram", ""), scoped=scoped)
     if "ram" not in fields and not labelled:
         # Old entries use a comma-separated list. Ignore combined/conditional amounts.
         mentions = list(NAMED_RAM.finditer(text))
@@ -204,8 +242,32 @@ def _parse_fields(text, fields, labelled, scoped=False):
             candidates = [clause.strip() for clause in clauses if re.search(pattern, clause, re.I)]
             if len(candidates) == 1:
                 fields.setdefault(field, candidates[0])
-    cpu, cpu_unparsed, _ = alternatives(fields.get("cpu"), "cpu", model, scoped)
-    gpu, gpu_unparsed, vram_condition = alternatives(fields.get("gpu"), "gpu", model, scoped)
+    cpu_text = fields.get("cpu")
+    gpu_text = fields.get("gpu")
+    transferred_gpu = {}
+    if scoped and cpu_text:
+        # Handle inline "Video: ..." appended onto Processor line (e.g. Warframe) when GPU field is absent.
+        if not gpu_text and (vm := re.search(r"\bvideo\s*:\s*(.+)$", cpu_text, re.I)):
+            gpu_text = vm[1].strip()
+            cpu_text = cpu_text[:vm.start()].strip(" ,;")
+        # Transfer GPU-only Shader Model clauses appended onto CPU via ";" (e.g. Lethal Company) without losing the mandatory check.
+        if ";" in cpu_text:
+            kept_cpu = []
+            for part in cpu_text.split(";"):
+                s = part.strip()
+                if sm := re.fullmatch(r"shader\s+model\s+([2-6](?:\.[0-9])?)[ab]?\s*[+]?", s, re.I):
+                    transferred_gpu["shader_model"] = sm[1]
+                elif s:
+                    kept_cpu.append(s)
+            if transferred_gpu:
+                cpu_text = " ; ".join(kept_cpu)
+    cpu, cpu_unparsed, _ = alternatives(cpu_text, "cpu", model, scoped)
+    gpu, gpu_unparsed, vram_condition = alternatives(gpu_text, "gpu", model, scoped)
+    if transferred_gpu:
+        if gpu:
+            gpu = [{**item, **transferred_gpu} for item in gpu]
+        else:
+            gpu = [transferred_gpu]
     directx = directx_constraint(fields.get("directx", ""))
     if not directx and re.search(r"\bfeature\s*level\b", fields.get("directx", ""), re.I):
         directx["unparsed_feature_level"] = True

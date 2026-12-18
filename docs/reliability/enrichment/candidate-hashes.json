@@ -1,0 +1,14 @@
+{
+  "candidate_titles": 154152,
+  "requirement_groups": 57891,
+  "compatibility_sha256": "f129c283f322b34bf8132ec1acbeb6966eece08d5c4486a6c4340fd5ddf6ad5a",
+  "catalogue_sha256": "67e6d1677e326fc5cd403e9a996cec3f33ad83cdcf05ddc59d71be51edef47a4",
+  "reconciliation_ram_fills": 166,
+  "reconciliation_supersets": 2,
+  "sources_breakdown": {
+    "null": 27580,
+    "nik-davis": 237,
+    "pc-game-benchmarks": 357,
+    "steam-full-market": 125978
+  }
+}

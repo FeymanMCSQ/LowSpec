@@ -1,0 +1,175 @@
+{
+  "g2a_status": {
+    "all_154152_vs_legacy_primary": {
+      "same": 125088,
+      "diff": 29064,
+      "tgt_only": 1,
+      "pub_only": 27580
+    },
+    "all_154152_vs_full_g2a": {
+      "same": 117131,
+      "diff": 37021,
+      "tgt_only": 73,
+      "pub_only": 27580
+    },
+    "p0p1_1696_vs_legacy_primary": {
+      "same": 1596,
+      "diff": 100,
+      "tgt_only": 0,
+      "pub_only": 46
+    },
+    "p0p1_1696_vs_full_g2a": {
+      "same": 1313,
+      "diff": 383,
+      "tgt_only": 3,
+      "pub_only": 46
+    }
+  },
+  "reconciliation": {
+    "xe16": {
+      "total_unknown": 856,
+      "sole_total": 396,
+      "multi_total": 460,
+      "sole": {
+        "parser_gpu": 107,
+        "ambiguous_cpu": 89,
+        "missing_row": 46,
+        "ambiguous_gpu": 37,
+        "missing_gpu": 31,
+        "missing_hw_ref_gpu": 22,
+        "missing_hw_ref_cpu": 22,
+        "parser_cpu": 18,
+        "conservative_threshold_or_extra": 15,
+        "missing_cpu": 5,
+        "missing_capability": 4
+      },
+      "multi_top15": {
+        "ambiguous_cpu+ambiguous_gpu": 102,
+        "parser_cpu+parser_gpu": 92,
+        "ambiguous_cpu+parser_gpu": 89,
+        "ambiguous_cpu+missing_gpu": 24,
+        "ambiguous_cpu+missing_hw_ref_gpu": 20,
+        "ambiguous_cpu+parser_gpu+parser_ram": 19,
+        "missing_cpu+missing_gpu": 18,
+        "missing_cpu+missing_gpu+missing_ram": 11,
+        "ambiguous_gpu+parser_cpu": 10,
+        "ambiguous_cpu+ambiguous_gpu+parser_ram": 9,
+        "missing_hw_ref_gpu+parser_cpu": 7,
+        "parser_gpu+parser_ram": 6,
+        "missing_hw_ref_cpu+parser_gpu": 6,
+        "ambiguous_gpu+missing_cpu": 5,
+        "ambiguous_gpu+parser_ram": 4
+      },
+      "multi_other": 38
+    },
+    "uhd8": {
+      "total_unknown": 799,
+      "sole_total": 340,
+      "multi_total": 459,
+      "sole": {
+        "parser_gpu": 98,
+        "missing_row": 46,
+        "ambiguous_cpu": 46,
+        "ambiguous_gpu": 37,
+        "missing_gpu": 31,
+        "missing_hw_ref_gpu": 25,
+        "missing_capability": 24,
+        "conservative_threshold_or_extra": 14,
+        "missing_hw_ref_cpu": 13,
+        "parser_cpu": 5,
+        "missing_cpu": 1
+      },
+      "multi_top15": {
+        "ambiguous_cpu+ambiguous_gpu": 95,
+        "ambiguous_cpu+parser_gpu": 87,
+        "parser_cpu+parser_gpu": 83,
+        "ambiguous_cpu+missing_gpu": 24,
+        "ambiguous_cpu+missing_hw_ref_gpu": 21,
+        "ambiguous_cpu+parser_gpu+parser_ram": 19,
+        "missing_cpu+missing_gpu": 18,
+        "ambiguous_cpu+missing_capability": 17,
+        "missing_cpu+missing_gpu+missing_ram": 11,
+        "ambiguous_gpu+parser_cpu": 9,
+        "ambiguous_cpu+ambiguous_gpu+parser_ram": 9,
+        "missing_hw_ref_gpu+parser_cpu": 7,
+        "parser_gpu+parser_ram": 6,
+        "missing_hw_ref_cpu+parser_gpu": 6,
+        "ambiguous_gpu+missing_cpu": 5
+      },
+      "multi_other": 42
+    },
+    "hd4": {
+      "total_unknown": 568,
+      "sole_total": 228,
+      "multi_total": 340,
+      "sole": {
+        "parser_gpu": 47,
+        "missing_row": 46,
+        "ambiguous_cpu": 27,
+        "missing_gpu": 26,
+        "ambiguous_gpu": 26,
+        "missing_capability": 18,
+        "missing_hw_ref_gpu": 17,
+        "missing_hw_ref_cpu": 10,
+        "conservative_threshold_or_extra": 8,
+        "parser_ram": 1,
+        "missing_cpu": 1,
+        "parser_cpu": 1
+      },
+      "multi_top15": {
+        "ambiguous_cpu+ambiguous_gpu": 84,
+        "ambiguous_cpu+parser_gpu": 58,
+        "parser_cpu+parser_gpu": 27,
+        "ambiguous_cpu+missing_gpu": 23,
+        "ambiguous_cpu+missing_hw_ref_gpu": 21,
+        "missing_cpu+missing_gpu": 17,
+        "ambiguous_cpu+parser_gpu+parser_ram": 16,
+        "ambiguous_cpu+missing_capability": 13,
+        "ambiguous_cpu+ambiguous_gpu+parser_ram": 12,
+        "missing_cpu+missing_gpu+missing_ram": 11,
+        "ambiguous_gpu+parser_cpu": 6,
+        "ambiguous_gpu+missing_cpu": 4,
+        "ambiguous_gpu+missing_hw_ref_cpu": 4,
+        "missing_hw_ref_gpu+parser_cpu": 4,
+        "ambiguous_cpu+missing_gpu+parser_ram": 4
+      },
+      "multi_other": 36
+    },
+    "union_xe16_uhd8_hd4": {
+      "total_unknown": 932,
+      "sole_total": 431,
+      "multi_total": 501,
+      "sole": {
+        "parser_gpu": 110,
+        "ambiguous_cpu": 96,
+        "missing_row": 46,
+        "ambiguous_gpu": 34,
+        "missing_gpu": 31,
+        "missing_hw_ref_gpu": 28,
+        "missing_capability": 24,
+        "missing_hw_ref_cpu": 20,
+        "parser_cpu": 19,
+        "conservative_threshold_or_extra": 18,
+        "missing_cpu": 5
+      },
+      "multi_top15": {
+        "ambiguous_cpu+ambiguous_gpu": 103,
+        "ambiguous_cpu+parser_gpu": 98,
+        "parser_cpu+parser_gpu": 92,
+        "ambiguous_cpu+missing_hw_ref_gpu": 26,
+        "ambiguous_cpu+missing_gpu": 24,
+        "ambiguous_cpu+parser_gpu+parser_ram": 19,
+        "missing_cpu+missing_gpu": 18,
+        "ambiguous_cpu+ambiguous_gpu+parser_ram": 12,
+        "ambiguous_cpu+missing_capability": 11,
+        "missing_cpu+missing_gpu+missing_ram": 11,
+        "ambiguous_gpu+parser_cpu": 10,
+        "missing_hw_ref_cpu+parser_gpu": 8,
+        "missing_hw_ref_gpu+parser_cpu": 7,
+        "parser_gpu+parser_ram": 6,
+        "ambiguous_cpu+ambiguous_gpu+missing_capability": 5
+      },
+      "multi_other": 51
+    }
+  }
+}
