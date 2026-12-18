@@ -358,6 +358,16 @@ dialog::backdrop { background: var(--shade); }
 .game-compatibility { min-width: 0; border-block: 1px solid var(--line); padding: 10px 0; }
 .game-compatibility > * + * { margin-top: 6px; }
 .game-compatibility .evidence-badge { font-size: 15px; }
+.card-checks { color: var(--muted); font-size: 11.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.card-checks .check-pass { color: var(--positive); font-weight: 650; }
+.component-summary { display: grid; gap: 5px; list-style: none; margin: 8px 0 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); }
+.component-summary li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.component-name { color: var(--text); font-weight: 650; }
+.component-pill { font-size: 12px; font-weight: 620; text-align: end; color: var(--muted); }
+.component-pill.meets { color: var(--positive); }
+.component-pill.borderline, .component-pill.partial { color: var(--caution); }
+.component-pill.below { color: var(--negative); }
+.component-pill.steam_gap, .component-pill.data_gap { color: var(--muted); }
 .compatibility-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
 .copy-status { color: var(--muted); font-size: 12px; }
 .technical-evidence { border-top: 1px solid var(--line); padding-top: 8px; }

@@ -1,5 +1,5 @@
-import { compatibilityReason, evidenceLabels, number, priceText, verdictLabel } from "./verdict.mjs";
-export { compatibilityReason, evidenceLabels, number, priceText, verdictLabel };
+import { compatibilityReason, componentStatuses, evidenceLabels, number, priceText, unknownCardParts, unknownCardSummary, verdictLabel } from "./verdict.mjs";
+export { compatibilityReason, componentStatuses, evidenceLabels, number, priceText, unknownCardParts, unknownCardSummary, verdictLabel };
 const profileKey = "lowspec-selected-profile";
 
 export function create(tag, value, className) {

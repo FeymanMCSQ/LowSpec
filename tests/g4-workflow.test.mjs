@@ -4,7 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { componentMessage } from "../prototype/public/evidence.mjs";
 import { collectGameCsv, collectGameJson, formatDiscordCatalogue, formatDiscordGame } from "../prototype/public/exports.mjs";
-import { compatibilityReason, verdictLabel } from "../prototype/public/verdict.mjs";
+import { compatibilityReason, componentStatuses, unknownCardSummary, verdictLabel } from "../prototype/public/verdict.mjs";
 import { openReleaseDatabase } from "../web/release-database.mjs";
 import { sqliteBinding } from "../web/sqlite-binding.mjs";
 import worker from "../web/worker.mjs";
@@ -184,4 +184,52 @@ test("verdict labels, reasons and component messages cover all G2a/G2b states wi
   assert.match(componentMessage({ state: "below", evidence: "unsupported_instruction_set", required: "AVX2" }), /AVX2/);
   assert.match(componentMessage({ state: "meets", evidence: "listed_opengl_support", required: "4.5" }), /OpenGL 4\.5/);
   assert.match(componentMessage({ state: "unknown", evidence: "unparsed_graphics_clause" }), /Additional graphics wording/);
+
+  // Partial-check card summaries & Steam-vs-data attribution on uncertain titles
+  const partialSteamGpu = {
+    type: "unknown",
+    tier: {
+      confidence: { level: "limited" },
+      components: {
+        cpu: { state: "meets", evidence: "listed_cores" },
+        gpu: { state: "unknown", evidence: "unresolved_alternative" },
+        ram: { state: "meets", evidence: "listed_ram" },
+      },
+    },
+  };
+  assert.equal(unknownCardSummary(partialSteamGpu), "✓ CPU · ✓ RAM · ? GPU unclear on Steam");
+  assert.match(compatibilityReason(partialSteamGpu), /processor and memory meet.*Steam does not publish clear graphics/i);
+
+  const partialBenchmarkGap = {
+    type: "unknown",
+    tier: {
+      confidence: { level: "limited" },
+      components: {
+        cpu: { state: "meets", evidence: "listed_model" },
+        gpu: { state: "unknown", evidence: "no_shared_gaming_benchmark" },
+        ram: { state: "meets", evidence: "listed_ram" },
+      },
+    },
+  };
+  assert.equal(unknownCardSummary(partialBenchmarkGap), "✓ CPU · ✓ RAM · ? GPU no benchmark yet");
+  assert.doesNotMatch(unknownCardSummary(partialBenchmarkGap), /Steam/);
+  assert.match(compatibilityReason(partialBenchmarkGap), /processor and memory meet.*graphics could not be verified/i);
+
+  const incompleteChecks = {
+    type: "unknown",
+    tier: {
+      confidence: { level: "limited" },
+      components: {
+        cpu: { state: "meets", incomplete: true, checks: [{ state: "meets", evidence: "listed_cores" }, { state: "unknown", evidence: "unassessed_clock_threshold" }] },
+        gpu: { state: "meets", incomplete: true, capabilityOnly: true, checks: [{ state: "unknown", evidence: "unassessed_gpu_directx_api" }] },
+        ram: { state: "meets", evidence: "listed_ram" },
+      },
+    },
+  };
+  assert.equal(unknownCardSummary(incompleteChecks), "✓ RAM · ? CPU & GPU unclear or unverified");
+  assert.deepEqual(componentStatuses(incompleteChecks).map((p) => p.status), ["partial", "partial", "meets"]);
+
+  const noSteamSpecs = { type: "unknown", tier: { confidence: { level: "unassessed" }, components: null } };
+  assert.equal(unknownCardSummary(noSteamSpecs), "No PC specs published on Steam");
+  assert.equal(unknownCardSummary({ type: "likely", tier: { components: partialSteamGpu.tier.components } }), "");
 });

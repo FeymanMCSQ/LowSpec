@@ -2,7 +2,7 @@ import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapte
 import { parseDxDiag } from "./dxdiag.mjs";
 import { collectGameCsv, collectGameJson, copyText, formatDiscordCatalogue, saveCsv, saveJson, wireHardwareExports } from "./exports.mjs";
 import {
-  artwork, create, hardwareCoverageNote, number, option, post, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel,
+  artwork, create, hardwareCoverageNote, number, option, post, priceText, readProfile, reviewLine, saveProfile, tagList, unknownCardParts, verdictLabel,
 } from "./game-ui.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -266,7 +266,20 @@ function card(game) {
   facts.append(reviewLine(game.reviews), create("span", priceText(game.priceCents),
     game.priceCents == null ? "price missing" : "price"));
   body.append(title, facts);
-  if (game.type) body.append(create("span", verdictLabel(game), `evidence-badge ${game.type}`));
+  if (game.type) {
+    body.append(create("span", verdictLabel(game), `evidence-badge ${game.type}`));
+    const partial = unknownCardParts(game);
+    if (partial) {
+      const checks = create("p", null, "card-checks");
+      partial.passed.forEach((label, index) => {
+        if (index > 0) checks.append(" · ");
+        checks.append(create("span", `✓ ${label}`, "check-pass"));
+      });
+      if (partial.passed.length) checks.append(" · ");
+      checks.append(create("span", partial.gapText, "check-gap"));
+      body.append(checks);
+    }
+  }
   body.append(tagList(game, 2));
   if (options.gameMetadata) link.append(artwork(game.headerImage, game.name));
   link.append(body);
@@ -538,8 +551,8 @@ function render(data, returning) {
   const switched = data.view !== data.requestedView;
   const notice = $("evidence-notice");
   const nonRecommendedNotes = {
-    all: "Showing all evidence for these filters, including uncertain titles and known incompatibilities. Check each verdict label before deciding.",
-    unknown: "Showing games with uncertain or unassessed evidence. These are not recommendations.",
+    all: "Showing all evidence for these filters, including games with incomplete Steam specs or known incompatibilities. Uncertain cards show which parts passed instead of guessing.",
+    unknown: "Showing games with incomplete Steam specs or unverified hardware checks. These are not recommendations — each card shows which parts could be checked.",
     below: "Showing games with documented hardware incompatibilities. These are not recommended for this setup.",
     estimated: "Showing games where hardware estimates fall below the listed minimum. Actual playability at lower settings is unknown.",
   };

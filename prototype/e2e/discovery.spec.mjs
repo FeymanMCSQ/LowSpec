@@ -273,11 +273,20 @@ test("game-page DxDiag dual-GPU import uses resolved labels and copies Discord s
 
 test("non-recommended compatibility views use mode-specific headings and never say Game recommendations", async ({ page }) => {
   await openExample(page);
+  await expect(page.locator(".game-card .card-checks")).toHaveCount(0);
   await page.getByText("Filters", { exact: true }).click();
   const view = page.getByLabel("Compatibility", { exact: true });
   await view.selectOption("unknown");
   await expect(page.locator("#results-title")).toHaveText("Compatibility unknown");
   await expect(page.locator("#results-title")).not.toHaveText("Game recommendations");
+  await expect(page.locator(".game-card .card-checks").first()).toBeVisible();
+  await page.locator(".game-card .card-link").first().click();
+  await expect(page.locator(".component-summary li")).toHaveCount(3);
+  await expect(page.locator(".component-summary")).toContainText("CPU");
+  await expect(page.locator(".component-summary")).toContainText("Graphics");
+  await expect(page.locator(".component-summary")).toContainText("Memory");
+  await page.getByRole("link", { name: "Browse games", exact: true }).click();
+  await page.getByText("Filters", { exact: true }).click();
   await page.getByLabel("System memory").selectOption("2");
   await page.getByRole("button", { name: "Find games" }).click();
   await view.selectOption("below");

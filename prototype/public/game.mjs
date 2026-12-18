@@ -1,5 +1,5 @@
 import { componentMessage, details } from "./evidence.mjs";
-import { artwork, compatibilityReason, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
+import { artwork, compatibilityReason, componentStatuses, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { copyText, formatDiscordGame, wireHardwareExports } from "./exports.mjs";
@@ -34,6 +34,21 @@ function compatibility(game, sample) {
   section.append(create("p", verdictLabel(game), `evidence-badge ${game.type}`),
     create("p", `${game.profile.cpu} · ${game.profile.gpu} · ${game.profile.ram} GiB RAM`, "game-specs"));
   section.append(create("p", compatibilityReason(game), "form-note"));
+  const parts = componentStatuses(game);
+  if (parts.length) {
+    const list = create("ul", null, "component-summary");
+    list.setAttribute("aria-label", "Component compatibility checks");
+    const icons = { meets: "✓", partial: "~", borderline: "~", below: "✕", steam_gap: "?", data_gap: "?" };
+    for (const part of parts) {
+      const item = create("li");
+      item.append(
+        create("span", part.label, "component-name"),
+        create("span", `${icons[part.status] || "?"} ${part.statusLabel}`, `component-pill ${part.status}`),
+      );
+      list.append(item);
+    }
+    section.append(list);
+  }
   const coverage = hardwareCoverageNote(game.profile);
   if (coverage) section.append(create("p", coverage, "form-note"));
   const actions = create("div", null, "compatibility-actions");
