@@ -93,3 +93,9 @@ Safi relayed acceptance of the [76e2147 implementation and Worth trying trade-of
 ## G3 · READY_FOR_INDEPENDENT_REVIEW · 2026-12-18
 
 [Implementer evidence for 3fcf091](g3/HANDOFF.md). Two isolated AI judges agreed on 108 of 115 grades. Precision and NDCG improved at 10 and 20 on both exposed prompts. Lower actionable share and diversity at 20 require review. No independent verdict yet.
+
+## Owner-directed production release · 2026-12-18
+
+Safi instructed a push and deployment through G3. Main advanced from `13984c39a024fa756dcd559a1f8a3b920aa7ba94` to [e361bc3](https://github.com/FeymanMCSQ/LowSpec/commit/e361bc3f11cc9b39fd26f3b27c6a205812a50a7c). [Production](https://lowspec-azure.vercel.app/release.json) matched the commit, approved snapshot `921589ebd591759d3b42c295` (154,152 titles), bundle `eeeb7a5144e99a2ad43e6c6f1086605fcc70a0df09cae99436d02ea033264166` and frontend `edbf121b80abac8d6bccd2e70cb9af1d1e1f6ea35370899ef706b2acf0ffb0e0`.
+
+`npm run prepare:release` passed 64 Python, 84 Node, 26 browser and five parity tests. `npm run prepare:release -- --live` passed five parity tests including desktop and mobile. Both skipped the duplicate mobile API run. [C001 Best Match and four C002 sorts](g3/coverage.json) matched live totals, first five IDs and page eligibility. No rollback indicated. The approved catalogue was reused. Preserve the historical rebuild discrepancy and all outstanding empirical and independent review requirements.
