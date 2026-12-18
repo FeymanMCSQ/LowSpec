@@ -11,6 +11,7 @@
     "deploy:staging": "wrangler deploy",
     "prepare:data": "python -m prototype.prepare_metadata",
     "prepare:release": "node --experimental-sqlite scripts/prepare-release.mjs",
+    "quality:gate": "node --experimental-sqlite scripts/reliability/quality-gate.mjs",
     "test": "node --experimental-sqlite --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "test:parity": "playwright test --config playwright.parity.config.mjs"

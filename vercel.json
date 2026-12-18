@@ -6,7 +6,9 @@
       "reliability/g2a-requirements": false,
       "reliability/g2b-prediction": false,
       "reliability/g3-discovery": false,
-      "reliability/g4-workflow": false
+      "reliability/g4-workflow": false,
+      "reliability/g5a-integration": false,
+      "reliability/g5a-verification": false
     }
   },
   "framework": null,

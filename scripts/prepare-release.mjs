@@ -154,6 +154,7 @@ async function prepare(rebuild, genresOnly = false) {
     if (rebuild && !missingPrivate) verifyInputs(directory, privatePath, approval);
     run(python, ["-m", "unittest", "discover", "-s", "tests"], { PYTHONUTF8: "1" });
     run(process.execPath, [...process.execArgv, "--test", "tests/*.test.mjs"], { LOWSPEC_RELEASE_DIR: directory });
+    run(process.execPath, [...process.execArgv, "scripts/reliability/quality-gate.mjs", "--quick"], { LOWSPEC_RELEASE_DIR: directory });
     run(process.execPath, [playwright, "test"], browserEnv());
     parity(directory, privateDatabase);
 
