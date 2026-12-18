@@ -111,6 +111,10 @@ The [final conditional pass](AUDIT_LOG.md) supersedes the pending status above. 
 - **C1, C001, C002 and G0-A01** — [Development replay](g2b/HANDOFF.md) expands qualified coverage with one new false positive. Strict recall, the reported Outlast 2 disagreement and independent iGPU validation remain unresolved. No customer or production verification.
 - **C2** — Candidate preserves the runs in all three measured groups. Two straddle the threshold. The approved cache retains legacy single observations. Await review and separately authorised data refresh.
 
+## G3 review · 2026-12-18
+
+**D1, D2 and C002** — [Discovery evidence](g3/HANDOFF.md) covers combined preferences, dates, rankings and exhaustive retrieval. Assess the change in compatibility mix, lower group diversity at 20 and non-game software among popular results. Independent human usefulness and gameplay precision are unresolved. Favourite similarity remains out of scope.
+
 ## Ongoing intake
 
 Append an anonymous ID, configuration, preferences, expected and observed behaviour, release marker if known, permissions, sanitised evidence and reproduction, severity, affected subsystem, hypotheses, confirmed cause, regression ID, assigned gate, correction and production verification status. Never attach raw reports, identifying data or private correspondence. Reproduce recurring and consequential cases, search for affected cohorts and measure before and after. Record review separately and only close after authorised production verification. Escalate priority changes to Safi.

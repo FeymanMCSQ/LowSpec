@@ -1,11 +1,9 @@
-# G3 — IN PROGRESS
+# G3 — READY_FOR_INDEPENDENT_REVIEW
 
-2026-12-18 · G2b implementation [conditionally accepted](AUDIT_LOG.md). Prediction stays at 76e2147. Safi authorised G3, two isolated blind AI judges and a review push with deployment disabled.
+2026-12-18 · [Frozen candidate 3fcf091 and evidence](g3/HANDOFF.md) on `reliability/g3-discovery`. G2b received a conditional implementation pass. Its prediction logic stays fixed.
 
-Freeze two exposed queries (sandbox character progression and survival crafting), first 20 per ordering on the same eligible pool, and include obscure and popular controls. Compare G0, G2b, volume, smoothed sentiment, log volume blend and Best Match. Require higher macro precision and NDCG at 10 and 20, no loss of pooled recall, useful-query rate or assessed coverage and flag any diversity loss. Independent human relevance and gameplay evidence remain open.
+Safi authorised G3, two isolated AI judges and a review push with deployment disabled. Relevance improved on two exposed requests. Await review of lower diversity and actionable share. No human generalisation claim.
 
-The two judges agreed on 108/115 cases. Adjudication and scoring are complete. Review the lower actionable share and diversity. Exhaustive pagination and local release checks passed.
-
-Keep previous holdouts closed. No G4, deployment, production merge or spend. Preserve the historical release blocker.
+Keep both historical holdouts closed. Preserve C002, gameplay calibration, G0-A01 and the [historical release blocker](g2a/history.json). No G4, production merge, deployment or spending.
 
 At session start and after compaction read [AGENTS](../../AGENTS.md), the [product specification](../PRODUCT_SPEC.md), [roadmap](ROADMAP.md), this file and open [audit findings](AUDIT_LOG.md). Check Safi’s authorisation and the [evaluation protocol](../RECOMMENDATION_EVALUATION.md) before resuming.

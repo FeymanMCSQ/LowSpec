@@ -1,0 +1,306 @@
+{
+  "build": {
+    "likely": {
+      "n": 20,
+      "prior": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 0,
+          "precision": 0.0,
+          "relevantInPool": 1,
+          "poolRecall": 0.0,
+          "dcg": 1.6781011840945605,
+          "idealDcg": 10.543559338088345,
+          "ndcg": 0.159158888406163
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 1,
+          "precision": 0.05,
+          "relevantInPool": 1,
+          "poolRecall": 1.0,
+          "dcg": 4.825859915274635,
+          "idealDcg": 10.543559338088345,
+          "ndcg": 0.45770690528020613
+        }
+      ],
+      "best": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 1,
+          "precision": 0.1,
+          "relevantInPool": 1,
+          "poolRecall": 1.0,
+          "dcg": 9.210311900496617,
+          "idealDcg": 10.543559338088345,
+          "ndcg": 0.8735486380983881
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 1,
+          "precision": 0.05,
+          "relevantInPool": 1,
+          "poolRecall": 1.0,
+          "dcg": 9.970362521492069,
+          "idealDcg": 10.543559338088345,
+          "ndcg": 0.9456353591594427
+        }
+      ],
+      "volume": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 1,
+          "precision": 0.1,
+          "relevantInPool": 1,
+          "poolRecall": 1.0,
+          "dcg": 8.648619693110161,
+          "idealDcg": 10.543559338088345,
+          "ndcg": 0.8202751476787576
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 1,
+          "precision": 0.05,
+          "relevantInPool": 1,
+          "poolRecall": 1.0,
+          "dcg": 9.680024640366616,
+          "idealDcg": 10.543559338088345,
+          "ndcg": 0.9180983698168956
+        }
+      ]
+    },
+    "borderline": {
+      "n": 43,
+      "prior": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 3,
+          "precision": 0.3,
+          "relevantInPool": 19,
+          "poolRecall": 0.15789473684210525,
+          "dcg": 5.8953946051932045,
+          "idealDcg": 30.648656061346866,
+          "ndcg": 0.19235409844375828
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 5,
+          "precision": 0.25,
+          "relevantInPool": 19,
+          "poolRecall": 0.2631578947368421,
+          "dcg": 9.27213855085623,
+          "idealDcg": 37.68344269545846,
+          "ndcg": 0.2460533828023545
+        }
+      ],
+      "best": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 8,
+          "precision": 0.8,
+          "relevantInPool": 19,
+          "poolRecall": 0.42105263157894735,
+          "dcg": 22.010448748317227,
+          "idealDcg": 30.648656061346866,
+          "ndcg": 0.7181537978128876
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 17,
+          "precision": 0.85,
+          "relevantInPool": 19,
+          "poolRecall": 0.8947368421052632,
+          "dcg": 32.97318250278002,
+          "idealDcg": 37.68344269545846,
+          "ndcg": 0.8750045150931469
+        }
+      ],
+      "volume": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 6,
+          "precision": 0.6,
+          "relevantInPool": 19,
+          "poolRecall": 0.3157894736842105,
+          "dcg": 13.94577758378135,
+          "idealDcg": 30.648656061346866,
+          "ndcg": 0.4550208516767341
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 8,
+          "precision": 0.4,
+          "relevantInPool": 19,
+          "poolRecall": 0.42105263157894735,
+          "dcg": 17.76566281436141,
+          "idealDcg": 37.68344269545846,
+          "ndcg": 0.4714447922907663
+        }
+      ]
+    }
+  },
+  "craft": {
+    "borderline": {
+      "n": 37,
+      "prior": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 5,
+          "precision": 0.5,
+          "relevantInPool": 29,
+          "poolRecall": 0.1724137931034483,
+          "dcg": 12.552554341697215,
+          "idealDcg": 31.804915366618417,
+          "ndcg": 0.39467340808811074
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 13,
+          "precision": 0.65,
+          "relevantInPool": 29,
+          "poolRecall": 0.4482758620689655,
+          "dcg": 24.925006756467674,
+          "idealDcg": 49.28187867346458,
+          "ndcg": 0.5057641353654063
+        }
+      ],
+      "best": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 10,
+          "precision": 1.0,
+          "relevantInPool": 29,
+          "poolRecall": 0.3448275862068966,
+          "dcg": 31.804915366618417,
+          "idealDcg": 31.804915366618417,
+          "ndcg": 1.0
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 20,
+          "precision": 1.0,
+          "relevantInPool": 29,
+          "poolRecall": 0.6896551724137931,
+          "dcg": 44.404882160937696,
+          "idealDcg": 49.28187867346458,
+          "ndcg": 0.901038746009639
+        }
+      ],
+      "volume": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 10,
+          "precision": 1.0,
+          "relevantInPool": 29,
+          "poolRecall": 0.3448275862068966,
+          "dcg": 31.804915366618417,
+          "idealDcg": 31.804915366618417,
+          "ndcg": 1.0
+        },
+        {
+          "k": 20,
+          "returned": 20,
+          "hits": 20,
+          "precision": 1.0,
+          "relevantInPool": 29,
+          "poolRecall": 0.6896551724137931,
+          "dcg": 46.163672623147896,
+          "idealDcg": 49.28187867346458,
+          "ndcg": 0.9367271270038725
+        }
+      ]
+    },
+    "likely": {
+      "n": 15,
+      "prior": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 8,
+          "precision": 0.8,
+          "relevantInPool": 10,
+          "poolRecall": 0.8,
+          "dcg": 16.153423200331556,
+          "idealDcg": 23.87710326084444,
+          "ndcg": 0.6765235725566935
+        },
+        {
+          "k": 20,
+          "returned": 15,
+          "hits": 10,
+          "precision": 0.5,
+          "relevantInPool": 10,
+          "poolRecall": 1.0,
+          "dcg": 19.3822199991266,
+          "idealDcg": 24.688933895960083,
+          "ndcg": 0.7850569846719126
+        }
+      ],
+      "best": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 10,
+          "precision": 1.0,
+          "relevantInPool": 10,
+          "poolRecall": 1.0,
+          "dcg": 22.749589869027115,
+          "idealDcg": 23.87710326084444,
+          "ndcg": 0.9527784681625803
+        },
+        {
+          "k": 20,
+          "returned": 15,
+          "hits": 10,
+          "precision": 0.5,
+          "relevantInPool": 10,
+          "poolRecall": 1.0,
+          "dcg": 23.55472899391538,
+          "idealDcg": 24.688933895960083,
+          "ndcg": 0.9540601912247698
+        }
+      ],
+      "volume": [
+        {
+          "k": 10,
+          "returned": 10,
+          "hits": 9,
+          "precision": 0.9,
+          "relevantInPool": 10,
+          "poolRecall": 0.9,
+          "dcg": 22.11154632832403,
+          "idealDcg": 23.87710326084444,
+          "ndcg": 0.9260564854441239
+        },
+        {
+          "k": 20,
+          "returned": 15,
+          "hits": 10,
+          "precision": 0.5,
+          "relevantInPool": 10,
+          "poolRecall": 1.0,
+          "dcg": 23.41230809221799,
+          "idealDcg": 24.688933895960083,
+          "ndcg": 0.9482915783596881
+        }
+      ]
+    }
+  }
+}

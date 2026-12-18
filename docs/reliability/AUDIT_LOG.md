@@ -89,3 +89,7 @@ Safi relayed the final independent verdict on [0a56a96](g2a/slashes/HANDOFF.md) 
 ## G2b · CONDITIONAL PASS on implementation · 2026-12-18
 
 Safi relayed acceptance of the [76e2147 implementation and Worth trying trade-off](g2b/HANDOFF.md). Gameplay calibration, C002, G0-A01 and the historical release blocker remain outstanding. Safi separately authorised G3 only, with fixed predictions, two isolated blind AI reviewers and a review branch with deployment disabled.
+
+## G3 · READY_FOR_INDEPENDENT_REVIEW · 2026-12-18
+
+[Implementer evidence for 3fcf091](g3/HANDOFF.md). Two isolated AI judges agreed on 108 of 115 grades. Precision and NDCG improved at 10 and 20 on both exposed prompts. Lower actionable share and diversity at 20 require review. No independent verdict yet.

@@ -1,0 +1,168 @@
+{
+  "snapshot": "921589ebd591759d3b42c295",
+  "checkedDatesAndReviews": 154152,
+  "checks": [
+    {
+      "id": "browse",
+      "view": "all",
+      "genre": "",
+      "sort": "newest",
+      "size": 10000,
+      "pages": 16,
+      "n": 154152,
+      "sha256": "4617a381b71eddb8b7b403fb7db9ebc29759ffe826793ffa78dc3b7d0d0b4530",
+      "first": [
+        4199870,
+        4371490,
+        4591820,
+        4763810,
+        4811390
+      ]
+    },
+    {
+      "id": "xe16",
+      "view": "best",
+      "genre": "Sandbox",
+      "sort": "best",
+      "fromYear": "",
+      "size": 24,
+      "pages": 13,
+      "n": 310,
+      "sha256": "0bc2b291c707f6f0b618ea670a17af397f7cdc0aec726b1058f575a50ce64810",
+      "first": [
+        105600,
+        1621690,
+        1589120,
+        211820,
+        254200
+      ]
+    },
+    {
+      "id": "xe16",
+      "view": "best",
+      "genre": "Crafting",
+      "sort": "best",
+      "fromYear": "",
+      "size": 24,
+      "pages": 7,
+      "n": 149,
+      "sha256": "eff060edfcf0ab93a5e931a4d3722e943be11037bdef7e6070c8b0a16fe41b8e",
+      "first": [
+        1579340,
+        105600,
+        391730,
+        264710,
+        1621690
+      ]
+    },
+    {
+      "id": "C001",
+      "view": "best",
+      "genre": "",
+      "sort": "best",
+      "fromYear": "",
+      "size": 1000,
+      "pages": 16,
+      "n": 15717,
+      "sha256": "e8638c4904b7aea21791dc4ee1925564e2ff43220a9fc11015849b2a78bb1682",
+      "first": [
+        833360,
+        1513090,
+        780390,
+        3473760,
+        2963100
+      ]
+    },
+    {
+      "id": "C002",
+      "view": "all",
+      "genre": "",
+      "sort": "popular",
+      "fromYear": "",
+      "size": 10000,
+      "pages": 16,
+      "n": 154152,
+      "sha256": "e220ce463c3729f0c2a6484a3c02f654af23a2eb3ae139a102a9347de4ac011c",
+      "first": [
+        730,
+        570,
+        578080,
+        271590,
+        105600
+      ]
+    },
+    {
+      "id": "C002",
+      "view": "best",
+      "genre": "",
+      "sort": "popular",
+      "fromYear": "",
+      "size": 1000,
+      "pages": 19,
+      "n": 18638,
+      "sha256": "cc91ad76b9fe7e1b52980f6dd83f0b6c857942dc491ecfff4801ca9365c0fa41",
+      "first": [
+        105600,
+        431960,
+        413150,
+        227300,
+        322330
+      ]
+    },
+    {
+      "id": "C002",
+      "view": "best",
+      "genre": "",
+      "sort": "rated",
+      "fromYear": "",
+      "size": 1000,
+      "pages": 19,
+      "n": 18638,
+      "sha256": "8de44f640e41749383e3616f4d952b755a2669c003fea365845d538e07d22238",
+      "first": [
+        2070550,
+        1089980,
+        620,
+        1118200,
+        413150
+      ]
+    },
+    {
+      "id": "C002",
+      "view": "best",
+      "genre": "",
+      "sort": "newest",
+      "fromYear": "2020",
+      "size": 1000,
+      "pages": 12,
+      "n": 11721,
+      "sha256": "48a5fb068f8c1f989cdbbec380fe563dabf235f002dea77d905754b1ad021173",
+      "first": [
+        2698140,
+        3788110,
+        3911720,
+        4359360,
+        1802240
+      ]
+    },
+    {
+      "id": "C002",
+      "view": "best",
+      "genre": "",
+      "sort": "gems",
+      "fromYear": "",
+      "size": 1000,
+      "pages": 19,
+      "n": 18638,
+      "sha256": "55198605ad7f7ab895e4087e230467cda02809fafdb71d7a298c6b18cca123b1",
+      "first": [
+        1668190,
+        2857730,
+        2781210,
+        2769210,
+        2736480
+      ]
+    }
+  ],
+  "exactFailure": 4000
+}
