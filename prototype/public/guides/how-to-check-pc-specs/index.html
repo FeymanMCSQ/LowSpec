@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#271d30">
+  <title>How to Check Your PC Specs on Windows 10 &amp; 11 (In 10 Seconds) | LowSpec</title>
+  <meta name="description" content="Fastest way to check your CPU, GPU, and RAM on Windows 10 or 11 using DxDiag or Task Manager — and instantly see which of 154,000+ Steam games your PC can run.">
+  <link rel="canonical" href="https://lowspecgames.com/guides/how-to-check-pc-specs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LowSpec">
+  <meta property="og:title" content="How to Check Your PC Specs on Windows 10 &amp; 11 (In 10 Seconds) | LowSpec">
+  <meta property="og:description" content="Fastest way to check your CPU, GPU, and RAM on Windows 10 or 11 using DxDiag or Task Manager — and instantly see which of 154,000+ Steam games your PC can run.">
+  <meta property="og:url" content="https://lowspecgames.com/guides/how-to-check-pc-specs/">
+  <meta property="og:image" content="https://lowspecgames.com/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Check Your PC Specs on Windows 10 &amp; 11 (In 10 Seconds) | LowSpec">
+  <meta name="twitter:description" content="Fastest way to check your CPU, GPU, and RAM on Windows 10 or 11 using DxDiag or Task Manager — and instantly see which of 154,000+ Steam games your PC can run.">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LowSpec","item":"https://lowspecgames.com/"},{"@type":"ListItem","position":2,"name":"How to Check PC Specs","item":"https://lowspecgames.com/guides/how-to-check-pc-specs/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"How to Check Your PC Specs on Windows 10 & 11 with DxDiag","description":"Find your exact CPU, GPU, and RAM on Windows in 10 seconds with zero downloads.","step":[{"@type":"HowToStep","name":"Open Run","text":"Press Windows + R on your keyboard."},{"@type":"HowToStep","name":"Launch DxDiag","text":"Type dxdiag and press Enter."},{"@type":"HowToStep","name":"Read CPU and RAM","text":"Under the System tab, read Processor and Memory."},{"@type":"HowToStep","name":"Read GPU","text":"Open the Display tab (and Render tab if present) to read your exact graphics chip name."},{"@type":"HowToStep","name":"Optional: Save for LowSpec","text":"Click Save All Information to save DxDiag.txt and drop it into LowSpec to check 154,152 Steam games locally."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the fastest way to check PC specs on Windows 10 and 11?","acceptedAnswer":{"@type":"Answer","text":"Press Windows + R, type dxdiag, and press Enter. The System tab shows your exact processor (CPU) and memory (RAM), and the Display tab shows your exact graphics card (GPU)."}},{"@type":"Question","name":"Is DxDiag safe to run?","acceptedAnswer":{"@type":"Answer","text":"Yes. DxDiag (DirectX Diagnostic Tool) is built directly into Windows by Microsoft — you do not need to download any third-party software or .exe scanner."}},{"@type":"Question","name":"Why does my laptop show two graphics cards in DxDiag?","acceptedAnswer":{"@type":"Answer","text":"Many laptops have an integrated GPU (like Intel UHD or AMD Radeon) for battery life plus a dedicated GPU (like NVIDIA GeForce GTX/RTX) for gaming. Check both Display 1 and Display 2 (or Render) tabs — when checking games on LowSpec, pick the faster dedicated GPU."}},{"@type":"Question","name":"How do I know which Steam games my specs can run?","acceptedAnswer":{"@type":"Answer","text":"Click 'Save All Information...' inside DxDiag to save DxDiag.txt, then drop that text file into LowSpec's 'Import Windows specs' button. It stays 100% in your browser and filters 154,152 Steam games for your exact hardware."}}]}]</script>
+  <link rel="icon" href="/assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/guide.css">
+  <script type="module" src="/guide.mjs"></script>
+</head>
+<body data-guide-slug="guides/how-to-check-pc-specs">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="LowSpec home"><span class="brand-mark" aria-hidden="true"><i></i></span>LowSpec</a>
+      <a class="header-link" href="/#hardware">Check your PC specs</a>
+    </div>
+  </header>
+  <main class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">LowSpec</a> <span aria-hidden="true">/</span> <span>How to Check PC Specs</span>
+    </nav>
+
+    <section class="guide-hero">
+      <h1>How to Check Your PC Specs on Windows 10 &amp; 11</h1>
+      <div class="guide-tldr"><strong>Quickest method (10 seconds, zero downloads):</strong> Press <kbd>Windows</kbd> + <kbd>R</kbd>, type <code>dxdiag</code>, and press <kbd>Enter</kbd>. Read your <strong>Processor</strong> and <strong>Memory</strong> on the first tab, then click <strong>Display</strong> to see your exact graphics card.</div>
+      <p class="guide-summary">You never need to download a sketchy scanner app just to see what's inside your laptop. Windows already includes three built-in ways to check your specs — and if you want to see which Steam games your PC can actually run, you can drop your <code>DxDiag.txt</code> straight into LowSpec locally in your browser.</p>
+      <div class="guide-cta-row">
+        <a class="primary" href="/#hardware" data-cta="hero_check_specs">Check which Steam games your PC can run &rarr;</a>
+        <a class="secondary" href="/guides/is-can-you-run-it-safe/" data-cta="hero_cyri_safe">Is Can You Run It safe?</a>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Method 1: Use DxDiag (Best for Gaming &amp; Auto-Import)</h2>
+      <p>DxDiag is Microsoft's built-in DirectX Diagnostic Tool. It shows the exact GPU model name (not just generic "Intel HD Graphics") and DirectX version.</p>
+      <ol class="guide-steps">
+        <li>Press <kbd>Windows</kbd> + <kbd>R</kbd> on your keyboard to open the Run box.</li>
+        <li>Type <code>dxdiag</code> and press <kbd>Enter</kbd>. (If it asks about checking digital signatures, click <strong>Yes</strong>.)</li>
+        <li>On the <strong>System</strong> tab, note your <strong>Processor</strong> (e.g. <em>Intel Core i5-8250U</em>) and <strong>Memory</strong> (e.g. <em>8192MB RAM = 8 GB</em>).</li>
+        <li>Click the <strong>Display</strong> tab (and <strong>Display 2 / Render</strong> if your laptop has two GPUs) and read the <strong>Name</strong> line (e.g. <em>Intel UHD Graphics 620</em> or <em>NVIDIA GeForce GTX 1050</em>).</li>
+        <li><strong>Shortcut:</strong> Click <strong>Save All Information…</strong> to save <code>DxDiag.txt</code>, open <a href="/#hardware">LowSpec</a>, click <strong>Import Windows specs</strong>, and drop the file in. Your specs stay in your browser — nothing is uploaded — and LowSpec instantly checks all 154,152 Steam games.</li>
+      </ol>
+      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+        <a class="primary" href="/#hardware" data-cta="mid_dxdiag_import">Import your DxDiag.txt into LowSpec &rarr;</a>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Method 2: Task Manager (Best for Checking RAM Speed &amp; GPU Live)</h2>
+      <p>Want to check if your laptop has 1 RAM stick or 2 (dual-channel matters a lot for integrated graphics)?</p>
+      <ol class="guide-steps">
+        <li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> to open Task Manager.</li>
+        <li>Click the <strong>Performance</strong> tab (the graph icon on the left).</li>
+        <li>Click <strong>CPU</strong> (top right shows exact model), <strong>Memory</strong> (shows total GB and <em>Slots used: 1 of 2</em> vs <em>2 of 2</em>), and <strong>GPU 0 / GPU 1</strong> (shows exact graphics model and Dedicated vs Shared GPU memory).</li>
+      </ol>
+    </section>
+
+    <section class="guide-section">
+      <h2>Method 3: Windows Settings (Quickest for CPU &amp; RAM Only)</h2>
+      <p>Open <strong>Settings &rarr; System &rarr; About</strong>. You'll see <strong>Processor</strong> and <strong>Installed RAM</strong> right away. Note: Settings does <em>not</em> show your graphics card, so use DxDiag or Task Manager for gaming.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>What Each Spec Actually Means for Low-Spec Gaming</h2>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Spec</th><th>What to Look For</th><th>Why It Matters on Low-End PCs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Graphics (GPU)</strong></td><td>Integrated (Intel HD/UHD/Iris Xe, AMD Vega) vs Dedicated (GTX/RTX/RX)</td><td>Biggest gaming bottleneck. Older Intel HD 4000 lacks Vulkan and caps at OpenGL 4.0.</td></tr>
+          <tr><td><strong>System Memory (RAM)</strong></td><td>4 GB, 8 GB, or 16 GB (and 1 stick vs 2 sticks)</td><td>Hard pass/fail limit. Integrated GPUs share your RAM — 2 sticks (dual-channel) boosts FPS noticeably.</td></tr>
+          <tr><td><strong>Processor (CPU)</strong></td><td>Core i3/i5/i7 generation (e.g. <strong>8</strong>250U = 8th gen), Ryzen 3/5/7, or Celeron</td><td>Determines core count, clock speed, and required instruction sets (like AVX2 in newer games).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section guide-faq">
+      <h2>Frequently Asked Questions</h2>
+      <details><summary>What is the fastest way to check PC specs on Windows 10 and 11?</summary><p>Press Windows + R, type dxdiag, and press Enter. The System tab shows your exact processor (CPU) and memory (RAM), and the Display tab shows your exact graphics card (GPU).</p></details>
+      <details><summary>Is DxDiag safe to run?</summary><p>Yes. DxDiag (DirectX Diagnostic Tool) is built directly into Windows by Microsoft — you do not need to download any third-party software or .exe scanner.</p></details>
+      <details><summary>Why does my laptop show two graphics cards in DxDiag?</summary><p>Many laptops have an integrated GPU (like Intel UHD or AMD Radeon) for battery life plus a dedicated GPU (like NVIDIA GeForce GTX/RTX) for gaming. Check both Display 1 and Display 2 (or Render) tabs — when checking games on LowSpec, pick the faster dedicated GPU.</p></details>
+      <details><summary>How do I know which Steam games my specs can run?</summary><p>Click 'Save All Information...' inside DxDiag to save DxDiag.txt, then drop that text file into LowSpec's 'Import Windows specs' button. It stays 100% in your browser and filters 154,152 Steam games for your exact hardware.</p></details>
+    </section>
+
+    <section class="guide-section">
+      <h2>Popular Hardware Game Lists</h2>
+      <div class="guide-related">
+        <a href="/games-for/intel-uhd-620/">Intel UHD 620</a>
+        <a href="/games-for/intel-iris-xe/">Intel Iris Xe</a>
+        <a href="/games-for/intel-hd-4000/">Intel HD 4000</a>
+        <a href="/games-for/amd-radeon-vega-8/">Radeon Vega 8</a>
+        <a href="/games-for/4gb-ram-laptop/">4GB RAM Laptops</a>
+        <a href="/games-for/8gb-ram-laptop/">8GB RAM Laptops</a>
+        <a href="/games-for/low-end-pc/">Low-End PC Games</a>
+        <a href="/games-for/free-multiplayer-low-end-pc/">Free Multiplayer (Low-End)</a>
+        <a href="/games-for/intel-hd-graphics/">Intel HD Graphics</a>
+        <a href="/guides/is-can-you-run-it-safe/">Is Can You Run It Safe?</a>
+        <a href="/alternatives/can-you-run-it/">Can You Run It Alternative</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>LowSpec is a free, zero-download Steam game compatibility finder for low-spec PCs and laptops.</p>
+      <a href="/">Back to LowSpec game finder</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -14,14 +14,9 @@ function escapeJsonLd(value) {
 }
 
 function summarize(game) {
-  const parts = [`Check if your low-spec PC or laptop can run ${game.name} on Steam.`];
-  const genres = Array.isArray(game.genres) ? game.genres.slice(0, 3) : [];
+  const parts = [`Can your laptop or low-spec PC run ${game.name} on Steam? Check CPU, GPU, RAM, and DirectX/OpenGL/Vulkan limits free with zero downloads.`];
+  const genres = Array.isArray(game.genres) ? game.genres.slice(0, 2) : [];
   if (genres.length) parts.push(`Genres: ${genres.join(", ")}.`);
-  const summary = typeof game.summary === "string" ? game.summary.trim() : "";
-  if (summary) {
-    const clipped = summary.length > 140 ? `${summary.slice(0, 137).trimEnd()}...` : summary;
-    parts.push(clipped);
-  }
   const text = parts.join(" ");
   return text.length > 160 ? `${text.slice(0, 157).trimEnd()}...` : text;
 }

@@ -50,7 +50,7 @@ def main():
     public_dir = args.output.parent
     guide_paths = sorted(
         f"/{p.parent.relative_to(public_dir).as_posix()}/"
-        for folder in ("games-for", "alternatives")
+        for folder in ("games-for", "guides", "alternatives")
         for p in (public_dir / folder).glob("*/index.html")
         if (public_dir / folder).exists()
     )

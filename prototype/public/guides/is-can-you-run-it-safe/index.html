@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#271d30">
+  <title>Is Can You Run It Safe? (What Detection.exe Actually Does) | LowSpec</title>
+  <meta name="description" content="Wondering if Can You Run It (System Requirements Lab) and Detection.exe are safe? Honest breakdown of what it scans, why antivirus flags happen, and how to check games with zero downloads.">
+  <link rel="canonical" href="https://lowspecgames.com/guides/is-can-you-run-it-safe/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LowSpec">
+  <meta property="og:title" content="Is Can You Run It Safe? (What Detection.exe Actually Does) | LowSpec">
+  <meta property="og:description" content="Wondering if Can You Run It (System Requirements Lab) and Detection.exe are safe? Honest breakdown of what it scans, why antivirus flags happen, and how to check games with zero downloads.">
+  <meta property="og:url" content="https://lowspecgames.com/guides/is-can-you-run-it-safe/">
+  <meta property="og:image" content="https://lowspecgames.com/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Is Can You Run It Safe? (What Detection.exe Actually Does) | LowSpec">
+  <meta name="twitter:description" content="Wondering if Can You Run It (System Requirements Lab) and Detection.exe are safe? Honest breakdown of what it scans, why antivirus flags happen, and how to check games with zero downloads.">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LowSpec","item":"https://lowspecgames.com/"},{"@type":"ListItem","position":2,"name":"Is Can You Run It Safe?","item":"https://lowspecgames.com/guides/is-can-you-run-it-safe/"}]},{"@context":"https://schema.org","@type":"Article","headline":"Is Can You Run It Safe? What Detection.exe Actually Does","description":"Wondering if Can You Run It (System Requirements Lab) and Detection.exe are safe? Honest breakdown of what it scans, why antivirus flags happen, and how to check games with zero downloads.","url":"https://lowspecgames.com/guides/is-can-you-run-it-safe/","publisher":{"@type":"Organization","name":"LowSpec","url":"https://lowspecgames.com/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Can You Run It (System Requirements Lab) a virus?","acceptedAnswer":{"@type":"Answer","text":"No. System Requirements Lab has operated since 2005 and its Detection.exe tool is not malware — it reads your local Windows hardware details (CPU, GPU, RAM, OS) to compare them against game specs. Still, many users prefer not to download executables from ad-heavy websites."}},{"@type":"Question","name":"Why does Windows or antivirus sometimes warn about Detection.exe?","acceptedAnswer":{"@type":"Answer","text":"Because Detection.exe is a standalone executable downloaded from the web that queries Windows system hardware (WMI/DirectX). Browser security filters and strict antivirus tools frequently flag unsigned or hardware-probing .exe downloads as potentially unwanted."}},{"@type":"Question","name":"Can I delete Detection.exe after using Can You Run It?","acceptedAnswer":{"@type":"Answer","text":"Yes. Detection.exe does not install a permanent background service — you can delete it straight from your Downloads folder after running it."}},{"@type":"Question","name":"How do I check if my PC can run a game without downloading anything?","acceptedAnswer":{"@type":"Answer","text":"Use LowSpec (lowspecgames.com). Pick your CPU, GPU, and RAM directly in your browser — or drop in a standard Windows DxDiag.txt file locally — to check all 154,152 Steam games with zero .exe downloads and zero pop-up ads."}}]}]</script>
+  <link rel="icon" href="/assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/guide.css">
+  <script type="module" src="/guide.mjs"></script>
+</head>
+<body data-guide-slug="guides/is-can-you-run-it-safe">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="LowSpec home"><span class="brand-mark" aria-hidden="true"><i></i></span>LowSpec</a>
+      <a class="header-link" href="/#hardware">Check your PC specs</a>
+    </div>
+  </header>
+  <main class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">LowSpec</a> <span aria-hidden="true">/</span> <span>Is Can You Run It Safe?</span>
+    </nav>
+
+    <section class="guide-hero">
+      <h1>Is "Can You Run It" Safe? (Honest Breakdown)</h1>
+      <div class="guide-tldr"><strong>Short answer:</strong> Yes — <strong>Can You Run It</strong> (System Requirements Lab) is a legitimate site that's been around since 2005, and its <code>Detection.exe</code> is not a virus. <strong>However</strong>, you don't actually need to download an <code>.exe</code> file or sit through heavy ads just to check if your laptop can run a Steam game.</div>
+      <p class="guide-summary">If you paused when the site prompted you to download <code>Detection.exe</code>, that's completely reasonable. Here is exactly what the file does, what the real downsides are, and how to check 154,152 Steam games without downloading any executable.</p>
+      <div class="guide-cta-row">
+        <a class="primary" href="/#hardware" data-cta="hero_no_download_check">Check your PC with zero downloads &rarr;</a>
+        <a class="secondary" href="/alternatives/can-you-run-it/" data-cta="hero_full_comparison">Full LowSpec vs CYRI comparison</a>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>What Detection.exe Actually Does</h2>
+      <p>Web browsers deliberately block websites from reading your exact CPU model, RAM size, and full GPU specs for privacy reasons. To get around that, System Requirements Lab asks you to download and run <code>Detection.exe</code>, which reads your hardware info from Windows and sends a summary back to their webpage.</p>
+      <div class="guide-points">
+        <div class="guide-box">
+          <h3>What's Fine About It (Pros)</h3>
+          <ul>
+            <li>Operated by Husdawg / System Requirements Lab since 2005 — not known malware</li>
+            <li>Reads hardware specs (CPU, GPU, RAM, OS, disk space), not personal documents</li>
+            <li>Does not need to stay installed — you can delete <code>Detection.exe</code> right after</li>
+          </ul>
+        </div>
+        <div class="guide-box">
+          <h3>Real Downsides (Cons)</h3>
+          <ul>
+            <li>Still asks you to download and run an executable from a website</li>
+            <li>Ad-heavy interface with misleading "Download" buttons if you don't use an ad blocker</li>
+            <li>Checks one game at a time and often mis-flags integrated laptop GPUs on generic VRAM rules</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>The Zero-Download Alternative (Built Into Windows + Browser)</h2>
+      <p>If you'd rather never run a third-party <code>.exe</code> on your laptop, you have two clean options on <strong>LowSpec</strong>:</p>
+      <ol class="guide-steps">
+        <li><strong>Type your specs manually (10 seconds):</strong> Pick your CPU, graphics card, and RAM from the searchable picker — no file needed at all.</li>
+        <li><strong>Or drop a built-in Windows <code>DxDiag.txt</code> file:</strong> Press <kbd>Windows</kbd> + <kbd>R</kbd>, run <code>dxdiag</code>, click <strong>Save All Information</strong>, and select that plain text file inside LowSpec. It is parsed 100% locally inside your browser (never uploaded) — see our <a href="/guides/how-to-check-pc-specs/">10-second PC specs guide</a>.</li>
+      </ol>
+      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+        <a class="primary" href="/#hardware" data-cta="mid_try_lowspec">Try LowSpec free in your browser &rarr;</a>
+        <a class="secondary" href="/games-for/low-end-pc/" data-cta="mid_low_end_games">Browse verified low-end PC games</a>
+      </div>
+    </section>
+
+    <section class="guide-section guide-faq">
+      <h2>Frequently Asked Questions</h2>
+      <details><summary>Is Can You Run It (System Requirements Lab) a virus?</summary><p>No. System Requirements Lab has operated since 2005 and its Detection.exe tool is not malware — it reads your local Windows hardware details (CPU, GPU, RAM, OS) to compare them against game specs. Still, many users prefer not to download executables from ad-heavy websites.</p></details>
+      <details><summary>Why does Windows or antivirus sometimes warn about Detection.exe?</summary><p>Because Detection.exe is a standalone executable downloaded from the web that queries Windows system hardware (WMI/DirectX). Browser security filters and strict antivirus tools frequently flag unsigned or hardware-probing .exe downloads as potentially unwanted.</p></details>
+      <details><summary>Can I delete Detection.exe after using Can You Run It?</summary><p>Yes. Detection.exe does not install a permanent background service — you can delete it straight from your Downloads folder after running it.</p></details>
+      <details><summary>How do I check if my PC can run a game without downloading anything?</summary><p>Use LowSpec (lowspecgames.com). Pick your CPU, GPU, and RAM directly in your browser — or drop in a standard Windows DxDiag.txt file locally — to check all 154,152 Steam games with zero .exe downloads and zero pop-up ads.</p></details>
+    </section>
+
+    <section class="guide-section">
+      <h2>Related Guides</h2>
+      <div class="guide-related">
+        <a href="/games-for/intel-uhd-620/">Intel UHD 620</a>
+        <a href="/games-for/intel-iris-xe/">Intel Iris Xe</a>
+        <a href="/games-for/intel-hd-4000/">Intel HD 4000</a>
+        <a href="/games-for/amd-radeon-vega-8/">Radeon Vega 8</a>
+        <a href="/games-for/4gb-ram-laptop/">4GB RAM Laptops</a>
+        <a href="/games-for/8gb-ram-laptop/">8GB RAM Laptops</a>
+        <a href="/games-for/low-end-pc/">Low-End PC Games</a>
+        <a href="/games-for/free-multiplayer-low-end-pc/">Free Multiplayer (Low-End)</a>
+        <a href="/games-for/intel-hd-graphics/">Intel HD Graphics</a>
+        <a href="/guides/how-to-check-pc-specs/">How to Check PC Specs</a>
+        <a href="/alternatives/can-you-run-it/">Can You Run It Alternative</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>LowSpec is an independent, free Steam game finder for low-spec PCs — no .exe downloads, no pop-ups.</p>
+      <a href="/">Back to LowSpec game finder</a>
+    </footer>
+  </main>
+</body>
+</html>

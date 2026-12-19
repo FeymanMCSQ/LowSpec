@@ -8,4 +8,7 @@
 /.dist/
 /.wrangler/
 /.dev.vars*
+/.env*
+/docs/seo/.dataforseo-cache.json
+/docs/seo/dataforseo-*.json
 __pycache__/
