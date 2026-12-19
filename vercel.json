@@ -28,7 +28,13 @@
       "includeFiles": "web/releases/catalogue.sqlite"
     }
   },
-  "rewrites": [{ "source": "/game/:appid", "destination": "/api/game?appid=:appid&render=html" }],
+  "rewrites": [
+    { "source": "/game/:appid", "destination": "/api/game?appid=:appid&render=html" },
+    { "source": "/r/:campaign/:creator", "destination": "/api/track?kind=click&campaign=:campaign&creator=:creator" },
+    { "source": "/r/:creator", "destination": "/api/track?kind=click&campaign=direct&creator=:creator" },
+    { "source": "/t/:campaign/:creator.gif", "destination": "/api/track?kind=open&campaign=:campaign&creator=:creator" },
+    { "source": "/t/:creator.gif", "destination": "/api/track?kind=open&campaign=direct&creator=:creator" }
+  ],
   "headers": [
     {
       "source": "/release.json",

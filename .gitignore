@@ -11,4 +11,5 @@
 /.env*
 /docs/seo/.dataforseo-cache.json
 /docs/seo/dataforseo-*.json
+/docs/seo/outreach-crm.csv
 __pycache__/
