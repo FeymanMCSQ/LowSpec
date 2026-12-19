@@ -1,0 +1,46 @@
+name: LowSpec Community Outreach Radar
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lowspec-outreach-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Restore seen-posts state
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: .radar-state.json
+          key: lowspec-radar-state-${{ github.run_id }}
+          restore-keys: |
+            lowspec-radar-state-
+
+      - name: Run community outreach radar
+        env:
+          RADAR_DISCORD_WEBHOOK: ${{ secrets.RADAR_DISCORD_WEBHOOK }}
+        run: node scripts/community-radar.mjs --state .radar-state.json
+
+      - name: Save seen-posts state
+        if: always() && hashFiles('.radar-state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .radar-state.json
+          key: lowspec-radar-state-${{ github.run_id }}
