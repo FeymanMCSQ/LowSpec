@@ -28,7 +28,7 @@
       "includeFiles": "web/releases/catalogue.sqlite"
     }
   },
-  "rewrites": [{ "source": "/game/:appid([1-9]\\d*)", "destination": "/api/game?appid=:appid&render=html" }],
+  "rewrites": [{ "source": "/game/:appid", "destination": "/api/game?appid=:appid&render=html" }],
   "headers": [
     {
       "source": "/release.json",

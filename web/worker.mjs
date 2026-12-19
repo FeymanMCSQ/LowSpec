@@ -113,12 +113,14 @@ export default {
   async fetch(request, env, context) {
     const url = new URL(request.url);
     const { pathname } = url;
-    if (/^\/game\/[1-9]\d*$/.test(pathname)) {
+    const gamePageMatch = /^\/game\/([1-9]\d*)$/.exec(pathname);
+    const isGameHtmlRoute = Boolean(gamePageMatch && typeof env.GAME_HTML === "string");
+    if (gamePageMatch && !isGameHtmlRoute) {
       return env.ASSETS.fetch(new Request(new URL("/game.html", url), request));
     }
-    if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (!isGameHtmlRoute && !pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     const isWrite = pathname === "/api/analytics" || pathname === "/api/feedback";
-    const isRead = ["/api/options", "/api/games", "/api/game"].includes(pathname);
+    const isRead = isGameHtmlRoute || ["/api/options", "/api/games", "/api/game"].includes(pathname);
     if (!isRead && (!isWrite || env.READ_ONLY)) return json(request, 404, { error: "Page not found." });
     const allowed = isWrite ? ["POST"] : ["GET", "HEAD"];
     if (!allowed.includes(request.method)) {
@@ -140,22 +142,22 @@ export default {
           preferences: complete && indexedGenres ? preferences : [],
         });
       }
-      const detail = pathname === "/api/game";
+      const detail = isGameHtmlRoute || pathname === "/api/game";
       const format = url.searchParams.get("format");
       if (format && (pathname !== "/api/games" || !["csv", "json"].includes(format))) {
         return json(request, 400, { error: "Choose a supported export format." });
       }
       const exportFormat = format === "csv" || format === "json" ? format : null;
       const browse = !detail && url.searchParams.get("browse") === "1";
-      const appid = Number(url.searchParams.get("appid"));
+      const appid = Number(isGameHtmlRoute ? gamePageMatch[1] : url.searchParams.get("appid"));
       if (detail && (!Number.isSafeInteger(appid) || appid < 1)) {
         return json(request, 400, { error: "Choose a valid Steam AppID." });
       }
-      const useHardware = !browse && (!detail || ["cpu", "gpu", "ram", "modernDirectX"].some((key) => url.searchParams.has(key)));
+      const useHardware = !browse && !isGameHtmlRoute && (!detail || ["cpu", "gpu", "ram", "modernDirectX"].some((key) => url.searchParams.has(key)));
       const measured = useHardware && needsMeasuredHardware(url.searchParams)
         ? await measuredHardware(env.DB, info.revision) : undefined;
       if (detail) {
-        const renderHtml = url.searchParams.get("render") === "html" && typeof env.GAME_HTML === "string";
+        const renderHtml = (isGameHtmlRoute || url.searchParams.get("render") === "html") && typeof env.GAME_HTML === "string";
         const config = !renderHtml && useHardware ? searchParams(url.searchParams, info, measured) : null;
         const game = await gameDetails(env.DB, info, appid, config, env.READ_ONLY === true);
         if (renderHtml) {
