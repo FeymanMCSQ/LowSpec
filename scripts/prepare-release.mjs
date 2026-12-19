@@ -52,7 +52,9 @@ function buildPrivate(snapshot, work, compatibilityHash) {
   // Only the original approved digest uses first-source extraction. All new
   // inputs still require the exact compatibility and media hash checks.
   const legacy = compatibilityHash === "71acf370a1c9281ce9b9ceaf5671566d8e68384d8dc16938be2712222609589e";
-  run(python, ["-m", "steam_pipeline.reparse_requirements", source, requirements, ...(legacy ? ["--legacy-primary"] : [])]);
+  const supplement = join(root, "web/external-requirements-supplement.json");
+  const supplementArgs = !legacy && existsSync(supplement) ? ["--external-supplement", supplement] : [];
+  run(python, ["-m", "steam_pipeline.reparse_requirements", source, requirements, ...(legacy ? ["--legacy-primary"] : []), ...supplementArgs]);
   run(python, ["-m", "prototype.prepare_metadata", "--snapshot", source,
     "--enrich", discovery, "--output", metadata]);
   run(python, ["-m", "web.export_catalogue", catalogue, "--snapshot", source,

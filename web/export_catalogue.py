@@ -204,7 +204,7 @@ def build(source, dest, revision, mode, expanded_file=None, complete=False, comp
         identifiers = {row[0] for row in dest.execute("SELECT appid FROM titles")}
         dest.executemany("INSERT INTO publisher_minimum VALUES (?, ?, ?, ?)", (row for row in rows if row[0] in identifiers))
         source.row_factory = previous
-    if mode == "private" and CLASSIFICATIONS_FILE.exists():
+    if CLASSIFICATIONS_FILE.exists():
         dest.execute("""CREATE TABLE catalogue_classifications (
             appid INTEGER PRIMARY KEY REFERENCES titles(appid),
             classification TEXT NOT NULL,

@@ -11,6 +11,7 @@ export const bundleMarker = "bundle.json";
 const allowedTables = new Set([
   "catalogue", "titles", "pools", "measurements", "profile_matches", "daily_events", "feedback",
   "requirement_groups", "discovery_titles", "game_cards", "discovery_genre_cards", "discovery_genre_members",
+  "catalogue_classifications",
 ]);
 
 export const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -42,6 +43,7 @@ export async function preparationDigest() {
     ...pipeline, "runtime/hardware-rules.json", "prototype/prepare_metadata.py",
     "prototype/game-metadata.sql", "prototype/discovery-schema.sql", "web/export_catalogue.py",
     "web/export_game_media.py", "web/schema.sql", "web/full-discovery.sql",
+    "web/catalogue-classifications.json", "web/external-requirements-supplement.json",
   ], [".py", ".sql", ".json"]);
 }
 

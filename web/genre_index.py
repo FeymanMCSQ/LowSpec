@@ -218,3 +218,7 @@ if __name__ == "__main__":
         if args.metadata:
             connection.execute("ATTACH DATABASE ? AS approved", (args.metadata.resolve().as_uri() + "?mode=ro",))
         build(connection, "approved" if args.metadata else "main")
+        if args.metadata:
+            connection.execute("DETACH DATABASE approved")
+        connection.execute("PRAGMA page_size = 8192")
+        connection.execute("VACUUM")

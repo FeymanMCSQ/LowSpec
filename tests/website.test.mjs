@@ -237,5 +237,7 @@ test("Vercel serves the complete catalogue with repaired compatibility and enric
   const evidence = await vercelGames.fetch(new Request(`https://lowspec.test/api/games?${measured}`));
   assert.equal(evidence.status, 200);
   const tested = (await evidence.json()).items;
-  assert.ok(tested.some(({ name, observation }) => name === "Cyberpunk 2077" && observation.average_fps > 0));
+  assert.ok(tested.some(({ name, observation }) => name === "Cyberpunk 2077" && (
+    observation.runs?.some(({ average_fps }) => average_fps > 0) || observation.average_fps > 0
+  )));
 });

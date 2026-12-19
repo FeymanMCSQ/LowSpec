@@ -1,14 +1,14 @@
 {
   "format": 1,
   "snapshot": "921589ebd591759d3b42c295",
-  "preparation": "05c1e8c6b63c78f4b04b8cc00accc5e975aaea3bd2a60b73c138bd54dc418a4a",
-  "genreIndex": "38641391cd5502df9a86ff06b31c948fb0f0fbccda697c719a61ed31e055add3",
+  "preparation": "3b3a58cd680eaf6076fb970ae67241bd9d00c76f47fea07f9a6ee99607a70db8",
+  "genreIndex": "4116c08551409de25556548deba880e0e30cebd58b1488d8aec55bb5e60055de",
   "approvals": {
-    "compatibility": "c9a2547ed9c1ab92156ebde7f707842ea5871b046ad16702b8153f6fb9c22e69",
-    "media": "f99018b4bb9dcb822550e9e5303db219c2ae97f71593023918370045a8367205"
+    "compatibility": "9697416c21c5dcb12ff5ab67c12e96f7365ce21d331da2209e187b60e34f0108",
+    "media": "7390eee7ea7180c411b3c8dfc75b47507164df7d8b55ca2603efd6b0ef2d865d"
   },
   "files": {
-    "catalogue.sqlite": "9164ec51a75c66c5e67fadf11e4924b81b4196057699fffa80fdbd8e65a80304",
+    "catalogue.sqlite": "ed52042be51fd023697e6e07fcad41f07f49b0919cfc7243d9478e0c0bd3740c",
     "game-details-0.sqlite": "45a735e642a85da71fc034da846f6fcaf3d2de41f5e7630bc7dd83fd7989138e",
     "game-details-1.sqlite": "50f57be047e40feccbeeb7c4f5290096cf9c7920d7bbf15f3c64952075650b6e"
   }
