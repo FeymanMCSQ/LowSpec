@@ -9,7 +9,7 @@ import { approvals, bundleFiles, bundleMarker, createManifest, fileSha, frontend
 
 const workRoot = join(root, ".dist");
 const privatePath = join(workRoot, "private-recommendations.sqlite");
-const publicSite = "https://lowspec-azure.vercel.app";
+const publicSite = "https://lowspecgames.com";
 const python = process.env.LOWSPEC_PYTHON || "python";
 const playwright = join(root, "node_modules/@playwright/test/cli.js");
 

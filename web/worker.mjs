@@ -8,6 +8,7 @@ import { browseCatalogue, discoveryFeatures, searchCatalogue } from "./full-disc
 import { ASSESSMENT_VERSION } from "../prototype/performance/assessment.mjs";
 import { MODEL_VERSION } from "../prototype/performance/model.mjs";
 import { enrichPage, gameDetails, genreCollections, hasGameMetadata } from "./game-metadata.mjs";
+import { renderGamePageHtml } from "./game-seo.mjs";
 import { EXPORT_PAGE_SIZE, gameCsv, gameJson } from "./game-export.mjs";
 
 const UNAVAILABLE = "Game recommendations are temporarily unavailable. Please try again shortly.";
@@ -154,8 +155,24 @@ export default {
       const measured = useHardware && needsMeasuredHardware(url.searchParams)
         ? await measuredHardware(env.DB, info.revision) : undefined;
       if (detail) {
-        const config = useHardware ? searchParams(url.searchParams, info, measured) : null;
+        const renderHtml = url.searchParams.get("render") === "html" && typeof env.GAME_HTML === "string";
+        const config = !renderHtml && useHardware ? searchParams(url.searchParams, info, measured) : null;
         const game = await gameDetails(env.DB, info, appid, config, env.READ_ONLY === true);
+        if (renderHtml) {
+          const html = renderGamePageHtml(env.GAME_HTML, game, appid);
+          return new Response(request.method === "HEAD" ? null : html, {
+            status: game ? 200 : 404,
+            headers: {
+              "Content-Type": "text/html; charset=utf-8",
+              "Content-Security-Policy": "default-src 'self'; img-src 'self' https://*.steamstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+              "Referrer-Policy": "no-referrer",
+              "X-Content-Type-Options": "nosniff",
+              ...(game
+                ? { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" }
+                : { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" }),
+            },
+          });
+        }
         return game ? json(request, 200, game) : json(request, 404, { error: "Game not found in this catalogue." });
       }
       const { complete, indexedGenres } = await discoveryFeatures(env.DB);

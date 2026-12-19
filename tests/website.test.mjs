@@ -240,4 +240,17 @@ test("Vercel serves the complete catalogue with repaired compatibility and enric
   assert.ok(tested.some(({ name, observation }) => name === "Cyberpunk 2077" && (
     observation.runs?.some(({ average_fps }) => average_fps > 0) || observation.average_fps > 0
   )));
+
+  const seoPage = await vercelGame.fetch(new Request("https://lowspec.test/api/game?appid=413150&render=html"));
+  assert.equal(seoPage.status, 200);
+  assert.match(seoPage.headers.get("content-type"), /text\/html/);
+  assert.equal(seoPage.headers.get("x-robots-tag"), null);
+  const seoHtml = await seoPage.text();
+  assert.match(seoHtml, /<title>Can my PC run Stardew Valley\? Low-Spec Requirements \| LowSpec<\/title>/);
+  assert.match(seoHtml, /<link rel="canonical" href="https:\/\/lowspecgames\.com\/game\/413150">/);
+  assert.match(seoHtml, /"@type":"VideoGame"/);
+
+  const missingSeo = await vercelGame.fetch(new Request("https://lowspec.test/api/game?appid=999999999&render=html"));
+  assert.equal(missingSeo.status, 404);
+  assert.equal(missingSeo.headers.get("x-robots-tag"), "noindex, nofollow");
 });

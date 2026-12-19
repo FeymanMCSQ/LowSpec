@@ -19,7 +19,7 @@
   "outputDirectory": "prototype/public",
   "functions": {
     "api/game.mjs": {
-      "includeFiles": "web/releases/*.sqlite"
+      "includeFiles": "{web/releases/*.sqlite,prototype/public/game.html}"
     },
     "api/games.mjs": {
       "includeFiles": "web/releases/catalogue.sqlite"
@@ -28,7 +28,7 @@
       "includeFiles": "web/releases/catalogue.sqlite"
     }
   },
-  "rewrites": [{ "source": "/game/:appid", "destination": "/game.html" }],
+  "rewrites": [{ "source": "/game/:appid([1-9]\\d*)", "destination": "/api/game?appid=:appid&render=html" }],
   "headers": [
     {
       "source": "/release.json",
