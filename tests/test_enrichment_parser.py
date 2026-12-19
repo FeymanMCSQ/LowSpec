@@ -292,16 +292,17 @@ class EnrichmentParserTests(unittest.TestCase):
             {"model": "nvidia gtx 660", "vram_mib": 2048},
         ])
 
-        # Trailing mandatory Vulkan + VRAM preserved on both branches
+        # Trailing parenthesized Vulkan applies to both branches; bare-space "with 3GB VRAM" stays branch-scoped with gpu_vram_condition=True
         detroit = parse_requirements(
             "Processor: Intel Core i5-2300 @ 2.8 GHz\n"
             "Memory: 8 GB RAM\n"
             "Graphics: Nvidia GeForce GTX 780 or AMD HD 7950 with 3GB VRAM minimum (Support of Vulkan 1.1 required)\n"
         )
         self.assertEqual(detroit["gpu"]["options"], [
-            {"model": "nvidia gtx 780", "vulkan": "1.1", "vram_mib": 3072},
-            {"model": "amd radeon hd 7950", "vulkan": "1.1", "vram_mib": 3072},
+            {"model": "nvidia gtx 780", "vulkan": "1.1"},
+            {"model": "amd radeon hd 7950", "vram_mib": 3072, "vulkan": "1.1"},
         ])
+        self.assertTrue(detroit["gpu_vram_condition"])
 
         # Exact SKU "series" allowed, generation wildcard "GTX 700 series" remains unresolved
         z1 = parse_requirements("Processor: Intel Core i5-4460\nMemory: 6 GB RAM\nGraphics: nVidia GeForce GTX 460 series or higher\n")
@@ -353,6 +354,87 @@ class EnrichmentParserTests(unittest.TestCase):
             self.assertTrue(entry["source_url"].startswith("https://"))
             self.assertNotIn("min_text_private", entry)
             self.assertNotIn("original_text", entry)
+
+        ext_by_id = {e["appid"]: e for e in ext["entries"]}
+        # Project Zomboid (108600): preserves dedicated_memory=True, 4 GiB VRAM, OpenGL 2.1, and unparsed=True (GLSL 1.2)
+        pz = ext_by_id[108600]["parsed"]["gpu"]["options"][0]
+        self.assertEqual(pz["vram_mib"], 4096)
+        self.assertTrue(pz["dedicated_memory"])
+        self.assertEqual(pz["opengl"], "2.1")
+        self.assertTrue(pz["unparsed"])
+
+        # World of Warships (552990): omits audio-row DX11 from graphics runtime_api
+        wows_gpu = ext_by_id[552990]["parsed"]["gpu"]
+        self.assertNotIn("runtime_api", wows_gpu)
+        self.assertEqual(ext_by_id[552990]["parsed"]["ram_mib"], 6144)
+
+    def test_gpu_pipe_mandatory_and_branch_scoped_vram(self):
+        # Bare and versioned Vulkan / OpenGL after pipe conjoin onto the GPU model
+        bare_vk = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: Intel HD 4000 | Vulkan required\nMemory: 2 GB RAM\n")
+        self.assertEqual(bare_vk["gpu"]["options"], [{"model": "intel hd graphics 4000", "vulkan": True}])
+        self.assertFalse(bare_vk["gpu"]["unparsed_alternative"])
+
+        ver_vk = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: Intel HD 4000 | Vulkan 1.2 required\nMemory: 2 GB RAM\n")
+        self.assertEqual(ver_vk["gpu"]["options"], [{"model": "intel hd graphics 4000", "vulkan": "1.2"}])
+
+        ver_gl = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: Intel HD 4000 | OpenGL 4.5 required\nMemory: 2 GB RAM\n")
+        self.assertEqual(ver_gl["gpu"]["options"], [{"model": "intel hd graphics 4000", "opengl": "4.5"}])
+
+        # Unrepresentable mandatory wording after pipe abstains instead of keeping HD 4000 alone
+        ded_pipe = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: Intel HD 4000 | dedicated GPU required\nMemory: 2 GB RAM\n")
+        self.assertIsNone(ded_pipe["gpu"])
+
+        # True alternative pipe lists continue to parse
+        alt_pipe = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: GTX 660 | Intel HD 4000\nMemory: 2 GB RAM\n")
+        self.assertEqual(alt_pipe["gpu"], ["intel hd graphics 4000", "nvidia gtx 660"])
+
+        # Bare-space "with <VRAM>" on the second branch must NOT bleed onto the first branch
+        fwd = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: Intel HD 4000 or GTX 660 with 2 GB dedicated VRAM\nMemory: 2 GB RAM\n")
+        rev = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: GTX 660 with 2 GB dedicated VRAM or Intel HD 4000\nMemory: 2 GB RAM\n")
+        self.assertEqual(fwd["gpu"]["options"], [
+            {"model": "intel hd graphics 4000"},
+            {"model": "nvidia gtx 660", "vram_mib": 2048, "dedicated_memory": True},
+        ])
+        self.assertTrue(fwd["gpu_vram_condition"])
+        self.assertEqual(rev["gpu"]["options"], [
+            {"model": "nvidia gtx 660", "vram_mib": 2048, "dedicated_memory": True},
+            {"model": "intel hd graphics 4000"},
+        ])
+        self.assertFalse(rev["gpu_vram_condition"])
+
+        # Per-branch VRAM values must not be overwritten in either order
+        b_fwd = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: GTX 460 with 1 GB VRAM or GTX 660 with 2 GB VRAM\nMemory: 2 GB RAM\n")
+        b_rev = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: GTX 660 with 2 GB VRAM or GTX 460 with 1 GB VRAM\nMemory: 2 GB RAM\n")
+        self.assertEqual(b_fwd["gpu"]["options"], [
+            {"model": "nvidia gtx 460", "vram_mib": 1024},
+            {"model": "nvidia gtx 660", "vram_mib": 2048},
+        ])
+        self.assertEqual(b_rev["gpu"]["options"], [
+            {"model": "nvidia gtx 660", "vram_mib": 2048},
+            {"model": "nvidia gtx 460", "vram_mib": 1024},
+        ])
+
+        # Comma-separated global minimum still applies without weakening explicit higher branch VRAM
+        g_fwd = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: GTX 1060 (6GB VRAM) or RTX 3080, with a minimum of 4GB of VRAM\nMemory: 2 GB RAM\n")
+        g_rev = parse_requirements("CPU: Intel Core 2 Duo E8400\nGraphics: RTX 3080 or GTX 1060 (6GB VRAM), with a minimum of 4GB of VRAM\nMemory: 2 GB RAM\n")
+        self.assertEqual(g_fwd["gpu"]["options"], [
+            {"model": "nvidia gtx 1060", "vram_mib": 6144},
+            {"model": "nvidia rtx 3080", "vram_mib": 4096},
+        ])
+        self.assertEqual(g_rev["gpu"]["options"], [
+            {"model": "nvidia rtx 3080", "vram_mib": 4096},
+            {"model": "nvidia gtx 1060", "vram_mib": 6144},
+        ])
+
+        # Leading "Dedicated graphics card with 4 GB of VRAM..." preserves dedicated_memory AND unparsed GLSL
+        pz_parsed = parse_requirements(
+            "Processor: Intel 2.77GHz Quad-core\n"
+            "Memory: 8 GB RAM\n"
+            "Graphics: Dedicated graphics card with 4 GB of VRAM minimum, OpenGL 2.1 and GLSL 1.2 support\n"
+        )
+        self.assertEqual(pz_parsed["gpu"]["options"], [
+            {"vram_mib": 4096, "dedicated_memory": True, "opengl": "2.1", "unparsed": True},
+        ])
 
 
 if __name__ == "__main__":

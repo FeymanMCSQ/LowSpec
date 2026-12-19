@@ -21,8 +21,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const BASE_COMMIT = "3d3d21e4f436795796eb9e4536eb5196911fde42";
 const PREV_COMMIT = "b5eac26";
+const PREV_EXT_COMMIT = "0dfdac4";
 const PROD_DB = path.join(ROOT, "web/releases/catalogue.sqlite");
 const PREV_DB = path.join(ROOT, ".dist/enrichment-b5eac26/catalogue.sqlite");
+const PREV_EXT_DB = path.join(ROOT, ".dist/enrichment-0dfdac4/catalogue.sqlite");
 const CAND_DB = path.join(ROOT, ".dist/enrichment-candidate/catalogue.sqlite");
 const CAND_REQ_DB = path.join(ROOT, ".dist/enrichment-candidate/requirements.sqlite");
 const DISC_DB = path.join(ROOT, "data/discovery/921589ebd591759d3b42c295.sqlite");
@@ -260,9 +262,22 @@ function sourceAttribution(beforeRow, afterRow, externalIds) {
   return "hardware_reference_and_capabilities";
 }
 
+function summarizePolarity(matrix) {
+  const lostEdges = [
+    "recommended->unknown", "recommended->estimated", "recommended->below",
+    "borderline->unknown", "borderline->estimated", "borderline->below",
+  ];
+  return {
+    unknownToPositive: matrix.unknownTo.recommended + matrix.unknownTo.borderline,
+    unknownToNegative: matrix.unknownTo.estimated + matrix.unknownTo.below,
+    lostPositives: lostEdges.reduce((sum, edge) => sum + (matrix.existingChanges[edge] ?? 0), 0),
+  };
+}
+
 function evaluateComparison({
   label, baselineCommit, beforeAssessmentFor, afterAssessmentFor,
   beforeRows, afterRows, popMap, classificationsMap, externalIds,
+  recordAllP01Changes = false,
 }) {
   const metrics = {};
   const standaloneMetrics = {};
@@ -271,6 +286,7 @@ function evaluateComparison({
   const lostRecommendations = {};
   const hd4P1BelowToBorderline = [];
   const remainingUnresolvedCausesXe = { P0: {}, P1: {}, P2: {} };
+  const changedP01Map = new Map();
 
   for (const profile of PROFILES) {
     const evalBefore = beforeAssessmentFor(profile);
@@ -301,6 +317,41 @@ function evaluateComparison({
       const b = bucketOf(resBefore.type);
       const a = bucketOf(resAfter.type);
       const isExcluded = classificationsMap.get(appid)?.exclude_from_recommendations === 1;
+
+      if (recordAllP01Changes && (cohort === "P0" || cohort === "P1")) {
+        const rowChanged = (
+          bRow.source_id !== aRow.source_id || bRow.cpu !== aRow.cpu || bRow.gpu !== aRow.gpu
+          || bRow.ram_mib !== aRow.ram_mib || bRow.gpu_vram_condition !== aRow.gpu_vram_condition
+          || bRow.extra_hardware_conditions !== aRow.extra_hardware_conditions
+        );
+        if (rowChanged || b !== a) {
+          let entry = changedP01Map.get(appid);
+          if (!entry) {
+            const changedFields = [];
+            if (bRow.source_id !== aRow.source_id) changedFields.push("source_id");
+            if (bRow.cpu !== aRow.cpu) changedFields.push("cpu");
+            if (bRow.gpu !== aRow.gpu) changedFields.push("gpu");
+            if (bRow.ram_mib !== aRow.ram_mib) changedFields.push("ram_mib");
+            if (bRow.gpu_vram_condition !== aRow.gpu_vram_condition) changedFields.push("gpu_vram_condition");
+            if (bRow.extra_hardware_conditions !== aRow.extra_hardware_conditions) changedFields.push("extra_hardware_conditions");
+            entry = {
+              appid,
+              cohort,
+              reviews,
+              excludedFromRecommendations: Boolean(isExcluded),
+              changedFields,
+              verdictChanges: {},
+              allProfileVerdicts: {},
+            };
+            changedP01Map.set(appid, entry);
+          }
+          entry.allProfileVerdicts[profile.id] = { before: b, after: a };
+          if (b !== a) {
+            const diff = summarizeComponentDiff(bRow, aRow, resBefore, resAfter);
+            entry.verdictChanges[profile.id] = { before: b, after: a, reason: diff.reason };
+          }
+        }
+      }
 
       const m = metrics[profile.id][cohort];
       m.total += 1;
@@ -368,6 +419,8 @@ function evaluateComparison({
     for (const c of COHORTS) {
       verifyMatrixBalance(`${label}/full/${profile.id}/${c.id}`, metrics[profile.id][c.id]);
       verifyMatrixBalance(`${label}/standalone/${profile.id}/${c.id}`, standaloneMetrics[profile.id][c.id]);
+      Object.assign(metrics[profile.id][c.id], summarizePolarity(metrics[profile.id][c.id]));
+      Object.assign(standaloneMetrics[profile.id][c.id], summarizePolarity(standaloneMetrics[profile.id][c.id]));
     }
   }
 
@@ -387,7 +440,7 @@ function evaluateComparison({
       .slice(0, 15);
   }
 
-  return {
+  const result = {
     comparison: label,
     baselineCommit,
     catalogueTitles: beforeRows.size,
@@ -395,13 +448,18 @@ function evaluateComparison({
     profiles: PROFILES,
     fullCatalogueMetrics: metrics,
     standaloneGameMetrics: standaloneMetrics,
-    incrementalRecoveriesBySource: bySource,
+    sourceAttributionMethodology: "Rule-based attribution (not an ablation study): when a record resolves from unknown, a changed external supplement source_id takes precedence over simultaneous parser or hardware-reference changes; otherwise any parsed requirement change is attributed to parser_and_scoped_rules and remaining changes to hardware_reference_and_capabilities.",
+    ruleBasedSourceAttribution: bySource,
     newlyActionableStandaloneCounts: newlyActionableCounts,
     topNewlyActionableStandalone: topNewlyActionable,
     lostStandaloneRecommendationsSample: lostRecommendations,
     hd4P1BelowToBorderline,
     remainingUnresolvedCausesXe: topUnresolvedCausesXe,
   };
+  if (recordAllP01Changes) {
+    result.changedP01Records = [...changedP01Map.values()].sort((x, y) => y.reviews - x.reviews || x.appid - y.appid);
+  }
+  return result;
 }
 
 function replaySample100({ baseAssessmentFor, candAssessmentFor, prodRows, candRows, popMap, classificationsMap }) {
@@ -492,6 +550,7 @@ function candidateIntegrityCheck(candDb, classificationsMap) {
   const provRows = candDb.prepare("SELECT * FROM external_provenance").all();
 
   const suppData = JSON.parse(fs.readFileSync(EXTERNAL_SUPP_PATH, "utf8"));
+  const provByAppid = new Map(provRows.map((r) => [r.appid, r]));
   let provValid = provRows.length === suppData.entries.length;
   for (const r of provRows) {
     if (!r.source_url?.startsWith("https://") || !r.retrieved_at || !r.evidence_category || !r.confidence) {
@@ -510,6 +569,8 @@ function candidateIntegrityCheck(candDb, classificationsMap) {
   let conflictCount = null;
   let externalFillCount = null;
   let externalRefreshCount = null;
+  const externalSupplementApplication = [];
+  const resByAppid = new Map();
   if (fs.existsSync(CAND_REQ_DB)) {
     const reqDb = new DatabaseSync(CAND_REQ_DB, { readOnly: true });
     try {
@@ -518,10 +579,33 @@ function candidateIntegrityCheck(candDb, classificationsMap) {
       conflictCount = reqDb.prepare("SELECT count(*) AS n FROM requirement_resolution WHERE reason = 'conflict'").get().n;
       externalFillCount = reqDb.prepare("SELECT count(*) AS n FROM requirement_resolution WHERE reason = 'external_fill_missing'").get().n;
       externalRefreshCount = reqDb.prepare("SELECT count(*) AS n FROM requirement_resolution WHERE reason = 'external_official_refresh'").get().n;
+      for (const e of suppData.entries) {
+        const resRow = reqDb.prepare(
+          "SELECT selected_source, reason FROM requirement_resolution WHERE appid = ? AND platform = ? AND tier = ?"
+        ).get(e.appid, e.platform, e.tier);
+        resByAppid.set(e.appid, resRow ?? null);
+      }
     } finally {
       reqDb.close();
     }
   }
+  for (const e of suppData.entries) {
+    const catRow = candDb.prepare("SELECT source_id FROM titles WHERE appid = ?").get(e.appid);
+    const resRow = resByAppid.get(e.appid);
+    const actualSource = catRow?.source_id ?? null;
+    const applied = actualSource === e.source_id;
+    externalSupplementApplication.push({
+      appid: e.appid,
+      apply_mode: e.apply_mode,
+      expected_source_id: e.source_id,
+      actual_source_id: actualSource,
+      resolution_reason: resRow?.reason ?? null,
+      in_external_provenance: provByAppid.has(e.appid),
+      applied,
+    });
+  }
+  const externalSupplementsAppliedCount = externalSupplementApplication.filter((x) => x.applied).length;
+  const allExternalSupplementsApplied = externalSupplementsAppliedCount === suppData.entries.length;
 
   let approvedReleasesClean = false;
   try {
@@ -546,6 +630,10 @@ function candidateIntegrityCheck(candDb, classificationsMap) {
     confirmedDlcExamplesPreservedAndExcluded: confirmedDlcCheck,
     externalProvenanceCount: provRows.length,
     externalProvenanceValid: provValid,
+    externalSupplementsTotal: suppData.entries.length,
+    externalSupplementsAppliedCount,
+    allExternalSupplementsApplied,
+    externalSupplementApplication,
     catalogueSha256: sha256File(CAND_DB),
     compatibilitySha256: compatibilitySha256(candDb),
     reconciliation: {
@@ -578,6 +666,8 @@ function candidateIntegrityCheck(candDb, classificationsMap) {
 async function main() {
   const tmpBase = extractArchivedAssessor(BASE_COMMIT);
   const tmpPrev = extractArchivedAssessor(PREV_COMMIT);
+  const hasPrevExt = fs.existsSync(PREV_EXT_DB);
+  const tmpPrevExt = hasPrevExt ? extractArchivedAssessor(PREV_EXT_COMMIT) : null;
   try {
     const { assessmentFor: baseAssessmentFor } = await import(
       pathToFileURL(path.join(tmpBase, "prototype/performance/assessment.mjs")).href
@@ -585,17 +675,22 @@ async function main() {
     const { assessmentFor: prevAssessmentFor } = await import(
       pathToFileURL(path.join(tmpPrev, "prototype/performance/assessment.mjs")).href
     );
+    const prevExtAssessmentFor = tmpPrevExt
+      ? (await import(pathToFileURL(path.join(tmpPrevExt, "prototype/performance/assessment.mjs")).href)).assessmentFor
+      : null;
     const { assessmentFor: candAssessmentFor } = await import(
       pathToFileURL(path.join(ROOT, "prototype/performance/assessment.mjs")).href
     );
 
     const prodDb = new DatabaseSync(PROD_DB, { readOnly: true });
     const prevDb = new DatabaseSync(PREV_DB, { readOnly: true });
+    const prevExtDb = hasPrevExt ? new DatabaseSync(PREV_EXT_DB, { readOnly: true }) : null;
     const candDb = new DatabaseSync(CAND_DB, { readOnly: true });
     const discDb = new DatabaseSync(DISC_DB, { readOnly: true });
     try {
       const prodRows = loadRows(prodDb);
       const prevRows = loadRows(prevDb);
+      const prevExtRows = prevExtDb ? loadRows(prevExtDb) : null;
       const candRows = loadRows(candDb);
       const popMap = new Map(
         discDb.prepare("SELECT appid, review_count FROM discovery_details").all().map((r) => [r.appid, r.review_count])
@@ -628,6 +723,19 @@ async function main() {
         externalIds,
       });
 
+      const vs0dfdac4 = prevExtRows ? evaluateComparison({
+        label: "ExternalEnrichment_vs_0dfdac4",
+        baselineCommit: PREV_EXT_COMMIT,
+        beforeAssessmentFor: prevExtAssessmentFor,
+        afterAssessmentFor: candAssessmentFor,
+        beforeRows: prevExtRows,
+        afterRows: candRows,
+        popMap,
+        classificationsMap,
+        externalIds,
+        recordAllP01Changes: true,
+      }) : null;
+
       const sample100 = replaySample100({
         baseAssessmentFor,
         candAssessmentFor,
@@ -642,11 +750,17 @@ async function main() {
       fs.mkdirSync(OUT_DIR, { recursive: true });
       fs.writeFileSync(path.join(OUT_DIR, "external-vs-production.json"), JSON.stringify(vsProduction, null, 2) + "\n");
       fs.writeFileSync(path.join(OUT_DIR, "external-vs-b5eac26.json"), JSON.stringify(vsB5eac26, null, 2) + "\n");
+      if (vs0dfdac4) {
+        fs.writeFileSync(path.join(OUT_DIR, "external-vs-0dfdac4.json"), JSON.stringify(vs0dfdac4, null, 2) + "\n");
+      }
       fs.writeFileSync(path.join(OUT_DIR, "sample100-replay.json"), JSON.stringify(sample100, null, 2) + "\n");
       fs.writeFileSync(path.join(OUT_DIR, "candidate-hashes.json"), JSON.stringify(integrity, null, 2) + "\n");
 
       console.log(JSON.stringify({
-        integrity,
+        integrity: {
+          ...integrity,
+          externalSupplementApplicationCount: integrity.externalSupplementApplication.length,
+        },
         vsProductionXe16StandaloneP01: {
           beforeRec: vsProduction.standaloneGameMetrics.xe16.P0.before.recommended + vsProduction.standaloneGameMetrics.xe16.P1.before.recommended,
           afterRec: vsProduction.standaloneGameMetrics.xe16.P0.after.recommended + vsProduction.standaloneGameMetrics.xe16.P1.after.recommended,
@@ -654,6 +768,9 @@ async function main() {
           afterWorth: vsProduction.standaloneGameMetrics.xe16.P0.after.borderline + vsProduction.standaloneGameMetrics.xe16.P1.after.borderline,
           beforeUnk: vsProduction.standaloneGameMetrics.xe16.P0.before.unknown + vsProduction.standaloneGameMetrics.xe16.P1.before.unknown,
           afterUnk: vsProduction.standaloneGameMetrics.xe16.P0.after.unknown + vsProduction.standaloneGameMetrics.xe16.P1.after.unknown,
+          unknownToPositive: vsProduction.standaloneGameMetrics.xe16.P0.unknownToPositive + vsProduction.standaloneGameMetrics.xe16.P1.unknownToPositive,
+          unknownToNegative: vsProduction.standaloneGameMetrics.xe16.P0.unknownToNegative + vsProduction.standaloneGameMetrics.xe16.P1.unknownToNegative,
+          lostPositives: vsProduction.standaloneGameMetrics.xe16.P0.lostPositives + vsProduction.standaloneGameMetrics.xe16.P1.lostPositives,
         },
         vsB5eac26Xe16StandaloneP01: {
           beforeRec: vsB5eac26.standaloneGameMetrics.xe16.P0.before.recommended + vsB5eac26.standaloneGameMetrics.xe16.P1.before.recommended,
@@ -662,7 +779,12 @@ async function main() {
           afterWorth: vsB5eac26.standaloneGameMetrics.xe16.P0.after.borderline + vsB5eac26.standaloneGameMetrics.xe16.P1.after.borderline,
           beforeUnk: vsB5eac26.standaloneGameMetrics.xe16.P0.before.unknown + vsB5eac26.standaloneGameMetrics.xe16.P1.before.unknown,
           afterUnk: vsB5eac26.standaloneGameMetrics.xe16.P0.after.unknown + vsB5eac26.standaloneGameMetrics.xe16.P1.after.unknown,
+          unknownToPositive: vsB5eac26.standaloneGameMetrics.xe16.P0.unknownToPositive + vsB5eac26.standaloneGameMetrics.xe16.P1.unknownToPositive,
+          unknownToNegative: vsB5eac26.standaloneGameMetrics.xe16.P0.unknownToNegative + vsB5eac26.standaloneGameMetrics.xe16.P1.unknownToNegative,
+          lostPositives: vsB5eac26.standaloneGameMetrics.xe16.P0.lostPositives + vsB5eac26.standaloneGameMetrics.xe16.P1.lostPositives,
         },
+        vs0dfdac4ChangedP01Count: vs0dfdac4 ? vs0dfdac4.changedP01Records.length : null,
+        vs0dfdac4ChangedP01Records: vs0dfdac4 ? vs0dfdac4.changedP01Records : null,
         hd4P1BelowToBorderlineVsProd: vsProduction.hd4P1BelowToBorderline,
         hd4P1BelowToBorderlineVsB5: vsB5eac26.hd4P1BelowToBorderline,
         sample100Summary: {
@@ -679,12 +801,14 @@ async function main() {
     } finally {
       prodDb.close();
       prevDb.close();
+      if (prevExtDb) prevExtDb.close();
       candDb.close();
       discDb.close();
     }
   } finally {
     fs.rmSync(tmpBase, { recursive: true, force: true });
     fs.rmSync(tmpPrev, { recursive: true, force: true });
+    if (tmpPrevExt) fs.rmSync(tmpPrevExt, { recursive: true, force: true });
   }
 }
 

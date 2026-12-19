@@ -1,0 +1,3382 @@
+{
+  "comparison": "ExternalEnrichment_vs_0dfdac4",
+  "baselineCommit": "0dfdac4",
+  "catalogueTitles": 154152,
+  "candidateTitles": 154152,
+  "profiles": [
+    {
+      "id": "xe16",
+      "label": "Iris Xe 80 EU (i5-1240P, 16 GB)",
+      "cpu": "intel core i5-1240p",
+      "gpu": "intel iris xe 80 eu",
+      "ram": 16,
+      "modernDirectX": true
+    },
+    {
+      "id": "uhd8",
+      "label": "UHD 620 (i5-8250U, 8 GB)",
+      "cpu": "intel core i5-8250u",
+      "gpu": "intel uhd graphics 620",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "hd4",
+      "label": "HD 4000 (i5-3317U, 4 GB)",
+      "cpu": "intel core i5-3317u",
+      "gpu": "intel hd graphics 4000",
+      "ram": 4,
+      "modernDirectX": true
+    },
+    {
+      "id": "n100",
+      "label": "UHD 24EU (Intel N100, 8 GB)",
+      "cpu": "intel n100",
+      "gpu": "intel uhd graphics 24eu",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "vega8",
+      "label": "Radeon Vega 8 (R7 5800H, 8 GB)",
+      "cpu": "amd ryzen 7 5800h",
+      "gpu": "amd radeon vega 8",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "gt8",
+      "label": "GT 1030 GDDR5 (i3-8100, 8 GB)",
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 gddr5",
+      "ram": 8,
+      "modernDirectX": true
+    }
+  ],
+  "fullCatalogueMetrics": {
+    "xe16": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 5,
+          "borderline": 72,
+          "unknown": 57,
+          "estimated": 103,
+          "below": 2
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 72,
+          "unknown": 56,
+          "estimated": 103,
+          "below": 3
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 56,
+          "estimated": 0,
+          "below": 1
+        },
+        "existingChanges": {},
+        "existingChangedTotal": 0,
+        "unknownToPositive": 0,
+        "unknownToNegative": 1,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 39,
+          "borderline": 396,
+          "unknown": 598,
+          "estimated": 421,
+          "below": 3
+        },
+        "after": {
+          "recommended": 38,
+          "borderline": 398,
+          "unknown": 593,
+          "estimated": 422,
+          "below": 6
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 593,
+          "estimated": 1,
+          "below": 3
+        },
+        "existingChanges": {
+          "recommended->borderline": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 1,
+        "unknownToNegative": 4,
+        "lostPositives": 0
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 158,
+          "borderline": 1488,
+          "unknown": 2706,
+          "estimated": 1130,
+          "below": 10
+        },
+        "after": {
+          "recommended": 158,
+          "borderline": 1484,
+          "unknown": 2701,
+          "estimated": 1129,
+          "below": 20
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 3,
+          "unknown": 2696,
+          "estimated": 1,
+          "below": 6
+        },
+        "existingChanges": {
+          "borderline->unknown": 4,
+          "borderline->below": 3,
+          "estimated->below": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 9,
+        "unknownToPositive": 3,
+        "unknownToNegative": 7,
+        "lostPositives": 7
+      }
+    },
+    "uhd8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 4,
+          "borderline": 39,
+          "unknown": 54,
+          "estimated": 123,
+          "below": 19
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 39,
+          "unknown": 54,
+          "estimated": 122,
+          "below": 20
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 54,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 29,
+          "borderline": 264,
+          "unknown": 536,
+          "estimated": 544,
+          "below": 84
+        },
+        "after": {
+          "recommended": 28,
+          "borderline": 266,
+          "unknown": 528,
+          "estimated": 548,
+          "below": 87
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 528,
+          "estimated": 6,
+          "below": 1
+        },
+        "existingChanges": {
+          "recommended->borderline": 1,
+          "estimated->below": 2
+        },
+        "existingChangedTotal": 3,
+        "unknownToPositive": 1,
+        "unknownToNegative": 7,
+        "lostPositives": 0
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 126,
+          "borderline": 1084,
+          "unknown": 2436,
+          "estimated": 1672,
+          "below": 174
+        },
+        "after": {
+          "recommended": 126,
+          "borderline": 1080,
+          "unknown": 2440,
+          "estimated": 1662,
+          "below": 184
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 3,
+          "unknown": 2430,
+          "estimated": 1,
+          "below": 2
+        },
+        "existingChanges": {
+          "borderline->unknown": 3,
+          "borderline->below": 3,
+          "estimated->unknown": 7,
+          "estimated->below": 5,
+          "borderline->estimated": 1
+        },
+        "existingChangedTotal": 19,
+        "unknownToPositive": 3,
+        "unknownToNegative": 3,
+        "lostPositives": 7
+      }
+    },
+    "hd4": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 4,
+          "borderline": 22,
+          "unknown": 42,
+          "estimated": 39,
+          "below": 132
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 22,
+          "unknown": 42,
+          "estimated": 39,
+          "below": 132
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 42,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {},
+        "existingChangedTotal": 0,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 18,
+          "borderline": 176,
+          "unknown": 423,
+          "estimated": 237,
+          "below": 603
+        },
+        "after": {
+          "recommended": 18,
+          "borderline": 177,
+          "unknown": 422,
+          "estimated": 236,
+          "below": 604
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 421,
+          "estimated": 1,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 1,
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 2,
+        "unknownToPositive": 1,
+        "unknownToNegative": 1,
+        "lostPositives": 0
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 97,
+          "borderline": 804,
+          "unknown": 2065,
+          "estimated": 940,
+          "below": 1586
+        },
+        "after": {
+          "recommended": 98,
+          "borderline": 803,
+          "unknown": 2061,
+          "estimated": 936,
+          "below": 1594
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 2,
+          "unknown": 2058,
+          "estimated": 1,
+          "below": 4
+        },
+        "existingChanges": {
+          "borderline->unknown": 2,
+          "borderline->below": 2,
+          "estimated->unknown": 1,
+          "estimated->recommended": 1,
+          "estimated->below": 2,
+          "estimated->borderline": 1
+        },
+        "existingChangedTotal": 9,
+        "unknownToPositive": 2,
+        "unknownToNegative": 5,
+        "lostPositives": 4
+      }
+    },
+    "n100": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 0,
+          "borderline": 17,
+          "unknown": 68,
+          "estimated": 135,
+          "below": 19
+        },
+        "after": {
+          "recommended": 0,
+          "borderline": 17,
+          "unknown": 68,
+          "estimated": 134,
+          "below": 20
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 68,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 5,
+          "borderline": 94,
+          "unknown": 666,
+          "estimated": 608,
+          "below": 84
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 95,
+          "unknown": 660,
+          "estimated": 610,
+          "below": 87
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 659,
+          "estimated": 6,
+          "below": 1
+        },
+        "existingChanges": {
+          "estimated->unknown": 1,
+          "estimated->borderline": 1,
+          "estimated->below": 2
+        },
+        "existingChangedTotal": 4,
+        "unknownToPositive": 0,
+        "unknownToNegative": 7,
+        "lostPositives": 0
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 21,
+          "borderline": 442,
+          "unknown": 2985,
+          "estimated": 1870,
+          "below": 174
+        },
+        "after": {
+          "recommended": 21,
+          "borderline": 441,
+          "unknown": 2989,
+          "estimated": 1857,
+          "below": 184
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 2979,
+          "estimated": 2,
+          "below": 3
+        },
+        "existingChanges": {
+          "estimated->unknown": 9,
+          "borderline->below": 1,
+          "borderline->unknown": 1,
+          "estimated->below": 6
+        },
+        "existingChangedTotal": 17,
+        "unknownToPositive": 1,
+        "unknownToNegative": 5,
+        "lostPositives": 2
+      }
+    },
+    "vega8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 5,
+          "borderline": 65,
+          "unknown": 57,
+          "estimated": 94,
+          "below": 18
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 65,
+          "unknown": 57,
+          "estimated": 93,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 57,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 35,
+          "borderline": 434,
+          "unknown": 558,
+          "estimated": 351,
+          "below": 79
+        },
+        "after": {
+          "recommended": 34,
+          "borderline": 436,
+          "unknown": 556,
+          "estimated": 349,
+          "below": 82
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 555,
+          "estimated": 1,
+          "below": 1
+        },
+        "existingChanges": {
+          "recommended->borderline": 1,
+          "borderline->unknown": 1,
+          "estimated->below": 2,
+          "estimated->borderline": 1
+        },
+        "existingChangedTotal": 5,
+        "unknownToPositive": 1,
+        "unknownToNegative": 2,
+        "lostPositives": 1
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 183,
+          "borderline": 1652,
+          "unknown": 2497,
+          "estimated": 1009,
+          "below": 151
+        },
+        "after": {
+          "recommended": 182,
+          "borderline": 1648,
+          "unknown": 2500,
+          "estimated": 1001,
+          "below": 161
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 3,
+          "unknown": 2492,
+          "estimated": 0,
+          "below": 2
+        },
+        "existingChanges": {
+          "borderline->unknown": 4,
+          "borderline->below": 4,
+          "estimated->unknown": 4,
+          "recommended->borderline": 1,
+          "estimated->below": 4
+        },
+        "existingChangedTotal": 17,
+        "unknownToPositive": 3,
+        "unknownToNegative": 2,
+        "lostPositives": 8
+      }
+    },
+    "gt8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 14,
+          "borderline": 66,
+          "unknown": 60,
+          "estimated": 71,
+          "below": 28
+        },
+        "after": {
+          "recommended": 14,
+          "borderline": 66,
+          "unknown": 60,
+          "estimated": 72,
+          "below": 27
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 60,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 73,
+          "borderline": 428,
+          "unknown": 555,
+          "estimated": 293,
+          "below": 108
+        },
+        "after": {
+          "recommended": 74,
+          "borderline": 427,
+          "unknown": 555,
+          "estimated": 293,
+          "below": 108
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 554,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "borderline->recommended": 1
+        },
+        "existingChangedTotal": 2,
+        "unknownToPositive": 1,
+        "unknownToNegative": 0,
+        "lostPositives": 1
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 285,
+          "borderline": 1654,
+          "unknown": 2438,
+          "estimated": 879,
+          "below": 236
+        },
+        "after": {
+          "recommended": 283,
+          "borderline": 1655,
+          "unknown": 2440,
+          "estimated": 880,
+          "below": 234
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 4,
+          "unknown": 2432,
+          "estimated": 2,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 3,
+          "estimated->unknown": 4,
+          "recommended->borderline": 2,
+          "borderline->recommended": 1,
+          "below->estimated": 2,
+          "recommended->unknown": 1,
+          "borderline->estimated": 1
+        },
+        "existingChangedTotal": 14,
+        "unknownToPositive": 4,
+        "unknownToNegative": 2,
+        "lostPositives": 5
+      }
+    }
+  },
+  "standaloneGameMetrics": {
+    "xe16": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 5,
+          "borderline": 71,
+          "unknown": 51,
+          "estimated": 103,
+          "below": 2
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 71,
+          "unknown": 50,
+          "estimated": 103,
+          "below": 3
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 50,
+          "estimated": 0,
+          "below": 1
+        },
+        "existingChanges": {},
+        "existingChangedTotal": 0,
+        "unknownToPositive": 0,
+        "unknownToNegative": 1,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 39,
+          "borderline": 395,
+          "unknown": 550,
+          "estimated": 419,
+          "below": 3
+        },
+        "after": {
+          "recommended": 38,
+          "borderline": 397,
+          "unknown": 545,
+          "estimated": 420,
+          "below": 6
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 545,
+          "estimated": 1,
+          "below": 3
+        },
+        "existingChanges": {
+          "recommended->borderline": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 1,
+        "unknownToNegative": 4,
+        "lostPositives": 0
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 157,
+          "borderline": 1487,
+          "unknown": 2667,
+          "estimated": 1128,
+          "below": 10
+        },
+        "after": {
+          "recommended": 157,
+          "borderline": 1483,
+          "unknown": 2662,
+          "estimated": 1127,
+          "below": 20
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 3,
+          "unknown": 2657,
+          "estimated": 1,
+          "below": 6
+        },
+        "existingChanges": {
+          "borderline->unknown": 4,
+          "borderline->below": 3,
+          "estimated->below": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 9,
+        "unknownToPositive": 3,
+        "unknownToNegative": 7,
+        "lostPositives": 7
+      }
+    },
+    "uhd8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 4,
+          "borderline": 38,
+          "unknown": 48,
+          "estimated": 123,
+          "below": 19
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 38,
+          "unknown": 48,
+          "estimated": 122,
+          "below": 20
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 48,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 29,
+          "borderline": 263,
+          "unknown": 488,
+          "estimated": 542,
+          "below": 84
+        },
+        "after": {
+          "recommended": 28,
+          "borderline": 265,
+          "unknown": 480,
+          "estimated": 546,
+          "below": 87
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 480,
+          "estimated": 6,
+          "below": 1
+        },
+        "existingChanges": {
+          "recommended->borderline": 1,
+          "estimated->below": 2
+        },
+        "existingChangedTotal": 3,
+        "unknownToPositive": 1,
+        "unknownToNegative": 7,
+        "lostPositives": 0
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 125,
+          "borderline": 1082,
+          "unknown": 2398,
+          "estimated": 1670,
+          "below": 174
+        },
+        "after": {
+          "recommended": 125,
+          "borderline": 1079,
+          "unknown": 2402,
+          "estimated": 1659,
+          "below": 184
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 3,
+          "unknown": 2392,
+          "estimated": 1,
+          "below": 2
+        },
+        "existingChanges": {
+          "borderline->unknown": 3,
+          "borderline->below": 3,
+          "estimated->unknown": 7,
+          "estimated->below": 5
+        },
+        "existingChangedTotal": 18,
+        "unknownToPositive": 3,
+        "unknownToNegative": 3,
+        "lostPositives": 6
+      }
+    },
+    "hd4": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 3,
+          "borderline": 22,
+          "unknown": 36,
+          "estimated": 39,
+          "below": 132
+        },
+        "after": {
+          "recommended": 3,
+          "borderline": 22,
+          "unknown": 36,
+          "estimated": 39,
+          "below": 132
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 36,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {},
+        "existingChangedTotal": 0,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 18,
+          "borderline": 175,
+          "unknown": 376,
+          "estimated": 237,
+          "below": 600
+        },
+        "after": {
+          "recommended": 18,
+          "borderline": 176,
+          "unknown": 375,
+          "estimated": 236,
+          "below": 601
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 374,
+          "estimated": 1,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 1,
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 2,
+        "unknownToPositive": 1,
+        "unknownToNegative": 1,
+        "lostPositives": 0
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 96,
+          "borderline": 803,
+          "unknown": 2028,
+          "estimated": 937,
+          "below": 1585
+        },
+        "after": {
+          "recommended": 97,
+          "borderline": 802,
+          "unknown": 2024,
+          "estimated": 933,
+          "below": 1593
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 2,
+          "unknown": 2021,
+          "estimated": 1,
+          "below": 4
+        },
+        "existingChanges": {
+          "borderline->unknown": 2,
+          "borderline->below": 2,
+          "estimated->unknown": 1,
+          "estimated->recommended": 1,
+          "estimated->below": 2,
+          "estimated->borderline": 1
+        },
+        "existingChangedTotal": 9,
+        "unknownToPositive": 2,
+        "unknownToNegative": 5,
+        "lostPositives": 4
+      }
+    },
+    "n100": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 0,
+          "borderline": 16,
+          "unknown": 62,
+          "estimated": 135,
+          "below": 19
+        },
+        "after": {
+          "recommended": 0,
+          "borderline": 16,
+          "unknown": 62,
+          "estimated": 134,
+          "below": 20
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 62,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 5,
+          "borderline": 94,
+          "unknown": 617,
+          "estimated": 606,
+          "below": 84
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 95,
+          "unknown": 611,
+          "estimated": 608,
+          "below": 87
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 610,
+          "estimated": 6,
+          "below": 1
+        },
+        "existingChanges": {
+          "estimated->unknown": 1,
+          "estimated->borderline": 1,
+          "estimated->below": 2
+        },
+        "existingChangedTotal": 4,
+        "unknownToPositive": 0,
+        "unknownToNegative": 7,
+        "lostPositives": 0
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 21,
+          "borderline": 442,
+          "unknown": 2944,
+          "estimated": 1868,
+          "below": 174
+        },
+        "after": {
+          "recommended": 21,
+          "borderline": 441,
+          "unknown": 2949,
+          "estimated": 1854,
+          "below": 184
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 2939,
+          "estimated": 1,
+          "below": 3
+        },
+        "existingChanges": {
+          "estimated->unknown": 9,
+          "borderline->below": 1,
+          "borderline->unknown": 1,
+          "estimated->below": 6
+        },
+        "existingChangedTotal": 17,
+        "unknownToPositive": 1,
+        "unknownToNegative": 4,
+        "lostPositives": 2
+      }
+    },
+    "vega8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 5,
+          "borderline": 64,
+          "unknown": 51,
+          "estimated": 94,
+          "below": 18
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 64,
+          "unknown": 51,
+          "estimated": 93,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 51,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 35,
+          "borderline": 433,
+          "unknown": 510,
+          "estimated": 349,
+          "below": 79
+        },
+        "after": {
+          "recommended": 34,
+          "borderline": 435,
+          "unknown": 508,
+          "estimated": 347,
+          "below": 82
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 507,
+          "estimated": 1,
+          "below": 1
+        },
+        "existingChanges": {
+          "recommended->borderline": 1,
+          "borderline->unknown": 1,
+          "estimated->below": 2,
+          "estimated->borderline": 1
+        },
+        "existingChangedTotal": 5,
+        "unknownToPositive": 1,
+        "unknownToNegative": 2,
+        "lostPositives": 1
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 182,
+          "borderline": 1651,
+          "unknown": 2459,
+          "estimated": 1006,
+          "below": 151
+        },
+        "after": {
+          "recommended": 181,
+          "borderline": 1647,
+          "unknown": 2462,
+          "estimated": 998,
+          "below": 161
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 3,
+          "unknown": 2454,
+          "estimated": 0,
+          "below": 2
+        },
+        "existingChanges": {
+          "borderline->unknown": 4,
+          "borderline->below": 4,
+          "estimated->unknown": 4,
+          "recommended->borderline": 1,
+          "estimated->below": 4
+        },
+        "existingChangedTotal": 17,
+        "unknownToPositive": 3,
+        "unknownToNegative": 2,
+        "lostPositives": 8
+      }
+    },
+    "gt8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 14,
+          "borderline": 65,
+          "unknown": 54,
+          "estimated": 71,
+          "below": 28
+        },
+        "after": {
+          "recommended": 14,
+          "borderline": 65,
+          "unknown": 54,
+          "estimated": 72,
+          "below": 27
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 54,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 1,
+        "unknownToPositive": 0,
+        "unknownToNegative": 0,
+        "lostPositives": 0
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 73,
+          "borderline": 427,
+          "unknown": 507,
+          "estimated": 291,
+          "below": 108
+        },
+        "after": {
+          "recommended": 74,
+          "borderline": 426,
+          "unknown": 507,
+          "estimated": 291,
+          "below": 108
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 506,
+          "estimated": 0,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "borderline->recommended": 1
+        },
+        "existingChangedTotal": 2,
+        "unknownToPositive": 1,
+        "unknownToNegative": 0,
+        "lostPositives": 1
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 285,
+          "borderline": 1650,
+          "unknown": 2400,
+          "estimated": 878,
+          "below": 236
+        },
+        "after": {
+          "recommended": 283,
+          "borderline": 1652,
+          "unknown": 2402,
+          "estimated": 878,
+          "below": 234
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 4,
+          "unknown": 2394,
+          "estimated": 2,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 3,
+          "estimated->unknown": 4,
+          "recommended->borderline": 2,
+          "borderline->recommended": 1,
+          "below->estimated": 2,
+          "recommended->unknown": 1
+        },
+        "existingChangedTotal": 13,
+        "unknownToPositive": 4,
+        "unknownToNegative": 2,
+        "lostPositives": 4
+      }
+    }
+  },
+  "sourceAttributionMethodology": "Rule-based attribution (not an ablation study): when a record resolves from unknown, a changed external supplement source_id takes precedence over simultaneous parser or hardware-reference changes; otherwise any parsed requirement change is attributed to parser_and_scoped_rules and remaining changes to hardware_reference_and_capabilities.",
+  "ruleBasedSourceAttribution": {
+    "P0": {
+      "parser_and_scoped_rules": {
+        "xe16": 1
+      }
+    },
+    "P1": {
+      "parser_and_scoped_rules": {
+        "xe16": 5,
+        "uhd8": 8,
+        "hd4": 2,
+        "n100": 7,
+        "vega8": 3,
+        "gt8": 1
+      }
+    },
+    "P2": {
+      "parser_and_scoped_rules": {
+        "xe16": 10,
+        "uhd8": 6,
+        "hd4": 7,
+        "n100": 5,
+        "vega8": 5,
+        "gt8": 6
+      }
+    }
+  },
+  "newlyActionableStandaloneCounts": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 4
+  },
+  "topNewlyActionableStandalone": {
+    "P0": [],
+    "P1": [
+      {
+        "appid": 201790,
+        "name": "Orcs Must Die! 2",
+        "reviews": 19288,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      }
+    ],
+    "P2": [
+      {
+        "appid": 102600,
+        "name": "Orcs Must Die!",
+        "reviews": 8189,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 429570,
+        "name": "The Walking Dead: Michonne - A Telltale Miniseries",
+        "reviews": 7561,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 10270,
+        "name": "Disciples III: Reincarnation",
+        "reviews": 1735,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 949480,
+        "name": "BROK the InvestiGator",
+        "reviews": 1088,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      }
+    ]
+  },
+  "lostStandaloneRecommendationsSample": {
+    "xe16": {
+      "P0": [],
+      "P1": [],
+      "P2": [
+        {
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 327510,
+          "name": "WASTED",
+          "reviews": 1171,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 608800,
+          "name": "Guns of Icarus Alliance",
+          "reviews": 1421,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 983870,
+          "name": "FOUNDRY",
+          "reviews": 2783,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1148590,
+          "name": "DOOM 64",
+          "reviews": 7777,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "uhd8": {
+      "P0": [],
+      "P1": [],
+      "P2": [
+        {
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 327510,
+          "name": "WASTED",
+          "reviews": 1171,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 608800,
+          "name": "Guns of Icarus Alliance",
+          "reviews": 1421,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 1148590,
+          "name": "DOOM 64",
+          "reviews": 7777,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "hd4": {
+      "P0": [],
+      "P1": [],
+      "P2": [
+        {
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 327510,
+          "name": "WASTED",
+          "reviews": 1171,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "n100": {
+      "P0": [],
+      "P1": [],
+      "P2": [
+        {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "vega8": {
+      "P0": [],
+      "P1": [
+        {
+          "appid": 445220,
+          "name": "Avorion",
+          "reviews": 13614,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(no_shared_gaming_benchmark)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 327510,
+          "name": "WASTED",
+          "reviews": 1171,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 608800,
+          "name": "Guns of Icarus Alliance",
+          "reviews": 1421,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 873940,
+          "name": "Crying Suns",
+          "reviews": 4267,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 983870,
+          "name": "FOUNDRY",
+          "reviews": 2783,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_model)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1148590,
+          "name": "DOOM 64",
+          "reviews": 7777,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "gt8": {
+      "P0": [],
+      "P1": [
+        {
+          "appid": 445220,
+          "name": "Avorion",
+          "reviews": 13614,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(no_shared_gaming_benchmark)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 983870,
+          "name": "FOUNDRY",
+          "reviews": 2783,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1148590,
+          "name": "DOOM 64",
+          "reviews": 7777,
+          "before": "recommended",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    }
+  },
+  "hd4P1BelowToBorderline": [],
+  "remainingUnresolvedCausesXe": {
+    "P0": [
+      [
+        "gpu:unresolved_alternative",
+        17
+      ],
+      [
+        "incomplete:uncertain",
+        17
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        4
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        3
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        2
+      ],
+      [
+        "gpu:unassessed_directx_runtime",
+        1
+      ],
+      [
+        "cpu:unresolved_alternative",
+        1
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        1
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement+extra_hardware_conditions",
+        1
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        1
+      ],
+      [
+        "extra_hardware_conditions",
+        1
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        1
+      ]
+    ],
+    "P1": [
+      [
+        "gpu:unresolved_alternative",
+        191
+      ],
+      [
+        "incomplete:uncertain",
+        133
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        38
+      ],
+      [
+        "cpu:unresolved_alternative",
+        36
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        32
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        27
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        16
+      ],
+      [
+        "gpu:unresolved_alternative+extra_hardware_conditions",
+        10
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement",
+        7
+      ],
+      [
+        "extra_hardware_conditions",
+        7
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        7
+      ],
+      [
+        "gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        6
+      ],
+      [
+        "gpu:no_shared_gaming_benchmark",
+        5
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement+extra_hardware_conditions",
+        4
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        4
+      ]
+    ],
+    "P2": [
+      [
+        "gpu:unresolved_alternative",
+        904
+      ],
+      [
+        "incomplete:uncertain",
+        486
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        207
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        201
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        183
+      ],
+      [
+        "cpu:unresolved_alternative",
+        136
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        103
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        55
+      ],
+      [
+        "cpu:no_shared_gaming_benchmark",
+        53
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        50
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement",
+        38
+      ],
+      [
+        "gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        31
+      ],
+      [
+        "gpu:unresolved_alternative+extra_hardware_conditions",
+        26
+      ],
+      [
+        "cpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        22
+      ],
+      [
+        "gpu:unassessed_gpu_directx_api",
+        19
+      ]
+    ]
+  },
+  "changedP01Records": [
+    {
+      "appid": 108600,
+      "cohort": "P0",
+      "reviews": 377063,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "xe16": {
+          "before": "unknown",
+          "after": "below",
+          "reason": "gpu:borderline(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "below"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "gt8": {
+          "before": "below",
+          "after": "below"
+        }
+      }
+    },
+    {
+      "appid": 1222140,
+      "cohort": "P0",
+      "reviews": 169199,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {
+        "gt8": {
+          "before": "below",
+          "after": "estimated",
+          "reason": "gpu:below(insufficient_video_memory)->estimated_below(hardware_estimate)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "gt8": {
+          "before": "below",
+          "after": "estimated"
+        }
+      }
+    },
+    {
+      "appid": 552990,
+      "cohort": "P0",
+      "reviews": 162567,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "recommended",
+          "after": "recommended"
+        }
+      }
+    },
+    {
+      "appid": 813780,
+      "cohort": "P0",
+      "reviews": 162462,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "n100": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 383870,
+      "cohort": "P1",
+      "reviews": 90438,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 307690,
+      "cohort": "P1",
+      "reviews": 69029,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "n100": {
+          "before": "estimated",
+          "after": "borderline",
+          "reason": "below_estimated->worth_trying"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "borderline"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 489520,
+      "cohort": "P1",
+      "reviews": 64905,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {
+        "gt8": {
+          "before": "borderline",
+          "after": "recommended",
+          "reason": "worth_trying->strong_estimated"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "recommended"
+        }
+      }
+    },
+    {
+      "appid": 209000,
+      "cohort": "P1",
+      "reviews": 57263,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "hd4": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 1703340,
+      "cohort": "P1",
+      "reviews": 34679,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "hd4": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 413410,
+      "cohort": "P1",
+      "reviews": 30431,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 268050,
+      "cohort": "P1",
+      "reviews": 30305,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->estimated_below(hardware_estimate)"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->estimated_below(hardware_estimate)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 368500,
+      "cohort": "P1",
+      "reviews": 29679,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "gt8": {
+          "before": "estimated",
+          "after": "estimated"
+        }
+      }
+    },
+    {
+      "appid": 1262580,
+      "cohort": "P1",
+      "reviews": 29054,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:borderline(shared_graphics_memory_estimate)->estimated_below(hardware_estimate)"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:borderline(shared_graphics_memory_estimate)->estimated_below(hardware_estimate)"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "borderline",
+          "reason": "below_estimated->worth_trying"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 24010,
+      "cohort": "P1",
+      "reviews": 28187,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {
+        "xe16": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:unknown(unresolved_alternative)->estimated_below(hardware_estimate)"
+        },
+        "hd4": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:unknown(unresolved_alternative)->estimated_below(hardware_estimate)"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:unknown(unresolved_alternative)->estimated_below(hardware_estimate)"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 736220,
+      "cohort": "P1",
+      "reviews": 24664,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "below",
+          "after": "below"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "below",
+          "after": "below"
+        },
+        "vega8": {
+          "before": "below",
+          "after": "below"
+        },
+        "gt8": {
+          "before": "below",
+          "after": "below"
+        }
+      }
+    },
+    {
+      "appid": 392160,
+      "cohort": "P1",
+      "reviews": 23847,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "hd4": {
+          "before": "estimated",
+          "after": "unknown",
+          "reason": "gpu:estimated_below(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "estimated",
+          "after": "unknown"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "gt8": {
+          "before": "estimated",
+          "after": "estimated"
+        }
+      }
+    },
+    {
+      "appid": 1262540,
+      "cohort": "P1",
+      "reviews": 23603,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:borderline(shared_graphics_memory_estimate)->estimated_below(hardware_estimate)"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:borderline(shared_graphics_memory_estimate)->estimated_below(hardware_estimate)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 285190,
+      "cohort": "P1",
+      "reviews": 22517,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(hardware_estimate)"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:meets(listed_directx_runtime)->estimated_below(hardware_estimate)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 33930,
+      "cohort": "P1",
+      "reviews": 22090,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 201790,
+      "cohort": "P1",
+      "reviews": 19288,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "xe16": {
+          "before": "unknown",
+          "after": "borderline",
+          "reason": "gpu:unknown(unresolved_alternative)->meets(shared_graphics_memory_estimate)"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "borderline",
+          "reason": "gpu:unknown(unresolved_alternative)->meets(shared_graphics_memory_estimate)"
+        },
+        "hd4": {
+          "before": "unknown",
+          "after": "borderline",
+          "reason": "gpu:unknown(unresolved_alternative)->meets(shared_graphics_memory_estimate)"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "borderline",
+          "reason": "gpu:unknown(unresolved_alternative)->meets(shared_graphics_memory_estimate)"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "borderline",
+          "reason": "gpu:unknown(unresolved_alternative)->meets(listed_hardware_thresholds)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "unknown",
+          "after": "borderline"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 826630,
+      "cohort": "P1",
+      "reviews": 15068,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "gt8": {
+          "before": "estimated",
+          "after": "estimated"
+        }
+      }
+    },
+    {
+      "appid": 489630,
+      "cohort": "P1",
+      "reviews": 14975,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "hd4": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(unsupported_vulkan)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "hd4": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "gt8": {
+          "before": "below",
+          "after": "below"
+        }
+      }
+    },
+    {
+      "appid": 320300,
+      "cohort": "P1",
+      "reviews": 14572,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "gt8": {
+          "before": "estimated",
+          "after": "estimated"
+        }
+      }
+    },
+    {
+      "appid": 462780,
+      "cohort": "P1",
+      "reviews": 14257,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 1672970,
+      "cohort": "P1",
+      "reviews": 13952,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(hardware_estimate)"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated",
+          "reason": "gpu:meets(listed_directx_runtime)->estimated_below(hardware_estimate)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "gt8": {
+          "before": "estimated",
+          "after": "estimated"
+        }
+      }
+    },
+    {
+      "appid": 445220,
+      "cohort": "P1",
+      "reviews": 13614,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "vega8": {
+          "before": "borderline",
+          "after": "unknown",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(no_shared_gaming_benchmark)"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "unknown",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(no_shared_gaming_benchmark)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "unknown"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 4920,
+      "cohort": "P1",
+      "reviews": 13139,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "xe16": {
+          "before": "unknown",
+          "after": "below",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "below",
+          "reason": "gpu:borderline(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "below",
+          "reason": "gpu:borderline(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "below",
+          "reason": "gpu:borderline(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "below"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "below"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "below"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "below"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 847370,
+      "cohort": "P1",
+      "reviews": 12899,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 362490,
+      "cohort": "P1",
+      "reviews": 12870,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "hd4": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "n100": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "vega8": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 362960,
+      "cohort": "P1",
+      "reviews": 12738,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu",
+        "gpu_vram_condition"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "estimated"
+        },
+        "vega8": {
+          "before": "borderline",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    },
+    {
+      "appid": 872670,
+      "cohort": "P1",
+      "reviews": 12678,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {},
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "unknown"
+        },
+        "uhd8": {
+          "before": "below",
+          "after": "below"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "below",
+          "after": "below"
+        },
+        "vega8": {
+          "before": "below",
+          "after": "below"
+        },
+        "gt8": {
+          "before": "below",
+          "after": "below"
+        }
+      }
+    },
+    {
+      "appid": 707030,
+      "cohort": "P1",
+      "reviews": 11819,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "xe16": {
+          "before": "unknown",
+          "after": "below",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "below"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 1147550,
+      "cohort": "P1",
+      "reviews": 11584,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "xe16": {
+          "before": "unknown",
+          "after": "below",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "below",
+          "reason": "gpu:estimated_below(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "unknown",
+          "after": "below"
+        },
+        "uhd8": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "vega8": {
+          "before": "estimated",
+          "after": "below"
+        },
+        "gt8": {
+          "before": "unknown",
+          "after": "unknown"
+        }
+      }
+    },
+    {
+      "appid": 253430,
+      "cohort": "P1",
+      "reviews": 10779,
+      "excludedFromRecommendations": false,
+      "changedFields": [
+        "gpu"
+      ],
+      "verdictChanges": {
+        "xe16": {
+          "before": "recommended",
+          "after": "borderline",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(listed_hardware_thresholds)"
+        },
+        "uhd8": {
+          "before": "recommended",
+          "after": "borderline",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(listed_hardware_thresholds)"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "unknown",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(inferred_legacy_directx_runtime)"
+        },
+        "vega8": {
+          "before": "recommended",
+          "after": "borderline",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(listed_hardware_thresholds)"
+        }
+      },
+      "allProfileVerdicts": {
+        "xe16": {
+          "before": "recommended",
+          "after": "borderline"
+        },
+        "uhd8": {
+          "before": "recommended",
+          "after": "borderline"
+        },
+        "hd4": {
+          "before": "below",
+          "after": "below"
+        },
+        "n100": {
+          "before": "estimated",
+          "after": "unknown"
+        },
+        "vega8": {
+          "before": "recommended",
+          "after": "borderline"
+        },
+        "gt8": {
+          "before": "borderline",
+          "after": "borderline"
+        }
+      }
+    }
+  ]
+}

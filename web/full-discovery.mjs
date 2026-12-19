@@ -100,7 +100,7 @@ WITH input AS (
       WHEN 'below' THEN grade = 6 ELSE 0 END AS matches_view
   FROM (
     SELECT d.appid, d.position, grades.rank, m.observation, i.requested_view${plan.fields},
-      ${hasClassifications && !hasTitle ? "coalesce(cc.exclude_from_recommendations, 0)" : "0"} AS excluded_non_game,
+      ${hasClassifications ? "coalesce(cc.exclude_from_recommendations, 0)" : "0"} AS excluded_non_game,
       ${hasTitle ? "CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END" : "1"} AS exact_match,
       CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN 0 ELSE grades.rank / 10 END AS grade,
       CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN m.measured_actionable
@@ -109,7 +109,7 @@ WITH input AS (
     ${plan.join}
     CROSS JOIN input i
     LEFT JOIN measured m ON m.appid = d.appid
-    ${hasClassifications && !hasTitle ? "LEFT JOIN catalogue_classifications cc ON cc.appid = d.appid" : ""}
+    ${hasClassifications ? "LEFT JOIN catalogue_classifications cc ON cc.appid = d.appid" : ""}
     WHERE ${genrePredicate(genreBit, hasGenre)} ${plan.dates}
       AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
       ${hasTitle ? "AND (instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)" : ""}

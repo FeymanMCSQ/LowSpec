@@ -6,19 +6,195 @@
   "foreignKeyErrors": 0,
   "titleCount": 154152,
   "discoveryCount": 154152,
-  "requirementGroups": 58294,
+  "requirementGroups": 58389,
   "genreCardRows": 40,
   "genreMemberRows": 154152,
   "classificationCount": 1271,
   "confirmedDlcExamplesPreservedAndExcluded": true,
   "externalProvenanceCount": 19,
   "externalProvenanceValid": true,
-  "catalogueSha256": "a93178bcad862c073227e8ae28ab88e98aa4d4e1df3bf78f633b04909dfbe4b3",
-  "compatibilitySha256": "59c52cc2057cae0964f416dc8d8dfc3cb515c21343e24ef21d545c97a951e609",
+  "externalSupplementsTotal": 19,
+  "externalSupplementsAppliedCount": 19,
+  "allExternalSupplementsApplied": true,
+  "externalSupplementApplication": [
+    {
+      "appid": 17020,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 108600,
+      "apply_mode": "official_refresh",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_official_refresh",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 285580,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 348670,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 366440,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 457140,
+      "apply_mode": "official_refresh",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_official_refresh",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 493370,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 552990,
+      "apply_mode": "official_refresh",
+      "expected_source_id": "official-publisher-support-2026-12",
+      "actual_source_id": "official-publisher-support-2026-12",
+      "resolution_reason": "external_official_refresh",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 592600,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 606140,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 619080,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 662320,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 803140,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 907680,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 999730,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 1100620,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 1138080,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 1346070,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    },
+    {
+      "appid": 2248760,
+      "apply_mode": "fill_missing",
+      "expected_source_id": "official-steam-appdetails-2026-12",
+      "actual_source_id": "official-steam-appdetails-2026-12",
+      "resolution_reason": "external_fill_missing",
+      "in_external_provenance": true,
+      "applied": true
+    }
+  ],
+  "catalogueSha256": "8e128aeadcd519b77840e9751cf595bca023c38fa72c89fb03ce280bb28d02bb",
+  "compatibilitySha256": "05072233397d35d08fc5b09d3acaa9df4524279637599e9d72e86e656b506abc",
   "reconciliation": {
     "ramFillCount": 0,
     "supersetCount": 1,
-    "conflictCount": 13839,
+    "conflictCount": 13849,
     "externalFillCount": 16,
     "externalRefreshCount": 3
   },

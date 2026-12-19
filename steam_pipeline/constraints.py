@@ -19,6 +19,15 @@ DX_API = re.compile(rf"\b(?:direct\s*x|d3d|dx)\s*({DX_VERSION})(?![\w.])", re.I)
 DX_FEATURE = re.compile(rf"\b(?:feature\s*level|fl)\s*({FEATURE_LEVEL})(?![\w.])", re.I)
 SHADER = re.compile(r"\b(?:pixel\s+|vertex\s+)?shader(?:\s+model)?\s*([2-6](?:\.[0-9])?)[ab]?\s*[+]?", re.I)
 GL_API = re.compile(r"\b(opengl|vulkan)\s*(\d\.\d)\s*[+]?", re.I)
+BARE_VULKAN = re.compile(r"\bvulkan\b", re.I)
+PIPE_MANDATORY_WORD = re.compile(
+    r"\b(?:required|mandatory|dedicated|discrete|vulkan|opengl|directx|d3d|dx\s*\d|shader|glsl|feature\s*level|avx2?|sse[234]|ssse3|64[- ]?bit)\b",
+    re.I,
+)
+PIPE_HW_ALTERNATIVE = re.compile(
+    r"\b(?:intel|amd|nvidia|ati|geforce|radeon|ryzen|core|athlon|phenom|pentium|celeron|gtx|rtx|gt|gts|rx|hd|uhd|iris|arc|vega|fx|qualcomm|adreno)\b",
+    re.I,
+)
 INSTRUCTION = re.compile(r"\b(sse[234](?:\.[12])?|ssse3|avx2?)\b", re.I)
 REQUIRED_SUFFIX = re.compile(r"\s+(?:(?:is|are)\s+)?\(?(?:required|mandatory|minimum)\)?$", re.I)
 GENERATION = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)\s+gen(?:eration)?\b", re.I)
@@ -316,6 +325,8 @@ def scoped_cpu(value, model):
 def gpu_option(value, model, scoped=False):
     value = re.sub(r"\b(?:min(?:imum)?\s+)?\d{3,4}\s*x\s*\d{3,4}(?:\s+minimum)?\s+resolution\b", "", value, flags=re.I)
     value = re.sub(r"\band recommended\b.*$", "", value, flags=re.I).strip()
+    if scoped and re.match(r"^(?:(?:amd|intel|nvidia|ati)\s+)?equivalent\b", value, re.I):
+        return None
     value = re.sub(r"\b(video card|graphics card)\s+must be\s+(" + MEMORY + r")\b",
                    lambda match: match[2] + " video memory", value, flags=re.I)
     if key := model(value, "gpu"):
@@ -341,10 +352,13 @@ def gpu_option(value, model, scoped=False):
     feature = DX_FEATURE.search(value)
     shader = SHADER.search(value)
     graphics_api = GL_API.search(value)
+    bare_vulkan = BARE_VULKAN.search(value) if (scoped and not graphics_api) else None
     memory = GRAPHICS_MEMORY.search(value) or GRAPHICS_MEMORY_PREFIX.search(value)
     rest = value.lower()
     for pattern in (DX_API, DX_FEATURE, SHADER, GL_API, GRAPHICS_MEMORY):
         rest = pattern.sub("", rest, count=1)
+    if bare_vulkan:
+        rest = BARE_VULKAN.sub("", rest, count=1)
     if memory and memory.re is GRAPHICS_MEMORY_PREFIX:
         rest = GRAPHICS_MEMORY_PREFIX.sub("", rest, count=1)
     strip_words = r"\b(?:or (?:better|more|higher|greater|faster)|with|and|compatible|capable)\b" if scoped else r"\b(?:or (?:better|more|higher|greater|faster)|with|and)\b"
@@ -355,8 +369,14 @@ def gpu_option(value, model, scoped=False):
         remaining_model = model(name[:vm.start()].strip(), "gpu")
         if remaining_model:
             trailing_vram = (memory_threshold(vm[1]), bool(re.search(r"\bdedicated\b", vm[1], re.I)))
-    rest = re.sub(r"\b(?:graphics(?: card| adapter)?|gpu|video card|with|support(?:s|ing)?|"
-                  r"compatible|capable|card|at least|hardware|and|accelerated|level|minimum|of)\b|[+(),;.-]", "", rest).strip()
+    rest = re.sub(
+        r"\b(?:graphics(?: card| adapter)?|gpu|video card|with|support(?:s|ing)?|"
+        r"compatible|capable|card|at least|hardware|and|accelerated|level|minimum|of"
+        + (r"|required|mandatory" if scoped else r"")
+        + r")\b|[+(),;.-]",
+        "",
+        rest,
+    ).strip()
     result = {}
     if remaining_model:
         result["model"] = remaining_model
@@ -369,6 +389,9 @@ def gpu_option(value, model, scoped=False):
         result["vram_mib"] = max(result.get("vram_mib", 0), quantity)
         if "dedicated" in memory[0]:
             result["dedicated_memory"] = True
+    if scoped and "vram_mib" in result and re.search(r"\b(?:dedicated|discrete)\b", value, re.I) and not re.search(r"\b(?:integrated|onboard|shared)\b", value, re.I):
+        result["dedicated_memory"] = True
+        rest = re.sub(r"\b(?:dedicated|discrete)\b", "", rest).strip()
     if api:
         result["gpu_api"] = api[1].lower()
     if feature:
@@ -377,6 +400,8 @@ def gpu_option(value, model, scoped=False):
         result["shader_model"] = shader[1]
     if graphics_api:
         result[graphics_api[1].lower()] = graphics_api[2]
+    elif bare_vulkan:
+        result["vulkan"] = True
     if re.fullmatch(r"(?:any\s+)?(?:integrated|onboard)(?:\s+or\s+dedicated)?", rest):
         result["integrated_allowed"] = True
         rest = ""
@@ -517,46 +542,50 @@ def alternatives(value, kind, model, scoped=False):
             if re.search(r"graphics\s+card\s*\((?:amd|nvidia|intel)\)\s*:", value, re.I):
                 value = re.sub(r"\s*graphics\s+card\s*\((?:amd|nvidia|intel)\)\s*:\s*", " or ", value, flags=re.I).strip()
                 value = re.sub(r"^or\s+", "", value, flags=re.I)
+            value = re.sub(r"\s+or\s+(?:better|higher|greater|newer|faster)\s+(?=with\b)", " ", value, flags=re.I)
+            value = re.sub(r"\b(?:amd|nvidia|ati|intel)\s+or\s+(?:amd|nvidia|ati|intel)\s+(?=(?:card|gpu|graphics)\b)", "", value, flags=re.I)
         if "|" in value:
             # A pipe also separates attributes. Never let a model bypass a
-            # neighbouring capacity, instruction, core count or clock.
-            raw_pipe_parts = [EQUIVALENT_SCOPED.sub("", part.strip()).strip() for part in value.split("|")]
+            # neighbouring capacity, instruction, core count, clock, API, or dedicated-GPU requirement.
+            raw_pipe_parts = [EQUIVALENT_SCOPED.sub("", part.strip()).strip() for part in value.split("|") if part.strip()]
             items = [parser(part, model) for part in raw_pipe_parts]
             if all(item and item.get("model") and not item.get("unparsed") for item in items):
                 value = " or ".join(raw_pipe_parts)
-            elif "/" in value:
-                # Handle piped slash-lists like "GTX950 / GTX1050 with 2 GB VRAM | R9 270 / RX460 with 2 GB VRAM".
-                combined = []
-                any_unclear = False
-                any_ambig = False
-                for arm in raw_pipe_parts:
-                    sub_opts, sub_unclear, sub_ambig = alternatives(arm, kind, model, scoped=True)
-                    combined.extend(sub_opts)
-                    any_unclear |= sub_unclear
-                    any_ambig |= sub_ambig
-                if combined and all(o.get("model") and not o.get("unparsed") for o in combined) and not any_unclear and not any_ambig:
-                    return combined, False, False
-                valid_models = [item for item in items if item and item.get("model") and not item.get("unparsed")]
-                bad_parts = [part for part, item in zip(raw_pipe_parts, items) if not (item and item.get("model") and not item.get("unparsed"))]
-                has_mandatory_attr = any(
-                    re.search(MEMORY, bp, re.I) or INSTRUCTION.search(bp) or CPU_CORES.search(bp)
-                    or CLOCK.search(bp) or DX_API.search(bp) or DX_FEATURE.search(bp) or GL_API.search(bp) or SHADER.search(bp)
-                    for bp in bad_parts
-                )
-                if len(valid_models) >= 2 and not has_mandatory_attr:
-                    return valid_models, True, False
-                return [], True, kind == "gpu" and bool(re.search(MEMORY, value, re.I))
             else:
-                # Only retain parsed model arms if NO unparsed arm looks like a mandatory attribute
-                # (VRAM, ISA, cores, threads, clock, DX/OpenGL/Vulkan/Shader).
                 valid_models = [item for item in items if item and item.get("model") and not item.get("unparsed")]
-                bad_parts = [part for part, item in zip(raw_pipe_parts, items) if not (item and item.get("model") and not item.get("unparsed"))]
+                bad_pairs = [(part, item) for part, item in zip(raw_pipe_parts, items) if not (item and item.get("model") and not item.get("unparsed"))]
+                # If GPU pipe combines valid model(s) with pure mandatory API/Shader constraints
+                # (e.g. "Intel HD 4000 | Vulkan required"), conjoin the constraint onto every model.
+                # Keep VRAM-only pipes like "6 GB VRAM | GTX 660" unresolved (ambiguous OR vs AND).
+                PURE_GPU_API_KEYS = {"vulkan", "opengl", "shader_model", "gpu_api", "feature_level"}
+                if (kind == "gpu" and valid_models and bad_pairs
+                        and all(it and set(it) <= PURE_GPU_API_KEYS for _, it in bad_pairs)):
+                    conjoined = {}
+                    for _, it in bad_pairs:
+                        conjoined = merge_gpu_constraints(conjoined, it)
+                    return [merge_gpu_constraints(m, conjoined) for m in valid_models], False, False
+                if "/" in value:
+                    # Handle piped slash-lists like "GTX950 / GTX1050 with 2 GB VRAM | R9 270 / RX460 with 2 GB VRAM".
+                    combined = []
+                    any_unclear = False
+                    any_ambig = False
+                    for arm in raw_pipe_parts:
+                        sub_opts, sub_unclear, sub_ambig = alternatives(arm, kind, model, scoped=True)
+                        combined.extend(sub_opts)
+                        any_unclear |= sub_unclear
+                        any_ambig |= sub_ambig
+                    if combined and all(o.get("model") and not o.get("unparsed") for o in combined) and not any_unclear and not any_ambig:
+                        return combined, False, False
+                bad_parts = [part for part, _ in bad_pairs]
                 has_mandatory_attr = any(
                     re.search(MEMORY, bp, re.I) or INSTRUCTION.search(bp) or CPU_CORES.search(bp)
-                    or CLOCK.search(bp) or DX_API.search(bp) or DX_FEATURE.search(bp) or GL_API.search(bp) or SHADER.search(bp)
+                    or CLOCK.search(bp) or DX_API.search(bp) or DX_FEATURE.search(bp)
+                    or GL_API.search(bp) or BARE_VULKAN.search(bp) or SHADER.search(bp)
+                    or PIPE_MANDATORY_WORD.search(bp)
                     for bp in bad_parts
                 )
-                if len(valid_models) >= 1 and not has_mandatory_attr:
+                all_look_like_hw_alts = all(bool(PIPE_HW_ALTERNATIVE.search(bp)) for bp in bad_parts)
+                if len(valid_models) >= 1 and not has_mandatory_attr and all_look_like_hw_alts:
                     return valid_models, True, False
                 return [], True, kind == "gpu" and bool(re.search(MEMORY, value, re.I))
         if ";" in value and not re.search(r"\b(?:recommended|if|required for|depending)\b", value, re.I):
@@ -564,6 +593,19 @@ def alternatives(value, kind, model, scoped=False):
             semi_items = [parser(part, model) for part in semi_parts]
             if len(semi_parts) >= 2 and all(item and item.get("model") and not item.get("unparsed") for item in semi_items):
                 value = " or ".join(semi_parts)
+    common_tail = {}
+    if scoped and kind == "gpu":
+        # Extract trailing parenthesized mandatory constraints (e.g. "(Support of Vulkan 1.1 required)",
+        # "(Vulkan support required)") BEFORE slash or `or` splitting so they attach to every alternative.
+        while m := TRAILING_PAREN_GPU_CONSTRAINT.search(value):
+            inner = m[1].strip()
+            inner_clean = re.sub(r"\b(?:support\s+of|required|mandatory|minimum|min\.?)\b", "", inner, flags=re.I).strip()
+            parsed_tail = scoped_gpu(inner_clean, model)
+            if parsed_tail and not parsed_tail.get("model") and not parsed_tail.get("unparsed"):
+                common_tail = merge_gpu_constraints(common_tail, parsed_tail)
+                value = value[:m.start()].strip()
+            else:
+                break
     if scoped and "/" in value:
         arms = re.split(r"\s+or\s+(?![^()]*\))", value, flags=re.I)
         options = []
@@ -573,31 +615,21 @@ def alternatives(value, kind, model, scoped=False):
             branches, unknown = _slash_options(parts, parser, model)
             options.extend(branches)
             unclear |= unknown
+        if common_tail:
+            options = [merge_gpu_constraints(item, common_tail) for item in options]
         ambiguous = False
         if kind == "gpu":
             ambiguous = unclear and bool(re.search(MEMORY, value, re.I))
             if any("vram_mib" in item for item in options) and not all("vram_mib" in item for item in options):
-                ambiguous |= not value.endswith(")") and bool(VRAM_LAST.search(value))
+                ambiguous |= not value.endswith(")") and bool(VRAM_LAST_SCOPED.search(value))
         return options, unclear, ambiguous
     # Preserve the historical parser for approved data.
     parts = re.split(r"(?:\s+or\s+|\s*/\s*)(?![^()]*\))", value, flags=re.I)
-    common_tail = {}
     if scoped and kind == "gpu":
-        # Extract trailing parenthesized mandatory constraints (e.g. "(Support of Vulkan 1.1 required)",
-        # "(2GB VRAM with Shader Model 5.0)") and attach them to all alternatives without weakening.
-        while m := TRAILING_PAREN_GPU_CONSTRAINT.search(parts[-1]):
-            inner = m[1].strip()
-            inner_clean = re.sub(r"\b(?:support\s+of|required|mandatory|minimum|min\.?)\b", "", inner, flags=re.I).strip()
-            parsed_tail = scoped_gpu(inner_clean, model)
-            if parsed_tail and not parsed_tail.get("model") and not parsed_tail.get("unparsed"):
-                common_tail = merge_gpu_constraints(common_tail, parsed_tail)
-                parts[-1] = parts[-1][:m.start()].strip()
-            else:
-                break
         if len(parts) >= 2:
-            # Handle trailing shared VRAM clause like "GTX 1650 Super or RX 5500 XT, with a minimum of 4GB of VRAM"
-            # or "GTX 780 or AMD HD 7950 with 3GB VRAM minimum".
-            if tm := re.search(r"(?:,\s*|\s+)with\s+(?:a\s+minimum\s+of\s+)?(" + MEMORY_PREFIX + MEMORY + r"\s*\+?" + VRAM_SUFFIX + r"(?:\s+minimum)?)$", parts[-1], re.I):
+            # Handle comma-separated global VRAM clause like "GTX 1650 Super or RX 5500 XT, with a minimum of 4GB of VRAM".
+            # Do NOT match bare space "with" without a comma, which scopes to the final GPU branch only.
+            if tm := re.search(r",\s*with\s+(?:a\s+minimum\s+of\s+)?(" + MEMORY_PREFIX + MEMORY + r"\s*\+?" + VRAM_SUFFIX + r"(?:\s+minimum)?)$", parts[-1], re.I):
                 tail_text = re.sub(r"\s+minimum$", "", tm[1], flags=re.I).strip()
                 if qty := memory_threshold(tail_text):
                     common_tail = merge_gpu_constraints(
@@ -659,7 +691,7 @@ def alternatives(value, kind, model, scoped=False):
         any("vram_mib" in item for item in options)
         and not all("vram_mib" in item for item in options)
         and not parts[-1].strip().endswith(")")
-        and bool(VRAM_LAST.search(parts[-1]))
+        and bool((VRAM_LAST_SCOPED if scoped else VRAM_LAST).search(parts[-1]))
     )
     return options, unclear, bool(vram_scoping)
 

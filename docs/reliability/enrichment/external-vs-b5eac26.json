@@ -67,19 +67,22 @@
         "after": {
           "recommended": 5,
           "borderline": 72,
-          "unknown": 57,
+          "unknown": 56,
           "estimated": 103,
-          "below": 2
+          "below": 3
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 11,
-          "unknown": 57,
+          "unknown": 56,
           "estimated": 10,
-          "below": 0
+          "below": 1
         },
         "existingChanges": {},
-        "existingChangedTotal": 0
+        "existingChangedTotal": 0,
+        "unknownToPositive": 11,
+        "unknownToNegative": 11,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1457,
@@ -91,25 +94,27 @@
           "below": 3
         },
         "after": {
-          "recommended": 39,
-          "borderline": 396,
-          "unknown": 598,
-          "estimated": 421,
-          "below": 3
+          "recommended": 38,
+          "borderline": 398,
+          "unknown": 593,
+          "estimated": 422,
+          "below": 6
         },
         "unknownTo": {
           "recommended": 2,
           "borderline": 24,
-          "unknown": 593,
+          "unknown": 590,
           "estimated": 32,
-          "below": 0
+          "below": 3
         },
         "existingChanges": {
-          "estimated->unknown": 1,
-          "borderline->unknown": 4,
-          "borderline->recommended": 2
+          "borderline->unknown": 3,
+          "borderline->recommended": 1
         },
-        "existingChangedTotal": 7
+        "existingChangedTotal": 4,
+        "unknownToPositive": 26,
+        "unknownToNegative": 35,
+        "lostPositives": 3
       },
       "P2": {
         "total": 5492,
@@ -122,24 +127,29 @@
         },
         "after": {
           "recommended": 158,
-          "borderline": 1488,
-          "unknown": 2706,
-          "estimated": 1130,
-          "below": 10
+          "borderline": 1484,
+          "unknown": 2701,
+          "estimated": 1129,
+          "below": 20
         },
         "unknownTo": {
           "recommended": 7,
-          "borderline": 105,
-          "unknown": 2696,
+          "borderline": 106,
+          "unknown": 2689,
           "estimated": 80,
-          "below": 0
+          "below": 6
         },
         "existingChanges": {
-          "borderline->unknown": 8,
+          "borderline->unknown": 10,
+          "borderline->below": 3,
           "estimated->borderline": 1,
+          "estimated->below": 1,
           "estimated->unknown": 2
         },
-        "existingChangedTotal": 11
+        "existingChangedTotal": 17,
+        "unknownToPositive": 113,
+        "unknownToNegative": 86,
+        "lostPositives": 13
       }
     },
     "uhd8": {
@@ -156,20 +166,23 @@
           "recommended": 4,
           "borderline": 39,
           "unknown": 54,
-          "estimated": 123,
-          "below": 19
+          "estimated": 122,
+          "below": 20
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 4,
           "unknown": 54,
-          "estimated": 12,
-          "below": 0
+          "estimated": 11,
+          "below": 1
         },
         "existingChanges": {
           "below->estimated": 1
         },
-        "existingChangedTotal": 1
+        "existingChangedTotal": 1,
+        "unknownToPositive": 4,
+        "unknownToNegative": 12,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1457,
@@ -181,25 +194,29 @@
           "below": 85
         },
         "after": {
-          "recommended": 29,
-          "borderline": 264,
-          "unknown": 536,
-          "estimated": 544,
-          "below": 84
+          "recommended": 28,
+          "borderline": 266,
+          "unknown": 528,
+          "estimated": 548,
+          "below": 87
         },
         "unknownTo": {
           "recommended": 1,
           "borderline": 8,
-          "unknown": 532,
-          "estimated": 45,
-          "below": 0
+          "unknown": 525,
+          "estimated": 51,
+          "below": 1
         },
         "existingChanges": {
-          "borderline->unknown": 4,
-          "borderline->recommended": 3,
+          "borderline->unknown": 3,
+          "estimated->below": 2,
+          "borderline->recommended": 2,
           "below->estimated": 1
         },
-        "existingChangedTotal": 8
+        "existingChangedTotal": 8,
+        "unknownToPositive": 9,
+        "unknownToNegative": 52,
+        "lostPositives": 3
       },
       "P2": {
         "total": 5492,
@@ -212,25 +229,31 @@
         },
         "after": {
           "recommended": 126,
-          "borderline": 1084,
-          "unknown": 2436,
-          "estimated": 1672,
-          "below": 174
+          "borderline": 1080,
+          "unknown": 2440,
+          "estimated": 1662,
+          "below": 184
         },
         "unknownTo": {
           "recommended": 6,
-          "borderline": 28,
-          "unknown": 2428,
-          "estimated": 149,
-          "below": 0
+          "borderline": 29,
+          "unknown": 2429,
+          "estimated": 145,
+          "below": 2
         },
         "existingChanges": {
-          "borderline->unknown": 7,
+          "borderline->unknown": 8,
           "estimated->borderline": 2,
+          "borderline->below": 3,
+          "estimated->unknown": 3,
+          "estimated->below": 5,
           "below->estimated": 1,
-          "estimated->unknown": 1
+          "borderline->estimated": 1
         },
-        "existingChangedTotal": 11
+        "existingChangedTotal": 23,
+        "unknownToPositive": 35,
+        "unknownToNegative": 147,
+        "lostPositives": 12
       }
     },
     "hd4": {
@@ -261,7 +284,10 @@
           "below->estimated": 2,
           "estimated->below": 1
         },
-        "existingChangedTotal": 3
+        "existingChangedTotal": 3,
+        "unknownToPositive": 0,
+        "unknownToNegative": 6,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1457,
@@ -274,10 +300,10 @@
         },
         "after": {
           "recommended": 18,
-          "borderline": 176,
-          "unknown": 423,
-          "estimated": 237,
-          "below": 603
+          "borderline": 177,
+          "unknown": 422,
+          "estimated": 236,
+          "below": 604
         },
         "unknownTo": {
           "recommended": 0,
@@ -287,14 +313,17 @@
           "below": 1
         },
         "existingChanges": {
-          "estimated->unknown": 2,
-          "borderline->unknown": 3,
           "below->estimated": 9,
+          "borderline->unknown": 2,
+          "estimated->unknown": 2,
           "borderline->estimated": 1,
-          "estimated->below": 1,
+          "estimated->below": 2,
           "below->unknown": 1
         },
-        "existingChangedTotal": 17
+        "existingChangedTotal": 17,
+        "unknownToPositive": 3,
+        "unknownToNegative": 15,
+        "lostPositives": 3
       },
       "P2": {
         "total": 5492,
@@ -306,29 +335,33 @@
           "below": 1587
         },
         "after": {
-          "recommended": 97,
-          "borderline": 804,
-          "unknown": 2065,
-          "estimated": 940,
-          "below": 1586
+          "recommended": 98,
+          "borderline": 803,
+          "unknown": 2061,
+          "estimated": 936,
+          "below": 1594
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 12,
-          "unknown": 2052,
+          "unknown": 2048,
           "estimated": 74,
-          "below": 11
+          "below": 15
         },
         "existingChanges": {
           "borderline->unknown": 6,
           "estimated->unknown": 5,
           "below->estimated": 16,
-          "estimated->below": 5,
-          "borderline->estimated": 7,
-          "below->unknown": 2,
-          "borderline->below": 1
+          "borderline->below": 3,
+          "estimated->below": 7,
+          "borderline->estimated": 5,
+          "borderline->recommended": 1,
+          "below->unknown": 2
         },
-        "existingChangedTotal": 42
+        "existingChangedTotal": 45,
+        "unknownToPositive": 12,
+        "unknownToNegative": 89,
+        "lostPositives": 14
       }
     },
     "n100": {
@@ -345,20 +378,23 @@
           "recommended": 0,
           "borderline": 17,
           "unknown": 68,
-          "estimated": 135,
-          "below": 19
+          "estimated": 134,
+          "below": 20
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 1,
           "unknown": 68,
-          "estimated": 14,
-          "below": 0
+          "estimated": 13,
+          "below": 1
         },
         "existingChanges": {
           "below->estimated": 1
         },
-        "existingChangedTotal": 1
+        "existingChangedTotal": 1,
+        "unknownToPositive": 1,
+        "unknownToNegative": 14,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1457,
@@ -371,23 +407,28 @@
         },
         "after": {
           "recommended": 5,
-          "borderline": 94,
-          "unknown": 666,
-          "estimated": 608,
-          "below": 84
+          "borderline": 95,
+          "unknown": 660,
+          "estimated": 610,
+          "below": 87
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 5,
-          "unknown": 663,
-          "estimated": 49,
-          "below": 0
+          "unknown": 657,
+          "estimated": 54,
+          "below": 1
         },
         "existingChanges": {
           "borderline->unknown": 3,
+          "estimated->borderline": 1,
+          "estimated->below": 2,
           "below->estimated": 1
         },
-        "existingChangedTotal": 4
+        "existingChangedTotal": 7,
+        "unknownToPositive": 5,
+        "unknownToNegative": 55,
+        "lostPositives": 3
       },
       "P2": {
         "total": 5492,
@@ -400,25 +441,30 @@
         },
         "after": {
           "recommended": 21,
-          "borderline": 442,
-          "unknown": 2985,
-          "estimated": 1870,
-          "below": 174
+          "borderline": 441,
+          "unknown": 2989,
+          "estimated": 1857,
+          "below": 184
         },
         "unknownTo": {
           "recommended": 0,
-          "borderline": 14,
-          "unknown": 2978,
-          "estimated": 158,
-          "below": 0
+          "borderline": 15,
+          "unknown": 2977,
+          "estimated": 155,
+          "below": 3
         },
         "existingChanges": {
-          "estimated->unknown": 2,
-          "borderline->unknown": 5,
+          "estimated->unknown": 6,
+          "borderline->unknown": 6,
+          "borderline->below": 1,
           "estimated->borderline": 1,
+          "estimated->below": 6,
           "below->estimated": 1
         },
-        "existingChangedTotal": 9
+        "existingChangedTotal": 21,
+        "unknownToPositive": 15,
+        "unknownToNegative": 158,
+        "lostPositives": 7
       }
     },
     "vega8": {
@@ -435,18 +481,21 @@
           "recommended": 5,
           "borderline": 65,
           "unknown": 57,
-          "estimated": 94,
-          "below": 18
+          "estimated": 93,
+          "below": 19
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 7,
           "unknown": 57,
-          "estimated": 7,
-          "below": 0
+          "estimated": 6,
+          "below": 1
         },
         "existingChanges": {},
-        "existingChangedTotal": 0
+        "existingChangedTotal": 0,
+        "unknownToPositive": 7,
+        "unknownToNegative": 7,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1457,
@@ -458,26 +507,28 @@
           "below": 79
         },
         "after": {
-          "recommended": 35,
-          "borderline": 434,
-          "unknown": 558,
-          "estimated": 351,
-          "below": 79
+          "recommended": 34,
+          "borderline": 436,
+          "unknown": 556,
+          "estimated": 349,
+          "below": 82
         },
         "unknownTo": {
           "recommended": 2,
           "borderline": 25,
-          "unknown": 553,
+          "unknown": 552,
           "estimated": 28,
-          "below": 0
+          "below": 1
         },
         "existingChanges": {
-          "estimated->unknown": 1,
           "borderline->unknown": 4,
-          "borderline->recommended": 2,
-          "borderline->estimated": 1
+          "estimated->below": 2,
+          "borderline->recommended": 1
         },
-        "existingChangedTotal": 8
+        "existingChangedTotal": 7,
+        "unknownToPositive": 27,
+        "unknownToNegative": 29,
+        "lostPositives": 4
       },
       "P2": {
         "total": 5492,
@@ -489,26 +540,30 @@
           "below": 151
         },
         "after": {
-          "recommended": 183,
-          "borderline": 1652,
-          "unknown": 2497,
-          "estimated": 1009,
-          "below": 151
+          "recommended": 182,
+          "borderline": 1648,
+          "unknown": 2500,
+          "estimated": 1001,
+          "below": 161
         },
         "unknownTo": {
           "recommended": 6,
-          "borderline": 97,
-          "unknown": 2489,
-          "estimated": 83,
-          "below": 0
+          "borderline": 98,
+          "unknown": 2490,
+          "estimated": 79,
+          "below": 2
         },
         "existingChanges": {
-          "borderline->unknown": 7,
+          "borderline->unknown": 9,
+          "borderline->below": 4,
           "estimated->borderline": 3,
-          "borderline->recommended": 1,
+          "estimated->below": 4,
           "estimated->unknown": 1
         },
-        "existingChangedTotal": 12
+        "existingChangedTotal": 21,
+        "unknownToPositive": 104,
+        "unknownToNegative": 81,
+        "lostPositives": 13
       }
     },
     "gt8": {
@@ -525,8 +580,8 @@
           "recommended": 14,
           "borderline": 66,
           "unknown": 60,
-          "estimated": 71,
-          "below": 28
+          "estimated": 72,
+          "below": 27
         },
         "unknownTo": {
           "recommended": 3,
@@ -536,10 +591,12 @@
           "below": 1
         },
         "existingChanges": {
-          "estimated->below": 1,
           "borderline->recommended": 1
         },
-        "existingChangedTotal": 2
+        "existingChangedTotal": 1,
+        "unknownToPositive": 10,
+        "unknownToNegative": 8,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1457,
@@ -551,8 +608,8 @@
           "below": 109
         },
         "after": {
-          "recommended": 73,
-          "borderline": 428,
+          "recommended": 74,
+          "borderline": 427,
           "unknown": 555,
           "estimated": 293,
           "below": 108
@@ -566,10 +623,13 @@
         },
         "existingChanges": {
           "borderline->unknown": 5,
-          "below->estimated": 1,
-          "borderline->recommended": 1
+          "borderline->recommended": 2,
+          "below->estimated": 1
         },
-        "existingChangedTotal": 7
+        "existingChangedTotal": 8,
+        "unknownToPositive": 27,
+        "unknownToNegative": 22,
+        "lostPositives": 5
       },
       "P2": {
         "total": 5492,
@@ -581,27 +641,30 @@
           "below": 223
         },
         "after": {
-          "recommended": 285,
-          "borderline": 1654,
-          "unknown": 2438,
-          "estimated": 879,
-          "below": 236
+          "recommended": 283,
+          "borderline": 1655,
+          "unknown": 2440,
+          "estimated": 880,
+          "below": 234
         },
         "unknownTo": {
           "recommended": 27,
-          "borderline": 85,
-          "unknown": 2426,
-          "estimated": 48,
+          "borderline": 86,
+          "unknown": 2428,
+          "estimated": 45,
           "below": 11
         },
         "existingChanges": {
           "borderline->unknown": 11,
-          "borderline->recommended": 7,
+          "borderline->recommended": 6,
           "estimated->borderline": 1,
-          "estimated->below": 2,
-          "estimated->unknown": 1
+          "recommended->unknown": 1,
+          "borderline->estimated": 1
         },
-        "existingChangedTotal": 22
+        "existingChangedTotal": 20,
+        "unknownToPositive": 113,
+        "unknownToNegative": 56,
+        "lostPositives": 13
       }
     }
   },
@@ -620,19 +683,22 @@
         "after": {
           "recommended": 5,
           "borderline": 71,
-          "unknown": 51,
+          "unknown": 50,
           "estimated": 103,
-          "below": 2
+          "below": 3
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 11,
-          "unknown": 51,
+          "unknown": 50,
           "estimated": 10,
-          "below": 0
+          "below": 1
         },
         "existingChanges": {},
-        "existingChangedTotal": 0
+        "existingChangedTotal": 0,
+        "unknownToPositive": 11,
+        "unknownToNegative": 11,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1406,
@@ -645,25 +711,27 @@
           "below": 3
         },
         "after": {
-          "recommended": 39,
-          "borderline": 395,
-          "unknown": 550,
-          "estimated": 419,
-          "below": 3
+          "recommended": 38,
+          "borderline": 397,
+          "unknown": 545,
+          "estimated": 420,
+          "below": 6
         },
         "unknownTo": {
           "recommended": 2,
           "borderline": 24,
-          "unknown": 545,
+          "unknown": 542,
           "estimated": 32,
-          "below": 0
+          "below": 3
         },
         "existingChanges": {
-          "estimated->unknown": 1,
-          "borderline->unknown": 4,
-          "borderline->recommended": 2
+          "borderline->unknown": 3,
+          "borderline->recommended": 1
         },
-        "existingChangedTotal": 7
+        "existingChangedTotal": 4,
+        "unknownToPositive": 26,
+        "unknownToNegative": 35,
+        "lostPositives": 3
       },
       "P2": {
         "total": 5449,
@@ -677,24 +745,29 @@
         },
         "after": {
           "recommended": 157,
-          "borderline": 1487,
-          "unknown": 2667,
-          "estimated": 1128,
-          "below": 10
+          "borderline": 1483,
+          "unknown": 2662,
+          "estimated": 1127,
+          "below": 20
         },
         "unknownTo": {
           "recommended": 7,
-          "borderline": 105,
-          "unknown": 2657,
+          "borderline": 106,
+          "unknown": 2650,
           "estimated": 80,
-          "below": 0
+          "below": 6
         },
         "existingChanges": {
-          "borderline->unknown": 8,
+          "borderline->unknown": 10,
+          "borderline->below": 3,
           "estimated->borderline": 1,
+          "estimated->below": 1,
           "estimated->unknown": 2
         },
-        "existingChangedTotal": 11
+        "existingChangedTotal": 17,
+        "unknownToPositive": 113,
+        "unknownToNegative": 86,
+        "lostPositives": 13
       }
     },
     "uhd8": {
@@ -712,20 +785,23 @@
           "recommended": 4,
           "borderline": 38,
           "unknown": 48,
-          "estimated": 123,
-          "below": 19
+          "estimated": 122,
+          "below": 20
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 4,
           "unknown": 48,
-          "estimated": 12,
-          "below": 0
+          "estimated": 11,
+          "below": 1
         },
         "existingChanges": {
           "below->estimated": 1
         },
-        "existingChangedTotal": 1
+        "existingChangedTotal": 1,
+        "unknownToPositive": 4,
+        "unknownToNegative": 12,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1406,
@@ -738,25 +814,29 @@
           "below": 85
         },
         "after": {
-          "recommended": 29,
-          "borderline": 263,
-          "unknown": 488,
-          "estimated": 542,
-          "below": 84
+          "recommended": 28,
+          "borderline": 265,
+          "unknown": 480,
+          "estimated": 546,
+          "below": 87
         },
         "unknownTo": {
           "recommended": 1,
           "borderline": 8,
-          "unknown": 484,
-          "estimated": 45,
-          "below": 0
+          "unknown": 477,
+          "estimated": 51,
+          "below": 1
         },
         "existingChanges": {
-          "borderline->unknown": 4,
-          "borderline->recommended": 3,
+          "borderline->unknown": 3,
+          "estimated->below": 2,
+          "borderline->recommended": 2,
           "below->estimated": 1
         },
-        "existingChangedTotal": 8
+        "existingChangedTotal": 8,
+        "unknownToPositive": 9,
+        "unknownToNegative": 52,
+        "lostPositives": 3
       },
       "P2": {
         "total": 5449,
@@ -770,25 +850,30 @@
         },
         "after": {
           "recommended": 125,
-          "borderline": 1082,
-          "unknown": 2398,
-          "estimated": 1670,
-          "below": 174
+          "borderline": 1079,
+          "unknown": 2402,
+          "estimated": 1659,
+          "below": 184
         },
         "unknownTo": {
           "recommended": 6,
-          "borderline": 28,
-          "unknown": 2390,
-          "estimated": 149,
-          "below": 0
+          "borderline": 29,
+          "unknown": 2391,
+          "estimated": 145,
+          "below": 2
         },
         "existingChanges": {
-          "borderline->unknown": 7,
+          "borderline->unknown": 8,
           "estimated->borderline": 2,
-          "below->estimated": 1,
-          "estimated->unknown": 1
+          "borderline->below": 3,
+          "estimated->unknown": 3,
+          "estimated->below": 5,
+          "below->estimated": 1
         },
-        "existingChangedTotal": 11
+        "existingChangedTotal": 22,
+        "unknownToPositive": 35,
+        "unknownToNegative": 147,
+        "lostPositives": 11
       }
     },
     "hd4": {
@@ -820,7 +905,10 @@
           "below->estimated": 2,
           "estimated->below": 1
         },
-        "existingChangedTotal": 3
+        "existingChangedTotal": 3,
+        "unknownToPositive": 0,
+        "unknownToNegative": 6,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1406,
@@ -834,10 +922,10 @@
         },
         "after": {
           "recommended": 18,
-          "borderline": 175,
-          "unknown": 376,
-          "estimated": 237,
-          "below": 600
+          "borderline": 176,
+          "unknown": 375,
+          "estimated": 236,
+          "below": 601
         },
         "unknownTo": {
           "recommended": 0,
@@ -847,14 +935,17 @@
           "below": 1
         },
         "existingChanges": {
-          "estimated->unknown": 2,
-          "borderline->unknown": 3,
           "below->estimated": 9,
+          "borderline->unknown": 2,
+          "estimated->unknown": 2,
           "borderline->estimated": 1,
-          "estimated->below": 1,
+          "estimated->below": 2,
           "below->unknown": 1
         },
-        "existingChangedTotal": 17
+        "existingChangedTotal": 17,
+        "unknownToPositive": 3,
+        "unknownToNegative": 15,
+        "lostPositives": 3
       },
       "P2": {
         "total": 5449,
@@ -867,29 +958,33 @@
           "below": 1586
         },
         "after": {
-          "recommended": 96,
-          "borderline": 803,
-          "unknown": 2028,
-          "estimated": 937,
-          "below": 1585
+          "recommended": 97,
+          "borderline": 802,
+          "unknown": 2024,
+          "estimated": 933,
+          "below": 1593
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 12,
-          "unknown": 2015,
+          "unknown": 2011,
           "estimated": 74,
-          "below": 11
+          "below": 15
         },
         "existingChanges": {
           "borderline->unknown": 6,
           "estimated->unknown": 5,
           "below->estimated": 16,
-          "estimated->below": 5,
-          "borderline->estimated": 7,
-          "below->unknown": 2,
-          "borderline->below": 1
+          "borderline->below": 3,
+          "estimated->below": 7,
+          "borderline->estimated": 5,
+          "borderline->recommended": 1,
+          "below->unknown": 2
         },
-        "existingChangedTotal": 42
+        "existingChangedTotal": 45,
+        "unknownToPositive": 12,
+        "unknownToNegative": 89,
+        "lostPositives": 14
       }
     },
     "n100": {
@@ -907,20 +1002,23 @@
           "recommended": 0,
           "borderline": 16,
           "unknown": 62,
-          "estimated": 135,
-          "below": 19
+          "estimated": 134,
+          "below": 20
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 1,
           "unknown": 62,
-          "estimated": 14,
-          "below": 0
+          "estimated": 13,
+          "below": 1
         },
         "existingChanges": {
           "below->estimated": 1
         },
-        "existingChangedTotal": 1
+        "existingChangedTotal": 1,
+        "unknownToPositive": 1,
+        "unknownToNegative": 14,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1406,
@@ -934,23 +1032,28 @@
         },
         "after": {
           "recommended": 5,
-          "borderline": 94,
-          "unknown": 617,
-          "estimated": 606,
-          "below": 84
+          "borderline": 95,
+          "unknown": 611,
+          "estimated": 608,
+          "below": 87
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 5,
-          "unknown": 614,
-          "estimated": 49,
-          "below": 0
+          "unknown": 608,
+          "estimated": 54,
+          "below": 1
         },
         "existingChanges": {
           "borderline->unknown": 3,
+          "estimated->borderline": 1,
+          "estimated->below": 2,
           "below->estimated": 1
         },
-        "existingChangedTotal": 4
+        "existingChangedTotal": 7,
+        "unknownToPositive": 5,
+        "unknownToNegative": 55,
+        "lostPositives": 3
       },
       "P2": {
         "total": 5449,
@@ -964,25 +1067,30 @@
         },
         "after": {
           "recommended": 21,
-          "borderline": 442,
-          "unknown": 2944,
-          "estimated": 1868,
-          "below": 174
+          "borderline": 441,
+          "unknown": 2949,
+          "estimated": 1854,
+          "below": 184
         },
         "unknownTo": {
           "recommended": 0,
-          "borderline": 14,
+          "borderline": 15,
           "unknown": 2937,
-          "estimated": 158,
-          "below": 0
+          "estimated": 154,
+          "below": 3
         },
         "existingChanges": {
-          "estimated->unknown": 2,
-          "borderline->unknown": 5,
+          "estimated->unknown": 6,
+          "borderline->unknown": 6,
+          "borderline->below": 1,
           "estimated->borderline": 1,
+          "estimated->below": 6,
           "below->estimated": 1
         },
-        "existingChangedTotal": 9
+        "existingChangedTotal": 21,
+        "unknownToPositive": 15,
+        "unknownToNegative": 157,
+        "lostPositives": 7
       }
     },
     "vega8": {
@@ -1000,18 +1108,21 @@
           "recommended": 5,
           "borderline": 64,
           "unknown": 51,
-          "estimated": 94,
-          "below": 18
+          "estimated": 93,
+          "below": 19
         },
         "unknownTo": {
           "recommended": 0,
           "borderline": 7,
           "unknown": 51,
-          "estimated": 7,
-          "below": 0
+          "estimated": 6,
+          "below": 1
         },
         "existingChanges": {},
-        "existingChangedTotal": 0
+        "existingChangedTotal": 0,
+        "unknownToPositive": 7,
+        "unknownToNegative": 7,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1406,
@@ -1024,26 +1135,28 @@
           "below": 79
         },
         "after": {
-          "recommended": 35,
-          "borderline": 433,
-          "unknown": 510,
-          "estimated": 349,
-          "below": 79
+          "recommended": 34,
+          "borderline": 435,
+          "unknown": 508,
+          "estimated": 347,
+          "below": 82
         },
         "unknownTo": {
           "recommended": 2,
           "borderline": 25,
-          "unknown": 505,
+          "unknown": 504,
           "estimated": 28,
-          "below": 0
+          "below": 1
         },
         "existingChanges": {
-          "estimated->unknown": 1,
           "borderline->unknown": 4,
-          "borderline->recommended": 2,
-          "borderline->estimated": 1
+          "estimated->below": 2,
+          "borderline->recommended": 1
         },
-        "existingChangedTotal": 8
+        "existingChangedTotal": 7,
+        "unknownToPositive": 27,
+        "unknownToNegative": 29,
+        "lostPositives": 4
       },
       "P2": {
         "total": 5449,
@@ -1056,26 +1169,30 @@
           "below": 151
         },
         "after": {
-          "recommended": 182,
-          "borderline": 1651,
-          "unknown": 2459,
-          "estimated": 1006,
-          "below": 151
+          "recommended": 181,
+          "borderline": 1647,
+          "unknown": 2462,
+          "estimated": 998,
+          "below": 161
         },
         "unknownTo": {
           "recommended": 6,
-          "borderline": 97,
-          "unknown": 2451,
-          "estimated": 83,
-          "below": 0
+          "borderline": 98,
+          "unknown": 2452,
+          "estimated": 79,
+          "below": 2
         },
         "existingChanges": {
-          "borderline->unknown": 7,
+          "borderline->unknown": 9,
+          "borderline->below": 4,
           "estimated->borderline": 3,
-          "borderline->recommended": 1,
+          "estimated->below": 4,
           "estimated->unknown": 1
         },
-        "existingChangedTotal": 12
+        "existingChangedTotal": 21,
+        "unknownToPositive": 104,
+        "unknownToNegative": 81,
+        "lostPositives": 13
       }
     },
     "gt8": {
@@ -1093,8 +1210,8 @@
           "recommended": 14,
           "borderline": 65,
           "unknown": 54,
-          "estimated": 71,
-          "below": 28
+          "estimated": 72,
+          "below": 27
         },
         "unknownTo": {
           "recommended": 3,
@@ -1104,10 +1221,12 @@
           "below": 1
         },
         "existingChanges": {
-          "estimated->below": 1,
           "borderline->recommended": 1
         },
-        "existingChangedTotal": 2
+        "existingChangedTotal": 1,
+        "unknownToPositive": 10,
+        "unknownToNegative": 8,
+        "lostPositives": 0
       },
       "P1": {
         "total": 1406,
@@ -1120,8 +1239,8 @@
           "below": 109
         },
         "after": {
-          "recommended": 73,
-          "borderline": 427,
+          "recommended": 74,
+          "borderline": 426,
           "unknown": 507,
           "estimated": 291,
           "below": 108
@@ -1135,10 +1254,13 @@
         },
         "existingChanges": {
           "borderline->unknown": 5,
-          "below->estimated": 1,
-          "borderline->recommended": 1
+          "borderline->recommended": 2,
+          "below->estimated": 1
         },
-        "existingChangedTotal": 7
+        "existingChangedTotal": 8,
+        "unknownToPositive": 27,
+        "unknownToNegative": 22,
+        "lostPositives": 5
       },
       "P2": {
         "total": 5449,
@@ -1151,31 +1273,34 @@
           "below": 223
         },
         "after": {
-          "recommended": 285,
-          "borderline": 1650,
-          "unknown": 2400,
+          "recommended": 283,
+          "borderline": 1652,
+          "unknown": 2402,
           "estimated": 878,
-          "below": 236
+          "below": 234
         },
         "unknownTo": {
           "recommended": 27,
-          "borderline": 85,
-          "unknown": 2388,
-          "estimated": 48,
+          "borderline": 86,
+          "unknown": 2390,
+          "estimated": 45,
           "below": 11
         },
         "existingChanges": {
           "borderline->unknown": 11,
-          "borderline->recommended": 7,
+          "borderline->recommended": 6,
           "estimated->borderline": 1,
-          "estimated->below": 2,
-          "estimated->unknown": 1
+          "recommended->unknown": 1
         },
-        "existingChangedTotal": 22
+        "existingChangedTotal": 19,
+        "unknownToPositive": 113,
+        "unknownToNegative": 56,
+        "lostPositives": 12
       }
     }
   },
-  "incrementalRecoveriesBySource": {
+  "sourceAttributionMethodology": "Rule-based attribution (not an ablation study): when a record resolves from unknown, a changed external supplement source_id takes precedence over simultaneous parser or hardware-reference changes; otherwise any parsed requirement change is attributed to parser_and_scoped_rules and remaining changes to hardware_reference_and_capabilities.",
+  "ruleBasedSourceAttribution": {
     "P0": {
       "parser_and_scoped_rules": {
         "xe16": 19,
@@ -1186,7 +1311,7 @@
         "gt8": 15
       },
       "official-steam-appdetails-2026-12": {
-        "xe16": 1,
+        "xe16": 2,
         "uhd8": 2,
         "hd4": 1,
         "n100": 1,
@@ -1203,20 +1328,20 @@
     },
     "P1": {
       "parser_and_scoped_rules": {
-        "xe16": 52,
-        "uhd8": 50,
+        "xe16": 54,
+        "uhd8": 56,
         "hd4": 14,
-        "n100": 50,
+        "n100": 56,
         "vega8": 49,
-        "gt8": 43
+        "gt8": 42
       },
       "hardware_reference_and_capabilities": {
-        "xe16": 5,
-        "uhd8": 3,
+        "xe16": 6,
+        "uhd8": 4,
         "hd4": 3,
         "n100": 3,
-        "vega8": 5,
-        "gt8": 5
+        "vega8": 6,
+        "gt8": 6
       },
       "official-steam-appdetails-2026-12": {
         "xe16": 1,
@@ -1229,12 +1354,12 @@
     },
     "P2": {
       "parser_and_scoped_rules": {
-        "xe16": 176,
+        "xe16": 183,
         "uhd8": 165,
-        "hd4": 83,
-        "n100": 157,
-        "vega8": 169,
-        "gt8": 154
+        "hd4": 87,
+        "n100": 158,
+        "vega8": 168,
+        "gt8": 152
       },
       "hardware_reference_and_capabilities": {
         "xe16": 8,
@@ -1246,9 +1371,9 @@
       },
       "official-steam-appdetails-2026-12": {
         "xe16": 8,
-        "uhd8": 10,
+        "uhd8": 9,
         "hd4": 10,
-        "n100": 9,
+        "n100": 8,
         "vega8": 9,
         "gt8": 9
       }
@@ -1257,7 +1382,7 @@
   "newlyActionableStandaloneCounts": {
     "P0": 11,
     "P1": 31,
-    "P2": 125
+    "P2": 126
   },
   "topNewlyActionableStandalone": {
     "P0": [
@@ -1733,6 +1858,19 @@
         }
       },
       {
+        "appid": 429570,
+        "name": "The Walking Dead: Michonne - A Telltale Miniseries",
+        "reviews": 7561,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
         "appid": 1624540,
         "name": "Storyteller",
         "reviews": 7411,
@@ -1942,17 +2080,6 @@
         "profiles": {
           "hd4": "borderline"
         }
-      },
-      {
-        "appid": 1809700,
-        "name": "Persona 3 Portable",
-        "reviews": 5045,
-        "source": "parser_and_scoped_rules",
-        "profiles": {
-          "xe16": "borderline",
-          "vega8": "borderline",
-          "gt8": "borderline"
-        }
       }
     ]
   },
@@ -1960,15 +2087,6 @@
     "xe16": {
       "P0": [],
       "P1": [
-        {
-          "appid": 201790,
-          "name": "Orcs Must Die! 2",
-          "reviews": 19288,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
-        },
         {
           "appid": 270150,
           "name": "RUNNING WITH RIFLES",
@@ -1999,18 +2117,9 @@
       ],
       "P2": [
         {
-          "appid": 10270,
-          "name": "Disciples III: Reincarnation",
-          "reviews": 1735,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
-        },
-        {
-          "appid": 102600,
-          "name": "Orcs Must Die!",
-          "reviews": 8189,
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
           "before": "borderline",
           "after": "unknown",
           "changedComponent": "gpu",
@@ -2044,6 +2153,24 @@
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
         },
         {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 327510,
+          "name": "WASTED",
+          "reviews": 1171,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
           "appid": 331480,
           "name": "Pinstripe",
           "reviews": 1993,
@@ -2060,6 +2187,42 @@
           "after": "unknown",
           "changedComponent": "gpu",
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 608800,
+          "name": "Guns of Icarus Alliance",
+          "reviews": 1421,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 983870,
+          "name": "FOUNDRY",
+          "reviews": 2783,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1148590,
+          "name": "DOOM 64",
+          "reviews": 7777,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
         },
         {
           "appid": 1991040,
@@ -2076,15 +2239,6 @@
       "P0": [],
       "P1": [
         {
-          "appid": 201790,
-          "name": "Orcs Must Die! 2",
-          "reviews": 19288,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
-        },
-        {
           "appid": 270150,
           "name": "RUNNING WITH RIFLES",
           "reviews": 16127,
@@ -2114,18 +2268,9 @@
       ],
       "P2": [
         {
-          "appid": 10270,
-          "name": "Disciples III: Reincarnation",
-          "reviews": 1735,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
-        },
-        {
-          "appid": 102600,
-          "name": "Orcs Must Die!",
-          "reviews": 8189,
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
           "before": "borderline",
           "after": "unknown",
           "changedComponent": "gpu",
@@ -2159,6 +2304,24 @@
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
         },
         {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 327510,
+          "name": "WASTED",
+          "reviews": 1171,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
           "appid": 331480,
           "name": "Pinstripe",
           "reviews": 1993,
@@ -2175,21 +2338,39 @@
           "after": "unknown",
           "changedComponent": "gpu",
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 608800,
+          "name": "Guns of Icarus Alliance",
+          "reviews": 1421,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 1148590,
+          "name": "DOOM 64",
+          "reviews": 7777,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
         }
       ]
     },
     "hd4": {
       "P0": [],
       "P1": [
-        {
-          "appid": 201790,
-          "name": "Orcs Must Die! 2",
-          "reviews": 19288,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
-        },
         {
           "appid": 270150,
           "name": "RUNNING WITH RIFLES",
@@ -2220,18 +2401,9 @@
       ],
       "P2": [
         {
-          "appid": 10270,
-          "name": "Disciples III: Reincarnation",
-          "reviews": 1735,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
-        },
-        {
-          "appid": 102600,
-          "name": "Orcs Must Die!",
-          "reviews": 8189,
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
           "before": "borderline",
           "after": "unknown",
           "changedComponent": "gpu",
@@ -2256,6 +2428,24 @@
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
         },
         {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 327510,
+          "name": "WASTED",
+          "reviews": 1171,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
           "appid": 331480,
           "name": "Pinstripe",
           "reviews": 1993,
@@ -2274,6 +2464,15 @@
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
         },
         {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
           "appid": 429620,
           "name": "Dungeon Rushers",
           "reviews": 1218,
@@ -2281,15 +2480,6 @@
           "after": "estimated",
           "changedComponent": "gpu",
           "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
-        },
-        {
-          "appid": 451020,
-          "name": "Battle Chasers: Nightwar",
-          "reviews": 7155,
-          "before": "borderline",
-          "after": "estimated",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(shared_graphics_memory_estimate)"
         },
         {
           "appid": 667720,
@@ -2335,15 +2525,6 @@
           "after": "below",
           "changedComponent": "cpu",
           "reason": "cpu:borderline(hardware_estimate)->below(insufficient_cores)"
-        },
-        {
-          "appid": 1121420,
-          "name": "Kingdom Under Fire: The Crusaders",
-          "reviews": 1054,
-          "before": "borderline",
-          "after": "estimated",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(hardware_estimate)"
         }
       ]
     },
@@ -2398,6 +2579,15 @@
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
         },
         {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
           "appid": 331480,
           "name": "Pinstripe",
           "reviews": 1993,
@@ -2416,6 +2606,15 @@
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
         },
         {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
           "appid": 1122720,
           "name": "Sayonara Wild Hearts",
           "reviews": 8348,
@@ -2429,15 +2628,6 @@
     "vega8": {
       "P0": [],
       "P1": [
-        {
-          "appid": 201790,
-          "name": "Orcs Must Die! 2",
-          "reviews": 19288,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
-        },
         {
           "appid": 270150,
           "name": "RUNNING WITH RIFLES",
@@ -2457,6 +2647,15 @@
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
         },
         {
+          "appid": 445220,
+          "name": "Avorion",
+          "reviews": 13614,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(no_shared_gaming_benchmark)"
+        },
+        {
           "appid": 527230,
           "name": "For The King",
           "reviews": 41487,
@@ -2464,31 +2663,13 @@
           "after": "unknown",
           "changedComponent": "cpu",
           "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
-        },
-        {
-          "appid": 1262580,
-          "name": "Need for Speed™ Payback",
-          "reviews": 29054,
-          "before": "borderline",
-          "after": "estimated",
-          "changedComponent": "gpu",
-          "reason": "worth_trying->below_estimated"
         }
       ],
       "P2": [
         {
-          "appid": 10270,
-          "name": "Disciples III: Reincarnation",
-          "reviews": 1735,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
-        },
-        {
-          "appid": 102600,
-          "name": "Orcs Must Die!",
-          "reviews": 8189,
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
           "before": "borderline",
           "after": "unknown",
           "changedComponent": "gpu",
@@ -2522,6 +2703,24 @@
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
         },
         {
+          "appid": 319480,
+          "name": "Odallus: The Dark Call",
+          "reviews": 1320,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 327510,
+          "name": "WASTED",
+          "reviews": 1171,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
           "appid": 331480,
           "name": "Pinstripe",
           "reviews": 1993,
@@ -2538,21 +2737,57 @@
           "after": "unknown",
           "changedComponent": "gpu",
           "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 608800,
+          "name": "Guns of Icarus Alliance",
+          "reviews": 1421,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 873940,
+          "name": "Crying Suns",
+          "reviews": 4267,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->below(requires_dedicated_video_memory)"
+        },
+        {
+          "appid": 983870,
+          "name": "FOUNDRY",
+          "reviews": 2783,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_model)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1148590,
+          "name": "DOOM 64",
+          "reviews": 7777,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
         }
       ]
     },
     "gt8": {
       "P0": [],
       "P1": [
-        {
-          "appid": 201790,
-          "name": "Orcs Must Die! 2",
-          "reviews": 19288,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
-        },
         {
           "appid": 270150,
           "name": "RUNNING WITH RIFLES",
@@ -2570,6 +2805,15 @@
           "after": "unknown",
           "changedComponent": "gpu",
           "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 445220,
+          "name": "Avorion",
+          "reviews": 13614,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(no_shared_gaming_benchmark)"
         },
         {
           "appid": 527230,
@@ -2592,22 +2836,13 @@
       ],
       "P2": [
         {
-          "appid": 10270,
-          "name": "Disciples III: Reincarnation",
-          "reviews": 1735,
+          "appid": 28000,
+          "name": "Kane & Lynch 2: Dog Days",
+          "reviews": 8877,
           "before": "borderline",
           "after": "unknown",
           "changedComponent": "gpu",
-          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
-        },
-        {
-          "appid": 102600,
-          "name": "Orcs Must Die!",
-          "reviews": 8189,
-          "before": "borderline",
-          "after": "unknown",
-          "changedComponent": "gpu",
-          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
         },
         {
           "appid": 214830,
@@ -2655,13 +2890,22 @@
           "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
         },
         {
-          "appid": 949480,
-          "name": "BROK the InvestiGator",
-          "reviews": 1088,
+          "appid": 405820,
+          "name": "Turok",
+          "reviews": 3745,
           "before": "borderline",
           "after": "unknown",
           "changedComponent": "gpu",
-          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 983870,
+          "name": "FOUNDRY",
+          "reviews": 2783,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
         },
         {
           "appid": 1026420,
@@ -2682,6 +2926,15 @@
           "reason": "cpu:borderline(hardware_estimate)->unknown(no_shared_gaming_benchmark)"
         },
         {
+          "appid": 1148590,
+          "name": "DOOM 64",
+          "reviews": 7777,
+          "before": "recommended",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
           "appid": 1264280,
           "name": "Slipways",
           "reviews": 2154,
@@ -2697,11 +2950,11 @@
   "remainingUnresolvedCausesXe": {
     "P0": [
       [
-        "incomplete:uncertain",
-        18
+        "gpu:unresolved_alternative",
+        17
       ],
       [
-        "gpu:unresolved_alternative",
+        "incomplete:uncertain",
         17
       ],
       [
@@ -2752,7 +3005,7 @@
       ],
       [
         "incomplete:uncertain",
-        136
+        133
       ],
       [
         "cpu:unbounded_cpu_family",
@@ -2768,7 +3021,7 @@
       ],
       [
         "cpu:unassessed_clock_threshold",
-        29
+        27
       ],
       [
         "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
@@ -2776,7 +3029,7 @@
       ],
       [
         "gpu:unresolved_alternative+extra_hardware_conditions",
-        11
+        10
       ],
       [
         "ram:missing_or_conditional_ram_requirement",
@@ -2810,11 +3063,11 @@
     "P2": [
       [
         "gpu:unresolved_alternative",
-        903
+        904
       ],
       [
         "incomplete:uncertain",
-        491
+        486
       ],
       [
         "cpu:unbounded_cpu_family",
@@ -2826,7 +3079,7 @@
       ],
       [
         "cpu:unassessed_clock_threshold",
-        182
+        183
       ],
       [
         "cpu:unresolved_alternative",
@@ -2838,7 +3091,7 @@
       ],
       [
         "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
-        56
+        55
       ],
       [
         "cpu:no_shared_gaming_benchmark",
@@ -2846,7 +3099,7 @@
       ],
       [
         "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
-        51
+        50
       ],
       [
         "ram:missing_or_conditional_ram_requirement",
@@ -2858,11 +3111,11 @@
       ],
       [
         "gpu:unresolved_alternative+extra_hardware_conditions",
-        27
+        26
       ],
       [
         "cpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
-        21
+        22
       ],
       [
         "gpu:unassessed_gpu_directx_api",

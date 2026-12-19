@@ -32,26 +32,28 @@
   "afterVerdictCountsAll": {
     "recommended": 0,
     "borderline": 5,
-    "unknown": 82,
+    "unknown": 81,
     "estimated": 13,
-    "below": 0
+    "below": 1
   },
   "afterVerdictCountsStandalone": {
     "recommended": 0,
     "borderline": 5,
-    "unknown": 81,
+    "unknown": 80,
     "estimated": 13,
-    "below": 0
+    "below": 1
   },
   "transitionCountsAll": {
-    "unknown->unknown": 82,
-    "unknown->borderline": 5,
-    "unknown->estimated": 13
-  },
-  "transitionCountsStandalone": {
     "unknown->unknown": 81,
     "unknown->borderline": 5,
-    "unknown->estimated": 13
+    "unknown->estimated": 13,
+    "unknown->below": 1
+  },
+  "transitionCountsStandalone": {
+    "unknown->unknown": 80,
+    "unknown->borderline": 5,
+    "unknown->estimated": 13,
+    "unknown->below": 1
   },
   "entries": [
     {
@@ -220,9 +222,9 @@
       "classification": "standalone_game",
       "excludedFromRecommendations": false,
       "before": "unknown",
-      "after": "unknown",
+      "after": "below",
       "changedComponent": "gpu+source",
-      "reason": "uncertain"
+      "reason": "gpu:meets(listed_opengl_support)->below(requires_dedicated_video_memory)"
     },
     {
       "appid": 20920,

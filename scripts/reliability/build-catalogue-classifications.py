@@ -3,20 +3,28 @@ DLC/redirect, soundtrack, software and duplicate-edition classification.
 
 Preserves all 154,152 searchable catalogue records while identifying confirmed
 non-standalone/non-game entries to exclude from standalone recommendations.
+
+Usage:
+  python scripts/reliability/build-catalogue-classifications.py \
+      --p01-audit /path/to/local/steam_type_audit_p01.json \
+      --p2-audit /path/to/local/steam_type_audit_p2_noreq.json \
+      --output web/catalogue-classifications.json
+
+Local Steam appdetails type-audit JSON files are supplied via CLI flags so
+private scratch paths are never hardcoded and raw storefront prose is never
+committed to git.
 """
 
+import argparse
 import json
 import sqlite3
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CAT_DB = ROOT / "web/releases/catalogue.sqlite"
-DISC_DB = ROOT / "data/discovery/921589ebd591759d3b42c295.sqlite"
-OUT_PATH = ROOT / "web/catalogue-classifications.json"
-
-P01_AUDIT = Path(r"C:\Users\Sibghat Ullah\.gemini\antigravity\brain\4474b403-9429-4252-a386-e31fe8aaaf10\scratch\steam_type_audit_p01.json")
-P2_AUDIT = Path(r"C:\Users\Sibghat Ullah\.gemini\antigravity\brain\4474b403-9429-4252-a386-e31fe8aaaf10\scratch\steam_type_audit_p2_noreq.json")
+DEFAULT_CAT_DB = ROOT / "web/releases/catalogue.sqlite"
+DEFAULT_DISC_DB = ROOT / "data/discovery/921589ebd591759d3b42c295.sqlite"
+DEFAULT_OUT_PATH = ROOT / "web/catalogue-classifications.json"
 
 NON_GAME_GENRES = {
     "Utilities", "Design & Illustration", "Animation & Modeling", "Audio Production",
@@ -31,17 +39,58 @@ VERIFIED_UTILITY_SOFTWARE_IDS = {
 }
 
 
-def main():
-    cat = sqlite3.connect(CAT_DB)
-    disc = sqlite3.connect(DISC_DB)
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Build provenance-backed catalogue classifications JSON from local Steam type audits."
+    )
+    parser.add_argument(
+        "--p01-audit",
+        type=Path,
+        required=True,
+        help="Path to local JSON containing Steam appdetails type audit for P0/P1 entries.",
+    )
+    parser.add_argument(
+        "--p2-audit",
+        type=Path,
+        required=True,
+        help="Path to local JSON containing Steam appdetails type audit for P2 entries.",
+    )
+    parser.add_argument(
+        "--catalogue-db",
+        type=Path,
+        default=DEFAULT_CAT_DB,
+        help=f"Path to catalogue SQLite database (default: {DEFAULT_CAT_DB}).",
+    )
+    parser.add_argument(
+        "--discovery-db",
+        type=Path,
+        default=DEFAULT_DISC_DB,
+        help=f"Path to discovery SQLite database (default: {DEFAULT_DISC_DB}).",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_OUT_PATH,
+        help=f"Output classifications JSON path (default: {DEFAULT_OUT_PATH}).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    for label, path in (("--p01-audit", args.p01_audit), ("--p2-audit", args.p2_audit)):
+        if not path.exists():
+            raise FileNotFoundError(f"{label} file not found: {path}")
+
+    cat = sqlite3.connect(args.catalogue_db)
+    disc = sqlite3.connect(args.discovery_db)
     pop = dict(disc.execute("SELECT appid, review_count FROM discovery_details"))
     genres_map = {r[0]: json.loads(r[1] or "[]") for r in disc.execute("SELECT appid, genres FROM discovery_details")}
     titles = {r[0]: r[1] for r in cat.execute("SELECT appid, name FROM titles")}
 
     audit = {}
-    for p in (P01_AUDIT, P2_AUDIT):
-        if p.exists():
-            audit.update(json.loads(p.read_text(encoding="utf-8")))
+    for p in (args.p01_audit, args.p2_audit):
+        audit.update(json.loads(p.read_text(encoding="utf-8")))
 
     records = {}
 
@@ -150,8 +199,9 @@ def main():
         "summaryByCohort": {f"{c}:{k}": v for (c, k), v in sorted(by_cohort.items())},
         "entries": [records[a] for a in sorted(records.keys())],
     }
-    OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print("Wrote", OUT_PATH)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print("Wrote", args.output)
     print("Total exclusions:", len(records))
     print("By classification:", dict(sorted(by_class.items())))
     print("By cohort:", {f"{c}:{k}": v for (c, k), v in sorted(by_cohort.items())})

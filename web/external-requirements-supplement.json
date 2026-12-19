@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T04:26:00Z",
+  "generatedAt": "2026-12-19T05:25:00Z",
   "sources": [
     {
       "id": "official-steam-appdetails-2026-12",
@@ -87,6 +87,7 @@
           "options": [
             {
               "vram_mib": 4096,
+              "dedicated_memory": true,
               "opengl": "2.1",
               "unparsed": true
             }
@@ -97,7 +98,7 @@
         "gpu_vram_condition": false,
         "extra_hardware_conditions": false
       },
-      "reason": "Publisher updated official Steam Windows minimum VRAM to 4 GB (4096 MiB) with OpenGL 2.1."
+      "reason": "Publisher updated official Steam Windows minimum to dedicated graphics card with 4 GB VRAM minimum, OpenGL 2.1, and GLSL 1.2 (retained as unparsed)."
     },
     {
       "appid": 285580,
@@ -204,19 +205,18 @@
         "gpu": {
           "options": [
             {
-              "model": "nvidia gtx 660",
-              "vram_mib": 2048
+              "model": "nvidia gtx 660"
             },
             {
-              "model": "amd radeon hd 7870",
-              "vram_mib": 2048
+              "vram_mib": 2048,
+              "unparsed": true
             }
           ],
           "unparsed_alternative": false,
           "runtime_api": "11"
         },
         "ram_mib": 4096,
-        "gpu_vram_condition": false,
+        "gpu_vram_condition": true,
         "extra_hardware_conditions": false
       },
       "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
@@ -325,14 +325,13 @@
               "vram_mib": 2048
             }
           ],
-          "unparsed_alternative": false,
-          "runtime_api": "11"
+          "unparsed_alternative": false
         },
         "ram_mib": 6144,
         "gpu_vram_condition": false,
         "extra_hardware_conditions": false
       },
-      "reason": "Official Wargaming support article supplies structured Windows minimum CPU/GPU/VRAM/RAM without Steam's leading resolution prefix ambiguity."
+      "reason": "Official Wargaming support article supplies structured Windows minimum CPU/GPU/VRAM/RAM without Steam's leading resolution prefix ambiguity (audio-only DX11 omitted from graphics)."
     },
     {
       "appid": 592600,

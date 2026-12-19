@@ -5,8 +5,10 @@ import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { assessmentFor } from "../prototype/performance/assessment.mjs";
 import { HARDWARE_REFERENCE } from "../prototype/performance/model.mjs";
+import { LOCAL_CATALOGUE } from "../web/catalogue.mjs";
 import { searchCatalogue } from "../web/full-discovery.mjs";
 import { sqliteBinding } from "../web/sqlite-binding.mjs";
+import worker from "../web/worker.mjs";
 
 function parseViaPython(text, mode = "scoped") {
   const fn = mode === "primary" ? "parse_primary" : "parse_requirements";
@@ -207,11 +209,172 @@ test("catalogue_classifications excludes confirmed non-games from standalone rec
   // Standalone recommendations exclude Wallpaper Engine (431960) and DLC redirect (488821)
   const rec = await searchCatalogue(d1, info, baseCfg, null, 24);
   assert.deepEqual(rec.items.map((x) => x.appid), [1001]);
+  assert.equal(rec.total, 3);
+  assert.equal(rec.shown, 1);
 
-  // Title search preserves ALL searchable records, including software and DLC redirects
-  const searchSw = await searchCatalogue(d1, info, { ...baseCfg, view: "all", title: "Wallpaper Engine" }, null, 24);
-  assert.deepEqual(searchSw.items.map((x) => x.appid), [431960]);
+  // Title AND numeric AppID searches MUST apply exclusions to recommendation views and counts,
+  // while keeping non-games discoverable under "all".
+  for (const target of [
+    { appid: 431960, query: "Wallpaper Engine" },
+    { appid: 431960, query: "431960" },
+    { appid: 488821, query: "Rainbow Six Siege DLC Redirect" },
+    { appid: 488821, query: "488821" },
+  ]) {
+    for (const view of ["best", "borderline"]) {
+      const res = await searchCatalogue(d1, info, { ...baseCfg, view, title: target.query }, null, 24);
+      assert.deepEqual(res.items, [], `Expected excluded item ${target.appid} (${target.query}) to be omitted from view=${view}`);
+      assert.equal(res.shown, 0);
+      assert.equal(res.counts.borderline, 0);
+      assert.equal(res.actionable, 0);
+      assert.equal(res.total, 1, "Underlying catalogue record remains intact");
+    }
+    const allRes = await searchCatalogue(d1, info, { ...baseCfg, view: "all", title: target.query }, null, 24);
+    assert.deepEqual(allRes.items.map((x) => x.appid), [target.appid]);
+    assert.equal(allRes.shown, 1);
+    assert.equal(allRes.total, 1);
+    assert.equal(allRes.counts.borderline, 0);
+    assert.equal(allRes.actionable, 0);
+  }
 
-  const searchDlc = await searchCatalogue(d1, info, { ...baseCfg, view: "all", title: "488821" }, null, 24);
-  assert.deepEqual(searchDlc.items.map((x) => x.appid), [488821]);
+  // Worker CSV and JSON exports honor the same exclusions during title/AppID searches
+  const env = { DB: d1, READ_ONLY: true, [LOCAL_CATALOGUE]: true };
+  const ctx = { waitUntil() {} };
+  for (const target of [
+    { appid: 431960, query: "Wallpaper Engine" },
+    { appid: 431960, query: "431960" },
+    { appid: 488821, query: "Rainbow Six Siege DLC Redirect" },
+    { appid: 488821, query: "488821" },
+  ]) {
+    for (const format of ["csv", "json"]) {
+      for (const view of ["best", "borderline"]) {
+        const params = new URLSearchParams({
+          cpu: baseCfg.cpu, gpu: baseCfg.gpu, ram: String(baseCfg.ram),
+          modernDirectX: "1", view, title: target.query, format,
+        });
+        const resp = await worker.fetch(new Request(`https://lowspec.test/api/games?${params}`), env, ctx);
+        assert.equal(resp.status, 200);
+        assert.equal(resp.headers.get("X-Export-Count"), "0");
+        assert.equal(resp.headers.get("X-Export-Rows"), "0");
+        const body = await resp.text();
+        if (format === "json") {
+          assert.deepEqual(JSON.parse(body).games, []);
+        } else {
+          assert.ok(!body.includes(String(target.appid)), `CSV export under view=${view} should not include ${target.appid}`);
+        }
+      }
+      const allParams = new URLSearchParams({
+        cpu: baseCfg.cpu, gpu: baseCfg.gpu, ram: String(baseCfg.ram),
+        modernDirectX: "1", view: "all", title: target.query, format,
+      });
+      const allResp = await worker.fetch(new Request(`https://lowspec.test/api/games?${allParams}`), env, ctx);
+      assert.equal(allResp.status, 200);
+      assert.equal(allResp.headers.get("X-Export-Count"), "1");
+      const allBody = await allResp.text();
+      if (format === "json") {
+        assert.deepEqual(JSON.parse(allBody).games.map((g) => g.appid), [target.appid]);
+      } else {
+        assert.ok(allBody.includes(String(target.appid)), `CSV export under view=all should include ${target.appid}`);
+      }
+    }
+  }
+});
+
+test("Audit Finding 1: GPU pipe mandatory wording and branch-scoped VRAM regressions on HD 4000", () => {
+  const assess = assessmentFor({
+    cpu: "intel core i5-3317u",
+    gpu: "intel hd graphics 4000",
+    ram: 4,
+    modernDirectX: true,
+  });
+  const probe = (graphics) => {
+    const parsed = parseViaPython(`CPU: Intel Core 2 Duo E8400\nGraphics: ${graphics}\nMemory: 2 GB RAM\n`);
+    return { parsed, result: assess(servingRow(parsed, 2)) };
+  };
+
+  // Pipe with mandatory API requirements enforces known incompatibilities (never positive on HD 4000)
+  const bareVk = probe("Intel HD 4000 | Vulkan required");
+  assert.equal(bareVk.result.type, "below");
+  assert.equal(bareVk.result.tier.evidence, "unsupported_vulkan");
+
+  const verVk = probe("Intel HD 4000 | Vulkan 1.2 required");
+  assert.equal(verVk.result.type, "below");
+  assert.equal(verVk.result.tier.evidence, "unsupported_vulkan");
+
+  const verGl = probe("Intel HD 4000 | OpenGL 4.5 required");
+  assert.equal(verGl.result.type, "below");
+  assert.equal(verGl.result.tier.evidence, "insufficient_opengl");
+
+  // Unrepresentable mandatory wording after pipe abstains (unknown), never positive
+  const dedPipe = probe("Intel HD 4000 | dedicated GPU required");
+  assert.equal(dedPipe.result.type, "unknown");
+
+  // True alternative pipe list continues to work
+  const altPipe = probe("GTX 660 | Intel HD 4000");
+  assert.equal(altPipe.result.type, "borderline");
+
+  // Bare-space "with 2 GB dedicated VRAM" stays branch-scoped; both orders produce the same verdict
+  const fwdDed = probe("Intel HD 4000 or GTX 660 with 2 GB dedicated VRAM");
+  const revDed = probe("GTX 660 with 2 GB dedicated VRAM or Intel HD 4000");
+  assert.equal(fwdDed.result.type, "borderline");
+  assert.equal(revDed.result.type, "borderline");
+
+  // Branch-specific VRAM values are preserved without overwriting in either order
+  const bFwd = probe("GTX 460 with 1 GB VRAM or GTX 660 with 2 GB VRAM");
+  const bRev = probe("GTX 660 with 2 GB VRAM or GTX 460 with 1 GB VRAM");
+  assert.deepEqual(bFwd.parsed.gpu.options, [
+    { model: "nvidia gtx 460", vram_mib: 1024 },
+    { model: "nvidia gtx 660", vram_mib: 2048 },
+  ]);
+  assert.deepEqual(bRev.parsed.gpu.options, [
+    { model: "nvidia gtx 660", vram_mib: 2048 },
+    { model: "nvidia gtx 460", vram_mib: 1024 },
+  ]);
+  assert.equal(bFwd.result.type, "estimated");
+  assert.equal(bRev.result.type, "estimated");
+
+  // Comma-separated global minimum remains effective without weakening 6 GB branch
+  const gFwd = probe("GTX 1060 (6GB VRAM) or RTX 3080, with a minimum of 4GB of VRAM");
+  const gRev = probe("RTX 3080 or GTX 1060 (6GB VRAM), with a minimum of 4GB of VRAM");
+  assert.deepEqual(gFwd.parsed.gpu.options, [
+    { model: "nvidia gtx 1060", vram_mib: 6144 },
+    { model: "nvidia rtx 3080", vram_mib: 4096 },
+  ]);
+  assert.deepEqual(gRev.parsed.gpu.options, [
+    { model: "nvidia rtx 3080", vram_mib: 4096 },
+    { model: "nvidia gtx 1060", vram_mib: 6144 },
+  ]);
+  assert.equal(gFwd.result.type, "estimated");
+  assert.equal(gRev.result.type, "estimated");
+});
+
+test("Audit Finding 2: Project Zomboid (108600) rejects shared-only Iris Xe and World of Warships (552990) omits audio DX11", () => {
+  const supplement = JSON.parse(readFileSync(new URL("../web/external-requirements-supplement.json", import.meta.url), "utf8"));
+  const byId = new Map(supplement.entries.map((entry) => [entry.appid, entry]));
+
+  // Project Zomboid (108600): dedicated 4 GiB VRAM + OpenGL 2.1 + unparsed GLSL 1.2
+  const pzEntry = byId.get(108600);
+  assert.ok(pzEntry, "Project Zomboid (108600) must be present in external supplement");
+  const pzGpuOpt = pzEntry.parsed.gpu.options[0];
+  assert.equal(pzGpuOpt.vram_mib, 4096);
+  assert.equal(pzGpuOpt.dedicated_memory, true);
+  assert.equal(pzGpuOpt.opengl, "2.1");
+  assert.equal(pzGpuOpt.unparsed, true);
+
+  const assessIris = assessmentFor({
+    cpu: "intel core i5-1240p",
+    gpu: "intel iris xe 80 eu",
+    ram: 16,
+    modernDirectX: true,
+  });
+  const pzResult = assessIris(servingRow(pzEntry.parsed, 2));
+  assert.equal(pzResult.type, "below");
+  assert.equal(pzResult.tier.evidence, "requires_dedicated_video_memory");
+
+  // World of Warships (552990): omits audio-row DirectX 11 from graphics runtime_api
+  const wowsEntry = byId.get(552990);
+  assert.ok(wowsEntry, "World of Warships (552990) must be present in external supplement");
+  assert.equal(wowsEntry.parsed.gpu.runtime_api, undefined);
+  assert.deepEqual(wowsEntry.parsed.cpu, ["amd athlon x4 970", "intel core i3-3210"]);
+  assert.equal(wowsEntry.parsed.ram_mib, 6144);
+  assert.equal(wowsEntry.parsed.gpu.options.length, 3);
 });
