@@ -1,0 +1,2873 @@
+{
+  "comparison": "ExternalEnrichment_vs_b5eac26",
+  "baselineCommit": "b5eac26",
+  "catalogueTitles": 154152,
+  "candidateTitles": 154152,
+  "profiles": [
+    {
+      "id": "xe16",
+      "label": "Iris Xe 80 EU (i5-1240P, 16 GB)",
+      "cpu": "intel core i5-1240p",
+      "gpu": "intel iris xe 80 eu",
+      "ram": 16,
+      "modernDirectX": true
+    },
+    {
+      "id": "uhd8",
+      "label": "UHD 620 (i5-8250U, 8 GB)",
+      "cpu": "intel core i5-8250u",
+      "gpu": "intel uhd graphics 620",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "hd4",
+      "label": "HD 4000 (i5-3317U, 4 GB)",
+      "cpu": "intel core i5-3317u",
+      "gpu": "intel hd graphics 4000",
+      "ram": 4,
+      "modernDirectX": true
+    },
+    {
+      "id": "n100",
+      "label": "UHD 24EU (Intel N100, 8 GB)",
+      "cpu": "intel n100",
+      "gpu": "intel uhd graphics 24eu",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "vega8",
+      "label": "Radeon Vega 8 (R7 5800H, 8 GB)",
+      "cpu": "amd ryzen 7 5800h",
+      "gpu": "amd radeon vega 8",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "gt8",
+      "label": "GT 1030 GDDR5 (i3-8100, 8 GB)",
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 gddr5",
+      "ram": 8,
+      "modernDirectX": true
+    }
+  ],
+  "fullCatalogueMetrics": {
+    "xe16": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 5,
+          "borderline": 61,
+          "unknown": 78,
+          "estimated": 93,
+          "below": 2
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 72,
+          "unknown": 57,
+          "estimated": 103,
+          "below": 2
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 11,
+          "unknown": 57,
+          "estimated": 10,
+          "below": 0
+        },
+        "existingChanges": {},
+        "existingChangedTotal": 0
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 35,
+          "borderline": 378,
+          "unknown": 651,
+          "estimated": 390,
+          "below": 3
+        },
+        "after": {
+          "recommended": 39,
+          "borderline": 396,
+          "unknown": 598,
+          "estimated": 421,
+          "below": 3
+        },
+        "unknownTo": {
+          "recommended": 2,
+          "borderline": 24,
+          "unknown": 593,
+          "estimated": 32,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 1,
+          "borderline->unknown": 4,
+          "borderline->recommended": 2
+        },
+        "existingChangedTotal": 7
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 151,
+          "borderline": 1390,
+          "unknown": 2888,
+          "estimated": 1053,
+          "below": 10
+        },
+        "after": {
+          "recommended": 158,
+          "borderline": 1488,
+          "unknown": 2706,
+          "estimated": 1130,
+          "below": 10
+        },
+        "unknownTo": {
+          "recommended": 7,
+          "borderline": 105,
+          "unknown": 2696,
+          "estimated": 80,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 8,
+          "estimated->borderline": 1,
+          "estimated->unknown": 2
+        },
+        "existingChangedTotal": 11
+      }
+    },
+    "uhd8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 4,
+          "borderline": 35,
+          "unknown": 70,
+          "estimated": 110,
+          "below": 20
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 39,
+          "unknown": 54,
+          "estimated": 123,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 4,
+          "unknown": 54,
+          "estimated": 12,
+          "below": 0
+        },
+        "existingChanges": {
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 1
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 25,
+          "borderline": 263,
+          "unknown": 586,
+          "estimated": 498,
+          "below": 85
+        },
+        "after": {
+          "recommended": 29,
+          "borderline": 264,
+          "unknown": 536,
+          "estimated": 544,
+          "below": 84
+        },
+        "unknownTo": {
+          "recommended": 1,
+          "borderline": 8,
+          "unknown": 532,
+          "estimated": 45,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 4,
+          "borderline->recommended": 3,
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 8
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 120,
+          "borderline": 1061,
+          "unknown": 2611,
+          "estimated": 1525,
+          "below": 175
+        },
+        "after": {
+          "recommended": 126,
+          "borderline": 1084,
+          "unknown": 2436,
+          "estimated": 1672,
+          "below": 174
+        },
+        "unknownTo": {
+          "recommended": 6,
+          "borderline": 28,
+          "unknown": 2428,
+          "estimated": 149,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 7,
+          "estimated->borderline": 2,
+          "below->estimated": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 11
+      }
+    },
+    "hd4": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 4,
+          "borderline": 22,
+          "unknown": 48,
+          "estimated": 34,
+          "below": 131
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 22,
+          "unknown": 42,
+          "estimated": 39,
+          "below": 132
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 42,
+          "estimated": 4,
+          "below": 2
+        },
+        "existingChanges": {
+          "below->estimated": 2,
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 3
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 18,
+          "borderline": 177,
+          "unknown": 435,
+          "estimated": 216,
+          "below": 611
+        },
+        "after": {
+          "recommended": 18,
+          "borderline": 176,
+          "unknown": 423,
+          "estimated": 237,
+          "below": 603
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 3,
+          "unknown": 417,
+          "estimated": 14,
+          "below": 1
+        },
+        "existingChanges": {
+          "estimated->unknown": 2,
+          "borderline->unknown": 3,
+          "below->estimated": 9,
+          "borderline->estimated": 1,
+          "estimated->below": 1,
+          "below->unknown": 1
+        },
+        "existingChangedTotal": 17
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 97,
+          "borderline": 806,
+          "unknown": 2149,
+          "estimated": 853,
+          "below": 1587
+        },
+        "after": {
+          "recommended": 97,
+          "borderline": 804,
+          "unknown": 2065,
+          "estimated": 940,
+          "below": 1586
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 12,
+          "unknown": 2052,
+          "estimated": 74,
+          "below": 11
+        },
+        "existingChanges": {
+          "borderline->unknown": 6,
+          "estimated->unknown": 5,
+          "below->estimated": 16,
+          "estimated->below": 5,
+          "borderline->estimated": 7,
+          "below->unknown": 2,
+          "borderline->below": 1
+        },
+        "existingChangedTotal": 42
+      }
+    },
+    "n100": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 0,
+          "borderline": 16,
+          "unknown": 83,
+          "estimated": 120,
+          "below": 20
+        },
+        "after": {
+          "recommended": 0,
+          "borderline": 17,
+          "unknown": 68,
+          "estimated": 135,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 68,
+          "estimated": 14,
+          "below": 0
+        },
+        "existingChanges": {
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 1
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 5,
+          "borderline": 92,
+          "unknown": 717,
+          "estimated": 558,
+          "below": 85
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 94,
+          "unknown": 666,
+          "estimated": 608,
+          "below": 84
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 5,
+          "unknown": 663,
+          "estimated": 49,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 3,
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 4
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 21,
+          "borderline": 432,
+          "unknown": 3150,
+          "estimated": 1714,
+          "below": 175
+        },
+        "after": {
+          "recommended": 21,
+          "borderline": 442,
+          "unknown": 2985,
+          "estimated": 1870,
+          "below": 174
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 14,
+          "unknown": 2978,
+          "estimated": 158,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 2,
+          "borderline->unknown": 5,
+          "estimated->borderline": 1,
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 9
+      }
+    },
+    "vega8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 5,
+          "borderline": 58,
+          "unknown": 71,
+          "estimated": 87,
+          "below": 18
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 65,
+          "unknown": 57,
+          "estimated": 94,
+          "below": 18
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 7,
+          "unknown": 57,
+          "estimated": 7,
+          "below": 0
+        },
+        "existingChanges": {},
+        "existingChangedTotal": 0
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 31,
+          "borderline": 416,
+          "unknown": 608,
+          "estimated": 323,
+          "below": 79
+        },
+        "after": {
+          "recommended": 35,
+          "borderline": 434,
+          "unknown": 558,
+          "estimated": 351,
+          "below": 79
+        },
+        "unknownTo": {
+          "recommended": 2,
+          "borderline": 25,
+          "unknown": 553,
+          "estimated": 28,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 1,
+          "borderline->unknown": 4,
+          "borderline->recommended": 2,
+          "borderline->estimated": 1
+        },
+        "existingChangedTotal": 8
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 176,
+          "borderline": 1560,
+          "unknown": 2675,
+          "estimated": 930,
+          "below": 151
+        },
+        "after": {
+          "recommended": 183,
+          "borderline": 1652,
+          "unknown": 2497,
+          "estimated": 1009,
+          "below": 151
+        },
+        "unknownTo": {
+          "recommended": 6,
+          "borderline": 97,
+          "unknown": 2489,
+          "estimated": 83,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 7,
+          "estimated->borderline": 3,
+          "borderline->recommended": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 12
+      }
+    },
+    "gt8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 10,
+          "borderline": 60,
+          "unknown": 78,
+          "estimated": 65,
+          "below": 26
+        },
+        "after": {
+          "recommended": 14,
+          "borderline": 66,
+          "unknown": 60,
+          "estimated": 71,
+          "below": 28
+        },
+        "unknownTo": {
+          "recommended": 3,
+          "borderline": 7,
+          "unknown": 60,
+          "estimated": 7,
+          "below": 1
+        },
+        "existingChanges": {
+          "estimated->below": 1,
+          "borderline->recommended": 1
+        },
+        "existingChangedTotal": 2
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 68,
+          "borderline": 411,
+          "unknown": 599,
+          "estimated": 270,
+          "below": 109
+        },
+        "after": {
+          "recommended": 73,
+          "borderline": 428,
+          "unknown": 555,
+          "estimated": 293,
+          "below": 108
+        },
+        "unknownTo": {
+          "recommended": 4,
+          "borderline": 23,
+          "unknown": 550,
+          "estimated": 22,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 5,
+          "below->estimated": 1,
+          "borderline->recommended": 1
+        },
+        "existingChangedTotal": 7
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 251,
+          "borderline": 1586,
+          "unknown": 2597,
+          "estimated": 835,
+          "below": 223
+        },
+        "after": {
+          "recommended": 285,
+          "borderline": 1654,
+          "unknown": 2438,
+          "estimated": 879,
+          "below": 236
+        },
+        "unknownTo": {
+          "recommended": 27,
+          "borderline": 85,
+          "unknown": 2426,
+          "estimated": 48,
+          "below": 11
+        },
+        "existingChanges": {
+          "borderline->unknown": 11,
+          "borderline->recommended": 7,
+          "estimated->borderline": 1,
+          "estimated->below": 2,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 22
+      }
+    }
+  },
+  "standaloneGameMetrics": {
+    "xe16": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 5,
+          "borderline": 60,
+          "unknown": 72,
+          "estimated": 93,
+          "below": 2
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 71,
+          "unknown": 51,
+          "estimated": 103,
+          "below": 2
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 11,
+          "unknown": 51,
+          "estimated": 10,
+          "below": 0
+        },
+        "existingChanges": {},
+        "existingChangedTotal": 0
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 35,
+          "borderline": 377,
+          "unknown": 603,
+          "estimated": 388,
+          "below": 3
+        },
+        "after": {
+          "recommended": 39,
+          "borderline": 395,
+          "unknown": 550,
+          "estimated": 419,
+          "below": 3
+        },
+        "unknownTo": {
+          "recommended": 2,
+          "borderline": 24,
+          "unknown": 545,
+          "estimated": 32,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 1,
+          "borderline->unknown": 4,
+          "borderline->recommended": 2
+        },
+        "existingChangedTotal": 7
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 150,
+          "borderline": 1389,
+          "unknown": 2849,
+          "estimated": 1051,
+          "below": 10
+        },
+        "after": {
+          "recommended": 157,
+          "borderline": 1487,
+          "unknown": 2667,
+          "estimated": 1128,
+          "below": 10
+        },
+        "unknownTo": {
+          "recommended": 7,
+          "borderline": 105,
+          "unknown": 2657,
+          "estimated": 80,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 8,
+          "estimated->borderline": 1,
+          "estimated->unknown": 2
+        },
+        "existingChangedTotal": 11
+      }
+    },
+    "uhd8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 4,
+          "borderline": 34,
+          "unknown": 64,
+          "estimated": 110,
+          "below": 20
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 38,
+          "unknown": 48,
+          "estimated": 123,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 4,
+          "unknown": 48,
+          "estimated": 12,
+          "below": 0
+        },
+        "existingChanges": {
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 1
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 25,
+          "borderline": 262,
+          "unknown": 538,
+          "estimated": 496,
+          "below": 85
+        },
+        "after": {
+          "recommended": 29,
+          "borderline": 263,
+          "unknown": 488,
+          "estimated": 542,
+          "below": 84
+        },
+        "unknownTo": {
+          "recommended": 1,
+          "borderline": 8,
+          "unknown": 484,
+          "estimated": 45,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 4,
+          "borderline->recommended": 3,
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 8
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 119,
+          "borderline": 1059,
+          "unknown": 2573,
+          "estimated": 1523,
+          "below": 175
+        },
+        "after": {
+          "recommended": 125,
+          "borderline": 1082,
+          "unknown": 2398,
+          "estimated": 1670,
+          "below": 174
+        },
+        "unknownTo": {
+          "recommended": 6,
+          "borderline": 28,
+          "unknown": 2390,
+          "estimated": 149,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 7,
+          "estimated->borderline": 2,
+          "below->estimated": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 11
+      }
+    },
+    "hd4": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 3,
+          "borderline": 22,
+          "unknown": 42,
+          "estimated": 34,
+          "below": 131
+        },
+        "after": {
+          "recommended": 3,
+          "borderline": 22,
+          "unknown": 36,
+          "estimated": 39,
+          "below": 132
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 0,
+          "unknown": 36,
+          "estimated": 4,
+          "below": 2
+        },
+        "existingChanges": {
+          "below->estimated": 2,
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 3
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 18,
+          "borderline": 176,
+          "unknown": 388,
+          "estimated": 216,
+          "below": 608
+        },
+        "after": {
+          "recommended": 18,
+          "borderline": 175,
+          "unknown": 376,
+          "estimated": 237,
+          "below": 600
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 3,
+          "unknown": 370,
+          "estimated": 14,
+          "below": 1
+        },
+        "existingChanges": {
+          "estimated->unknown": 2,
+          "borderline->unknown": 3,
+          "below->estimated": 9,
+          "borderline->estimated": 1,
+          "estimated->below": 1,
+          "below->unknown": 1
+        },
+        "existingChangedTotal": 17
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 96,
+          "borderline": 805,
+          "unknown": 2112,
+          "estimated": 850,
+          "below": 1586
+        },
+        "after": {
+          "recommended": 96,
+          "borderline": 803,
+          "unknown": 2028,
+          "estimated": 937,
+          "below": 1585
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 12,
+          "unknown": 2015,
+          "estimated": 74,
+          "below": 11
+        },
+        "existingChanges": {
+          "borderline->unknown": 6,
+          "estimated->unknown": 5,
+          "below->estimated": 16,
+          "estimated->below": 5,
+          "borderline->estimated": 7,
+          "below->unknown": 2,
+          "borderline->below": 1
+        },
+        "existingChangedTotal": 42
+      }
+    },
+    "n100": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 0,
+          "borderline": 15,
+          "unknown": 77,
+          "estimated": 120,
+          "below": 20
+        },
+        "after": {
+          "recommended": 0,
+          "borderline": 16,
+          "unknown": 62,
+          "estimated": 135,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 1,
+          "unknown": 62,
+          "estimated": 14,
+          "below": 0
+        },
+        "existingChanges": {
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 1
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 5,
+          "borderline": 92,
+          "unknown": 668,
+          "estimated": 556,
+          "below": 85
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 94,
+          "unknown": 617,
+          "estimated": 606,
+          "below": 84
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 5,
+          "unknown": 614,
+          "estimated": 49,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 3,
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 4
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 21,
+          "borderline": 432,
+          "unknown": 3109,
+          "estimated": 1712,
+          "below": 175
+        },
+        "after": {
+          "recommended": 21,
+          "borderline": 442,
+          "unknown": 2944,
+          "estimated": 1868,
+          "below": 174
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 14,
+          "unknown": 2937,
+          "estimated": 158,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 2,
+          "borderline->unknown": 5,
+          "estimated->borderline": 1,
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 9
+      }
+    },
+    "vega8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 5,
+          "borderline": 57,
+          "unknown": 65,
+          "estimated": 87,
+          "below": 18
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 64,
+          "unknown": 51,
+          "estimated": 94,
+          "below": 18
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 7,
+          "unknown": 51,
+          "estimated": 7,
+          "below": 0
+        },
+        "existingChanges": {},
+        "existingChangedTotal": 0
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 31,
+          "borderline": 415,
+          "unknown": 560,
+          "estimated": 321,
+          "below": 79
+        },
+        "after": {
+          "recommended": 35,
+          "borderline": 433,
+          "unknown": 510,
+          "estimated": 349,
+          "below": 79
+        },
+        "unknownTo": {
+          "recommended": 2,
+          "borderline": 25,
+          "unknown": 505,
+          "estimated": 28,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 1,
+          "borderline->unknown": 4,
+          "borderline->recommended": 2,
+          "borderline->estimated": 1
+        },
+        "existingChangedTotal": 8
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 175,
+          "borderline": 1559,
+          "unknown": 2637,
+          "estimated": 927,
+          "below": 151
+        },
+        "after": {
+          "recommended": 182,
+          "borderline": 1651,
+          "unknown": 2459,
+          "estimated": 1006,
+          "below": 151
+        },
+        "unknownTo": {
+          "recommended": 6,
+          "borderline": 97,
+          "unknown": 2451,
+          "estimated": 83,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 7,
+          "estimated->borderline": 3,
+          "borderline->recommended": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 12
+      }
+    },
+    "gt8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 10,
+          "borderline": 59,
+          "unknown": 72,
+          "estimated": 65,
+          "below": 26
+        },
+        "after": {
+          "recommended": 14,
+          "borderline": 65,
+          "unknown": 54,
+          "estimated": 71,
+          "below": 28
+        },
+        "unknownTo": {
+          "recommended": 3,
+          "borderline": 7,
+          "unknown": 54,
+          "estimated": 7,
+          "below": 1
+        },
+        "existingChanges": {
+          "estimated->below": 1,
+          "borderline->recommended": 1
+        },
+        "existingChangedTotal": 2
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 68,
+          "borderline": 410,
+          "unknown": 551,
+          "estimated": 268,
+          "below": 109
+        },
+        "after": {
+          "recommended": 73,
+          "borderline": 427,
+          "unknown": 507,
+          "estimated": 291,
+          "below": 108
+        },
+        "unknownTo": {
+          "recommended": 4,
+          "borderline": 23,
+          "unknown": 502,
+          "estimated": 22,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 5,
+          "below->estimated": 1,
+          "borderline->recommended": 1
+        },
+        "existingChangedTotal": 7
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 251,
+          "borderline": 1582,
+          "unknown": 2559,
+          "estimated": 834,
+          "below": 223
+        },
+        "after": {
+          "recommended": 285,
+          "borderline": 1650,
+          "unknown": 2400,
+          "estimated": 878,
+          "below": 236
+        },
+        "unknownTo": {
+          "recommended": 27,
+          "borderline": 85,
+          "unknown": 2388,
+          "estimated": 48,
+          "below": 11
+        },
+        "existingChanges": {
+          "borderline->unknown": 11,
+          "borderline->recommended": 7,
+          "estimated->borderline": 1,
+          "estimated->below": 2,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 22
+      }
+    }
+  },
+  "incrementalRecoveriesBySource": {
+    "P0": {
+      "parser_and_scoped_rules": {
+        "xe16": 19,
+        "uhd8": 13,
+        "hd4": 5,
+        "n100": 13,
+        "vega8": 11,
+        "gt8": 15
+      },
+      "official-steam-appdetails-2026-12": {
+        "xe16": 1,
+        "uhd8": 2,
+        "hd4": 1,
+        "n100": 1,
+        "vega8": 2,
+        "gt8": 2
+      },
+      "official-publisher-support-2026-12": {
+        "xe16": 1,
+        "uhd8": 1,
+        "n100": 1,
+        "vega8": 1,
+        "gt8": 1
+      }
+    },
+    "P1": {
+      "parser_and_scoped_rules": {
+        "xe16": 52,
+        "uhd8": 50,
+        "hd4": 14,
+        "n100": 50,
+        "vega8": 49,
+        "gt8": 43
+      },
+      "hardware_reference_and_capabilities": {
+        "xe16": 5,
+        "uhd8": 3,
+        "hd4": 3,
+        "n100": 3,
+        "vega8": 5,
+        "gt8": 5
+      },
+      "official-steam-appdetails-2026-12": {
+        "xe16": 1,
+        "uhd8": 1,
+        "hd4": 1,
+        "n100": 1,
+        "vega8": 1,
+        "gt8": 1
+      }
+    },
+    "P2": {
+      "parser_and_scoped_rules": {
+        "xe16": 176,
+        "uhd8": 165,
+        "hd4": 83,
+        "n100": 157,
+        "vega8": 169,
+        "gt8": 154
+      },
+      "hardware_reference_and_capabilities": {
+        "xe16": 8,
+        "uhd8": 8,
+        "hd4": 4,
+        "n100": 6,
+        "vega8": 8,
+        "gt8": 8
+      },
+      "official-steam-appdetails-2026-12": {
+        "xe16": 8,
+        "uhd8": 10,
+        "hd4": 10,
+        "n100": 9,
+        "vega8": 9,
+        "gt8": 9
+      }
+    }
+  },
+  "newlyActionableStandaloneCounts": {
+    "P0": 11,
+    "P1": 31,
+    "P2": 125
+  },
+  "topNewlyActionableStandalone": {
+    "P0": [
+      {
+        "appid": 271590,
+        "name": "Grand Theft Auto V Legacy",
+        "reviews": 1990556,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 289070,
+        "name": "Sid Meier’s Civilization® VI",
+        "reviews": 278374,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 477160,
+        "name": "Human Fall Flat",
+        "reviews": 213640,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 8930,
+        "name": "Sid Meier's Civilization® V",
+        "reviews": 204265,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 433850,
+        "name": "Z1 Battle Royale",
+        "reviews": 204013,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 552990,
+        "name": "World of Warships",
+        "reviews": 162567,
+        "source": "official-publisher-support-2026-12",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 570940,
+        "name": "DARK SOULS™: REMASTERED",
+        "reviews": 129299,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 457140,
+        "name": "Oxygen Not Included",
+        "reviews": 128390,
+        "source": "official-steam-appdetails-2026-12",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 238320,
+        "name": "Outlast",
+        "reviews": 125678,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 2527500,
+        "name": "MiSide",
+        "reviews": 111087,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline"
+        }
+      },
+      {
+        "appid": 268500,
+        "name": "XCOM® 2",
+        "reviews": 101701,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      }
+    ],
+    "P1": [
+      {
+        "appid": 1238860,
+        "name": "Battlefield 4™",
+        "reviews": 71148,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 285900,
+        "name": "Gang Beasts",
+        "reviews": 60270,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 409710,
+        "name": "BioShock™ Remastered",
+        "reviews": 58263,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 10180,
+        "name": "Call of Duty®: Modern Warfare® 2 (2009)",
+        "reviews": 58118,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 206420,
+        "name": "Saints Row IV: Re-Elected",
+        "reviews": 57613,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 333930,
+        "name": "Dirty Bomb®",
+        "reviews": 57167,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 418240,
+        "name": "Shadow Tactics: Blades of the Shogun",
+        "reviews": 37237,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 640820,
+        "name": "Pathfinder: Kingmaker — Enhanced Plus Edition",
+        "reviews": 33421,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "recommended",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "recommended",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 280790,
+        "name": "Creativerse",
+        "reviews": 30975,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1284410,
+        "name": "GWENT: The Witcher Card Game",
+        "reviews": 29364,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 960170,
+        "name": "DJMAX RESPECT V",
+        "reviews": 29126,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 1337520,
+        "name": "Risk of Rain Returns",
+        "reviews": 27823,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 409720,
+        "name": "BioShock™ 2 Remastered",
+        "reviews": 26622,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 859580,
+        "name": "Imperator: Rome",
+        "reviews": 26502,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 882100,
+        "name": "XCOM®: Chimera Squad",
+        "reviews": 22709,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1401590,
+        "name": "Disney Dreamlight Valley",
+        "reviews": 20793,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 991780,
+        "name": "Notes of Soul",
+        "reviews": 20780,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 359870,
+        "name": "FINAL FANTASY X/X-2 HD Remaster",
+        "reviews": 20047,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 2142790,
+        "name": "Fields of Mistria",
+        "reviews": 19958,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1761390,
+        "name": "Hatsune Miku: Project DIVA Mega Mix+",
+        "reviews": 19033,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 289130,
+        "name": "ENDLESS™ Legend",
+        "reviews": 18631,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 973760,
+        "name": "Thronebreaker: The Witcher Tales",
+        "reviews": 16638,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 462780,
+        "name": "Darksiders Warmastered Edition",
+        "reviews": 14257,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 601840,
+        "name": "Griftlands",
+        "reviews": 13950,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 415200,
+        "name": "Motorsport Manager",
+        "reviews": 13636,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "recommended",
+          "uhd8": "recommended",
+          "n100": "borderline",
+          "vega8": "recommended",
+          "gt8": "recommended"
+        }
+      }
+    ],
+    "P2": [
+      {
+        "appid": 1740720,
+        "name": "Have a Nice Death",
+        "reviews": 9939,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1875830,
+        "name": "Shin Megami Tensei V: Vengeance",
+        "reviews": 9654,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1043810,
+        "name": "Tactical Breach Wizards",
+        "reviews": 9467,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 2445690,
+        "name": "Lost Castle 2",
+        "reviews": 8290,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 301910,
+        "name": "Saints Row: Gat out of Hell",
+        "reviews": 7721,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 2446550,
+        "name": "STAR WARS™: Battlefront Classic Collection",
+        "reviews": 7629,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1624540,
+        "name": "Storyteller",
+        "reviews": 7411,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "recommended",
+          "uhd8": "recommended",
+          "n100": "borderline",
+          "vega8": "recommended",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 1097200,
+        "name": "Twelve Minutes",
+        "reviews": 7405,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 640590,
+        "name": "The LEGO® NINJAGO® Movie Video Game",
+        "reviews": 7179,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1041720,
+        "name": "Kingdoms of Amalur: Re-Reckoning",
+        "reviews": 7138,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 352520,
+        "name": "The Silent Age",
+        "reviews": 7081,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "recommended",
+          "uhd8": "recommended",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 312840,
+        "name": "Fahrenheit: Indigo Prophecy Remastered",
+        "reviews": 6909,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 636040,
+        "name": "Pixel Worlds: MMO Sandbox",
+        "reviews": 6570,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1105500,
+        "name": "Yakuza 4 Remastered",
+        "reviews": 6390,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1105510,
+        "name": "Yakuza 5 Remastered",
+        "reviews": 6331,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 572410,
+        "name": "Steel Division: Normandy 44",
+        "reviews": 6231,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 2366980,
+        "name": "Thank Goodness You're Here!",
+        "reviews": 6196,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "recommended",
+          "uhd8": "recommended",
+          "n100": "borderline",
+          "vega8": "recommended",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 1243830,
+        "name": "Overcooked! All You Can Eat",
+        "reviews": 6141,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 898750,
+        "name": "Super Robot Wars 30",
+        "reviews": 6102,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1265920,
+        "name": "Life is Strange Remastered",
+        "reviews": 6000,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1163550,
+        "name": "Captain Tsubasa: Rise of New Champions",
+        "reviews": 5763,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 2495100,
+        "name": "Hello Kitty Island Adventure",
+        "reviews": 5691,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1195290,
+        "name": "Moncage",
+        "reviews": 5299,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 356650,
+        "name": "Death's Gambit: Afterlife",
+        "reviews": 5273,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "hd4": "borderline"
+        }
+      },
+      {
+        "appid": 1809700,
+        "name": "Persona 3 Portable",
+        "reviews": 5045,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      }
+    ]
+  },
+  "lostStandaloneRecommendationsSample": {
+    "xe16": {
+      "P0": [],
+      "P1": [
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214830,
+          "name": "Half Minute Hero: Super Mega Neo Climax Ultimate Boy",
+          "reviews": 1469,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1991040,
+          "name": "School Days",
+          "reviews": 2853,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "uhd8": {
+      "P0": [],
+      "P1": [
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214830,
+          "name": "Half Minute Hero: Super Mega Neo Climax Ultimate Boy",
+          "reviews": 1469,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "hd4": {
+      "P0": [],
+      "P1": [
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 462780,
+          "name": "Darksiders Warmastered Edition",
+          "reviews": 14257,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(shared_graphics_memory_estimate)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 429620,
+          "name": "Dungeon Rushers",
+          "reviews": 1218,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 451020,
+          "name": "Battle Chasers: Nightwar",
+          "reviews": 7155,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(shared_graphics_memory_estimate)"
+        },
+        {
+          "appid": 667720,
+          "name": "Red Faction Guerrilla Re-Mars-tered",
+          "reviews": 4074,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(shared_graphics_memory_estimate)"
+        },
+        {
+          "appid": 716640,
+          "name": "Sigma Theory: Global Cold War",
+          "reviews": 1347,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 969760,
+          "name": "Omno",
+          "reviews": 2473,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(inferred_gpu_api)->estimated_below(shared_graphics_memory_estimate)"
+        },
+        {
+          "appid": 1041720,
+          "name": "Kingdoms of Amalur: Re-Reckoning",
+          "reviews": 7138,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(shared_graphics_memory_estimate)"
+        },
+        {
+          "appid": 1110050,
+          "name": "Evan's Remains",
+          "reviews": 1113,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(hardware_estimate)->below(insufficient_cores)"
+        },
+        {
+          "appid": 1121420,
+          "name": "Kingdom Under Fire: The Crusaders",
+          "reviews": 1054,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(hardware_estimate)"
+        }
+      ]
+    },
+    "n100": {
+      "P0": [],
+      "P1": [
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1122720,
+          "name": "Sayonara Wild Hearts",
+          "reviews": 8348,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu_model_eval",
+          "reason": "cpu:meets(listed_cores)->borderline(hardware_estimate)"
+        }
+      ]
+    },
+    "vega8": {
+      "P0": [],
+      "P1": [
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1262580,
+          "name": "Need for Speed™ Payback",
+          "reviews": 29054,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "worth_trying->below_estimated"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214830,
+          "name": "Half Minute Hero: Super Mega Neo Climax Ultimate Boy",
+          "reviews": 1469,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "gt8": {
+      "P0": [],
+      "P1": [
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1085510,
+          "name": "Garfield Kart - Furious Racing",
+          "reviews": 14489,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(no_shared_gaming_benchmark)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214830,
+          "name": "Half Minute Hero: Super Mega Neo Climax Ultimate Boy",
+          "reviews": 1469,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 949480,
+          "name": "BROK the InvestiGator",
+          "reviews": 1088,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1026420,
+          "name": "WARSAW RISING: City of Heroes",
+          "reviews": 1325,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 1097350,
+          "name": "Weird West: Definitive Edition",
+          "reviews": 4019,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(hardware_estimate)->unknown(no_shared_gaming_benchmark)"
+        },
+        {
+          "appid": 1264280,
+          "name": "Slipways",
+          "reviews": 2154,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        }
+      ]
+    }
+  },
+  "hd4P1BelowToBorderline": [],
+  "remainingUnresolvedCausesXe": {
+    "P0": [
+      [
+        "incomplete:uncertain",
+        18
+      ],
+      [
+        "gpu:unresolved_alternative",
+        17
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        4
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        3
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        2
+      ],
+      [
+        "gpu:unassessed_directx_runtime",
+        1
+      ],
+      [
+        "cpu:unresolved_alternative",
+        1
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        1
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement+extra_hardware_conditions",
+        1
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        1
+      ],
+      [
+        "extra_hardware_conditions",
+        1
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        1
+      ]
+    ],
+    "P1": [
+      [
+        "gpu:unresolved_alternative",
+        191
+      ],
+      [
+        "incomplete:uncertain",
+        136
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        38
+      ],
+      [
+        "cpu:unresolved_alternative",
+        36
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        32
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        29
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        16
+      ],
+      [
+        "gpu:unresolved_alternative+extra_hardware_conditions",
+        11
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement",
+        7
+      ],
+      [
+        "extra_hardware_conditions",
+        7
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        7
+      ],
+      [
+        "gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        6
+      ],
+      [
+        "gpu:no_shared_gaming_benchmark",
+        5
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement+extra_hardware_conditions",
+        4
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        4
+      ]
+    ],
+    "P2": [
+      [
+        "gpu:unresolved_alternative",
+        903
+      ],
+      [
+        "incomplete:uncertain",
+        491
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        207
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        201
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        182
+      ],
+      [
+        "cpu:unresolved_alternative",
+        136
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        103
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        56
+      ],
+      [
+        "cpu:no_shared_gaming_benchmark",
+        53
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        51
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement",
+        38
+      ],
+      [
+        "gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        31
+      ],
+      [
+        "gpu:unresolved_alternative+extra_hardware_conditions",
+        27
+      ],
+      [
+        "cpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        21
+      ],
+      [
+        "gpu:unassessed_gpu_directx_api",
+        19
+      ]
+    ]
+  }
+}

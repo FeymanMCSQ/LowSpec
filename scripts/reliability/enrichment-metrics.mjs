@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Reproducible evaluation, 100-AppID replay, and candidate integrity check
- * for post-MVP popular-game enrichment (Phase 1 & Phase 2).
+ * Reproducible evaluation, dual-baseline comparison (vs approved production
+ * 3d3d21e AND vs b5eac26), 100-AppID replay, per-source attribution,
+ * catalogue-classification validation, and candidate integrity check.
  *
- * Uses git-archived pre-enrichment code at BASE_COMMIT (3d3d21e) against
- * web/releases/catalogue.sqlite as the frozen baseline comparator, never
- * relying on the modified candidate parser's legacy flag.
+ * Uses git-archived runtime modules at BASE_COMMIT (3d3d21e) and PREV_COMMIT
+ * (b5eac26) so baseline comparators remain strictly frozen.
  *
  * Emits no restricted publisher text.
  */
@@ -20,11 +20,17 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const BASE_COMMIT = "3d3d21e4f436795796eb9e4536eb5196911fde42";
+const PREV_COMMIT = "b5eac26";
 const PROD_DB = path.join(ROOT, "web/releases/catalogue.sqlite");
+const PREV_DB = path.join(ROOT, ".dist/enrichment-b5eac26/catalogue.sqlite");
 const CAND_DB = path.join(ROOT, ".dist/enrichment-candidate/catalogue.sqlite");
 const CAND_REQ_DB = path.join(ROOT, ".dist/enrichment-candidate/requirements.sqlite");
 const DISC_DB = path.join(ROOT, "data/discovery/921589ebd591759d3b42c295.sqlite");
+const CLASSIFICATIONS_PATH = path.join(ROOT, "web/catalogue-classifications.json");
+const EXTERNAL_SUPP_PATH = path.join(ROOT, "web/external-requirements-supplement.json");
 const OUT_DIR = path.join(ROOT, "docs/reliability/enrichment");
+
+const CONFIRMED_AUDIT_DLC_EXAMPLES = [488821, 488822, 488823, 488824, 849163, 849165, 849168, 849176];
 
 const PROFILES = [
   { id: "xe16", label: "Iris Xe 80 EU (i5-1240P, 16 GB)", cpu: "intel core i5-1240p", gpu: "intel iris xe 80 eu", ram: 16, modernDirectX: true },
@@ -99,18 +105,17 @@ function compatibilitySha256(db) {
     ORDER BY d.appid
   `);
   for (const r of stmt.iterate()) {
-    const arr = [
+    hash.update(JSON.stringify([
       r.appid, r.source_id, r.cpu, r.gpu, r.ram_mib,
       r.gpu_vram_condition, r.extra_hardware_conditions, r.era,
-    ];
-    hash.update(JSON.stringify(arr) + "\n", "utf8");
+    ]) + "\n", "utf8");
   }
   return hash.digest("hex");
 }
 
-function extractFrozenAssessor() {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "lowspec-frozen-3d3d21e-"));
-  const tarBuf = execFileSync("git", ["archive", "--format=tar", BASE_COMMIT, ...FROZEN_MODULES], {
+function extractArchivedAssessor(commit) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `lowspec-frozen-${commit.slice(0, 7)}-`));
+  const tarBuf = execFileSync("git", ["archive", "--format=tar", commit, ...FROZEN_MODULES], {
     cwd: ROOT,
     maxBuffer: 32 * 1024 * 1024,
   });
@@ -136,6 +141,23 @@ function loadRows(db) {
   return rows;
 }
 
+function loadClassifications(candDb) {
+  const fileData = JSON.parse(fs.readFileSync(CLASSIFICATIONS_PATH, "utf8"));
+  const fileMap = new Map(fileData.entries.map((e) => [e.appid, e]));
+  const dbRows = candDb.prepare("SELECT * FROM catalogue_classifications").all();
+  const dbMap = new Map(dbRows.map((r) => [r.appid, r]));
+  if (dbMap.size !== fileMap.size) {
+    throw new Error(`catalogue_classifications DB count (${dbMap.size}) != JSON count (${fileMap.size})`);
+  }
+  for (const ex of CONFIRMED_AUDIT_DLC_EXAMPLES) {
+    const rec = dbMap.get(ex);
+    if (!rec || rec.exclude_from_recommendations !== 1) {
+      throw new Error(`Confirmed DLC example ${ex} missing or not excluded in catalogue_classifications`);
+    }
+  }
+  return { fileData, dbMap };
+}
+
 function cohortFor(reviews) {
   for (const c of COHORTS) {
     if (reviews >= c.lo && reviews <= c.hi) return c.id;
@@ -157,7 +179,6 @@ function verifyMatrixBalance(label, matrix) {
   if (sumUnkTo !== matrix.before.unknown) {
     throw new Error(`Matrix ${label} unknownTo sum ${sumUnkTo} != before.unknown ${matrix.before.unknown}`);
   }
-  // Verify exact transition flow for every bucket
   const outFlow = emptyCounts();
   const inFlow = emptyCounts();
   for (const b of BUCKETS) {
@@ -202,21 +223,21 @@ function summarizeComponentDiff(beforeRow, afterRow, beforeEval, afterEval) {
   const compStr = changed.length ? changed.join("+") : "none";
   const bEv = beforeEval.tier.evidence;
   const aEv = afterEval.tier.evidence;
-  const bComps = beforeEval.tier.components;
-  const aComps = afterEval.tier.components;
   const detail = [];
-  if (!bComps) {
+  if (!bc && !ac) {
     detail.push("no_requirements");
+  } else if (!bc && ac) {
+    detail.push(`no_requirements->${aEv}(${afterRow.source_id})`);
   } else if (beforeEval.type === afterEval.type) {
     for (const k of ["cpu", "gpu", "ram"]) {
-      if (aComps?.[k]?.state === "unknown") detail.push(`${k}:${aComps[k].evidence}`);
+      if (ac?.[k]?.state === "unknown") detail.push(`${k}:${ac[k].evidence}`);
     }
     if (afterRow.extra_hardware_conditions) detail.push("extra_hardware_conditions");
     if (!detail.length) detail.push(`${aEv}`);
   } else {
     for (const k of ["cpu", "gpu", "ram"]) {
-      if (bComps?.[k]?.state !== aComps?.[k]?.state || bComps?.[k]?.evidence !== aComps?.[k]?.evidence) {
-        detail.push(`${k}:${bComps?.[k]?.state ?? "none"}(${bComps?.[k]?.evidence ?? "none"})->${aComps?.[k]?.state ?? "none"}(${aComps?.[k]?.evidence ?? "none"})`);
+      if (bc?.[k]?.state !== ac?.[k]?.state || bc?.[k]?.evidence !== ac?.[k]?.evidence) {
+        detail.push(`${k}:${bc?.[k]?.state ?? "none"}(${bc?.[k]?.evidence ?? "none"})->${ac?.[k]?.state ?? "none"}(${ac?.[k]?.evidence ?? "none"})`);
       }
     }
     if (beforeRow.extra_hardware_conditions !== afterRow.extra_hardware_conditions) {
@@ -227,85 +248,126 @@ function summarizeComponentDiff(beforeRow, afterRow, beforeEval, afterEval) {
   return { changedComponent: compStr, reason: detail.join("; ") };
 }
 
-function evaluatePhase({ phaseName, baseAssessmentFor, candAssessmentFor, prodRows, afterRows, popMap }) {
+function sourceAttribution(beforeRow, afterRow, externalIds) {
+  if (externalIds.has(afterRow.appid) && afterRow.source_id !== beforeRow.source_id) {
+    return afterRow.source_id;
+  }
+  if (beforeRow.cpu !== afterRow.cpu || beforeRow.gpu !== afterRow.gpu || beforeRow.ram_mib !== afterRow.ram_mib
+      || beforeRow.gpu_vram_condition !== afterRow.gpu_vram_condition
+      || beforeRow.extra_hardware_conditions !== afterRow.extra_hardware_conditions) {
+    return "parser_and_scoped_rules";
+  }
+  return "hardware_reference_and_capabilities";
+}
+
+function evaluateComparison({
+  label, baselineCommit, beforeAssessmentFor, afterAssessmentFor,
+  beforeRows, afterRows, popMap, classificationsMap, externalIds,
+}) {
   const metrics = {};
+  const standaloneMetrics = {};
   const newlyActionableSets = { P0: new Map(), P1: new Map(), P2: new Map() };
-  const sampleExistingChanges = {};
+  const bySource = { P0: {}, P1: {}, P2: {} };
+  const lostRecommendations = {};
   const hd4P1BelowToBorderline = [];
-  const hd4ControlIds = [221680, 233270];
-  const hd4ControlDetails = {};
+  const remainingUnresolvedCausesXe = { P0: {}, P1: {}, P2: {} };
 
   for (const profile of PROFILES) {
-    const evalBefore = baseAssessmentFor(profile);
-    const evalAfter = candAssessmentFor(profile);
+    const evalBefore = beforeAssessmentFor(profile);
+    const evalAfter = afterAssessmentFor(profile);
     metrics[profile.id] = {};
-    sampleExistingChanges[profile.id] = { P0: [], P1: [], P2: [] };
+    standaloneMetrics[profile.id] = {};
+    lostRecommendations[profile.id] = { P0: [], P1: [], P2: [] };
     for (const c of COHORTS) {
       metrics[profile.id][c.id] = {
-        total: 0,
-        before: emptyCounts(),
-        after: emptyCounts(),
-        unknownTo: emptyCounts(),
-        existingChanges: {},
-        existingChangedTotal: 0,
+        total: 0, before: emptyCounts(), after: emptyCounts(),
+        unknownTo: emptyCounts(), existingChanges: {}, existingChangedTotal: 0,
+      };
+      standaloneMetrics[profile.id][c.id] = {
+        total: 0, excludedNonGames: 0, before: emptyCounts(), after: emptyCounts(),
+        unknownTo: emptyCounts(), existingChanges: {}, existingChangedTotal: 0,
       };
     }
 
-    for (const [appid, pRow] of prodRows) {
+    for (const [appid, bRow] of beforeRows) {
       const reviews = popMap.get(appid) ?? 0;
       const cohort = cohortFor(reviews);
       if (!cohort) continue;
       const aRow = afterRows.get(appid);
       if (!aRow) throw new Error(`Candidate DB missing AppID ${appid}`);
 
-      const resBefore = evalBefore(pRow);
+      const resBefore = evalBefore(bRow);
       const resAfter = evalAfter(aRow);
       const b = bucketOf(resBefore.type);
       const a = bucketOf(resAfter.type);
+      const isExcluded = classificationsMap.get(appid)?.exclude_from_recommendations === 1;
 
       const m = metrics[profile.id][cohort];
       m.total += 1;
       m.before[b] += 1;
       m.after[a] += 1;
-      if (b === "unknown") {
-        m.unknownTo[a] += 1;
-        if (a === "recommended" || a === "borderline") {
-          const prev = newlyActionableSets[cohort].get(appid) ?? { appid, name: pRow.name, reviews, profiles: {} };
-          prev.profiles[profile.id] = a;
-          newlyActionableSets[cohort].set(appid, prev);
-        }
-      } else if (b !== a) {
+      if (b === "unknown") m.unknownTo[a] += 1;
+      else if (b !== a) {
         const edge = `${b}->${a}`;
         m.existingChanges[edge] = (m.existingChanges[edge] ?? 0) + 1;
         m.existingChangedTotal += 1;
-        if (sampleExistingChanges[profile.id][cohort].length < 25) {
-          sampleExistingChanges[profile.id][cohort].push({ appid, name: pRow.name, reviews, before: b, after: a });
-        }
-        if (profile.id === "hd4" && cohort === "P1" && b === "below" && a === "borderline") {
-          const diff = summarizeComponentDiff(pRow, aRow, resBefore, resAfter);
-          hd4P1BelowToBorderline.push({ appid, name: pRow.name, reviews, before: b, after: a, ...diff });
-        }
       }
 
-      if (profile.id === "hd4" && hd4ControlIds.includes(appid)) {
-        const diff = summarizeComponentDiff(pRow, aRow, resBefore, resAfter);
-        hd4ControlDetails[appid] = {
-          appid,
-          name: pRow.name,
-          reviews,
-          before: b,
-          beforeEvidence: resBefore.tier.evidence,
-          beforeCpu: pRow.cpu,
-          after: a,
-          afterEvidence: resAfter.tier.evidence,
-          afterCpu: aRow.cpu,
-          ...diff,
-        };
+      const sm = standaloneMetrics[profile.id][cohort];
+      if (isExcluded) {
+        sm.excludedNonGames += 1;
+      } else {
+        sm.total += 1;
+        sm.before[b] += 1;
+        sm.after[a] += 1;
+        if (b === "unknown") {
+          sm.unknownTo[a] += 1;
+          if (a !== "unknown") {
+            const srcBucket = sourceAttribution(bRow, aRow, externalIds);
+            bySource[cohort][srcBucket] = bySource[cohort][srcBucket] ?? {};
+            bySource[cohort][srcBucket][profile.id] = (bySource[cohort][srcBucket][profile.id] ?? 0) + 1;
+          }
+          if (a === "recommended" || a === "borderline") {
+            const prev = newlyActionableSets[cohort].get(appid) ?? {
+              appid, name: bRow.name, reviews, source: sourceAttribution(bRow, aRow, externalIds), profiles: {},
+            };
+            prev.profiles[profile.id] = a;
+            newlyActionableSets[cohort].set(appid, prev);
+          }
+        } else if (b !== a) {
+          const edge = `${b}->${a}`;
+          sm.existingChanges[edge] = (sm.existingChanges[edge] ?? 0) + 1;
+          sm.existingChangedTotal += 1;
+          if ((b === "recommended" || b === "borderline") && (a === "unknown" || a === "estimated" || a === "below")) {
+            if (lostRecommendations[profile.id][cohort].length < 25) {
+              const diff = summarizeComponentDiff(bRow, aRow, resBefore, resAfter);
+              lostRecommendations[profile.id][cohort].push({ appid, name: bRow.name, reviews, before: b, after: a, ...diff });
+            }
+          }
+          if (profile.id === "hd4" && cohort === "P1" && b === "below" && a === "borderline") {
+            const diff = summarizeComponentDiff(bRow, aRow, resBefore, resAfter);
+            hd4P1BelowToBorderline.push({ appid, name: bRow.name, reviews, before: b, after: a, ...diff });
+          }
+        }
+
+        if (profile.id === "xe16" && a === "unknown") {
+          const comps = resAfter.tier.components;
+          const cause = !comps
+            ? "no_requirements"
+            : [
+                comps.cpu.state === "unknown" ? `cpu:${comps.cpu.evidence}` : null,
+                comps.gpu.state === "unknown" ? `gpu:${comps.gpu.evidence}` : null,
+                comps.ram.state === "unknown" ? `ram:${comps.ram.evidence}` : null,
+                aRow.extra_hardware_conditions ? "extra_hardware_conditions" : null,
+              ].filter(Boolean).join("+") || `incomplete:${resAfter.tier.evidence}`;
+          remainingUnresolvedCausesXe[cohort][cause] = (remainingUnresolvedCausesXe[cohort][cause] ?? 0) + 1;
+        }
       }
     }
 
     for (const c of COHORTS) {
-      verifyMatrixBalance(`${phaseName}/${profile.id}/${c.id}`, metrics[profile.id][c.id]);
+      verifyMatrixBalance(`${label}/full/${profile.id}/${c.id}`, metrics[profile.id][c.id]);
+      verifyMatrixBalance(`${label}/standalone/${profile.id}/${c.id}`, standaloneMetrics[profile.id][c.id]);
     }
   }
 
@@ -314,36 +376,47 @@ function evaluatePhase({ phaseName, baseAssessmentFor, candAssessmentFor, prodRo
   for (const c of COHORTS) {
     const items = [...newlyActionableSets[c.id].values()].sort((x, y) => y.reviews - x.reviews || x.appid - y.appid);
     newlyActionableCounts[c.id] = items.length;
-    topNewlyActionable[c.id] = items.slice(0, 20);
+    topNewlyActionable[c.id] = items.slice(0, 25);
+  }
+
+  // Sort top remaining unresolved root causes for xe16
+  const topUnresolvedCausesXe = {};
+  for (const c of COHORTS) {
+    topUnresolvedCausesXe[c.id] = Object.entries(remainingUnresolvedCausesXe[c.id])
+      .sort((x, y) => y[1] - x[1])
+      .slice(0, 15);
   }
 
   return {
-    phase: phaseName,
-    baseCommit: BASE_COMMIT,
-    candidateDb: phaseName === "Phase 1" ? "web/releases/catalogue.sqlite" : ".dist/enrichment-candidate/catalogue.sqlite",
-    catalogueTitles: prodRows.size,
+    comparison: label,
+    baselineCommit,
+    catalogueTitles: beforeRows.size,
     candidateTitles: afterRows.size,
     profiles: PROFILES,
-    metrics,
-    newlyActionableCounts,
-    topNewlyActionable,
-    sampleExistingChanges,
+    fullCatalogueMetrics: metrics,
+    standaloneGameMetrics: standaloneMetrics,
+    incrementalRecoveriesBySource: bySource,
+    newlyActionableStandaloneCounts: newlyActionableCounts,
+    topNewlyActionableStandalone: topNewlyActionable,
+    lostStandaloneRecommendationsSample: lostRecommendations,
     hd4P1BelowToBorderline,
-    hd4ClockControlAudit: hd4ControlDetails,
+    remainingUnresolvedCausesXe: topUnresolvedCausesXe,
   };
 }
 
-function replaySample100({ baseAssessmentFor, candAssessmentFor, prodRows, candRows, popMap }) {
+function replaySample100({ baseAssessmentFor, candAssessmentFor, prodRows, candRows, popMap, classificationsMap }) {
   const xe16 = PROFILES[0];
   const evalBefore = baseAssessmentFor(xe16);
   const evalAfter = candAssessmentFor(xe16);
 
   const missingAppIds = [];
-  const noRequirementsAppIds = [];
+  const excludedNonGameEntries = [];
   const entries = [];
-  const transitionCounts = {};
-  const afterVerdictCounts = emptyCounts();
-  const beforeVerdictCounts = emptyCounts();
+  const transitionCountsAll = {};
+  const transitionCountsStandalone = {};
+  const afterVerdictCountsAll = emptyCounts();
+  const beforeVerdictCountsAll = emptyCounts();
+  const afterVerdictCountsStandalone = emptyCounts();
 
   for (const appid of SAMPLE_100) {
     const pRow = prodRows.get(appid);
@@ -356,19 +429,32 @@ function replaySample100({ baseAssessmentFor, candAssessmentFor, prodRows, candR
     const resAfter = evalAfter(cRow);
     const b = bucketOf(resBefore.type);
     const a = bucketOf(resAfter.type);
-    beforeVerdictCounts[b] += 1;
-    afterVerdictCounts[a] += 1;
-    const edge = `${b}->${a}`;
-    transitionCounts[edge] = (transitionCounts[edge] ?? 0) + 1;
+    const cls = classificationsMap.get(appid);
+    const isExcluded = cls?.exclude_from_recommendations === 1;
 
-    if (!pRow.source_id && !cRow.source_id) {
-      noRequirementsAppIds.push(appid);
+    beforeVerdictCountsAll[b] += 1;
+    afterVerdictCountsAll[a] += 1;
+    transitionCountsAll[`${b}->${a}`] = (transitionCountsAll[`${b}->${a}`] ?? 0) + 1;
+
+    if (isExcluded) {
+      excludedNonGameEntries.push({
+        appid,
+        classification: cls.classification,
+        parent_appid: cls.parent_appid,
+        source_url: cls.source_url,
+        retrieved_at: cls.retrieved_at,
+      });
+    } else {
+      afterVerdictCountsStandalone[a] += 1;
+      transitionCountsStandalone[`${b}->${a}`] = (transitionCountsStandalone[`${b}->${a}`] ?? 0) + 1;
     }
 
     const { changedComponent, reason } = summarizeComponentDiff(pRow, cRow, resBefore, resAfter);
     entries.push({
       appid,
       reviews: popMap.get(appid) ?? 0,
+      classification: cls ? cls.classification : "standalone_game",
+      excludedFromRecommendations: Boolean(isExcluded),
       before: b,
       after: a,
       changedComponent,
@@ -382,44 +468,56 @@ function replaySample100({ baseAssessmentFor, candAssessmentFor, prodRows, candR
     sampleSize: SAMPLE_100.length,
     evaluatedCount: entries.length,
     missingAppIds,
-    noRequirementsAppIds,
-    dlcExclusionsNote: "Zero sample AppIDs are tagged DLC in catalogue preferences; no-requirements entries are listed separately in noRequirementsAppIds and excluded from compatibility recoveries.",
-    beforeVerdictCounts,
-    afterVerdictCounts,
-    transitionCounts,
+    excludedNonGameCount: excludedNonGameEntries.length,
+    excludedNonGameEntries,
+    standaloneEvaluatedCount: entries.length - excludedNonGameEntries.length,
+    beforeVerdictCountsAll,
+    afterVerdictCountsAll,
+    afterVerdictCountsStandalone,
+    transitionCountsAll,
+    transitionCountsStandalone,
     entries,
   };
 }
 
-function candidateIntegrityCheck(candDb) {
+function candidateIntegrityCheck(candDb, classificationsMap) {
   const quickCheck = candDb.prepare("PRAGMA quick_check").get().quick_check;
   const fkErrors = candDb.prepare("PRAGMA foreign_key_check").all();
   const titleCount = candDb.prepare("SELECT count(*) AS n FROM titles").get().n;
   const discoveryCount = candDb.prepare("SELECT count(*) AS n FROM discovery_titles").get().n;
   const groupCount = candDb.prepare("SELECT count(*) AS n FROM requirement_groups").get().n;
-  const genreCardsExist = Boolean(
-    candDb.prepare("SELECT 1 FROM sqlite_schema WHERE name='discovery_genre_cards'").get()
-  );
-  const genreMembersExist = Boolean(
-    candDb.prepare("SELECT 1 FROM sqlite_schema WHERE name='discovery_genre_members'").get()
-  );
-  const genreCardRows = genreCardsExist
-    ? candDb.prepare("SELECT count(*) AS n FROM discovery_genre_cards").get().n
-    : 0;
-  const genreMemberRows = genreMembersExist
-    ? candDb.prepare("SELECT count(*) AS n FROM discovery_genre_members").get().n
-    : 0;
+  const genreCardRows = candDb.prepare("SELECT count(*) AS n FROM discovery_genre_cards").get().n;
+  const genreMemberRows = candDb.prepare("SELECT count(*) AS n FROM discovery_genre_members").get().n;
   const catalogueMeta = candDb.prepare("SELECT revision, mode FROM catalogue WHERE id = 1").get();
+  const provRows = candDb.prepare("SELECT * FROM external_provenance").all();
+
+  const suppData = JSON.parse(fs.readFileSync(EXTERNAL_SUPP_PATH, "utf8"));
+  let provValid = provRows.length === suppData.entries.length;
+  for (const r of provRows) {
+    if (!r.source_url?.startsWith("https://") || !r.retrieved_at || !r.evidence_category || !r.confidence) {
+      provValid = false;
+    }
+  }
+
+  const confirmedDlcCheck = CONFIRMED_AUDIT_DLC_EXAMPLES.every((id) => {
+    const inTitles = Boolean(candDb.prepare("SELECT 1 FROM titles WHERE appid = ?").get(id));
+    const cls = classificationsMap.get(id);
+    return inTitles && cls?.exclude_from_recommendations === 1;
+  });
 
   let ramFillCount = null;
   let supersetCount = null;
   let conflictCount = null;
+  let externalFillCount = null;
+  let externalRefreshCount = null;
   if (fs.existsSync(CAND_REQ_DB)) {
     const reqDb = new DatabaseSync(CAND_REQ_DB, { readOnly: true });
     try {
       ramFillCount = reqDb.prepare("SELECT count(*) AS n FROM requirement_resolution WHERE reason LIKE 'ram_fill:%'").get().n;
       supersetCount = reqDb.prepare("SELECT count(*) AS n FROM requirement_resolution WHERE reason = 'superset'").get().n;
       conflictCount = reqDb.prepare("SELECT count(*) AS n FROM requirement_resolution WHERE reason = 'conflict'").get().n;
+      externalFillCount = reqDb.prepare("SELECT count(*) AS n FROM requirement_resolution WHERE reason = 'external_fill_missing'").get().n;
+      externalRefreshCount = reqDb.prepare("SELECT count(*) AS n FROM requirement_resolution WHERE reason = 'external_official_refresh'").get().n;
     } finally {
       reqDb.close();
     }
@@ -442,16 +540,20 @@ function candidateIntegrityCheck(candDb) {
     titleCount,
     discoveryCount,
     requirementGroups: groupCount,
-    genreCardsExist,
-    genreMembersExist,
     genreCardRows,
     genreMemberRows,
+    classificationCount: classificationsMap.size,
+    confirmedDlcExamplesPreservedAndExcluded: confirmedDlcCheck,
+    externalProvenanceCount: provRows.length,
+    externalProvenanceValid: provValid,
     catalogueSha256: sha256File(CAND_DB),
     compatibilitySha256: compatibilitySha256(candDb),
     reconciliation: {
       ramFillCount,
       supersetCount,
       conflictCount,
+      externalFillCount,
+      externalRefreshCount,
     },
     approvedReleasesUntouched: approvedReleasesClean,
     passed: (
@@ -459,10 +561,10 @@ function candidateIntegrityCheck(candDb) {
       && fkErrors.length === 0
       && titleCount === 154152
       && discoveryCount === 154152
-      && genreCardsExist
-      && genreMembersExist
       && genreCardRows > 0
-      && genreMemberRows > 0
+      && genreMemberRows === 154152
+      && confirmedDlcCheck
+      && provValid
       && ramFillCount === 0
       && approvedReleasesClean
     ),
@@ -474,84 +576,115 @@ function candidateIntegrityCheck(candDb) {
 }
 
 async function main() {
-  const tmpFrozen = extractFrozenAssessor();
+  const tmpBase = extractArchivedAssessor(BASE_COMMIT);
+  const tmpPrev = extractArchivedAssessor(PREV_COMMIT);
   try {
     const { assessmentFor: baseAssessmentFor } = await import(
-      pathToFileURL(path.join(tmpFrozen, "prototype/performance/assessment.mjs")).href
+      pathToFileURL(path.join(tmpBase, "prototype/performance/assessment.mjs")).href
+    );
+    const { assessmentFor: prevAssessmentFor } = await import(
+      pathToFileURL(path.join(tmpPrev, "prototype/performance/assessment.mjs")).href
     );
     const { assessmentFor: candAssessmentFor } = await import(
       pathToFileURL(path.join(ROOT, "prototype/performance/assessment.mjs")).href
     );
 
     const prodDb = new DatabaseSync(PROD_DB, { readOnly: true });
+    const prevDb = new DatabaseSync(PREV_DB, { readOnly: true });
     const candDb = new DatabaseSync(CAND_DB, { readOnly: true });
     const discDb = new DatabaseSync(DISC_DB, { readOnly: true });
     try {
       const prodRows = loadRows(prodDb);
+      const prevRows = loadRows(prevDb);
       const candRows = loadRows(candDb);
       const popMap = new Map(
         discDb.prepare("SELECT appid, review_count FROM discovery_details").all().map((r) => [r.appid, r.review_count])
       );
+      const { dbMap: classificationsMap } = loadClassifications(candDb);
+      const suppData = JSON.parse(fs.readFileSync(EXTERNAL_SUPP_PATH, "utf8"));
+      const externalIds = new Set(suppData.entries.map((e) => e.appid));
 
-      const phase1 = evaluatePhase({
-        phaseName: "Phase 1",
-        baseAssessmentFor,
-        candAssessmentFor,
-        prodRows,
-        afterRows: prodRows,
-        popMap,
-      });
-      const phase2 = evaluatePhase({
-        phaseName: "Phase 1+2",
-        baseAssessmentFor,
-        candAssessmentFor,
-        prodRows,
+      const vsProduction = evaluateComparison({
+        label: "ExternalEnrichment_vs_Production_3d3d21e",
+        baselineCommit: BASE_COMMIT,
+        beforeAssessmentFor: baseAssessmentFor,
+        afterAssessmentFor: candAssessmentFor,
+        beforeRows: prodRows,
         afterRows: candRows,
         popMap,
+        classificationsMap,
+        externalIds,
       });
+
+      const vsB5eac26 = evaluateComparison({
+        label: "ExternalEnrichment_vs_b5eac26",
+        baselineCommit: PREV_COMMIT,
+        beforeAssessmentFor: prevAssessmentFor,
+        afterAssessmentFor: candAssessmentFor,
+        beforeRows: prevRows,
+        afterRows: candRows,
+        popMap,
+        classificationsMap,
+        externalIds,
+      });
+
       const sample100 = replaySample100({
         baseAssessmentFor,
         candAssessmentFor,
         prodRows,
         candRows,
         popMap,
+        classificationsMap,
       });
-      const integrity = candidateIntegrityCheck(candDb);
+
+      const integrity = candidateIntegrityCheck(candDb, classificationsMap);
 
       fs.mkdirSync(OUT_DIR, { recursive: true });
-      fs.writeFileSync(path.join(OUT_DIR, "phase1-metrics.json"), JSON.stringify(phase1, null, 2) + "\n");
-      fs.writeFileSync(path.join(OUT_DIR, "phase2-metrics.json"), JSON.stringify(phase2, null, 2) + "\n");
+      fs.writeFileSync(path.join(OUT_DIR, "external-vs-production.json"), JSON.stringify(vsProduction, null, 2) + "\n");
+      fs.writeFileSync(path.join(OUT_DIR, "external-vs-b5eac26.json"), JSON.stringify(vsB5eac26, null, 2) + "\n");
       fs.writeFileSync(path.join(OUT_DIR, "sample100-replay.json"), JSON.stringify(sample100, null, 2) + "\n");
       fs.writeFileSync(path.join(OUT_DIR, "candidate-hashes.json"), JSON.stringify(integrity, null, 2) + "\n");
 
       console.log(JSON.stringify({
         integrity,
-        phase2Xe16P0P1: {
-          beforeRec: phase2.metrics.xe16.P0.before.recommended + phase2.metrics.xe16.P1.before.recommended,
-          afterRec: phase2.metrics.xe16.P0.after.recommended + phase2.metrics.xe16.P1.after.recommended,
-          beforeWorth: phase2.metrics.xe16.P0.before.borderline + phase2.metrics.xe16.P1.before.borderline,
-          afterWorth: phase2.metrics.xe16.P0.after.borderline + phase2.metrics.xe16.P1.after.borderline,
-          beforeUnk: phase2.metrics.xe16.P0.before.unknown + phase2.metrics.xe16.P1.before.unknown,
-          afterUnk: phase2.metrics.xe16.P0.after.unknown + phase2.metrics.xe16.P1.after.unknown,
+        vsProductionXe16StandaloneP01: {
+          beforeRec: vsProduction.standaloneGameMetrics.xe16.P0.before.recommended + vsProduction.standaloneGameMetrics.xe16.P1.before.recommended,
+          afterRec: vsProduction.standaloneGameMetrics.xe16.P0.after.recommended + vsProduction.standaloneGameMetrics.xe16.P1.after.recommended,
+          beforeWorth: vsProduction.standaloneGameMetrics.xe16.P0.before.borderline + vsProduction.standaloneGameMetrics.xe16.P1.before.borderline,
+          afterWorth: vsProduction.standaloneGameMetrics.xe16.P0.after.borderline + vsProduction.standaloneGameMetrics.xe16.P1.after.borderline,
+          beforeUnk: vsProduction.standaloneGameMetrics.xe16.P0.before.unknown + vsProduction.standaloneGameMetrics.xe16.P1.before.unknown,
+          afterUnk: vsProduction.standaloneGameMetrics.xe16.P0.after.unknown + vsProduction.standaloneGameMetrics.xe16.P1.after.unknown,
         },
-        hd4P1BelowToBorderline: phase2.hd4P1BelowToBorderline,
-        hd4ClockControlAudit: phase2.hd4ClockControlAudit,
+        vsB5eac26Xe16StandaloneP01: {
+          beforeRec: vsB5eac26.standaloneGameMetrics.xe16.P0.before.recommended + vsB5eac26.standaloneGameMetrics.xe16.P1.before.recommended,
+          afterRec: vsB5eac26.standaloneGameMetrics.xe16.P0.after.recommended + vsB5eac26.standaloneGameMetrics.xe16.P1.after.recommended,
+          beforeWorth: vsB5eac26.standaloneGameMetrics.xe16.P0.before.borderline + vsB5eac26.standaloneGameMetrics.xe16.P1.before.borderline,
+          afterWorth: vsB5eac26.standaloneGameMetrics.xe16.P0.after.borderline + vsB5eac26.standaloneGameMetrics.xe16.P1.after.borderline,
+          beforeUnk: vsB5eac26.standaloneGameMetrics.xe16.P0.before.unknown + vsB5eac26.standaloneGameMetrics.xe16.P1.before.unknown,
+          afterUnk: vsB5eac26.standaloneGameMetrics.xe16.P0.after.unknown + vsB5eac26.standaloneGameMetrics.xe16.P1.after.unknown,
+        },
+        hd4P1BelowToBorderlineVsProd: vsProduction.hd4P1BelowToBorderline,
+        hd4P1BelowToBorderlineVsB5: vsB5eac26.hd4P1BelowToBorderline,
         sample100Summary: {
           evaluatedCount: sample100.evaluatedCount,
           missingAppIds: sample100.missingAppIds,
-          noRequirementsCount: sample100.noRequirementsAppIds.length,
-          beforeVerdictCounts: sample100.beforeVerdictCounts,
-          afterVerdictCounts: sample100.afterVerdictCounts,
-          transitionCounts: sample100.transitionCounts,
+          excludedNonGameCount: sample100.excludedNonGameCount,
+          excludedNonGameEntries: sample100.excludedNonGameEntries,
+          standaloneEvaluatedCount: sample100.standaloneEvaluatedCount,
+          afterVerdictCountsAll: sample100.afterVerdictCountsAll,
+          afterVerdictCountsStandalone: sample100.afterVerdictCountsStandalone,
+          transitionCountsStandalone: sample100.transitionCountsStandalone,
         },
       }, null, 2));
     } finally {
       prodDb.close();
+      prevDb.close();
       candDb.close();
       discDb.close();
     }
   } finally {
-    fs.rmSync(tmpFrozen, { recursive: true, force: true });
+    fs.rmSync(tmpBase, { recursive: true, force: true });
+    fs.rmSync(tmpPrev, { recursive: true, force: true });
   }
 }
 

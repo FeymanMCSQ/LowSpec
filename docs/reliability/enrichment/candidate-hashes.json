@@ -6,17 +6,21 @@
   "foreignKeyErrors": 0,
   "titleCount": 154152,
   "discoveryCount": 154152,
-  "requirementGroups": 58037,
-  "genreCardsExist": true,
-  "genreMembersExist": true,
+  "requirementGroups": 58294,
   "genreCardRows": 40,
   "genreMemberRows": 154152,
-  "catalogueSha256": "5ee9f9950eab032345796289a7ba8e43cfaaca46749c9837d391e1bd4196f0a8",
-  "compatibilitySha256": "582bcf776eef6860fee3ea1e880692e5abb29cb72700b0b7c17eea00c3d21856",
+  "classificationCount": 1271,
+  "confirmedDlcExamplesPreservedAndExcluded": true,
+  "externalProvenanceCount": 19,
+  "externalProvenanceValid": true,
+  "catalogueSha256": "a93178bcad862c073227e8ae28ab88e98aa4d4e1df3bf78f633b04909dfbe4b3",
+  "compatibilitySha256": "59c52cc2057cae0964f416dc8d8dfc3cb515c21343e24ef21d545c97a951e609",
   "reconciliation": {
     "ramFillCount": 0,
     "supersetCount": 1,
-    "conflictCount": 13456
+    "conflictCount": 13839,
+    "externalFillCount": 16,
+    "externalRefreshCount": 3
   },
   "approvedReleasesUntouched": true,
   "passed": true

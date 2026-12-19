@@ -124,19 +124,30 @@ def scoped_model(name, kind):
         return direct
     value = normalized_text(name).lower()
     value = re.sub(r"\((?:r|tm)\)|[®™]", "", value).replace("–", "-").replace("‑", "-").replace("—", "-")
-    value = SPACES.sub(" ", value).strip()
+    initial = SPACES.sub(" ", value).strip()
+    value = initial
     if kind == "cpu":
         value = re.sub(r"\bryzen\s*([3579])\s*-?\s*(\d{4}[a-z]*)\b", r"ryzen \1 \2", value)
         value = re.sub(r"\b(i[3579])\s*-\s*(\d{3,5}[a-z]*)\b", r"\1-\2", value)
+        value = re.sub(r"\b(core\s*2\s*(?:duo|quad))\s+cpu\s+([eq]\d{4})\b", r"\1 \2", value)
+        value = re.sub(r"\bathlon\s+64\s+x2\s+dual[- ]?core\s+(\d{4}\+?)\b", r"athlon 64 x2 \1", value)
+        value = re.sub(r"\bphenom\s+(9[56789]\d0)\b", r"phenom x4 \1", value)
+        value = re.sub(r"\s+am[23]\+?$", "", value)
     else:
         value = re.sub(r"\b(?:gforce|gefoce|gefroce)\b", "geforce", value)
         value = re.sub(r"\b(?:nividia|nvida)\b", "nvidia", value)
         value = re.sub(r"\b(?:radoen|readon)\b", "radeon", value)
+        # Strip trailing "series" ONLY on concrete SKU numbers (never round-hundred generation wildcards like "GTX 700 series" or "HD 4000 series").
+        value = re.sub(r"(\b(?:gtx|rtx|gt|gts|rx|hd)\s*\d*[1-9]\d[a-z]*)\s+series$", r"\1", value)
         value = re.sub(r"^(?:amd|ati)\s+(hd\s*\d{4}[a-z]*|r[579]\s*\d{3}[a-z]*)\b", r"amd radeon \1", value)
+        value = re.sub(r"^(?:amd|ati)\s+([2-7][4-9][57]0)\b", r"amd radeon hd \1", value)
         value = re.sub(r"^(?:nvidia\s+)?(?:geforce\s+)?([89][4568]00)\s*(gt|gts|gtx\+?)\b", r"nvidia geforce \1 \2", value)
         value = re.sub(r"^(?:nvidia\s+)?geforce\s+(4[678]0|5[5678]0|6[5678]0|7[5678]0|9[5678]0)\b", r"nvidia gtx \1", value)
-        value = re.sub(r"^(?:nvidia\s+)?geforce\s+450\b", "nvidia gts 450", value)
-        value = re.sub(r"\b(gtx|rtx|gt|gts|rx)\s*(\d{3,4})\s*(ti|super)\b", r"\1 \2 \3", value)
+        value = re.sub(r"^(?:nvidia\s+)?(?:geforce\s+)?450\b", "nvidia gts 450", value)
+        value = re.sub(r"^intel\s+integrated\s+graphics\s+(\d{3,4})\b", r"intel hd graphics \1", value)
+        value = re.sub(r"\b(gtx|rtx|gt|gts|rx|hd)\s*(\d{3,4})\s*(ti|super|xt)?\b", lambda m: " ".join(p for p in (m[1], m[2], m[3]) if p), value)
+    if value == initial:
+        return None
     return model(value, kind)
 
 

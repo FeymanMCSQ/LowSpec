@@ -141,3 +141,4 @@ radeon hd 4870|terascale1|800|40|16|750|115.2||150|10_1|amd
 radeon hd 4830|terascale1|640|32|16|575|57.6||95|10_1|amd
 radeon hd 6950|terascale3|1408|88|32|800|160||200|11_0|amd
 radeon hd 6970|terascale3|1536|96|32|880|176||250|11_0|amd
+radeon hd 3650|terascale1|120|8|4|725|16:25.6||65|10_1|amd

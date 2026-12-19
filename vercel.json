@@ -9,7 +9,8 @@
       "reliability/g4-workflow": false,
       "reliability/g5a-integration": false,
       "reliability/g5a-verification": false,
-      "enrichment/popular-games-p0-p1": false
+      "enrichment/popular-games-p0-p1": false,
+      "enrichment/external-data-p0-p1": false
     }
   },
   "framework": null,

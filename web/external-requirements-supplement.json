@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T04:26:00Z",
+  "sources": [
+    {
+      "id": "official-steam-appdetails-2026-12",
+      "name": "Steam Store Official appdetails API",
+      "evidence_category": "official_requirements",
+      "url": "https://store.steampowered.com/api/appdetails",
+      "license": "First-party Steam Store metadata; normalized structured fields only",
+      "upstream_rights": "unverified"
+    },
+    {
+      "id": "official-publisher-support-2026-12",
+      "name": "Official Publisher & Developer Support Pages",
+      "evidence_category": "official_requirements",
+      "url": "https://eu.wargaming.net/support/en/products/wows/article/10288/",
+      "license": "First-party publisher documentation; normalized factual hardware thresholds only",
+      "upstream_rights": "unverified"
+    }
+  ],
+  "entryCount": 19,
+  "entries": [
+    {
+      "appid": 17020,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=17020&l=english",
+      "retrieved_at": "2026-12-19T04:23:27Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2400,
+              "cores": 1
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "shader_model": "3.0",
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": true
+        },
+        "ram_mib": 3072,
+        "gpu_vram_condition": true,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 108600,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=108600&l=english",
+      "retrieved_at": "2026-12-19T04:21:39Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "official_refresh",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2770,
+              "cores": 4,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "vram_mib": 4096,
+              "opengl": "2.1",
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "ram_mib": 8192,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Publisher updated official Steam Windows minimum VRAM to 4 GB (4096 MiB) with OpenGL 2.1."
+    },
+    {
+      "appid": 285580,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=285580&l=english",
+      "retrieved_at": "2026-12-19T04:23:28Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 3000,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": true
+        },
+        "gpu": {
+          "options": [
+            {
+              "vram_mib": 256,
+              "shader_model": "3.0",
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": true,
+          "runtime_api": "9.0c"
+        },
+        "ram_mib": 2048,
+        "gpu_vram_condition": true,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 348670,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=348670&l=english",
+      "retrieved_at": "2026-12-19T04:23:30Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2000,
+              "cores": 2
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "gpu_api": "9",
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "9.0c"
+        },
+        "ram_mib": 2048,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 366440,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=366440&l=english",
+      "retrieved_at": "2026-12-19T04:23:30Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2500,
+              "family": "core i5"
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gtx 660",
+              "vram_mib": 2048
+            },
+            {
+              "model": "amd radeon hd 7870",
+              "vram_mib": 2048
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "11"
+        },
+        "ram_mib": 4096,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 457140,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=457140&l=english",
+      "retrieved_at": "2026-12-19T04:22:27Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "official_refresh",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2000,
+              "cores": 2
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "model": "intel hd graphics 4600"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "11"
+        },
+        "ram_mib": 8192,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Publisher updated official Steam Windows minimum RAM from 4 GB to 8 GB (8192 MiB)."
+    },
+    {
+      "appid": 493370,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=493370&l=english",
+      "retrieved_at": "2026-12-19T04:23:31Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2330
+            },
+            {
+              "clock_mhz": 1600,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": true
+        },
+        "gpu": null,
+        "ram_mib": 512,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 552990,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-publisher-support-2026-12",
+      "source_name": "Wargaming Official Support (World of Warships System Requirements)",
+      "source_url": "https://eu.wargaming.net/support/en/products/wows/article/10288/",
+      "retrieved_at": "2026-12-19T04:23:00Z",
+      "confidence": "official_publisher_support",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "official_refresh",
+      "parsed": {
+        "cpu": [
+          "amd athlon x4 970",
+          "intel core i3-3210"
+        ],
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gt 640",
+              "vram_mib": 2048
+            },
+            {
+              "model": "amd radeon r7 240",
+              "vram_mib": 2048
+            },
+            {
+              "model": "intel uhd graphics 630",
+              "vram_mib": 2048
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "11"
+        },
+        "ram_mib": 6144,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Official Wargaming support article supplies structured Windows minimum CPU/GPU/VRAM/RAM without Steam's leading resolution prefix ambiguity."
+    },
+    {
+      "appid": 592600,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=592600&l=english",
+      "retrieved_at": "2026-12-19T04:23:32Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 3100,
+              "unparsed": true
+            },
+            {
+              "clock_mhz": 3600,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gtx 650"
+            },
+            {
+              "model": "amd radeon hd 7750"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "11"
+        },
+        "ram_mib": 8192,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 606140,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=606140&l=english",
+      "retrieved_at": "2026-12-19T04:23:33Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "family": "intel core 2 duo"
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": null,
+        "ram_mib": 2048,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 619080,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=619080&l=english",
+      "retrieved_at": "2026-12-19T04:23:34Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2400,
+              "unparsed": true
+            },
+            {
+              "clock_mhz": 2800,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gtx 660",
+              "vram_mib": 2048,
+              "shader_model": "5"
+            },
+            {
+              "model": "amd radeon hd 7850",
+              "vram_mib": 2048,
+              "gpu_api": "11",
+              "shader_model": "5"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "11"
+        },
+        "ram_mib": 8192,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 662320,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=662320&l=english",
+      "retrieved_at": "2026-12-19T04:23:35Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2400,
+              "cores": 2
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "model": "intel hd graphics 3000"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "9.0c"
+        },
+        "ram_mib": 4096,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 803140,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=803140&l=english",
+      "retrieved_at": "2026-12-19T04:23:36Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 3200,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia geforce 8600 gt"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "9.0c"
+        },
+        "ram_mib": 1024,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 907680,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=907680&l=english",
+      "retrieved_at": "2026-12-19T04:23:37Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": null,
+        "gpu": [
+          "nvidia gt 820m"
+        ],
+        "ram_mib": 2048,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 999730,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=999730&l=english",
+      "retrieved_at": "2026-12-19T04:23:39Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": [
+          "amd athlon ii x3 460",
+          "intel core i3-540"
+        ],
+        "gpu": [
+          "amd radeon hd 7870",
+          "nvidia gtx 650 ti"
+        ],
+        "ram_mib": 4096,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 1100620,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=1100620&l=english",
+      "retrieved_at": "2026-12-19T04:23:40Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 2200,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": true
+        },
+        "gpu": {
+          "options": [
+            {
+              "vram_mib": 256,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": true,
+          "runtime_api": "11"
+        },
+        "ram_mib": 2048,
+        "gpu_vram_condition": true,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 1138080,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=1138080&l=english",
+      "retrieved_at": "2026-12-19T04:23:41Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "clock_mhz": 3400,
+              "unparsed": true
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [],
+          "unparsed_alternative": true,
+          "runtime_api": "9.0"
+        },
+        "ram_mib": 4096,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 1346070,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=1346070&l=english",
+      "retrieved_at": "2026-12-19T04:23:42Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": [
+          "amd athlon x4 840",
+          "intel core i3-4330"
+        ],
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gtx 760"
+            },
+            {
+              "model": "amd radeon hd 7950"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "10"
+        },
+        "ram_mib": 8192,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P2 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    },
+    {
+      "appid": 2248760,
+      "platform": "windows",
+      "tier": "minimum",
+      "edition": "standard",
+      "evidence_category": "official_requirements",
+      "source_id": "official-steam-appdetails-2026-12",
+      "source_name": "Steam Store Official appdetails API",
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=2248760&l=english",
+      "retrieved_at": "2026-12-19T04:22:28Z",
+      "confidence": "official_primary",
+      "license_and_rights": "Normalized structured compatibility facts only (no raw publisher text). Private candidate evaluation; redistribution_status=unverified_private_candidate.",
+      "apply_mode": "fill_missing",
+      "parsed": {
+        "cpu": {
+          "options": [
+            {
+              "model": "intel core i5-2500",
+              "cores": 4
+            }
+          ],
+          "unparsed_alternative": false
+        },
+        "gpu": {
+          "options": [
+            {
+              "model": "nvidia gtx 1050"
+            }
+          ],
+          "unparsed_alternative": false,
+          "runtime_api": "11"
+        },
+        "ram_mib": 8192,
+        "gpu_vram_condition": false,
+        "extra_hardware_conditions": false
+      },
+      "reason": "Standalone P1 game absent from December 2026 CSV snapshot; recovered from live official Steam Store appdetails."
+    }
+  ]
+}

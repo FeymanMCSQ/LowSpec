@@ -198,3 +198,11 @@ core 2 duo e6420|core2|2|2|2133|2133|intel
 pentium e2180|core2|2|2|2000|2000|intel
 celeron g530|sandy|2|2|2400|2400|intel
 athlon x4 740|piledriver|4|4|3200|3700|athlon
+a4-7300|piledriver|2|2|3800|4000|athlon
+celeron g1820|haswell|2|2|2700|2700|intel
+athlon ii x4 840|k10|4|4|3200|3200|athlon
+phenom ii x6 1055t|k10|6|6|2800|3300|phenom
+core 2 quad q9505|core2|4|4|2833|2833|intel
+core 2 duo e8300|core2|2|2|2833|2833|intel
+core 2 duo p8700|core2|2|2|2533|2533|intelmobile
+celeron 1037u|ivy|2|2|1800|1800|intelmobile

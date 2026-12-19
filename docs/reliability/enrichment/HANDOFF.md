@@ -1,117 +1,134 @@
-# Post-MVP Popular-Game Enrichment — Phase 1 & Phase 2 Handoff (Re-Audit)
+# LowSpec External Data Enrichment — Audit Handoff
 
-**Date:** 2026-12-18  
-**Branch (deployment-disabled in `vercel.json`):** `enrichment/popular-games-p0-p1`  
-**Base commit:** `3d3d21e4f436795796eb9e4536eb5196911fde42` (G5B verified; `origin/main` untouched at `14a945c`)  
-**Approved production database (`web/releases/*`):** **UNTOUCHED** (`git diff --exit-code 3d3d21e -- web/releases` exited `0`; bundle `eeeb7a5144e99a2ad43e6c6f1086605fcc70a0df09cae99436d02ea033264166`)  
-**Isolated candidate database (`.dist/enrichment-candidate/catalogue.sqlite`):** `154,152` titles preserved (`58,037` requirement groups, `40` genre cards, `154,152` genre members)  
-- Candidate `compatibility_sha256`: `582bcf776eef6860fee3ea1e880692e5abb29cb72700b0b7c17eea00c3d21856`  
-- Candidate `catalogue.sqlite` SHA-256: `5ee9f9950eab032345796289a7ba8e43cfaaca46749c9837d391e1bd4196f0a8`  
-- Secondary-source reconciliation: **`0`** `ram_fill:*` splices (deferred), `1` clean full `superset`, `13,456` conflicts preserved (`reason = "conflict"`)  
-**Status:** **READY_FOR_RE_AUDIT** (no production deployment, merge, or approved DB replacement)
-
----
-
-## 1. Corrections Applied from Independent Audit of `d666cb6`
-
-All five audit findings were fixed, verified end-to-end against the real scoped parser, real SQLite database reconciliation, and `assessmentFor` (`i5-8250U, NVIDIA GTX 980, 8 GiB RAM, modernDirectX: true, era: 2`), and locked with regression tests in [test_enrichment_parser.py](../../../tests/test_enrichment_parser.py) and [enrichment-phase1.test.mjs](../../../tests/enrichment-phase1.test.mjs):
-
-1. **Clock, core, and thread preservation (`steam_pipeline/constraints.py`):**
-   - `scoped_cpu()` no longer strips leading clocks (`4.0 GHz Intel Core i5-750`), inline/trailing clocks in wrapped CPU strings (`Intel Core i5-750 (4 cores) @ 4.0 GHz`), parenthesized cores/threads, or `quad-core`/`dual-core`/`hexa-core`/`octa-core processor` descriptors without preserving them. Every extracted `clock_mhz`/`base_mhz`/`cores`/`threads` threshold is preserved via `max(...)` alongside the named model.
-   - Synthetic control 1 (`CPU: 4.0 GHz Intel Core i5-750`, `Graphics: GTX 460`, `Memory: 4 GB RAM`) now parses `{"model": "intel core i5-750", "clock_mhz": 4000}` and evaluates to **`below / insufficient_clock_mhz`** on `i5-8250U` (`max_mhz = 3400`).
-2. **Shared VRAM tail never weakens a branch (`steam_pipeline/constraints.py`):**
-   - Added `merge_gpu_constraints()` combining simultaneous GPU minima using the stricter constraint (`max(vram_mib)`, logical OR on `dedicated_memory`, higher `Decimal(shader_model)`), and applied the same rule in `gpu_option()`.
-   - Synthetic control 2 (`GTX 1060 (6GB VRAM) or RTX 3080, with a minimum of 4GB of VRAM`) and its reversed branch order (`RTX 3080 or GTX 1060 (6GB VRAM), with a minimum of 4GB of VRAM`) both preserve `6144 MiB` on GTX 1060 and `4096 MiB` on RTX 3080, preserve `dedicated_memory` in either branch or tail, and evaluate to **`estimated`** on `GTX 980 (4 GB VRAM)`.
-3. **Cross-field Shader Model never weakened (`steam_pipeline/normalize.py`):**
-   - Replaced `{**item, **transferred_gpu}` with `merge_gpu_constraints()` and kept the highest `Decimal` version when multiple Shader Model clauses appear.
-   - Synthetic control 3 (`CPU: Intel Core i5-750; Shader Model 3` + `Graphics: GTX 460 Shader Model 5`) and the reversed order both retain **`shader_model: "5"`** and evaluate to **`borderline`**.
-4. **Conflicting secondary RAM fill rejected and cross-source splicing deferred (`steam_pipeline/reconcile.py`):**
-   - Audited all `166` prior `ram_fill:*` rows from `d666cb6`:
-     - **`26` rejected** for explicit CPU/GPU field conflicts (`18` in Windows minimum, including both P1 rows).
-     - **`139` rejected** for having zero compatible CPU/GPU anchor (`65` in Windows minimum, where primary had empty `cpu=None, gpu=None`).
-     - **`1` remaining row** (`365620`, Windows *recommended* tier, non-named-anchor) — **`0`** valid anchored Windows minimum rows existed across all 154,152 titles (`0` P0, `0` P1, `0` P2, `0` Long Tail).
-   - Removed unspliced `missing_ram_fill()` from `reconcile.py` so `reconcile()` strictly preserves single-source coherent records and provenance (`0` `ram_fill` rows).
-   - Synthetic control 4 real SQLite `reconcile()` test confirms `reason = "conflict"`, `conflicts = ["cpu", "gpu"]`, `selected_source = primary`, `ram_mib = NULL`, and **`borderline`** (not false `below`) on 8 GiB RAM.
-5. **Frozen baseline comparator (`steam_pipeline/normalize.py`, `steam_pipeline/constraints.py`, `scripts/reliability/verify-frozen-comparator.py`, `scripts/reliability/enrichment-metrics.mjs`):**
-   - Restored `model(name, kind)`, `VRAM_LAST`, and `gpu_option(..., scoped=False)` to exact `3d3d21e` behavior and isolated scoped Phase 2 normalizations in `scoped_model()` / `VRAM_LAST_SCOPED`.
-   - Verified with pinned `git archive 3d3d21e` code via [verify-frozen-comparator.py](../../../scripts/reliability/verify-frozen-comparator.py): **`0` mismatches** across all 5 synthetic controls (`GForce GTX 1050` and `Ryzen3 1200` remain unresolved in `parse_primary`) and all **`1,608` P0+P1 primary Steam texts**.
-   - Reproducible metrics script [enrichment-metrics.mjs](../../../scripts/reliability/enrichment-metrics.mjs) extracts pinned `3d3d21e` runtime modules via `git archive` and evaluates `before` strictly on pinned `3d3d21e` + `web/releases/catalogue.sqlite`.
-   - The historical `1,484`-row discrepancy (production `web/releases/catalogue.sqlite` vs pinned `3d3d21e --legacy-primary`: `125,088` identical, `1,484` differing across `126,572` titles with requirements; `54` differing in `P0 + P1`) is documented separately in [reconciliation.json](reconciliation.json) and excluded from end-user transitions, which always compare directly against the approved `web/releases/catalogue.sqlite`.
+**Date:** 2026-12-19  
+**Branch (deployment-disabled in `vercel.json`):** `enrichment/external-data-p0-p1`  
+**Base commit:** `b5eac26` (conditionally accepted Phase 1+2 enrichment; approved production baseline `3d3d21e` / `origin/main` `14a945c` untouched)  
+**Approved production database (`web/releases/*`):** **UNTOUCHED** (`git diff --exit-code 3d3d21e -- web/releases` exited `0`)  
+**Isolated candidate database (`.dist/enrichment-candidate/catalogue.sqlite`):** `154,152` titles preserved (`58,294` requirement groups, `40` genre cards, `154,152` genre members, `1,271` catalogue classifications, `19` external provenance records)  
+- Candidate `compatibility_sha256`: `59c52cc2057cae0964f416dc8d8dfc3cb515c21343e24ef21d545c97a951e609`  
+- Candidate `catalogue.sqlite` SHA-256: `a93178bcad862c073227e8ae28ab88e98aa4d4e1df3bf78f633b04909dfbe4b3`  
+- Secondary-source reconciliation: `0` `ram_fill:*` splices, `1` clean full `superset`, `13,839` conflicts preserved, `16` `external_fill_missing`, `3` `external_official_refresh`  
+**Status:** **READY_FOR_INDEPENDENT_AUDIT** (no deployment, merge, or approved database replacement)
 
 ---
 
-## 2. HD 4000 P1 `below -> borderline` Audit (Both Cases Resolved)
+## 1. Catalogue Integrity & Confirmed Non-Game / DLC Exclusions
 
-In `d666cb6`, HD 4000 (`i5-3317U`, `max_mhz = 2600`, `4 GB`) had **2** P1 transitions from hard `below` to `borderline` (only 1 had appeared in `sampleExistingChanges` because the per-cohort sample was capped at 12 entries):
+Evidence: [web/catalogue-classifications.json](../../../web/catalogue-classifications.json) · [build-catalogue-classifications.py](../../../scripts/reliability/build-catalogue-classifications.py)
 
-1. **AppID `221680`** (*Rocksmith 2014 Edition REMASTERED LEARN & PLAY*, 23,850 reviews):
-   - Approved baseline CPU had `clock_mhz: 2660` / `2800` → **`below / insufficient_clock_mhz`**.
-   - `d666cb6` stripped the leading clocks via `constraints.py#L142`, flipping it to `borderline`.
-   - **After fix:** Parses `[{"model": "intel core 2 duo e6750", "clock_mhz": 2660}, {"model": "amd athlon 64 x2 5600+", "clock_mhz": 2800}]` → stays **`below / insufficient_clock_mhz`**.
-2. **AppID `233270`** (*Far Cry 3 - Blood Dragon*, 17,734 reviews — the previously truncated second case):
-   - Approved baseline CPU had `clock_mhz: 2660` / `3000` → **`below / insufficient_clock_mhz`**.
-   - `d666cb6` stripped the leading clocks via `constraints.py#L142`, flipping it to `borderline`.
-   - **After fix:** Parses `[{"model": "intel core 2 duo e6700", "clock_mhz": 2660}, {"model": "amd athlon 64 x2 6000+", "clock_mhz": 3000}]` → stays **`below / insufficient_clock_mhz`**.
+All `154,152` records remain 100% searchable by title and AppID, while confirmed non-games, DLCs, redirects, advertising companions, and desktop utilities are stored in `catalogue_classifications` and excluded from standalone recommendation views (`best`, `actionable`, `tested`, `minimum`, `likely`, `borderline`) in [web/full-discovery.mjs](../../../web/full-discovery.mjs) when no title search is active (preserving approved `web/releases/` untouched when the table is absent).
 
-**Updated HD 4000 P1 `below -> borderline` count: `0`.**
+- **Verified via official Steam `appdetails` API (`109` suspect P0+P1 AppIDs + `38` P2 no-requirements AppIDs) + deterministic pure non-game genre rules:** **`1,271` total classified exclusions** (`68` `dlc_or_redirect_alias`, `1` `advertising_or_companion`, `1,202` `software`):
+  - **P0 (`7` exclusions; `232` standalone games):** `6` `dlc_or_redirect_alias` (`488821–488824` → `359550` *Rainbow Six Siege*, `659` → `620` *Portal 2*, `50100` → `8930` *Civ V*) + `1` `software` (`431960` *Wallpaper Engine*).
+  - **P1 (`51` exclusions; `1,406` standalone games):** `43` `dlc_or_redirect_alias` (including `849163`, `849165`, `849168`, `849176` and 15 other *Shadow of the Tomb Raider* DLCs → `750920`; 4 *Train Simulator Classic* DLCs → `24010`; `10190` → `10180`; `202990`, `209170`, `209660`, `42710`, `388520`, `366842`, `2933620`, `2519060`, `201270`, `115300`, `35010`, etc.) + `1` `advertising_or_companion` (`476620`, `type: "advertising"`, `fullgame: 476600`) + `7` `software` (`629520` *Soundpad*, `365670` *Blender*, `1840` *Source Filmmaker*, `1366800` *Crosshair X*, `993090` *Lossless Scaling*, `431730` *Aseprite*, `384300` *CPUCores*).
+  - **P2 (`43` exclusions; `5,449` standalone games):** `19` `dlc_or_redirect_alias` + `24` `software`.
+  - **Long Tail (`1,170` exclusions):** `1,170` pure-software/video genre apps.
+- **Hardcoded DLC assertion replaced:** [enrichment-metrics.mjs](../../../scripts/reliability/enrichment-metrics.mjs) validates `catalogue_classifications` directly against SQLite, confirms all 8 audit DLC examples (`488821–488824`, `849163`, `849165`, `849168`, `849176`) remain in `titles` and are excluded from recommendations, and separates sample exclusions dynamically (`10190` in `sample100-replay.json`).
 
 ---
 
-## 3. Updated Before & After Matrices Across All Six Profiles (Pinned `3d3d21e` vs Candidate)
+## 2. External Data Acquisition, Scoped CPU Clock Fix & Reusable Patterns
+
+Evidence: [EXTERNAL_SOURCES.md](EXTERNAL_SOURCES.md) · [web/external-requirements-supplement.json](../../../web/external-requirements-supplement.json) · [build-external-supplement.py](../../../scripts/reliability/build-external-supplement.py)
+
+- **External sources evaluated & integrated (zero-cost, full field/record provenance, zero raw publisher prose in git):**
+  - **Official Steam Store `appdetails` (`official-steam-appdetails-2026-12`):** `16` standalone games missing from Dec 2026 CSV (`2248760` *Car For Sale Simulator 2023* in P1 + `15` standalone P2 games) + `2` verified publisher requirement updates (`457140` *Oxygen Not Included* updated to 8 GB RAM; `108600` *Project Zomboid* updated to 4 GB VRAM).
+  - **Official Publisher Support Pages (`official-publisher-support-2026-12`):** Wargaming Official Support (`eu.wargaming.net/support/en/products/wows/article/10288/`) for *World of Warships* (`552990`). Official pages/GOG/Epic for *Warframe*, *Fall Guys*, *Rocket League*, *War Thunder*, *The Sims 4*, *DOOM Eternal*, *Divinity: OS2*, *Skyrim*, and *Fallout: NV* were verified to publish the same generic specs — no requirements manufactured.
+  - **Official Intel/AMD/NVIDIA Specifications (`prototype/performance/cpu.tsv`, `gpu.tsv`, `reference.v1.json`):** Added `8` verified CPUs (`a4-7300`, `celeron g1820`, `athlon ii x4 840`, `phenom ii x6 1055t`, `core 2 quad q9505`, `core 2 duo e8300`, `core 2 duo p8700`, `celeron 1037u`) and `1` unified-shader GPU (`radeon hd 3650`). Zero H4 errors, zero alias collisions.
+  - **Non-integrated sources documented in [EXTERNAL_SOURCES.md](EXTERNAL_SOURCES.md):** Open GPU Benchmarks (`1.20.0.0`, no newer release), Hugging Face `pcgamebenchmarks` (duplicate Dec 1, 2026 snapshot), Notebookcheck (copyright/ToS), PCGamingWiki (CC BY-NC-SA non-commercial), Kaggle duplicates.
+- **Scoped CPU clock distinction ([constraints.py](../../../steam_pipeline/constraints.py)):** Uses documented manufacturer `baseMHz` from `reference.v1.json`/`specifications.json` to separate descriptive SKU clocks (trailing `@ X.XX GHz` within `baseMHz + 100`, e.g. `Intel Core i5-7400 CPU @ 3.00GHz`) from mandatory clock thresholds (`Intel Core i5-750 @ 4.0 GHz or faster` → `{"model": "intel core i5-750", "clock_mhz": 4000}` → `below / insufficient_clock_mhz` on `i5-8250U`; leading clocks remain strictly preserved). Frozen `parse_primary` matches pinned `3d3d21e` with `0` mismatches.
+- **Reusable P0/P1 GPU & CPU parser upgrades ([constraints.py](../../../steam_pipeline/constraints.py), [normalize.py](../../../steam_pipeline/normalize.py)):** EA vendor-labelled GPU fields (`Graphics card (AMD): ... Graphics card (NVIDIA): ...`), trailing mandatory API/Shader parentheses (`(Support of Vulkan 1.1 required)`, `(2GB VRAM with Shader Model 5.0)`), leading VRAM (`256 MB ATI HD2600 XT`), comma-VRAM (`GTX 650 Ti, 2 GB`), `VRAM X GB`, `(2 GB Memory Minimum)`, exact-SKU `series` (never matching `*00` wildcards like `GTX 700 series`), CJK delimiters (`、` / `或`), two-vendor splits, dxdiag CPU infix + `(N * MHz)`, leading resolution stripping (`1920×1080;`), and piped slash-lists.
+
+---
+
+## 3. Dual-Baseline Validation Across All Six Profiles (Standalone Games)
 
 Reproducible command: `node --experimental-sqlite scripts/reliability/enrichment-metrics.mjs`  
-Evidence: [phase1-metrics.json](phase1-metrics.json) · [phase2-metrics.json](phase2-metrics.json) (all 36 matrices — 18 Phase 1 + 18 Phase 1+2 — assert exact row/column flow balance).
+Full matrices (both standalone games AND original full-catalogue denominators, all 36+ matrices balanced): [external-vs-production.json](external-vs-production.json) · [external-vs-b5eac26.json](external-vs-b5eac26.json).
 
-### Phase 1 + Phase 2 combined (Pinned `3d3d21e` on approved DB → Candidate on `.dist/enrichment-candidate/catalogue.sqlite`)
+### A. Candidate vs Approved Production Baseline (`3d3d21e` + `web/releases/catalogue.sqlite`)
 
-| Cohort | Profile | Unk Before → After | U→Rec | U→Worth | U→EstBelow | U→HardBelow | Existing changed |
+| Cohort (Standalone / Excl) | Profile | Unk Before → After | U→Rec | U→Worth | U→EstBelow | U→HardBelow | Existing changed |
 |---|---|---:|---:|---:|---:|---:|---|
-| **P0 (239)** | `xe16` | 108 → **78** (−27.8%) | +0 | **+17** | **+14** | +1 | 6 (`est→b`: 3, `b→rec`: 1, `b→unk`: 1, `est→unk`: 1) |
-| | `uhd8` | 99 → **70** (−29.3%) | +0 | **+9** | **+21** | +1 | 4 (`b→unk`: 1, `est→below`: 1, `est→unk`: 1, `below→est`: 1) |
-| | `hd4` | 62 → **48** (−22.6%) | +0 | **+7** | **+10** | +0 | 5 (`est→unk`: 2, `b→unk`: 1, `b→est`: 1, `below→est`: 1) |
-| | `n100` | 109 → **83** (−23.9%) | +0 | **+4** | **+22** | +1 | 4 (`b→unk`: 1, `b→est`: 1, `est→below`: 1, `below→est`: 1) |
-| | `vega8` | 99 → **71** (−28.3%) | +0 | **+17** | **+12** | +1 | 5 (`est→b`: 2, `b→rec`: 1, `b→unk`: 1, `est→unk`: 1) |
-| | `gt8` | 103 → **78** (−24.3%) | **+3** | **+17** | **+8** | +2 | 12 (`b→unk`: 3, `est→b`: 3, `est→below`: 3, `b→rec`: 1, `est→unk`: 1, `below→unk`: 1) |
-| **P1 (1,457)** | `xe16` | 748 → **651** (−13.0%) | +2 | **+68** | **+46** | +0 | 25 (`est→unk`: 10, `b→unk`: 9, `est→b`: 4, `b→rec`: 2) |
-| | `uhd8` | 700 → **586** (−16.3%) | +1 | **+59** | **+73** | +0 | 33 (`est→unk`: 13, `b→unk`: 6, `b→est`: 5, `est→below`: 4, `b→rec`: 3, `below→est`: 2) |
-| | `hd4` | 506 → **435** (−14.0%) | +0 | **+42** | **+41** | +2 | 26 (`b→unk`: 8, `b→est`: 5, `est→unk`: 5, `est→below`: 4, `below→est`: 2, `rec→b`: 1, `below→unk`: 1; **`below→b`: 0**) |
-| | `n100` | 817 → **717** (−12.2%) | +0 | **+30** | **+87** | +0 | 27 (`est→unk`: 13, `b→unk`: 4, `b→est`: 4, `est→below`: 4, `below→est`: 2) |
-| | `vega8` | 725 → **608** (−16.1%) | +1 | **+102** | **+32** | +0 | 22 (`b→unk`: 9, `est→unk`: 9, `b→rec`: 2, `b→est`: 1, `rec→b`: 1) |
-| | `gt8` | 717 → **599** (−16.5%) | **+8** | **+99** | **+28** | +5 | 43 (`est→unk`: 10, `b→unk`: 9, `b→rec`: 9, `rec→b`: 5, `est→b`: 4, `est→below`: 2, `below→unk`: 2, `below→est`: 1, `rec→unk`: 1) |
-| **P2 (5,492)** | `xe16` | 3,070 → **2,888** | +15 | **+130** | **+93** | +1 | 80 (`b→unk`: 45, `est→unk`: 12, `b→rec`: 7, `rec→b`: 6, `est→b`: 6, `b→est`: 4) |
-| | `uhd8` | 2,928 → **2,611** | +10 | **+214** | **+134** | +3 | 76 (`b→unk`: 24, `est→unk`: 20, `b→est`: 14, `b→rec`: 6, `est→below`: 6, `rec→b`: 4, `est→b`: 1, `rec→est`: 1) |
-| | `hd4` | 2,374 → **2,149** | +5 | **+179** | **+81** | +7 | 84 (`b→unk`: 20, `est→unk`: 18, `b→est`: 13, `est→below`: 11, `below→unk`: 8, `rec→b`: 5, `below→est`: 4, `b→rec`: 3, `rec→unk`: 1, `rec→est`: 1) |
-| | `n100` | 3,378 → **3,150** | +1 | **+115** | **+157** | +3 | 70 (`est→unk`: 33, `b→unk`: 15, `b→est`: 14, `est→below`: 6, `est→b`: 1, `b→rec`: 1) |
-| | `vega8` | 3,006 → **2,675** | +14 | **+285** | **+78** | +1 | 77 (`b→unk`: 34, `est→unk`: 13, `b→rec`: 12, `est→b`: 6, `b→est`: 6, `rec→b`: 5, `est→below`: 1) |
-| | `gt8` | 2,924 → **2,597** | **+23** | **+274** | **+65** | +12 | 95 (`b→unk`: 33, `b→rec`: 27, `est→unk`: 10, `rec→b`: 9, `est→b`: 6, `est→below`: 5, `rec→unk`: 2, `below→unk`: 2, `b→est`: 1) |
+| **P0 (232 / 7 excl)** | `xe16` | 102 → **51** (−50.0%) | +0 | **+28** | +24 | +1 | 6 (`est→b`: 3, `b→rec`: 1, `b→unk`: 1, `est→unk`: 1) |
+| | `uhd8` | 93 → **48** (−48.4%) | +0 | **+13** | +32 | +1 | 4 (`below→est`: 2, `b→unk`: 1, `est→below`: 1) |
+| | `hd4` | 56 → **36** (−35.7%) | +0 | **+7** | +14 | +2 | 7 (`below→est`: 3, `est→unk`: 2, `b→unk`: 1, `b→below`: 1) |
+| | `n100` | 103 → **62** (−39.8%) | +0 | **+5** | +36 | +1 | 5 (`below→est`: 2, `b→unk`: 1, `b→est`: 1, `est→below`: 1) |
+| | `vega8` | 93 → **51** (−45.2%) | +0 | **+24** | +19 | +1 | 5 (`est→b`: 2, `b→rec`: 1, `b→unk`: 1, `est→unk`: 1) |
+| | `gt8` | 97 → **54** (−44.3%) | **+6** | **+22** | +14 | +3 | 12 (`est→below`: 4, `est→b`: 3, `b→rec`: 2, `b→unk`: 1, `est→unk`: 1, `below→est`: 1) |
+| **P1 (1,406 / 51 excl)** | `xe16` | 698 → **550** (−21.2%) | **+4** | **+91** | +77 | +0 | 32 (`b→unk`: 13, `est→unk`: 11, `est→b`: 4, `b→rec`: 4) |
+| | `uhd8` | 650 → **488** (−24.9%) | +2 | **+66** | +117 | +0 | 41 (`est→unk`: 13, `b→unk`: 10, `b→rec`: 6, `b→est`: 5, `est→below`: 4, `below→est`: 3) |
+| | `hd4` | 458 → **376** (−17.9%) | +0 | **+44** | +53 | +4 | 42 (`below→est`: 12, `b→unk`: 11, `est→unk`: 7, `b→est`: 6, `est→below`: 4, `rec→b`: 1, `below→unk`: 1; **`below→b`: 0**) |
+| | `n100` | 767 → **617** (−19.6%) | +0 | **+35** | +135 | +0 | 31 (`est→unk`: 13, `b→unk`: 7, `b→est`: 4, `est→below`: 4, `below→est`: 3) |
+| | `vega8` | 675 → **510** (−24.4%) | +3 | **+125** | +60 | +0 | 29 (`b→unk`: 13, `est→unk`: 10, `b→rec`: 4, `b→est`: 1, `rec→b`: 1) |
+| | `gt8` | 667 → **507** (−24.0%) | **+12** | **+121** | +49 | +5 | 49 (`b→unk`: 13, `b→rec`: 10, `est→unk`: 10, `est→b`: 4, `rec→b`: 4, `rec→unk`: 2, `est→below`: 2, `below→est`: 2, `below→unk`: 2) |
+| **P2 (5,449 / 43 excl)** | `xe16` | 3,031 → **2,667** | +22 | **+233** | +171 | +1 | 87 |
+| | `uhd8` | 2,888 → **2,398** | +16 | **+240** | +280 | +3 | 82 |
+| | `hd4` | 2,335 → **2,028** | +5 | **+188** | +149 | +20 | 118 |
+| | `n100` | 3,337 → **2,944** | +1 | **+129** | +314 | +3 | 76 |
+| | `vega8` | 2,967 → **2,459** | +20 | **+380** | +160 | +1 | 84 |
+| | `gt8` | 2,884 → **2,400** | **+49** | **+353** | +113 | +23 | 113 |
 
-- **Iris Xe (`xe16`) P0 + P1 combined (`1,696` games):** Recommended `35 → 40`, Worth Trying `360 → 439`, Unknown `856 → 729` (down `127` net unknowns).
-- **Unique newly actionable games (any of 6 profiles):** **P0: `23`**, **P1: `125`**, **P2: `329`**.
+### B. Incremental Gains vs `b5eac26` (Standalone Games)
+
+| Cohort | Profile | Unk `b5eac26` → Now | U→Rec | U→Worth | U→EstBelow | U→HardBelow | Existing changed |
+|---|---|---:|---:|---:|---:|---:|---|
+| **P0 (232)** | `xe16` | 72 → **51** | +0 | **+11** | +10 | +0 | **0** |
+| | `uhd8` | 64 → **48** | +0 | **+4** | +12 | +0 | 1 (`below→est`: 1) |
+| | `hd4` | 42 → **36** | +0 | +0 | +4 | +2 | 3 (`below→est`: 2, `est→below`: 1) |
+| | `n100` | 77 → **62** | +0 | +1 | +14 | +0 | 1 (`below→est`: 1) |
+| | `vega8` | 65 → **51** | +0 | **+7** | +7 | +0 | **0** |
+| | `gt8` | 72 → **54** | +3 | **+7** | +7 | +1 | 2 (`b→rec`: 1, `est→below`: 1) |
+| **P1 (1,406)** | `xe16` | 603 → **550** | +2 | **+24** | +32 | +0 | 7 (`b→unk`: 4, `b→rec`: 2, `est→unk`: 1) |
+| | `uhd8` | 538 → **488** | +1 | **+8** | +45 | +0 | 8 (`b→unk`: 4, `b→rec`: 3, `below→est`: 1) |
+| | `hd4` | 388 → **376** | +0 | **+3** | +14 | +1 | 17 (`below→est`: 9, `b→unk`: 3, `est→unk`: 2, `b→est`: 1, `est→below`: 1, `below→unk`: 1; `below→b`: 0) |
+| | `n100` | 668 → **617** | +0 | **+5** | +49 | +0 | 4 (`b→unk`: 3, `below→est`: 1) |
+| | `vega8` | 560 → **510** | +2 | **+25** | +28 | +0 | 8 (`b→unk`: 4, `b→rec`: 2, `est→unk`: 1, `b→est`: 1) |
+| | `gt8` | 551 → **507** | +4 | **+23** | +22 | +0 | 7 (`b→unk`: 5, `b→rec`: 1, `below→est`: 1) |
+| **P2 (5,449)** | `xe16` | 2,849 → **2,667** | +7 | **+105** | +80 | +0 | 11 (`b→unk`: 8, `est→unk`: 2, `est→b`: 1) |
+| | `uhd8` | 2,573 → **2,398** | +6 | **+28** | +149 | +0 | 11 |
+| | `hd4` | 2,112 → **2,028** | +0 | **+12** | +74 | +11 | 42 |
+| | `n100` | 3,109 → **2,944** | +0 | **+14** | +158 | +0 | 9 |
+| | `vega8` | 2,637 → **2,459** | +6 | **+97** | +83 | +0 | 12 |
+| | `gt8` | 2,559 → **2,400** | +27 | **+85** | +48 | +11 | 22 |
+
+- **Incremental recoveries vs `b5eac26` by source (`xe16` / `uhd8` / `hd4` / `n100` / `vega8` / `gt8`):**
+  - `parser_and_scoped_rules`: P0 `19/13/5/13/11/15`, P1 `52/50/14/50/49/43`, P2 `176/165/83/157/169/154`.
+  - `hardware_reference_and_capabilities` (`+8` CPUs, `+1` GPU): P1 `5/3/3/3/5/5`, P2 `8/8/4/6/8/8`.
+  - `official-steam-appdetails-2026-12`: P0 `1/2/1/1/2/2` (*Oxygen Not Included* updated to 8 GB RAM + *Project Zomboid* updated to 4 GB VRAM), P1 `1/1/1/1/1/1` (*Car For Sale Simulator 2023*), P2 `8/10/10/9/9/9`.
+  - `official-publisher-support-2026-12`: P0 `1/1/0/1/1/1` (*World of Warships*).
+- **Lost recommendations vs `b5eac26`:** **`0`** lost `recommended` titles across ALL 6 profiles in P0, P1, and P2! In P0: **`0`** `borderline->unknown` on `xe16`/`uhd8`/`vega8`/`gt8`/`n100`/`hd4`. In P1: only `4` `borderline->unknown` on `xe16`/`uhd8` (`201790` *Orcs Must Die! 2*, `270150` *RUNNING WITH RIFLES*, `362680` *Fran Bow*, `527230` *For The King* — conservative tightening on unparsed clauses).
+- **Most popular newly actionable standalone titles vs `b5eac26`:** **P0 (`+11`, `34` total vs prod):** *Grand Theft Auto V Legacy* (1,990,556), *Sid Meier's Civilization VI* (278,374), *Human Fall Flat* (213,640), *Sid Meier's Civilization V* (204,265), *Z1 Battle Royale* (204,013), *World of Warships* (162,567 — Wargaming Support), *DARK SOULS: REMASTERED* (129,299), *Oxygen Not Included* (128,390 — live Steam), *Outlast* (125,678), *MiSide* (111,087). **P1 (`+31`, `154` total vs prod):** *Battlefield 4*, *Gang Beasts*, *BioShock Remastered*, *CoD: MW2 (2009)*, *Saints Row IV*, *Dirty Bomb*, *Shadow Tactics*, *Pathfinder: Kingmaker*, *Creativerse*, *GWENT*, *Car For Sale Simulator 2023*. **P2 (`+125`, `449` total vs prod).**
 
 ---
 
-## 4. Fixed 100-AppID Sample Replay (`i5-1240P, Iris Xe 80 EU, 16 GiB`)
+## 4. Updated 100-AppID Sample Replay (`i5-1240P, Iris Xe 80 EU, 16 GiB`)
 
-Evidence (compact JSON, zero restricted publisher text): [sample100-replay.json](sample100-replay.json)
+Evidence: [sample100-replay.json](sample100-replay.json) (zero restricted publisher text)
 
-- **Sample size:** `100` unique AppIDs; **`100` evaluated**, **`0` missing** (`missingAppIds: []`).
-- **DLC / no-requirements separation:** `0` sample AppIDs are tagged DLC in catalogue preferences; **`1` AppID (`10190`)** has no requirements row in either approved or candidate catalogue and is reported separately (`noRequirementsAppIds: [10190]`, kept in `unknown`).
-- **Before (pinned `3d3d21e` on approved DB):** `100` `unknown`.
-- **After (candidate on `.dist/enrichment-candidate/catalogue.sqlite`):** **`4` Worth Trying (`borderline`)**, **`9` Estimated Below (`estimated`)**, **`0` Recommended**, **`0` Hard Below**, **`87` Unknown** (`13` compatibility recoveries out of `99` titles with requirements):
-  - **Unknown → Worth Trying (`4`):** `570` (`gpu_model_eval`), `945360` (`cpu_model_eval`), `1113000` (`cpu+gpu`), `630` (`ram`).
-  - **Unknown → Estimated Below (`9`):** `252490` (`gpu_model_eval`), `1086940` (`gpu`), `1938090` (`gpu_model_eval`), `252950` (`gpu`), `1966720` (`cpu+gpu`), `815370` (`gpu`), `738520` (`cpu`), `1233570` (`gpu+cpu_model_eval`), `2163330` (`gpu`).
+- **`100 / 100` evaluated**, **`0` missing** (`missingAppIds: []`).
+- **Catalogue exclusions separated via `catalogue_classifications`:** **`1`** (`10190`, `dlc_or_redirect_alias` → `10180`).
+- **Standalone evaluated (`99`, all `unknown` in approved baseline):**
+  - `unknown → recommended`: **`0`**
+  - `unknown → borderline` (Worth Trying): **`5`** (`570` *Dota 2*, `271590` *GTA V Legacy*, `945360` *Among Us*, `1113000` *Persona 4 Golden*, `630` *Alien Swarm*)
+  - `unknown → estimated` (Estimated Below): **`13`** (`252490`, `1086940`, `1938090`, `252950`, `1966720`, `815370`, `1888160`, `485510`, `2679460`, `1940340`, `738520`, `1233570`, `2163330`)
+  - `unknown → below`: **`0`**
+  - `unknown → unknown`: **`81`** (up from `13` recoveries in `b5eac26` to **`18`** standalone recoveries!)
 
 ---
 
-## 5. Verification, Release Guards & Candidate Integrity Check
+## 5. Remaining Unresolved Root Causes (`xe16` Standalone)
 
-- **Hardware reference check (`python prototype/performance/build.py --check`):** **PASS (exit 0)**.
-- **Frozen comparator check (`python scripts/reliability/verify-frozen-comparator.py`):** **PASS** (`5/5` synthetic controls + `1,608/1,608` P0+P1 primary texts match pinned `3d3d21e` with `0` mismatches).
-- **Python unit suite (`python -m unittest discover -s tests`):** **73 / 73 passed** (including all 5 audit controls and real SQLite DB reconciliation test).
-- **Node test suite (`node --experimental-sqlite --test tests/*.test.mjs`):** **90 / 92 passed** (including end-to-end synthetic controls in `tests/enrichment-phase1.test.mjs`).
-  - **Two expected release-guard failures (reported separately, NOT bypassed):**
-    1. `tests/g1a-cases.test.mjs:47` (`verifyBundle()`): `The bundle has stale preparation inputs, approvals, or database files.`
-    2. `tests/g5a-quality-gate.test.mjs:5` (`verifyBundle()`): `The bundle has stale preparation inputs, approvals, or database files.`
-    - Both fail intentionally because `steam_pipeline/` inputs changed on this isolated branch while approved `web/releases/*` remains frozen pending audit.
-- **Candidate-specific integrity check ([candidate-hashes.json](candidate-hashes.json)):** **PASS (`passed: true`)** — `PRAGMA quick_check = ok`, `0` foreign-key errors, `154,152` titles, `154,152` discovery titles, `58,037` requirement groups, `40` genre cards, `154,152` genre members, `0` `ram_fill` rows, `approvedReleasesUntouched: true`.
-- **Playwright E2E (`desktop` + `mobile`):** `30 / 30` passed at `d666cb6`; zero files changed under `prototype/`, `runtime/`, or `web/` in this follow-up commit (`git diff --stat d666cb6 -- prototype/ runtime/ web/` is empty).
+- **P0 (`51` remaining):** `incomplete:uncertain` (`18`, partial-evidence / generic-spec games like *CS2*, *L4D2*, *War Thunder*, *Warframe*, *Unturned*, *Fall Guys*, *Project Zomboid*, *Vampire Survivors*, *The Sims 4*), `gpu:unresolved_alternative` (`17`, vague/generation-only GPU specs like *Raft* `GTX 700 series`, *Fallout: NV* `GeForce 6 series`, *Skyrim* `DX 9.0c 512MB`, *Binding of Isaac* `Discreet video card`), `cpu:unbounded_cpu_family` (`4`, *No Man's Sky* `Core i3`, *Balatro* `Core i3`, *Crab Game* `Core i3 2.00 GHz`), `cpu:unassessed_clock_threshold` (`3`, *DOOM Eternal*, *Content Warning*, *Tale of Immortal*).
+- **P1 (`550` remaining):** `gpu:unresolved_alternative` (`191`), `incomplete:uncertain` (`136`), `cpu:unbounded_cpu_family` (`38`), `cpu:unresolved_alternative` (`36`), `cpu+gpu unresolved` (`32`), `cpu:unassessed_clock_threshold` (`29`).
+
+---
+
+## 6. Verification & Integrity Summary
+
+- `python prototype/performance/build.py --check`: **PASS (exit 0)**
+- `python scripts/reliability/verify-frozen-comparator.py`: **PASS** (`5/5` controls + `1,608/1,608` P0+P1 texts, `0` mismatches vs pinned `3d3d21e`)
+- `python -m unittest discover -s tests`: **76 / 76 passed**
+- `node --experimental-sqlite --test tests/*.test.mjs`: **91 / 93 passed** (including all synthetic controls, trailing-clock control `"Intel Core i5-750 @ 4.0 GHz or faster"`, and `catalogue_classifications` standalone-recommendation exclusion + title-search preservation)
+  - **Two expected release-guard failures (reported separately, NOT bypassed):** `tests/g1a-cases.test.mjs:47` and `tests/g5a-quality-gate.test.mjs:5` (`verifyBundle()` confirms modified `steam_pipeline/` inputs have not been promoted onto frozen `web/releases/`).
+- **Candidate integrity & provenance check ([candidate-hashes.json](candidate-hashes.json)):** **PASS (`passed: true`)**.

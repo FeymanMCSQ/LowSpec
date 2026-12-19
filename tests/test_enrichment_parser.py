@@ -251,6 +251,109 @@ class EnrichmentParserTests(unittest.TestCase):
         # Never guesses conditional integrated-GPU RAM.
         self.assertIsNone(parse_memory("4 GB RAM (6 GB for integrated graphics)", scoped=True))
 
+    def test_scoped_cpu_clock_distinguishes_descriptive_from_mandatory_threshold(self):
+        # Mandatory clock above i5-750 stock base (2660 MHz) must be preserved on trailing "or faster".
+        trailing_mandatory = parse_requirements(
+            "CPU: Intel Core i5-750 @ 4.0 GHz or faster\n"
+            "Graphics: GTX 460\n"
+            "Memory: 4 GB RAM\n"
+        )
+        self.assertEqual(
+            trailing_mandatory["cpu"]["options"],
+            [{"model": "intel core i5-750", "clock_mhz": 4000}],
+        )
+
+        # Verified stock SKU clock (i5-7400 base = 3000 MHz) remains descriptive.
+        descriptive = parse_requirements(
+            "CPU: Intel Core i5-7400 CPU @ 3.00GHz\n"
+            "Graphics: GTX 1050\n"
+            "Memory: 4 GB RAM\n"
+        )
+        self.assertEqual(descriptive["cpu"], ["intel core i5-7400"])
+
+        # Leading clock remains strictly preserved.
+        leading = parse_requirements(
+            "CPU: 2.66 GHz Intel Core2 Duo E6750 or 2.8 GHz AMD Athlon 64 X2 5600+\n"
+            "Graphics: GTX 460\n"
+            "Memory: 2 GB RAM\n"
+        )
+        self.assertEqual(leading["cpu"]["options"][0], {"model": "intel core 2 duo e6750", "clock_mhz": 2660})
+
+    def test_recurring_p0_p1_gpu_and_cpu_patterns(self):
+        # EA vendor-labelled GPU and CPU lines
+        bf1 = parse_requirements(
+            "Processor: Processor (AMD): AMD FX-6350 Processor (Intel): Intel Core i5 6600K\n"
+            "Memory: 8 GB RAM\n"
+            "Graphics: Graphics card (AMD): AMD Radeon HD 7850 2GB Graphics card (NVIDIA): NVIDIA GeForce GTX 660 2GB\n"
+        )
+        self.assertEqual(bf1["cpu"], ["amd fx-6350", "intel core i5-6600k"])
+        self.assertEqual(bf1["gpu"]["options"], [
+            {"model": "amd radeon hd 7850", "vram_mib": 2048},
+            {"model": "nvidia gtx 660", "vram_mib": 2048},
+        ])
+
+        # Trailing mandatory Vulkan + VRAM preserved on both branches
+        detroit = parse_requirements(
+            "Processor: Intel Core i5-2300 @ 2.8 GHz\n"
+            "Memory: 8 GB RAM\n"
+            "Graphics: Nvidia GeForce GTX 780 or AMD HD 7950 with 3GB VRAM minimum (Support of Vulkan 1.1 required)\n"
+        )
+        self.assertEqual(detroit["gpu"]["options"], [
+            {"model": "nvidia gtx 780", "vulkan": "1.1", "vram_mib": 3072},
+            {"model": "amd radeon hd 7950", "vulkan": "1.1", "vram_mib": 3072},
+        ])
+
+        # Exact SKU "series" allowed, generation wildcard "GTX 700 series" remains unresolved
+        z1 = parse_requirements("Processor: Intel Core i5-4460\nMemory: 6 GB RAM\nGraphics: nVidia GeForce GTX 460 series or higher\n")
+        self.assertEqual(z1["gpu"], ["nvidia gtx 460"])
+        raft = parse_requirements("Processor: Intel Core i5-4460\nMemory: 6 GB RAM\nGraphics: GeForce GTX 700 series or similar\n")
+        self.assertIsNone(raft["gpu"])
+        self.assertIn("gpu", raft["unresolved_fields"])
+
+        # Comma-VRAM, "VRAM X GB", "(AMD or NVIDIA equivalent)", leading resolution, and pipe + "or equivalent"
+        stray = parse_requirements("Memory: 8 GB RAM\nGraphics: NVIDIA GeForce GTX 650 Ti, 2 GB | AMD Radeon R7 360, 2 GB\n")
+        self.assertEqual(stray["gpu"]["options"], [
+            {"model": "nvidia gtx 650 ti", "vram_mib": 2048},
+            {"model": "amd radeon r7 360", "vram_mib": 2048},
+        ])
+        nier = parse_requirements("Memory: 4 GB RAM\nGraphics: NVIDIA GeForce GTX 770 VRAM 2GB or AMD Radeon R9 270X VRAM 2GB\n")
+        self.assertEqual(nier["gpu"]["options"], [
+            {"model": "nvidia gtx 770", "vram_mib": 2048},
+            {"model": "amd radeon r9 270x", "vram_mib": 2048},
+        ])
+        oni = parse_requirements("Memory: 4 GB RAM\nGraphics: Intel HD 4600 (AMD or NVIDIA equivalent)\n")
+        self.assertEqual(oni["gpu"], ["intel hd graphics 4600"])
+        hff = parse_requirements(
+            "Processor: Intel Core2 Duo E6750 (2 * 2660) or equivalent | AMD Athlon 64 X2 Dual Core 6000+ (2 * 3000) or equivalent\n"
+            "Memory: 1024 MB RAM\n"
+            "Graphics: GeForce GT 740 (2048 MB) or equivalent | Radeon HD 5770 (1024 MB)\n"
+        )
+        self.assertFalse(hff["cpu"]["unparsed_alternative"])
+        self.assertFalse(hff["gpu"]["unparsed_alternative"])
+
+    def test_catalogue_classifications_and_external_supplement_provenance(self):
+        root = Path(__file__).resolve().parents[1]
+        cls = json.loads((root / "web/catalogue-classifications.json").read_text(encoding="utf-8"))
+        by_id = {e["appid"]: e for e in cls["entries"]}
+        for dlc_id in (488821, 488822, 488823, 488824, 849163, 849165, 849168, 849176, 10190):
+            self.assertIn(dlc_id, by_id, f"Missing confirmed DLC/redirect AppID {dlc_id}")
+            self.assertTrue(by_id[dlc_id]["exclude_from_recommendations"])
+            self.assertTrue(by_id[dlc_id]["source_url"].startswith("https://"))
+            self.assertTrue(by_id[dlc_id]["retrieved_at"])
+
+        ext = json.loads((root / "web/external-requirements-supplement.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(ext["entries"]), 0)
+        required_keys = {
+            "appid", "platform", "tier", "edition", "evidence_category",
+            "source_id", "source_name", "source_url", "retrieved_at",
+            "confidence", "apply_mode", "parsed", "reason",
+        }
+        for entry in ext["entries"]:
+            self.assertTrue(required_keys.issubset(entry.keys()))
+            self.assertTrue(entry["source_url"].startswith("https://"))
+            self.assertNotIn("min_text_private", entry)
+            self.assertNotIn("original_text", entry)
+
 
 if __name__ == "__main__":
     unittest.main()

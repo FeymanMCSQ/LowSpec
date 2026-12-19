@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { assessmentFor } from "../prototype/performance/assessment.mjs";
 import { HARDWARE_REFERENCE } from "../prototype/performance/model.mjs";
+import { searchCatalogue } from "../web/full-discovery.mjs";
+import { sqliteBinding } from "../web/sqlite-binding.mjs";
 
 function parseViaPython(text, mode = "scoped") {
   const fn = mode === "primary" ? "parse_primary" : "parse_requirements";
@@ -92,6 +96,19 @@ test("Audit synthetic controls end-to-end (real scoped parser -> assessmentFor o
   assert.equal(c1b.type, "below");
   assert.equal(c1b.tier.evidence, "insufficient_clock_mhz");
 
+  // Control 1c: Trailing "or faster" clock exceeding documented stock baseMHz must also remain enforced.
+  const c1c = evalControl(servingRow(parseViaPython(
+    "CPU: Intel Core i5-750 @ 4.0 GHz or faster\nGraphics: GTX 460\nMemory: 4 GB RAM\n"
+  )));
+  assert.equal(c1c.type, "below");
+  assert.equal(c1c.tier.evidence, "insufficient_clock_mhz");
+
+  // Control 1d: Documented stock SKU clock (i5-7400 base = 3.00 GHz) stays descriptive.
+  const c1dParsed = parseViaPython(
+    "CPU: Intel Core i5-7400 CPU @ 3.00GHz\nGraphics: GTX 460\nMemory: 4 GB RAM\n"
+  );
+  assert.deepEqual(c1dParsed.cpu, ["intel core i5-7400"]);
+
   // Control 2: Shared VRAM tail must not weaken 6 GB branch in either branch order.
   const c2a = evalControl(servingRow(parseViaPython(
     "CPU: Intel Core i5-750\nGraphics: GTX 1060 (6GB VRAM) or RTX 3080, with a minimum of 4GB of VRAM\nMemory: 4 GB RAM\n"
@@ -148,4 +165,53 @@ print(json.dumps({"row": {"source_id": row[0], "cpu": row[1], "gpu": row[2], "ra
   const c5 = parseViaPython("CPU: Ryzen3 1200\nGraphics: GForce GTX 1050\nMemory: 4 GB RAM\n", "primary");
   assert.equal(c5.cpu, null);
   assert.equal(c5.gpu, null);
+});
+
+test("catalogue_classifications excludes confirmed non-games from standalone recommendations while keeping them searchable", async (t) => {
+  const db = new DatabaseSync(":memory:");
+  t.after(() => db.close());
+  for (const file of ["schema.sql", "full-discovery.sql"]) {
+    db.exec(readFileSync(new URL(`../web/${file}`, import.meta.url), "utf8"));
+  }
+  db.exec(`
+    INSERT INTO catalogue VALUES (1, 'cls-fixture', 'private', '["Action","Utilities"]');
+    INSERT INTO requirement_groups VALUES (1, 'steam-full-market', '["intel core 2 duo e8400"]', '["nvidia gt 640"]', 2048, 0, 0, 2);
+    CREATE TABLE catalogue_classifications (
+      appid INTEGER PRIMARY KEY REFERENCES titles(appid),
+      classification TEXT NOT NULL,
+      steam_type TEXT,
+      parent_appid INTEGER,
+      exclude_from_recommendations INTEGER NOT NULL,
+      source_type TEXT NOT NULL,
+      source_url TEXT NOT NULL,
+      retrieved_at TEXT NOT NULL,
+      evidence_note TEXT NOT NULL
+    );
+    INSERT INTO titles VALUES (1001, 'Standalone Action Game', 999, '["Action"]', 'steam-full-market', '["intel core 2 duo e8400"]', '["nvidia gt 640"]', 2048, 0, 0);
+    INSERT INTO discovery_titles VALUES (1001, 1, 1, 'standalone action game', 999, '["Action"]');
+    INSERT INTO titles VALUES (431960, 'Wallpaper Engine', 399, '["Utilities"]', 'steam-full-market', '["intel core 2 duo e8400"]', '["nvidia gt 640"]', 2048, 0, 0);
+    INSERT INTO discovery_titles VALUES (431960, 1, 2, 'wallpaper engine', 399, '["Utilities"]');
+    INSERT INTO titles VALUES (488821, 'Rainbow Six Siege DLC Redirect', 0, '["Action"]', 'steam-full-market', '["intel core 2 duo e8400"]', '["nvidia gt 640"]', 2048, 0, 0);
+    INSERT INTO discovery_titles VALUES (488821, 1, 3, 'rainbow six siege dlc redirect', 0, '["Action"]');
+    INSERT INTO catalogue_classifications VALUES (431960, 'software', 'game', NULL, 1, 'official_steam_appdetails', 'https://store.steampowered.com/api/appdetails?appids=431960&l=english', '2026-12-19T00:00:00Z', 'Desktop wallpaper utility');
+    INSERT INTO catalogue_classifications VALUES (488821, 'dlc_or_redirect_alias', 'game', 359550, 1, 'official_steam_appdetails', 'https://store.steampowered.com/api/appdetails?appids=488821&l=english', '2026-12-19T00:00:00Z', 'Redirects to 359550');
+  `);
+  const d1 = sqliteBinding(() => db);
+  const info = { revision: "cls-fixture", mode: "private", genres: ["Action", "Utilities"] };
+  const baseCfg = {
+    cpu: "intel core i5-1240p", gpu: "intel iris xe 80 eu", ram: 16, modernDirectX: true,
+    genre: "", budget: "any", prefer: [], sort: "best", fromYear: "", toYear: "",
+    view: "best", page: 1, title: "", browseFallback: false, ranked: false,
+  };
+
+  // Standalone recommendations exclude Wallpaper Engine (431960) and DLC redirect (488821)
+  const rec = await searchCatalogue(d1, info, baseCfg, null, 24);
+  assert.deepEqual(rec.items.map((x) => x.appid), [1001]);
+
+  // Title search preserves ALL searchable records, including software and DLC redirects
+  const searchSw = await searchCatalogue(d1, info, { ...baseCfg, view: "all", title: "Wallpaper Engine" }, null, 24);
+  assert.deepEqual(searchSw.items.map((x) => x.appid), [431960]);
+
+  const searchDlc = await searchCatalogue(d1, info, { ...baseCfg, view: "all", title: "488821" }, null, 24);
+  assert.deepEqual(searchDlc.items.map((x) => x.appid), [488821]);
 });

@@ -1,0 +1,4655 @@
+{
+  "comparison": "ExternalEnrichment_vs_Production_3d3d21e",
+  "baselineCommit": "3d3d21e4f436795796eb9e4536eb5196911fde42",
+  "catalogueTitles": 154152,
+  "candidateTitles": 154152,
+  "profiles": [
+    {
+      "id": "xe16",
+      "label": "Iris Xe 80 EU (i5-1240P, 16 GB)",
+      "cpu": "intel core i5-1240p",
+      "gpu": "intel iris xe 80 eu",
+      "ram": 16,
+      "modernDirectX": true
+    },
+    {
+      "id": "uhd8",
+      "label": "UHD 620 (i5-8250U, 8 GB)",
+      "cpu": "intel core i5-8250u",
+      "gpu": "intel uhd graphics 620",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "hd4",
+      "label": "HD 4000 (i5-3317U, 4 GB)",
+      "cpu": "intel core i5-3317u",
+      "gpu": "intel hd graphics 4000",
+      "ram": 4,
+      "modernDirectX": true
+    },
+    {
+      "id": "n100",
+      "label": "UHD 24EU (Intel N100, 8 GB)",
+      "cpu": "intel n100",
+      "gpu": "intel uhd graphics 24eu",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "vega8",
+      "label": "Radeon Vega 8 (R7 5800H, 8 GB)",
+      "cpu": "amd ryzen 7 5800h",
+      "gpu": "amd radeon vega 8",
+      "ram": 8,
+      "modernDirectX": true
+    },
+    {
+      "id": "gt8",
+      "label": "GT 1030 GDDR5 (i3-8100, 8 GB)",
+      "cpu": "intel core i3-8100",
+      "gpu": "nvidia gt 1030 gddr5",
+      "ram": 8,
+      "modernDirectX": true
+    }
+  ],
+  "fullCatalogueMetrics": {
+    "xe16": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 4,
+          "borderline": 43,
+          "unknown": 108,
+          "estimated": 83,
+          "below": 1
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 72,
+          "unknown": 57,
+          "estimated": 103,
+          "below": 2
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 28,
+          "unknown": 55,
+          "estimated": 24,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "estimated->borderline": 3,
+          "borderline->recommended": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 6
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 31,
+          "borderline": 317,
+          "unknown": 748,
+          "estimated": 358,
+          "below": 3
+        },
+        "after": {
+          "recommended": 39,
+          "borderline": 396,
+          "unknown": 598,
+          "estimated": 421,
+          "below": 3
+        },
+        "unknownTo": {
+          "recommended": 4,
+          "borderline": 92,
+          "unknown": 574,
+          "estimated": 78,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->borderline": 4,
+          "estimated->unknown": 11,
+          "borderline->recommended": 4,
+          "borderline->unknown": 13
+        },
+        "existingChangedTotal": 32
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 135,
+          "borderline": 1304,
+          "unknown": 3070,
+          "estimated": 974,
+          "below": 9
+        },
+        "after": {
+          "recommended": 158,
+          "borderline": 1488,
+          "unknown": 2706,
+          "estimated": 1130,
+          "below": 10
+        },
+        "unknownTo": {
+          "recommended": 22,
+          "borderline": 233,
+          "unknown": 2643,
+          "estimated": 171,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 51,
+          "recommended->borderline": 6,
+          "borderline->recommended": 7,
+          "estimated->borderline": 7,
+          "estimated->unknown": 12,
+          "borderline->estimated": 4
+        },
+        "existingChangedTotal": 87
+      }
+    },
+    "uhd8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 4,
+          "borderline": 27,
+          "unknown": 99,
+          "estimated": 90,
+          "below": 19
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 39,
+          "unknown": 54,
+          "estimated": 123,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 13,
+          "unknown": 53,
+          "estimated": 32,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "estimated->below": 1,
+          "below->estimated": 2
+        },
+        "existingChangedTotal": 4
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 21,
+          "borderline": 218,
+          "unknown": 700,
+          "estimated": 435,
+          "below": 83
+        },
+        "after": {
+          "recommended": 29,
+          "borderline": 264,
+          "unknown": 536,
+          "estimated": 544,
+          "below": 84
+        },
+        "unknownTo": {
+          "recommended": 2,
+          "borderline": 67,
+          "unknown": 513,
+          "estimated": 118,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->recommended": 6,
+          "borderline->unknown": 10,
+          "borderline->estimated": 5,
+          "estimated->unknown": 13,
+          "below->estimated": 3,
+          "estimated->below": 4
+        },
+        "existingChangedTotal": 41
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 109,
+          "borderline": 886,
+          "unknown": 2928,
+          "estimated": 1403,
+          "below": 166
+        },
+        "after": {
+          "recommended": 126,
+          "borderline": 1084,
+          "unknown": 2436,
+          "estimated": 1672,
+          "below": 174
+        },
+        "unknownTo": {
+          "recommended": 16,
+          "borderline": 242,
+          "unknown": 2387,
+          "estimated": 280,
+          "below": 3
+        },
+        "existingChanges": {
+          "borderline->unknown": 31,
+          "borderline->recommended": 6,
+          "estimated->borderline": 3,
+          "borderline->estimated": 14,
+          "recommended->borderline": 4,
+          "estimated->unknown": 18,
+          "recommended->estimated": 1,
+          "estimated->below": 5
+        },
+        "existingChangedTotal": 82
+      }
+    },
+    "hd4": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 4,
+          "borderline": 17,
+          "unknown": 62,
+          "estimated": 24,
+          "below": 132
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 22,
+          "unknown": 42,
+          "estimated": 39,
+          "below": 132
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 7,
+          "unknown": 39,
+          "estimated": 14,
+          "below": 2
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "below->estimated": 3,
+          "borderline->below": 1,
+          "estimated->unknown": 2
+        },
+        "existingChangedTotal": 7
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 19,
+          "borderline": 147,
+          "unknown": 506,
+          "estimated": 177,
+          "below": 608
+        },
+        "after": {
+          "recommended": 18,
+          "borderline": 176,
+          "unknown": 423,
+          "estimated": 237,
+          "below": 603
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 45,
+          "unknown": 404,
+          "estimated": 53,
+          "below": 4
+        },
+        "existingChanges": {
+          "borderline->unknown": 11,
+          "estimated->unknown": 7,
+          "borderline->estimated": 6,
+          "estimated->below": 4,
+          "below->estimated": 12,
+          "recommended->borderline": 1,
+          "below->unknown": 1
+        },
+        "existingChangedTotal": 42
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 96,
+          "borderline": 658,
+          "unknown": 2374,
+          "estimated": 783,
+          "below": 1581
+        },
+        "after": {
+          "recommended": 97,
+          "borderline": 804,
+          "unknown": 2065,
+          "estimated": 940,
+          "below": 1586
+        },
+        "unknownTo": {
+          "recommended": 5,
+          "borderline": 189,
+          "unknown": 2010,
+          "estimated": 150,
+          "below": 20
+        },
+        "existingChanges": {
+          "borderline->unknown": 26,
+          "below->unknown": 8,
+          "borderline->recommended": 3,
+          "estimated->unknown": 20,
+          "borderline->estimated": 17,
+          "recommended->borderline": 3,
+          "estimated->below": 14,
+          "recommended->unknown": 1,
+          "below->estimated": 21,
+          "borderline->below": 1,
+          "recommended->estimated": 3,
+          "below->borderline": 1
+        },
+        "existingChangedTotal": 118
+      }
+    },
+    "n100": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 0,
+          "borderline": 14,
+          "unknown": 109,
+          "estimated": 97,
+          "below": 19
+        },
+        "after": {
+          "recommended": 0,
+          "borderline": 17,
+          "unknown": 68,
+          "estimated": 135,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 5,
+          "unknown": 67,
+          "estimated": 36,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "borderline->estimated": 1,
+          "estimated->below": 1,
+          "below->estimated": 2
+        },
+        "existingChangedTotal": 5
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 5,
+          "borderline": 70,
+          "unknown": 817,
+          "estimated": 482,
+          "below": 83
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 94,
+          "unknown": 666,
+          "estimated": 608,
+          "below": 84
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 35,
+          "unknown": 646,
+          "estimated": 136,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 7,
+          "borderline->estimated": 4,
+          "estimated->unknown": 13,
+          "below->estimated": 3,
+          "estimated->below": 4
+        },
+        "existingChangedTotal": 31
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 19,
+          "borderline": 346,
+          "unknown": 3378,
+          "estimated": 1583,
+          "below": 166
+        },
+        "after": {
+          "recommended": 21,
+          "borderline": 442,
+          "unknown": 2985,
+          "estimated": 1870,
+          "below": 174
+        },
+        "unknownTo": {
+          "recommended": 1,
+          "borderline": 129,
+          "unknown": 2931,
+          "estimated": 314,
+          "below": 3
+        },
+        "existingChanges": {
+          "borderline->estimated": 14,
+          "estimated->unknown": 34,
+          "estimated->borderline": 2,
+          "borderline->unknown": 20,
+          "borderline->recommended": 1,
+          "estimated->below": 5
+        },
+        "existingChangedTotal": 76
+      }
+    },
+    "vega8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 4,
+          "borderline": 41,
+          "unknown": 99,
+          "estimated": 78,
+          "below": 17
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 65,
+          "unknown": 57,
+          "estimated": 94,
+          "below": 18
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 24,
+          "unknown": 55,
+          "estimated": 19,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "estimated->borderline": 2,
+          "borderline->recommended": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 5
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 29,
+          "borderline": 325,
+          "unknown": 725,
+          "estimated": 299,
+          "below": 79
+        },
+        "after": {
+          "recommended": 35,
+          "borderline": 434,
+          "unknown": 558,
+          "estimated": 351,
+          "below": 79
+        },
+        "unknownTo": {
+          "recommended": 3,
+          "borderline": 126,
+          "unknown": 535,
+          "estimated": 61,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 10,
+          "borderline->recommended": 4,
+          "borderline->unknown": 13,
+          "borderline->estimated": 1,
+          "recommended->borderline": 1
+        },
+        "existingChangedTotal": 29
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 155,
+          "borderline": 1316,
+          "unknown": 3006,
+          "estimated": 866,
+          "below": 149
+        },
+        "after": {
+          "recommended": 183,
+          "borderline": 1652,
+          "unknown": 2497,
+          "estimated": 1009,
+          "below": 151
+        },
+        "unknownTo": {
+          "recommended": 20,
+          "borderline": 381,
+          "unknown": 2444,
+          "estimated": 160,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 39,
+          "borderline->recommended": 13,
+          "recommended->borderline": 5,
+          "estimated->borderline": 7,
+          "estimated->unknown": 14,
+          "borderline->estimated": 5,
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 84
+      }
+    },
+    "gt8": {
+      "P0": {
+        "total": 239,
+        "before": {
+          "recommended": 6,
+          "borderline": 44,
+          "unknown": 103,
+          "estimated": 64,
+          "below": 22
+        },
+        "after": {
+          "recommended": 14,
+          "borderline": 66,
+          "unknown": 60,
+          "estimated": 71,
+          "below": 28
+        },
+        "unknownTo": {
+          "recommended": 6,
+          "borderline": 22,
+          "unknown": 58,
+          "estimated": 14,
+          "below": 3
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "estimated->borderline": 3,
+          "estimated->below": 4,
+          "borderline->recommended": 2,
+          "estimated->unknown": 1,
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 12
+      },
+      "P1": {
+        "total": 1457,
+        "before": {
+          "recommended": 57,
+          "borderline": 321,
+          "unknown": 717,
+          "estimated": 257,
+          "below": 105
+        },
+        "after": {
+          "recommended": 73,
+          "borderline": 428,
+          "unknown": 555,
+          "estimated": 293,
+          "below": 108
+        },
+        "unknownTo": {
+          "recommended": 12,
+          "borderline": 122,
+          "unknown": 528,
+          "estimated": 50,
+          "below": 5
+        },
+        "existingChanges": {
+          "estimated->borderline": 4,
+          "borderline->unknown": 13,
+          "borderline->recommended": 10,
+          "recommended->borderline": 4,
+          "estimated->unknown": 10,
+          "recommended->unknown": 2,
+          "estimated->below": 2,
+          "below->estimated": 2,
+          "below->unknown": 2
+        },
+        "existingChangedTotal": 49
+      },
+      "P2": {
+        "total": 5492,
+        "before": {
+          "recommended": 212,
+          "borderline": 1358,
+          "unknown": 2924,
+          "estimated": 790,
+          "below": 208
+        },
+        "after": {
+          "recommended": 285,
+          "borderline": 1654,
+          "unknown": 2438,
+          "estimated": 879,
+          "below": 236
+        },
+        "unknownTo": {
+          "recommended": 49,
+          "borderline": 355,
+          "unknown": 2384,
+          "estimated": 113,
+          "below": 23
+        },
+        "existingChanges": {
+          "borderline->unknown": 39,
+          "borderline->recommended": 35,
+          "recommended->unknown": 2,
+          "recommended->borderline": 9,
+          "estimated->borderline": 7,
+          "estimated->unknown": 11,
+          "borderline->estimated": 1,
+          "estimated->below": 7,
+          "below->unknown": 2
+        },
+        "existingChangedTotal": 113
+      }
+    }
+  },
+  "standaloneGameMetrics": {
+    "xe16": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 4,
+          "borderline": 42,
+          "unknown": 102,
+          "estimated": 83,
+          "below": 1
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 71,
+          "unknown": 51,
+          "estimated": 103,
+          "below": 2
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 28,
+          "unknown": 49,
+          "estimated": 24,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "estimated->borderline": 3,
+          "borderline->recommended": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 6
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 31,
+          "borderline": 317,
+          "unknown": 698,
+          "estimated": 357,
+          "below": 3
+        },
+        "after": {
+          "recommended": 39,
+          "borderline": 395,
+          "unknown": 550,
+          "estimated": 419,
+          "below": 3
+        },
+        "unknownTo": {
+          "recommended": 4,
+          "borderline": 91,
+          "unknown": 526,
+          "estimated": 77,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->borderline": 4,
+          "estimated->unknown": 11,
+          "borderline->recommended": 4,
+          "borderline->unknown": 13
+        },
+        "existingChangedTotal": 32
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 134,
+          "borderline": 1303,
+          "unknown": 3031,
+          "estimated": 972,
+          "below": 9
+        },
+        "after": {
+          "recommended": 157,
+          "borderline": 1487,
+          "unknown": 2667,
+          "estimated": 1128,
+          "below": 10
+        },
+        "unknownTo": {
+          "recommended": 22,
+          "borderline": 233,
+          "unknown": 2604,
+          "estimated": 171,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 51,
+          "recommended->borderline": 6,
+          "borderline->recommended": 7,
+          "estimated->borderline": 7,
+          "estimated->unknown": 12,
+          "borderline->estimated": 4
+        },
+        "existingChangedTotal": 87
+      }
+    },
+    "uhd8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 4,
+          "borderline": 26,
+          "unknown": 93,
+          "estimated": 90,
+          "below": 19
+        },
+        "after": {
+          "recommended": 4,
+          "borderline": 38,
+          "unknown": 48,
+          "estimated": 123,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 13,
+          "unknown": 47,
+          "estimated": 32,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "estimated->below": 1,
+          "below->estimated": 2
+        },
+        "existingChangedTotal": 4
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 21,
+          "borderline": 218,
+          "unknown": 650,
+          "estimated": 434,
+          "below": 83
+        },
+        "after": {
+          "recommended": 29,
+          "borderline": 263,
+          "unknown": 488,
+          "estimated": 542,
+          "below": 84
+        },
+        "unknownTo": {
+          "recommended": 2,
+          "borderline": 66,
+          "unknown": 465,
+          "estimated": 117,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->recommended": 6,
+          "borderline->unknown": 10,
+          "borderline->estimated": 5,
+          "estimated->unknown": 13,
+          "below->estimated": 3,
+          "estimated->below": 4
+        },
+        "existingChangedTotal": 41
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 108,
+          "borderline": 886,
+          "unknown": 2888,
+          "estimated": 1401,
+          "below": 166
+        },
+        "after": {
+          "recommended": 125,
+          "borderline": 1082,
+          "unknown": 2398,
+          "estimated": 1670,
+          "below": 174
+        },
+        "unknownTo": {
+          "recommended": 16,
+          "borderline": 240,
+          "unknown": 2349,
+          "estimated": 280,
+          "below": 3
+        },
+        "existingChanges": {
+          "borderline->unknown": 31,
+          "borderline->recommended": 6,
+          "estimated->borderline": 3,
+          "borderline->estimated": 14,
+          "recommended->borderline": 4,
+          "estimated->unknown": 18,
+          "recommended->estimated": 1,
+          "estimated->below": 5
+        },
+        "existingChangedTotal": 82
+      }
+    },
+    "hd4": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 3,
+          "borderline": 17,
+          "unknown": 56,
+          "estimated": 24,
+          "below": 132
+        },
+        "after": {
+          "recommended": 3,
+          "borderline": 22,
+          "unknown": 36,
+          "estimated": 39,
+          "below": 132
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 7,
+          "unknown": 33,
+          "estimated": 14,
+          "below": 2
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "below->estimated": 3,
+          "borderline->below": 1,
+          "estimated->unknown": 2
+        },
+        "existingChangedTotal": 7
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 19,
+          "borderline": 147,
+          "unknown": 458,
+          "estimated": 177,
+          "below": 605
+        },
+        "after": {
+          "recommended": 18,
+          "borderline": 175,
+          "unknown": 376,
+          "estimated": 237,
+          "below": 600
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 44,
+          "unknown": 357,
+          "estimated": 53,
+          "below": 4
+        },
+        "existingChanges": {
+          "borderline->unknown": 11,
+          "estimated->unknown": 7,
+          "borderline->estimated": 6,
+          "estimated->below": 4,
+          "below->estimated": 12,
+          "recommended->borderline": 1,
+          "below->unknown": 1
+        },
+        "existingChangedTotal": 42
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 95,
+          "borderline": 658,
+          "unknown": 2335,
+          "estimated": 781,
+          "below": 1580
+        },
+        "after": {
+          "recommended": 96,
+          "borderline": 803,
+          "unknown": 2028,
+          "estimated": 937,
+          "below": 1585
+        },
+        "unknownTo": {
+          "recommended": 5,
+          "borderline": 188,
+          "unknown": 1973,
+          "estimated": 149,
+          "below": 20
+        },
+        "existingChanges": {
+          "borderline->unknown": 26,
+          "below->unknown": 8,
+          "borderline->recommended": 3,
+          "estimated->unknown": 20,
+          "borderline->estimated": 17,
+          "recommended->borderline": 3,
+          "estimated->below": 14,
+          "recommended->unknown": 1,
+          "below->estimated": 21,
+          "borderline->below": 1,
+          "recommended->estimated": 3,
+          "below->borderline": 1
+        },
+        "existingChangedTotal": 118
+      }
+    },
+    "n100": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 0,
+          "borderline": 13,
+          "unknown": 103,
+          "estimated": 97,
+          "below": 19
+        },
+        "after": {
+          "recommended": 0,
+          "borderline": 16,
+          "unknown": 62,
+          "estimated": 135,
+          "below": 19
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 5,
+          "unknown": 61,
+          "estimated": 36,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "borderline->estimated": 1,
+          "estimated->below": 1,
+          "below->estimated": 2
+        },
+        "existingChangedTotal": 5
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 5,
+          "borderline": 70,
+          "unknown": 767,
+          "estimated": 481,
+          "below": 83
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 94,
+          "unknown": 617,
+          "estimated": 606,
+          "below": 84
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 35,
+          "unknown": 597,
+          "estimated": 135,
+          "below": 0
+        },
+        "existingChanges": {
+          "borderline->unknown": 7,
+          "borderline->estimated": 4,
+          "estimated->unknown": 13,
+          "below->estimated": 3,
+          "estimated->below": 4
+        },
+        "existingChangedTotal": 31
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 19,
+          "borderline": 346,
+          "unknown": 3337,
+          "estimated": 1581,
+          "below": 166
+        },
+        "after": {
+          "recommended": 21,
+          "borderline": 442,
+          "unknown": 2944,
+          "estimated": 1868,
+          "below": 174
+        },
+        "unknownTo": {
+          "recommended": 1,
+          "borderline": 129,
+          "unknown": 2890,
+          "estimated": 314,
+          "below": 3
+        },
+        "existingChanges": {
+          "borderline->estimated": 14,
+          "estimated->unknown": 34,
+          "estimated->borderline": 2,
+          "borderline->unknown": 20,
+          "borderline->recommended": 1,
+          "estimated->below": 5
+        },
+        "existingChangedTotal": 76
+      }
+    },
+    "vega8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 4,
+          "borderline": 40,
+          "unknown": 93,
+          "estimated": 78,
+          "below": 17
+        },
+        "after": {
+          "recommended": 5,
+          "borderline": 64,
+          "unknown": 51,
+          "estimated": 94,
+          "below": 18
+        },
+        "unknownTo": {
+          "recommended": 0,
+          "borderline": 24,
+          "unknown": 49,
+          "estimated": 19,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "estimated->borderline": 2,
+          "borderline->recommended": 1,
+          "estimated->unknown": 1
+        },
+        "existingChangedTotal": 5
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 29,
+          "borderline": 325,
+          "unknown": 675,
+          "estimated": 298,
+          "below": 79
+        },
+        "after": {
+          "recommended": 35,
+          "borderline": 433,
+          "unknown": 510,
+          "estimated": 349,
+          "below": 79
+        },
+        "unknownTo": {
+          "recommended": 3,
+          "borderline": 125,
+          "unknown": 487,
+          "estimated": 60,
+          "below": 0
+        },
+        "existingChanges": {
+          "estimated->unknown": 10,
+          "borderline->recommended": 4,
+          "borderline->unknown": 13,
+          "borderline->estimated": 1,
+          "recommended->borderline": 1
+        },
+        "existingChangedTotal": 29
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 154,
+          "borderline": 1316,
+          "unknown": 2967,
+          "estimated": 863,
+          "below": 149
+        },
+        "after": {
+          "recommended": 182,
+          "borderline": 1651,
+          "unknown": 2459,
+          "estimated": 1006,
+          "below": 151
+        },
+        "unknownTo": {
+          "recommended": 20,
+          "borderline": 380,
+          "unknown": 2406,
+          "estimated": 160,
+          "below": 1
+        },
+        "existingChanges": {
+          "borderline->unknown": 39,
+          "borderline->recommended": 13,
+          "recommended->borderline": 5,
+          "estimated->borderline": 7,
+          "estimated->unknown": 14,
+          "borderline->estimated": 5,
+          "estimated->below": 1
+        },
+        "existingChangedTotal": 84
+      }
+    },
+    "gt8": {
+      "P0": {
+        "total": 232,
+        "excludedNonGames": 7,
+        "before": {
+          "recommended": 6,
+          "borderline": 43,
+          "unknown": 97,
+          "estimated": 64,
+          "below": 22
+        },
+        "after": {
+          "recommended": 14,
+          "borderline": 65,
+          "unknown": 54,
+          "estimated": 71,
+          "below": 28
+        },
+        "unknownTo": {
+          "recommended": 6,
+          "borderline": 22,
+          "unknown": 52,
+          "estimated": 14,
+          "below": 3
+        },
+        "existingChanges": {
+          "borderline->unknown": 1,
+          "estimated->borderline": 3,
+          "estimated->below": 4,
+          "borderline->recommended": 2,
+          "estimated->unknown": 1,
+          "below->estimated": 1
+        },
+        "existingChangedTotal": 12
+      },
+      "P1": {
+        "total": 1406,
+        "excludedNonGames": 51,
+        "before": {
+          "recommended": 57,
+          "borderline": 321,
+          "unknown": 667,
+          "estimated": 256,
+          "below": 105
+        },
+        "after": {
+          "recommended": 73,
+          "borderline": 427,
+          "unknown": 507,
+          "estimated": 291,
+          "below": 108
+        },
+        "unknownTo": {
+          "recommended": 12,
+          "borderline": 121,
+          "unknown": 480,
+          "estimated": 49,
+          "below": 5
+        },
+        "existingChanges": {
+          "estimated->borderline": 4,
+          "borderline->unknown": 13,
+          "borderline->recommended": 10,
+          "recommended->borderline": 4,
+          "estimated->unknown": 10,
+          "recommended->unknown": 2,
+          "estimated->below": 2,
+          "below->estimated": 2,
+          "below->unknown": 2
+        },
+        "existingChangedTotal": 49
+      },
+      "P2": {
+        "total": 5449,
+        "excludedNonGames": 43,
+        "before": {
+          "recommended": 212,
+          "borderline": 1356,
+          "unknown": 2884,
+          "estimated": 789,
+          "below": 208
+        },
+        "after": {
+          "recommended": 285,
+          "borderline": 1650,
+          "unknown": 2400,
+          "estimated": 878,
+          "below": 236
+        },
+        "unknownTo": {
+          "recommended": 49,
+          "borderline": 353,
+          "unknown": 2346,
+          "estimated": 113,
+          "below": 23
+        },
+        "existingChanges": {
+          "borderline->unknown": 39,
+          "borderline->recommended": 35,
+          "recommended->unknown": 2,
+          "recommended->borderline": 9,
+          "estimated->borderline": 7,
+          "estimated->unknown": 11,
+          "borderline->estimated": 1,
+          "estimated->below": 7,
+          "below->unknown": 2
+        },
+        "existingChangedTotal": 113
+      }
+    }
+  },
+  "incrementalRecoveriesBySource": {
+    "P0": {
+      "hardware_reference_and_capabilities": {
+        "xe16": 7,
+        "uhd8": 8,
+        "hd4": 5,
+        "n100": 7,
+        "vega8": 7,
+        "gt8": 7
+      },
+      "parser_and_scoped_rules": {
+        "xe16": 44,
+        "uhd8": 35,
+        "hd4": 17,
+        "n100": 33,
+        "vega8": 34,
+        "gt8": 35
+      },
+      "official-steam-appdetails-2026-12": {
+        "xe16": 1,
+        "uhd8": 2,
+        "hd4": 1,
+        "n100": 1,
+        "vega8": 2,
+        "gt8": 2
+      },
+      "official-publisher-support-2026-12": {
+        "xe16": 1,
+        "uhd8": 1,
+        "n100": 1,
+        "vega8": 1,
+        "gt8": 1
+      }
+    },
+    "P1": {
+      "parser_and_scoped_rules": {
+        "xe16": 145,
+        "uhd8": 142,
+        "hd4": 64,
+        "n100": 131,
+        "vega8": 141,
+        "gt8": 144
+      },
+      "hardware_reference_and_capabilities": {
+        "xe16": 26,
+        "uhd8": 42,
+        "hd4": 36,
+        "n100": 38,
+        "vega8": 46,
+        "gt8": 42
+      },
+      "official-steam-appdetails-2026-12": {
+        "xe16": 1,
+        "uhd8": 1,
+        "hd4": 1,
+        "n100": 1,
+        "vega8": 1,
+        "gt8": 1
+      }
+    },
+    "P2": {
+      "parser_and_scoped_rules": {
+        "xe16": 385,
+        "uhd8": 376,
+        "hd4": 210,
+        "n100": 330,
+        "vega8": 384,
+        "gt8": 367
+      },
+      "hardware_reference_and_capabilities": {
+        "xe16": 34,
+        "uhd8": 153,
+        "hd4": 142,
+        "n100": 108,
+        "vega8": 168,
+        "gt8": 162
+      },
+      "official-steam-appdetails-2026-12": {
+        "xe16": 8,
+        "uhd8": 10,
+        "hd4": 10,
+        "n100": 9,
+        "vega8": 9,
+        "gt8": 9
+      }
+    }
+  },
+  "newlyActionableStandaloneCounts": {
+    "P0": 34,
+    "P1": 154,
+    "P2": 449
+  },
+  "topNewlyActionableStandalone": {
+    "P0": [
+      {
+        "appid": 570,
+        "name": "Dota 2",
+        "reviews": 2844911,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 271590,
+        "name": "Grand Theft Auto V Legacy",
+        "reviews": 1990556,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 945360,
+        "name": "Among Us",
+        "reviews": 700785,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 322170,
+        "name": "Geometry Dash",
+        "reviews": 429921,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 960090,
+        "name": "Bloons TD 6",
+        "reviews": 353960,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 444090,
+        "name": "Paladins®",
+        "reviews": 346404,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 394360,
+        "name": "Hearts of Iron IV",
+        "reviews": 342150,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 49520,
+        "name": "Borderlands 2",
+        "reviews": 295218,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 289070,
+        "name": "Sid Meier’s Civilization® VI",
+        "reviews": 278374,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 255710,
+        "name": "Cities: Skylines",
+        "reviews": 275770,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 203160,
+        "name": "Tomb Raider Game of the Year",
+        "reviews": 247930,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 976730,
+        "name": "Halo: The Master Chief Collection",
+        "reviews": 241895,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 427520,
+        "name": "Factorio",
+        "reviews": 215209,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 311210,
+        "name": "Call of Duty®: Black Ops III",
+        "reviews": 215026,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline"
+        }
+      },
+      {
+        "appid": 477160,
+        "name": "Human Fall Flat",
+        "reviews": 213640,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline"
+        }
+      },
+      {
+        "appid": 8930,
+        "name": "Sid Meier's Civilization® V",
+        "reviews": 204265,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 433850,
+        "name": "Z1 Battle Royale",
+        "reviews": 204013,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 646570,
+        "name": "Slay the Spire",
+        "reviews": 182277,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 552990,
+        "name": "World of Warships",
+        "reviews": 162567,
+        "source": "official-publisher-support-2026-12",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 570940,
+        "name": "DARK SOULS™: REMASTERED",
+        "reviews": 129299,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 457140,
+        "name": "Oxygen Not Included",
+        "reviews": 128390,
+        "source": "official-steam-appdetails-2026-12",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      },
+      {
+        "appid": 1677740,
+        "name": "Stumble Guys",
+        "reviews": 128011,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1158310,
+        "name": "Crusader Kings III",
+        "reviews": 126909,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 232090,
+        "name": "Killing Floor 2",
+        "reviews": 126866,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 238320,
+        "name": "Outlast",
+        "reviews": 125678,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      }
+    ],
+    "P1": [
+      {
+        "appid": 1942280,
+        "name": "Brotato",
+        "reviews": 97801,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1046930,
+        "name": "Dota Underlords",
+        "reviews": 90894,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 241930,
+        "name": "Middle-earth™: Shadow of Mordor™",
+        "reviews": 90715,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 383870,
+        "name": "Firewatch",
+        "reviews": 90438,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1150690,
+        "name": "OMORI",
+        "reviews": 80237,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "n100": "borderline"
+        }
+      },
+      {
+        "appid": 1113000,
+        "name": "Persona 4 Golden",
+        "reviews": 78346,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 212680,
+        "name": "FTL: Faster Than Light",
+        "reviews": 75052,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 239030,
+        "name": "Papers, Please",
+        "reviews": 74187,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 638970,
+        "name": "Yakuza 0",
+        "reviews": 73481,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 349040,
+        "name": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
+        "reviews": 72641,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1238860,
+        "name": "Battlefield 4™",
+        "reviews": 71148,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 460950,
+        "name": "Katana ZERO",
+        "reviews": 71069,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 500,
+        "name": "Left 4 Dead",
+        "reviews": 61894,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 298110,
+        "name": "Far Cry® 4",
+        "reviews": 61267,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 214490,
+        "name": "Alien: Isolation",
+        "reviews": 60831,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 285900,
+        "name": "Gang Beasts",
+        "reviews": 60270,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 274190,
+        "name": "Broforce",
+        "reviews": 58880,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 409710,
+        "name": "BioShock™ Remastered",
+        "reviews": 58263,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 10180,
+        "name": "Call of Duty®: Modern Warfare® 2 (2009)",
+        "reviews": 58118,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 206420,
+        "name": "Saints Row IV: Re-Elected",
+        "reviews": 57613,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 333930,
+        "name": "Dirty Bomb®",
+        "reviews": 57167,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 307780,
+        "name": "Mortal Kombat X",
+        "reviews": 56252,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 50130,
+        "name": "Mafia II (Classic)",
+        "reviews": 54997,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 221040,
+        "name": "Resident Evil 6",
+        "reviews": 54720,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 33230,
+        "name": "Assassin's Creed 2",
+        "reviews": 54646,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      }
+    ],
+    "P2": [
+      {
+        "appid": 242700,
+        "name": "Injustice: Gods Among Us Ultimate Edition",
+        "reviews": 9917,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1367550,
+        "name": "Kingdom Rush Vengeance - Tower Defense",
+        "reviews": 9793,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 578330,
+        "name": "LEGO® City Undercover",
+        "reviews": 9672,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 1875830,
+        "name": "Shin Megami Tensei V: Vengeance",
+        "reviews": 9654,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 237310,
+        "name": "Elsword",
+        "reviews": 9573,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1043810,
+        "name": "Tactical Breach Wizards",
+        "reviews": 9467,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1214280,
+        "name": "Walking Simulator",
+        "reviews": 9394,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 47410,
+        "name": "Stronghold Kingdoms",
+        "reviews": 9341,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 677120,
+        "name": "Heroes of Hammerwatch",
+        "reviews": 9184,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 678800,
+        "name": "SAS: Zombie Assault 4",
+        "reviews": 9112,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 422970,
+        "name": "Devil Daggers",
+        "reviews": 9068,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 215280,
+        "name": "Secret World Legends",
+        "reviews": 9060,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 436520,
+        "name": "Line of Sight",
+        "reviews": 9055,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 462770,
+        "name": "Pyre",
+        "reviews": 9038,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 979110,
+        "name": "Space Haven",
+        "reviews": 9009,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 48220,
+        "name": "Might & Magic: Heroes VI",
+        "reviews": 8890,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 28000,
+        "name": "Kane & Lynch 2: Dog Days",
+        "reviews": 8877,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 2849080,
+        "name": "Kingdom Rush 5: Alliance TD",
+        "reviews": 8855,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 1615290,
+        "name": "Ravenous Devils",
+        "reviews": 8693,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 704450,
+        "name": "Neverwinter Nights: Enhanced Edition",
+        "reviews": 8567,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 25000,
+        "name": "Overgrowth",
+        "reviews": 8563,
+        "source": "hardware_reference_and_capabilities",
+        "profiles": {
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 16450,
+        "name": "F.E.A.R. 2: Project Origin",
+        "reviews": 8549,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 620590,
+        "name": "Ancestors Legacy",
+        "reviews": 8373,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "vega8": "borderline"
+        }
+      },
+      {
+        "appid": 67370,
+        "name": "The Darkness II",
+        "reviews": 8319,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "hd4": "borderline",
+          "vega8": "borderline",
+          "gt8": "borderline"
+        }
+      },
+      {
+        "appid": 2445690,
+        "name": "Lost Castle 2",
+        "reviews": 8290,
+        "source": "parser_and_scoped_rules",
+        "profiles": {
+          "xe16": "borderline",
+          "uhd8": "borderline",
+          "n100": "borderline",
+          "vega8": "borderline",
+          "gt8": "recommended"
+        }
+      }
+    ]
+  },
+  "lostStandaloneRecommendationsSample": {
+    "xe16": {
+      "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        }
+      ],
+      "P1": [
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative); gpu:meets(inferred_gpu_api)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 209000,
+          "name": "Batman™: Arkham Origins",
+          "reviews": 57263,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu_model_eval",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 493490,
+          "name": "City Car Driving",
+          "reviews": 30176,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 529340,
+          "name": "Victoria 3",
+          "reviews": 52618,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_instruction_set)->borderline(hardware_estimate); gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 550650,
+          "name": "Black Squad",
+          "reviews": 81714,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1466860,
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reviews": 80870,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 7860,
+          "name": "NecroVision",
+          "reviews": 1430,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu+ram",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative); ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+        },
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 73010,
+          "name": "Cities in Motion",
+          "reviews": 1067,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214730,
+          "name": "Space Rangers HD: A War Apart",
+          "reviews": 6666,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214830,
+          "name": "Half Minute Hero: Super Mega Neo Climax Ultimate Boy",
+          "reviews": 1469,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 235620,
+          "name": "Small World",
+          "reviews": 1466,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 248610,
+          "name": "Door Kickers",
+          "reviews": 9838,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->borderline(legacy_cpu_clock_estimate); gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 271240,
+          "name": "Offworld Trading Company",
+          "reviews": 5580,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 299460,
+          "name": "Woodle Tree Adventures",
+          "reviews": 5517,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 303610,
+          "name": "Suicide Guy",
+          "reviews": 2713,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 308600,
+          "name": "Skillshot City",
+          "reviews": 2439,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_opengl_support)->meets(shared_graphics_memory_estimate)"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 341000,
+          "name": "Mad Games Tycoon",
+          "reviews": 4397,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 342940,
+          "name": "Project: Gorgon",
+          "reviews": 4730,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "uhd8": {
+      "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        }
+      ],
+      "P1": [
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative); gpu:meets(inferred_gpu_api)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 200260,
+          "name": "Batman: Arkham City - Game of the Year Edition",
+          "reviews": 68636,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 209000,
+          "name": "Batman™: Arkham Origins",
+          "reviews": 57263,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu_model_eval",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 242640,
+          "name": "Styx: Master of Shadows",
+          "reviews": 10590,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(inferred_gpu_api)->estimated_below(hardware_estimate)"
+        },
+        {
+          "appid": 244160,
+          "name": "Homeworld Remastered Collection",
+          "reviews": 12032,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 260230,
+          "name": "Valiant Hearts: The Great War™ / Soldats Inconnus : Mémoires de la Grande Guerre™",
+          "reviews": 26043,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 814370,
+          "name": "Monster Sanctuary",
+          "reviews": 11439,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 1466860,
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reviews": 80870,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 7860,
+          "name": "NecroVision",
+          "reviews": 1430,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu+ram",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative); ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+        },
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 200010,
+          "name": "Quantum Conundrum",
+          "reviews": 1764,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214730,
+          "name": "Space Rangers HD: A War Apart",
+          "reviews": 6666,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214830,
+          "name": "Half Minute Hero: Super Mega Neo Climax Ultimate Boy",
+          "reviews": 1469,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 215280,
+          "name": "Secret World Legends",
+          "reviews": 9060,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu+ram",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate); ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+        },
+        {
+          "appid": 215470,
+          "name": "Primal Carnage",
+          "reviews": 5833,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 215690,
+          "name": "Zeno Clash 2",
+          "reviews": 1371,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 262120,
+          "name": "Toy Soldiers: Complete",
+          "reviews": 1213,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 271240,
+          "name": "Offworld Trading Company",
+          "reviews": 5580,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 276810,
+          "name": "Mordheim: City of the Damned",
+          "reviews": 8061,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(hardware_estimate)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331690,
+          "name": "Crossing Souls",
+          "reviews": 1480,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(hardware_estimate)->borderline(legacy_cpu_clock_estimate); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 341000,
+          "name": "Mad Games Tycoon",
+          "reviews": 4397,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "hd4": {
+      "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 271590,
+          "name": "Grand Theft Auto V Legacy",
+          "reviews": 1990556,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->below(insufficient_cores); gpu:meets(inferred_gpu_api)->estimated_below(shared_graphics_memory_estimate)"
+        }
+      ],
+      "P1": [
+        {
+          "appid": 12200,
+          "name": "Bully: Scholarship Edition",
+          "reviews": 36334,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "worth_trying->uncertain"
+        },
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(inferred_gpu_api)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 71340,
+          "name": "Sonic Generations Collection",
+          "reviews": 25232,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu+ram",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(shared_graphics_memory_estimate); ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 200260,
+          "name": "Batman: Arkham City - Game of the Year Edition",
+          "reviews": 68636,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 209000,
+          "name": "Batman™: Arkham Origins",
+          "reviews": 57263,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu_model_eval",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 242640,
+          "name": "Styx: Master of Shadows",
+          "reviews": 10590,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(inferred_gpu_api)->estimated_below(hardware_estimate)"
+        },
+        {
+          "appid": 244160,
+          "name": "Homeworld Remastered Collection",
+          "reviews": 12032,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 260230,
+          "name": "Valiant Hearts: The Great War™ / Soldats Inconnus : Mémoires de la Grande Guerre™",
+          "reviews": 26043,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 394510,
+          "name": "HELLDIVERS™ Dive Harder Edition",
+          "reviews": 31519,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "worth_trying->uncertain"
+        },
+        {
+          "appid": 462780,
+          "name": "Darksiders Warmastered Edition",
+          "reviews": 14257,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(shared_graphics_memory_estimate)"
+        },
+        {
+          "appid": 814370,
+          "name": "Monster Sanctuary",
+          "reviews": 11439,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 7860,
+          "name": "NecroVision",
+          "reviews": 1430,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu+ram",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative); ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+        },
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 200010,
+          "name": "Quantum Conundrum",
+          "reviews": 1764,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214730,
+          "name": "Space Rangers HD: A War Apart",
+          "reviews": 6666,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 215280,
+          "name": "Secret World Legends",
+          "reviews": 9060,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu+ram",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate); ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+        },
+        {
+          "appid": 215690,
+          "name": "Zeno Clash 2",
+          "reviews": 1371,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "recommended",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 258970,
+          "name": "Gauntlet™ Slayer Edition",
+          "reviews": 9887,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "worth_trying->uncertain"
+        },
+        {
+          "appid": 262120,
+          "name": "Toy Soldiers: Complete",
+          "reviews": 1213,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 276810,
+          "name": "Mordheim: City of the Damned",
+          "reviews": 8061,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(hardware_estimate)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331690,
+          "name": "Crossing Souls",
+          "reviews": 1480,
+          "before": "borderline",
+          "after": "below",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(hardware_estimate)->below(insufficient_clock_mhz); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 341000,
+          "name": "Mad Games Tycoon",
+          "reviews": 4397,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 345390,
+          "name": "King's Quest",
+          "reviews": 2877,
+          "before": "recommended",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 368860,
+          "name": "Garbage Day",
+          "reviews": 1125,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "worth_trying->uncertain"
+        },
+        {
+          "appid": 380150,
+          "name": "STASIS",
+          "reviews": 2218,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 381640,
+          "name": "Allods Online RU",
+          "reviews": 1667,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->estimated_below(hardware_estimate)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "n100": {
+      "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 264710,
+          "name": "Subnautica",
+          "reviews": 313707,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_cores)->borderline(legacy_cpu_clock_estimate)"
+        }
+      ],
+      "P1": [
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 200260,
+          "name": "Batman: Arkham City - Game of the Year Edition",
+          "reviews": 68636,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 209000,
+          "name": "Batman™: Arkham Origins",
+          "reviews": 57263,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu_model_eval",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 260230,
+          "name": "Valiant Hearts: The Great War™ / Soldats Inconnus : Mémoires de la Grande Guerre™",
+          "reviews": 26043,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 464920,
+          "name": "Surviving Mars",
+          "reviews": 26570,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:unknown(unresolved_alternative)->borderline(cpu_family_estimate)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 814370,
+          "name": "Monster Sanctuary",
+          "reviews": 11439,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 1466860,
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reviews": 80870,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 200010,
+          "name": "Quantum Conundrum",
+          "reviews": 1764,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 215280,
+          "name": "Secret World Legends",
+          "reviews": 9060,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu+ram",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate); ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+        },
+        {
+          "appid": 215470,
+          "name": "Primal Carnage",
+          "reviews": 5833,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 215690,
+          "name": "Zeno Clash 2",
+          "reviews": 1371,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 243950,
+          "name": "Divinity: Dragon Commander",
+          "reviews": 2379,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 243970,
+          "name": "Invisible, Inc.",
+          "reviews": 5607,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_cores)->borderline(legacy_cpu_clock_estimate)"
+        },
+        {
+          "appid": 254440,
+          "name": "Pool Nation",
+          "reviews": 2834,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_cores)->borderline(legacy_cpu_clock_estimate)"
+        },
+        {
+          "appid": 255070,
+          "name": "Abyss Odyssey",
+          "reviews": 2513,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(legacy_cpu_clock_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 262120,
+          "name": "Toy Soldiers: Complete",
+          "reviews": 1213,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 271240,
+          "name": "Offworld Trading Company",
+          "reviews": 5580,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:borderline(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331690,
+          "name": "Crossing Souls",
+          "reviews": 1480,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 335430,
+          "name": "Grimoire: Manastorm",
+          "reviews": 1017,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu",
+          "reason": "cpu:unknown(unresolved_alternative)->borderline(legacy_cpu_clock_estimate)"
+        },
+        {
+          "appid": 345390,
+          "name": "King's Quest",
+          "reviews": 2877,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 447150,
+          "name": "APE OUT",
+          "reviews": 3526,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 550840,
+          "name": "Fresh Body",
+          "reviews": 1301,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:unknown(unresolved_alternative)->unknown(unassessed_clock_threshold)"
+        },
+        {
+          "appid": 585710,
+          "name": "Blazing Beaks",
+          "reviews": 2505,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_cores)->borderline(legacy_cpu_clock_estimate)"
+        },
+        {
+          "appid": 609490,
+          "name": "Minit",
+          "reviews": 2617,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "worth_trying->uncertain"
+        },
+        {
+          "appid": 753590,
+          "name": "Hellbound",
+          "reviews": 1424,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "worth_trying->uncertain"
+        },
+        {
+          "appid": 802200,
+          "name": "Hellbound: Survival Mode",
+          "reviews": 1923,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "worth_trying->uncertain"
+        },
+        {
+          "appid": 995980,
+          "name": "Fae Tactics",
+          "reviews": 1573,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu",
+          "reason": "cpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
+        }
+      ]
+    },
+    "vega8": {
+      "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        }
+      ],
+      "P1": [
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(inferred_gpu_api)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 209000,
+          "name": "Batman™: Arkham Origins",
+          "reviews": 57263,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu_model_eval",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 493490,
+          "name": "City Car Driving",
+          "reviews": 30176,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 529340,
+          "name": "Victoria 3",
+          "reviews": 52618,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_instruction_set)->borderline(hardware_estimate); gpu:meets(listed_model)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 550650,
+          "name": "Black Squad",
+          "reviews": 81714,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 589360,
+          "name": "Ni no Kuni™ II: Revenant Kingdom",
+          "reviews": 10756,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "worth_trying->below_estimated"
+        },
+        {
+          "appid": 1466860,
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reviews": 80870,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 7860,
+          "name": "NecroVision",
+          "reviews": 1430,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu+ram",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative); ram:unknown(missing_or_conditional_ram_requirement)->meets(listed_ram)"
+        },
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214730,
+          "name": "Space Rangers HD: A War Apart",
+          "reviews": 6666,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214830,
+          "name": "Half Minute Hero: Super Mega Neo Climax Ultimate Boy",
+          "reviews": 1469,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 271240,
+          "name": "Offworld Trading Company",
+          "reviews": 5580,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 299460,
+          "name": "Woodle Tree Adventures",
+          "reviews": 5517,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 303610,
+          "name": "Suicide Guy",
+          "reviews": 2713,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 338390,
+          "name": "The Technomancer",
+          "reviews": 2867,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "worth_trying->below_estimated"
+        },
+        {
+          "appid": 341000,
+          "name": "Mad Games Tycoon",
+          "reviews": 4397,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 342940,
+          "name": "Project: Gorgon",
+          "reviews": 4730,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 363680,
+          "name": "Battlefleet Gothic: Armada",
+          "reviews": 5821,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "cpu+gpu",
+          "reason": "worth_trying->below_estimated"
+        },
+        {
+          "appid": 380150,
+          "name": "STASIS",
+          "reviews": 2218,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(shared_graphics_memory_estimate)->unknown(unresolved_alternative)"
+        }
+      ]
+    },
+    "gt8": {
+      "P0": [
+        {
+          "appid": 8870,
+          "name": "BioShock Infinite",
+          "reviews": 140682,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(listed_hardware_thresholds)->meets(hardware_estimate)"
+        }
+      ],
+      "P1": [
+        {
+          "appid": 47790,
+          "name": "Medal of Honor™",
+          "reviews": 10059,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 65930,
+          "name": "The Bureau: XCOM Declassified",
+          "reviews": 11786,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative); gpu:meets(inferred_gpu_api)->meets(hardware_estimate)"
+        },
+        {
+          "appid": 104900,
+          "name": "ORION: Prelude",
+          "reviews": 28485,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "reviews": 19288,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 270150,
+          "name": "RUNNING WITH RIFLES",
+          "reviews": 16127,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 314160,
+          "name": "Microsoft Flight Simulator X: Steam Edition",
+          "reviews": 25603,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 350640,
+          "name": "Sherlock Holmes: The Devil's Daughter",
+          "reviews": 13788,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 362680,
+          "name": "Fran Bow",
+          "reviews": 19016,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 423230,
+          "name": "Furi",
+          "reviews": 12204,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 493490,
+          "name": "City Car Driving",
+          "reviews": 30176,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 527230,
+          "name": "For The King",
+          "reviews": 41487,
+          "before": "recommended",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative); gpu:borderline(hardware_estimate)->meets(hardware_estimate)"
+        },
+        {
+          "appid": 529340,
+          "name": "Victoria 3",
+          "reviews": 52618,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_instruction_set)->borderline(hardware_estimate); gpu:borderline(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 550650,
+          "name": "Black Squad",
+          "reviews": 81714,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 1085510,
+          "name": "Garfield Kart - Furious Racing",
+          "reviews": 14489,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(no_shared_gaming_benchmark)"
+        },
+        {
+          "appid": 1466860,
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reviews": 80870,
+          "before": "recommended",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        }
+      ],
+      "P2": [
+        {
+          "appid": 10270,
+          "name": "Disciples III: Reincarnation",
+          "reviews": 1735,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 102600,
+          "name": "Orcs Must Die!",
+          "reviews": 8189,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214360,
+          "name": "Tower Wars",
+          "reviews": 1751,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214730,
+          "name": "Space Rangers HD: A War Apart",
+          "reviews": 6666,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 214830,
+          "name": "Half Minute Hero: Super Mega Neo Climax Ultimate Boy",
+          "reviews": 1469,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 232790,
+          "name": "Broken Age",
+          "reviews": 7988,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 252350,
+          "name": "Double Dragon: Neon",
+          "reviews": 2477,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "gpu:meets(hardware_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 255390,
+          "name": "Max: The Curse of Brotherhood",
+          "reviews": 1569,
+          "before": "recommended",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 271240,
+          "name": "Offworld Trading Company",
+          "reviews": 5580,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative); gpu:borderline(hardware_estimate)->meets(hardware_estimate)"
+        },
+        {
+          "appid": 285800,
+          "name": "Braveland",
+          "reviews": 3132,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 289950,
+          "name": "Construction Simulator 2015",
+          "reviews": 6771,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 296770,
+          "name": "Real Boxing™",
+          "reviews": 1409,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 299460,
+          "name": "Woodle Tree Adventures",
+          "reviews": 5517,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 301320,
+          "name": "NoLimits 2 Roller Coaster Simulation",
+          "reviews": 1550,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->meets(inferred_legacy_directx_runtime)"
+        },
+        {
+          "appid": 303610,
+          "name": "Suicide Guy",
+          "reviews": 2713,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 307670,
+          "name": "Hard West",
+          "reviews": 4763,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 310370,
+          "name": "The Way of Life Free Edition",
+          "reviews": 6226,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 331480,
+          "name": "Pinstripe",
+          "reviews": 1993,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_video_memory)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 341000,
+          "name": "Mad Games Tycoon",
+          "reviews": 4397,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 342940,
+          "name": "Project: Gorgon",
+          "reviews": 4730,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(cpu_family_estimate)->unknown(unresolved_alternative); gpu:borderline(hardware_estimate)->meets(hardware_estimate)"
+        },
+        {
+          "appid": 384110,
+          "name": "Pathologic Classic HD",
+          "reviews": 4064,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_clock_threshold)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 388210,
+          "name": "Day of the Tentacle Remastered",
+          "reviews": 4437,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 400240,
+          "name": "The Deer",
+          "reviews": 2243,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu+gpu",
+          "reason": "cpu:meets(listed_hardware_thresholds)->unknown(unresolved_alternative)"
+        },
+        {
+          "appid": 451760,
+          "name": "Highway Blossoms",
+          "reviews": 2613,
+          "before": "borderline",
+          "after": "unknown",
+          "changedComponent": "cpu",
+          "reason": "worth_trying->uncertain"
+        },
+        {
+          "appid": 541670,
+          "name": "Disney Infinity 3.0: Gold Edition",
+          "reviews": 1246,
+          "before": "borderline",
+          "after": "estimated",
+          "changedComponent": "gpu",
+          "reason": "gpu:meets(listed_hardware_thresholds)->borderline(hardware_estimate)"
+        }
+      ]
+    }
+  },
+  "hd4P1BelowToBorderline": [],
+  "remainingUnresolvedCausesXe": {
+    "P0": [
+      [
+        "incomplete:uncertain",
+        18
+      ],
+      [
+        "gpu:unresolved_alternative",
+        17
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        4
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        3
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        2
+      ],
+      [
+        "gpu:unassessed_directx_runtime",
+        1
+      ],
+      [
+        "cpu:unresolved_alternative",
+        1
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        1
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement+extra_hardware_conditions",
+        1
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        1
+      ],
+      [
+        "extra_hardware_conditions",
+        1
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        1
+      ]
+    ],
+    "P1": [
+      [
+        "gpu:unresolved_alternative",
+        191
+      ],
+      [
+        "incomplete:uncertain",
+        136
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        38
+      ],
+      [
+        "cpu:unresolved_alternative",
+        36
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        32
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        29
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        16
+      ],
+      [
+        "gpu:unresolved_alternative+extra_hardware_conditions",
+        11
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement",
+        7
+      ],
+      [
+        "extra_hardware_conditions",
+        7
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        7
+      ],
+      [
+        "gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        6
+      ],
+      [
+        "gpu:no_shared_gaming_benchmark",
+        5
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement+extra_hardware_conditions",
+        4
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        4
+      ]
+    ],
+    "P2": [
+      [
+        "gpu:unresolved_alternative",
+        903
+      ],
+      [
+        "incomplete:uncertain",
+        491
+      ],
+      [
+        "cpu:unbounded_cpu_family",
+        207
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative",
+        201
+      ],
+      [
+        "cpu:unassessed_clock_threshold",
+        182
+      ],
+      [
+        "cpu:unresolved_alternative",
+        136
+      ],
+      [
+        "cpu:unbounded_cpu_family+gpu:unresolved_alternative",
+        103
+      ],
+      [
+        "cpu:unassessed_clock_threshold+gpu:unresolved_alternative",
+        56
+      ],
+      [
+        "cpu:no_shared_gaming_benchmark",
+        53
+      ],
+      [
+        "cpu:unresolved_alternative+gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        51
+      ],
+      [
+        "ram:missing_or_conditional_ram_requirement",
+        38
+      ],
+      [
+        "gpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        31
+      ],
+      [
+        "gpu:unresolved_alternative+extra_hardware_conditions",
+        27
+      ],
+      [
+        "cpu:unresolved_alternative+ram:missing_or_conditional_ram_requirement",
+        21
+      ],
+      [
+        "gpu:unassessed_gpu_directx_api",
+        19
+      ]
+    ]
+  }
+}

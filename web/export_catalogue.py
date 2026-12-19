@@ -15,6 +15,7 @@ from uuid import uuid4
 from steam_pipeline.inputs import sha256
 
 SCHEMA = Path(__file__).with_name("schema.sql")
+CLASSIFICATIONS_FILE = Path(__file__).with_name("catalogue-classifications.json")
 POOL_SIZE = 24
 BUDGETS = {"any": None, "free": 0, "5": 500, "10": 1000, "20": 2000, "unknown": None}
 TABLES = ("titles", "pools", "measurements", "profile_matches", "catalogue")
@@ -203,6 +204,54 @@ def build(source, dest, revision, mode, expanded_file=None, complete=False, comp
         identifiers = {row[0] for row in dest.execute("SELECT appid FROM titles")}
         dest.executemany("INSERT INTO publisher_minimum VALUES (?, ?, ?, ?)", (row for row in rows if row[0] in identifiers))
         source.row_factory = previous
+    if mode == "private" and CLASSIFICATIONS_FILE.exists():
+        dest.execute("""CREATE TABLE catalogue_classifications (
+            appid INTEGER PRIMARY KEY REFERENCES titles(appid),
+            classification TEXT NOT NULL,
+            steam_type TEXT,
+            parent_appid INTEGER,
+            exclude_from_recommendations INTEGER NOT NULL CHECK (exclude_from_recommendations IN (0, 1)),
+            source_type TEXT NOT NULL,
+            source_url TEXT NOT NULL,
+            retrieved_at TEXT NOT NULL,
+            evidence_note TEXT NOT NULL
+        )""")
+        payload = json.loads(CLASSIFICATIONS_FILE.read_text(encoding="utf-8"))
+        identifiers = {row[0] for row in dest.execute("SELECT appid FROM titles")}
+        dest.executemany(
+            "INSERT INTO catalogue_classifications VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                (
+                    entry["appid"], entry["classification"], entry.get("steam_type"),
+                    entry.get("parent_appid"), int(bool(entry.get("exclude_from_recommendations"))),
+                    entry["source_type"], entry["source_url"], entry["retrieved_at"], entry["evidence_note"],
+                )
+                for entry in payload.get("entries", [])
+                if entry["appid"] in identifiers
+            ),
+        )
+    if mode == "private" and source.execute("SELECT 1 FROM sqlite_schema WHERE name='external_provenance'").fetchone():
+        dest.execute("""CREATE TABLE external_provenance (
+            appid INTEGER NOT NULL REFERENCES titles(appid),
+            platform TEXT NOT NULL,
+            tier TEXT NOT NULL,
+            edition TEXT NOT NULL,
+            evidence_category TEXT NOT NULL,
+            source_id TEXT NOT NULL,
+            source_name TEXT NOT NULL,
+            source_url TEXT NOT NULL,
+            retrieved_at TEXT NOT NULL,
+            confidence TEXT NOT NULL,
+            apply_mode TEXT NOT NULL,
+            reason TEXT NOT NULL,
+            PRIMARY KEY (appid, platform, tier)
+        )""")
+        identifiers = {row[0] for row in dest.execute("SELECT appid FROM titles")}
+        prov_rows = source.execute("SELECT * FROM external_provenance")
+        dest.executemany(
+            "INSERT INTO external_provenance VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (row for row in prov_rows if row[0] in identifiers),
+        )
     dest.execute("INSERT INTO catalogue VALUES (1, ?, ?, ?)", (
         revision, mode, json.dumps(sorted(genre_set, key=str.casefold)),
     ))

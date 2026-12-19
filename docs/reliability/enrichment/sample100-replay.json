@@ -11,33 +11,54 @@
   "sampleSize": 100,
   "evaluatedCount": 100,
   "missingAppIds": [],
-  "noRequirementsAppIds": [
-    10190
+  "excludedNonGameCount": 1,
+  "excludedNonGameEntries": [
+    {
+      "appid": 10190,
+      "classification": "dlc_or_redirect_alias",
+      "parent_appid": 10180,
+      "source_url": "https://store.steampowered.com/api/appdetails?appids=10190&l=english",
+      "retrieved_at": "2026-12-19T04:09:15Z"
+    }
   ],
-  "dlcExclusionsNote": "Zero sample AppIDs are tagged DLC in catalogue preferences; no-requirements entries are listed separately in noRequirementsAppIds and excluded from compatibility recoveries.",
-  "beforeVerdictCounts": {
+  "standaloneEvaluatedCount": 99,
+  "beforeVerdictCountsAll": {
     "recommended": 0,
     "borderline": 0,
     "unknown": 100,
     "estimated": 0,
     "below": 0
   },
-  "afterVerdictCounts": {
+  "afterVerdictCountsAll": {
     "recommended": 0,
-    "borderline": 4,
-    "unknown": 87,
-    "estimated": 9,
+    "borderline": 5,
+    "unknown": 82,
+    "estimated": 13,
     "below": 0
   },
-  "transitionCounts": {
-    "unknown->unknown": 87,
-    "unknown->borderline": 4,
-    "unknown->estimated": 9
+  "afterVerdictCountsStandalone": {
+    "recommended": 0,
+    "borderline": 5,
+    "unknown": 81,
+    "estimated": 13,
+    "below": 0
+  },
+  "transitionCountsAll": {
+    "unknown->unknown": 82,
+    "unknown->borderline": 5,
+    "unknown->estimated": 13
+  },
+  "transitionCountsStandalone": {
+    "unknown->unknown": 81,
+    "unknown->borderline": 5,
+    "unknown->estimated": 13
   },
   "entries": [
     {
       "appid": 730,
       "reviews": 8815087,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "cpu",
@@ -46,6 +67,8 @@
     {
       "appid": 570,
       "reviews": 2844911,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "borderline",
       "changedComponent": "gpu_model_eval",
@@ -54,14 +77,18 @@
     {
       "appid": 271590,
       "reviews": 1990556,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
-      "after": "unknown",
+      "after": "borderline",
       "changedComponent": "cpu+gpu",
-      "reason": "cpu:unresolved_alternative"
+      "reason": "cpu:meets(legacy_cpu_clock_estimate)->borderline(hardware_estimate); gpu:meets(shared_graphics_memory_estimate)->borderline(hardware_estimate)"
     },
     {
       "appid": 252490,
       "reviews": 1187798,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
       "changedComponent": "gpu_model_eval",
@@ -70,6 +97,8 @@
     {
       "appid": 440,
       "reviews": 1161472,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -78,6 +107,8 @@
     {
       "appid": 550,
       "reviews": 963983,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -86,6 +117,8 @@
     {
       "appid": 1086940,
       "reviews": 760662,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
       "changedComponent": "gpu",
@@ -94,6 +127,8 @@
     {
       "appid": 236390,
       "reviews": 757086,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu",
@@ -102,6 +137,8 @@
     {
       "appid": 1938090,
       "reviews": 714114,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
       "changedComponent": "gpu_model_eval",
@@ -110,6 +147,8 @@
     {
       "appid": 945360,
       "reviews": 700785,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "borderline",
       "changedComponent": "cpu_model_eval",
@@ -118,6 +157,8 @@
     {
       "appid": 230410,
       "reviews": 626503,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "cpu+gpu",
@@ -126,6 +167,8 @@
     {
       "appid": 252950,
       "reviews": 583220,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
       "changedComponent": "gpu",
@@ -134,6 +177,8 @@
     {
       "appid": 304930,
       "reviews": 555368,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -142,6 +187,8 @@
     {
       "appid": 1966720,
       "reviews": 487160,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
       "changedComponent": "cpu+gpu",
@@ -150,6 +197,8 @@
     {
       "appid": 1097150,
       "reviews": 473743,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -158,6 +207,8 @@
     {
       "appid": 291550,
       "reviews": 386456,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -166,14 +217,18 @@
     {
       "appid": 108600,
       "reviews": 377063,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
-      "changedComponent": "none",
+      "changedComponent": "gpu+source",
       "reason": "uncertain"
     },
     {
       "appid": 20920,
       "reviews": 87064,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "ram",
@@ -182,6 +237,8 @@
     {
       "appid": 1366540,
       "reviews": 85088,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -190,6 +247,8 @@
     {
       "appid": 714010,
       "reviews": 84332,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -198,6 +257,8 @@
     {
       "appid": 20900,
       "reviews": 82704,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "cpu+ram",
@@ -206,6 +267,8 @@
     {
       "appid": 815370,
       "reviews": 80604,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
       "changedComponent": "gpu",
@@ -214,6 +277,8 @@
     {
       "appid": 206440,
       "reviews": 80261,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -222,6 +287,8 @@
     {
       "appid": 2001120,
       "reviews": 80229,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -230,6 +297,8 @@
     {
       "appid": 1454400,
       "reviews": 79892,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -238,6 +307,8 @@
     {
       "appid": 1113000,
       "reviews": 78346,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "borderline",
       "changedComponent": "cpu+gpu",
@@ -246,14 +317,18 @@
     {
       "appid": 1888160,
       "reviews": 77042,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
-      "after": "unknown",
-      "changedComponent": "cpu",
-      "reason": "gpu:unresolved_alternative"
+      "after": "estimated",
+      "changedComponent": "cpu+gpu",
+      "reason": "cpu:unknown(unresolved_alternative)->borderline(hardware_estimate); gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
     },
     {
       "appid": 397900,
       "reviews": 76772,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -262,6 +337,8 @@
     {
       "appid": 602960,
       "reviews": 75334,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu",
@@ -270,6 +347,8 @@
     {
       "appid": 787860,
       "reviews": 74620,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -278,6 +357,8 @@
     {
       "appid": 620980,
       "reviews": 74612,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -286,6 +367,8 @@
     {
       "appid": 588430,
       "reviews": 74448,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "cpu",
@@ -294,6 +377,8 @@
     {
       "appid": 223710,
       "reviews": 74408,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -302,6 +387,8 @@
     {
       "appid": 224260,
       "reviews": 74253,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -310,6 +397,8 @@
     {
       "appid": 657200,
       "reviews": 36526,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -318,6 +407,8 @@
     {
       "appid": 334230,
       "reviews": 36409,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -326,6 +417,8 @@
     {
       "appid": 8500,
       "reviews": 36388,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -334,6 +427,8 @@
     {
       "appid": 265630,
       "reviews": 36262,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -342,6 +437,8 @@
     {
       "appid": 704850,
       "reviews": 35807,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -350,6 +447,8 @@
     {
       "appid": 239820,
       "reviews": 35783,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -358,6 +457,8 @@
     {
       "appid": 250320,
       "reviews": 35678,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu+extra_conditions",
@@ -366,6 +467,8 @@
     {
       "appid": 475150,
       "reviews": 35521,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -374,6 +477,8 @@
     {
       "appid": 40800,
       "reviews": 35494,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -382,6 +487,8 @@
     {
       "appid": 1296830,
       "reviews": 35424,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -390,6 +497,8 @@
     {
       "appid": 1135690,
       "reviews": 35301,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -398,6 +507,8 @@
     {
       "appid": 992300,
       "reviews": 35117,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -406,6 +517,8 @@
     {
       "appid": 1241100,
       "reviews": 35069,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -414,14 +527,18 @@
     {
       "appid": 485510,
       "reviews": 34892,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
-      "after": "unknown",
-      "changedComponent": "none",
-      "reason": "gpu:unresolved_alternative"
+      "after": "estimated",
+      "changedComponent": "gpu",
+      "reason": "gpu:unknown(unresolved_alternative)->estimated_below(hardware_estimate)"
     },
     {
       "appid": 10190,
       "reviews": 34872,
+      "classification": "dlc_or_redirect_alias",
+      "excludedFromRecommendations": true,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -430,14 +547,18 @@
     {
       "appid": 2679460,
       "reviews": 34840,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
-      "after": "unknown",
-      "changedComponent": "none",
-      "reason": "gpu:unresolved_alternative; extra_hardware_conditions"
+      "after": "estimated",
+      "changedComponent": "gpu",
+      "reason": "gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
     },
     {
       "appid": 1703340,
       "reviews": 34679,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu",
@@ -446,6 +567,8 @@
     {
       "appid": 1102190,
       "reviews": 21868,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -454,6 +577,8 @@
     {
       "appid": 1022450,
       "reviews": 21854,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -462,6 +587,8 @@
     {
       "appid": 2066020,
       "reviews": 21828,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -470,6 +597,8 @@
     {
       "appid": 1227890,
       "reviews": 21799,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -478,6 +607,8 @@
     {
       "appid": 1158160,
       "reviews": 21728,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -486,6 +617,8 @@
     {
       "appid": 1476970,
       "reviews": 21716,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -494,6 +627,8 @@
     {
       "appid": 374040,
       "reviews": 21686,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu",
@@ -502,6 +637,8 @@
     {
       "appid": 35720,
       "reviews": 21679,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "cpu",
@@ -510,6 +647,8 @@
     {
       "appid": 1284210,
       "reviews": 21543,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "cpu",
@@ -518,14 +657,18 @@
     {
       "appid": 1940340,
       "reviews": 21539,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
-      "after": "unknown",
+      "after": "estimated",
       "changedComponent": "cpu+gpu",
-      "reason": "cpu:unresolved_alternative"
+      "reason": "cpu:unknown(unresolved_alternative)->borderline(hardware_estimate); gpu:unknown(unresolved_alternative)->borderline(hardware_estimate)"
     },
     {
       "appid": 1569040,
       "reviews": 21460,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu",
@@ -534,6 +677,8 @@
     {
       "appid": 630,
       "reviews": 21274,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "borderline",
       "changedComponent": "ram",
@@ -542,6 +687,8 @@
     {
       "appid": 774181,
       "reviews": 21213,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -550,6 +697,8 @@
     {
       "appid": 412830,
       "reviews": 21078,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -558,6 +707,8 @@
     {
       "appid": 1291340,
       "reviews": 21028,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -566,6 +717,8 @@
     {
       "appid": 24200,
       "reviews": 21016,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -574,6 +727,8 @@
     {
       "appid": 212500,
       "reviews": 20995,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu",
@@ -582,6 +737,8 @@
     {
       "appid": 39510,
       "reviews": 15507,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -590,6 +747,8 @@
     {
       "appid": 38410,
       "reviews": 15434,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -598,6 +757,8 @@
     {
       "appid": 428690,
       "reviews": 15415,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -606,6 +767,8 @@
     {
       "appid": 282440,
       "reviews": 15377,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -614,14 +777,18 @@
     {
       "appid": 1238820,
       "reviews": 15360,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
-      "changedComponent": "none",
+      "changedComponent": "gpu",
       "reason": "uncertain"
     },
     {
       "appid": 35700,
       "reviews": 15345,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "cpu+gpu",
@@ -630,6 +797,8 @@
     {
       "appid": 738520,
       "reviews": 15320,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
       "changedComponent": "cpu",
@@ -638,6 +807,8 @@
     {
       "appid": 332310,
       "reviews": 15303,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -646,6 +817,8 @@
     {
       "appid": 1233570,
       "reviews": 15297,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
       "changedComponent": "gpu+cpu_model_eval",
@@ -654,6 +827,8 @@
     {
       "appid": 1239690,
       "reviews": 15207,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -662,6 +837,8 @@
     {
       "appid": 812810,
       "reviews": 15196,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -670,6 +847,8 @@
     {
       "appid": 1275670,
       "reviews": 15157,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -678,6 +857,8 @@
     {
       "appid": 1850740,
       "reviews": 15151,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -686,6 +867,8 @@
     {
       "appid": 872410,
       "reviews": 15111,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -694,6 +877,8 @@
     {
       "appid": 451340,
       "reviews": 15071,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -702,6 +887,8 @@
     {
       "appid": 356670,
       "reviews": 14998,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -710,6 +897,8 @@
     {
       "appid": 792300,
       "reviews": 11355,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu",
@@ -718,6 +907,8 @@
     {
       "appid": 239200,
       "reviews": 11343,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "cpu+gpu",
@@ -726,6 +917,8 @@
     {
       "appid": 398710,
       "reviews": 11336,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -734,6 +927,8 @@
     {
       "appid": 286940,
       "reviews": 11316,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -742,6 +937,8 @@
     {
       "appid": 2291760,
       "reviews": 11314,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -750,6 +947,8 @@
     {
       "appid": 792220,
       "reviews": 11302,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -758,6 +957,8 @@
     {
       "appid": 732430,
       "reviews": 11267,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "gpu",
@@ -766,6 +967,8 @@
     {
       "appid": 914800,
       "reviews": 11267,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -774,6 +977,8 @@
     {
       "appid": 39120,
       "reviews": 11243,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -782,14 +987,18 @@
     {
       "appid": 2163330,
       "reviews": 11213,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "estimated",
-      "changedComponent": "gpu",
+      "changedComponent": "cpu+gpu",
       "reason": "gpu:unknown(unresolved_alternative)->estimated_below(hardware_estimate)"
     },
     {
       "appid": 4570,
       "reviews": 11206,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -798,6 +1007,8 @@
     {
       "appid": 427100,
       "reviews": 11185,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -806,6 +1017,8 @@
     {
       "appid": 232770,
       "reviews": 11023,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -814,6 +1027,8 @@
     {
       "appid": 396750,
       "reviews": 11020,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -822,6 +1037,8 @@
     {
       "appid": 469820,
       "reviews": 11004,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",
@@ -830,6 +1047,8 @@
     {
       "appid": 2064650,
       "reviews": 10970,
+      "classification": "standalone_game",
+      "excludedFromRecommendations": false,
       "before": "unknown",
       "after": "unknown",
       "changedComponent": "none",

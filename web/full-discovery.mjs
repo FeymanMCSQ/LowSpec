@@ -10,11 +10,12 @@ export async function discoveryFeatures(db) {
   const cached = schemas.get(db);
   if (cached) return cached;
   const query = Promise.resolve().then(() => db.prepare(`SELECT name FROM sqlite_master
-    WHERE type='table' AND name IN ('discovery_titles', 'publisher_minimum', 'discovery_genre_cards')`).all())
+    WHERE type='table' AND name IN ('discovery_titles', 'publisher_minimum', 'discovery_genre_cards', 'catalogue_classifications')`).all())
     .then(({ results }) => ({
       complete: results.some(({ name }) => name === "discovery_titles"),
       publisherText: results.some(({ name }) => name === "publisher_minimum"),
       indexedGenres: results.some(({ name }) => name === "discovery_genre_cards"),
+      classifications: results.some(({ name }) => name === "catalogue_classifications"),
     }));
   schemas.set(db, query);
   try {
@@ -70,7 +71,7 @@ function ordering(config, hardware) {
   };
 }
 
-const selectPage = (genreBit, plan, { hasGenre, hasTitle }) => `
+const selectPage = (genreBit, plan, { hasGenre, hasTitle, hasClassifications = false }) => `
 WITH input AS (
   SELECT ? AS cpu, ? AS gpu, ? AS ram_mib, ? AS genre, ? AS budget, ? AS cap,
     ? AS requested_view, ? AS requested_page, ? AS fallback, CAST(? AS INTEGER) AS page_size, ? AS title
@@ -88,12 +89,18 @@ WITH input AS (
 ), filtered AS MATERIALIZED (
   SELECT base.*,
     CASE requested_view
-      WHEN 'all' THEN 1 WHEN 'best' THEN actionable OR grade = 3 WHEN 'actionable' THEN actionable
-      WHEN 'tested' THEN grade = 0 WHEN 'minimum' THEN grade = 1 WHEN 'likely' THEN grade = 2
-      WHEN 'borderline' THEN grade = 3 WHEN 'unknown' THEN grade = 4 WHEN 'estimated' THEN grade = 5
+      WHEN 'all' THEN 1
+      WHEN 'best' THEN (actionable OR grade = 3) AND NOT excluded_non_game
+      WHEN 'actionable' THEN actionable AND NOT excluded_non_game
+      WHEN 'tested' THEN grade = 0 AND NOT excluded_non_game
+      WHEN 'minimum' THEN grade = 1 AND NOT excluded_non_game
+      WHEN 'likely' THEN grade = 2 AND NOT excluded_non_game
+      WHEN 'borderline' THEN grade = 3 AND NOT excluded_non_game
+      WHEN 'unknown' THEN grade = 4 WHEN 'estimated' THEN grade = 5
       WHEN 'below' THEN grade = 6 ELSE 0 END AS matches_view
   FROM (
     SELECT d.appid, d.position, grades.rank, m.observation, i.requested_view${plan.fields},
+      ${hasClassifications && !hasTitle ? "coalesce(cc.exclude_from_recommendations, 0)" : "0"} AS excluded_non_game,
       ${hasTitle ? "CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END" : "1"} AS exact_match,
       CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN 0 ELSE grades.rank / 10 END AS grade,
       CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN m.measured_actionable
@@ -102,14 +109,17 @@ WITH input AS (
     ${plan.join}
     CROSS JOIN input i
     LEFT JOIN measured m ON m.appid = d.appid
+    ${hasClassifications && !hasTitle ? "LEFT JOIN catalogue_classifications cc ON cc.appid = d.appid" : ""}
     WHERE ${genrePredicate(genreBit, hasGenre)} ${plan.dates}
       AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
       ${hasTitle ? "AND (instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)" : ""}
   ) base
 ), totals AS (
-  SELECT count(*) AS total, count(*) FILTER (WHERE actionable) AS actionable,
-    count(*) FILTER (WHERE grade = 0) AS tested, count(*) FILTER (WHERE grade = 1) AS minimum,
-    count(*) FILTER (WHERE grade = 2) AS likely, count(*) FILTER (WHERE grade = 3) AS borderline,
+  SELECT count(*) AS total, count(*) FILTER (WHERE actionable AND NOT excluded_non_game) AS actionable,
+    count(*) FILTER (WHERE grade = 0 AND NOT excluded_non_game) AS tested,
+    count(*) FILTER (WHERE grade = 1 AND NOT excluded_non_game) AS minimum,
+    count(*) FILTER (WHERE grade = 2 AND NOT excluded_non_game) AS likely,
+    count(*) FILTER (WHERE grade = 3 AND NOT excluded_non_game) AS borderline,
     count(*) FILTER (WHERE grade = 4) AS unknown, count(*) FILTER (WHERE grade = 5) AS estimated,
     count(*) FILTER (WHERE grade = 6) AS below, count(*) FILTER (WHERE matches_view) AS matched
   FROM filtered
@@ -236,10 +246,12 @@ export async function browseCatalogue(db, config, genreBit, size = PAGE_SIZE) {
 
 export async function searchCatalogue(db, info, config, genreBit, size = PAGE_SIZE) {
   const assess = assessmentFor(config);
-  const grades = await groupGrades(db, info, config, assess);
+  const [grades, features] = await Promise.all([groupGrades(db, info, config, assess), discoveryFeatures(db)]);
   const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
   const plan = ordering(config, true);
-  const { results } = await db.prepare(selectPage(genreBit, plan, { hasGenre: Boolean(genre), hasTitle: Boolean(title) })).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
+  const { results } = await db.prepare(selectPage(genreBit, plan, {
+    hasGenre: Boolean(genre), hasTitle: Boolean(title), hasClassifications: features.classifications,
+  })).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
     view, page, Number(browseFallback), size, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : []), ...plan.args).all();
   const summary = results[0];
   return {
