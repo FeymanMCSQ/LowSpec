@@ -1,6 +1,6 @@
 {
   "max_alerts_per_run": 8,
-  "max_age_hours": 24,
+  "max_age_hours": 72,
   "reddit_subreddits": [
     "lowendgaming",
     "Steam",

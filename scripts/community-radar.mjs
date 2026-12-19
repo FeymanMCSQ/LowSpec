@@ -73,7 +73,7 @@ export function evaluateMatch(item, config) {
   // For r/lowendgaming, any game recommendation or "can I run" question is high intent.
   const isLowEndSub = item.source === "reddit" && /^lowendgaming$/i.test(item.sub || "");
   const hasStrongCanRun =
-    /\b(can (my |this |an? )?(laptop|pc|computer|intel|ryzen|vega|iris|uhd|hd|4gb|8gb)[^.?!]{0,40}\brun\b|what\s+(?:\w+\s+){0,2}games\s+can\b|will\s+(?:my|this|it)[^.?!]{0,30}\brun\b|can you run it|games\s+(?:that\s+)?(?:can\s+)?run\s+on\b|games\s+for\s+(?:4gb|8gb|low|intel|vega|iris|potato|integrated|bad\s+laptop))/i.test(
+    /\b(can\s+i\s+run\b|can (my |this |an? )?(laptop|pc|computer|intel|ryzen|vega|iris|uhd|hd|4gb|8gb)[^.?!]{0,40}\brun\b|what\s+(?:\w+\s+){0,2}games\s+can\b|will\s+(?:my|this|it)[^.?!]{0,30}\brun\b|can you run it|games\s+(?:that\s+)?(?:can\s+)?run\s+on\b|games\s+for\s+(?:4gb|8gb|low|intel|vega|iris|potato|integrated|bad\s+laptop))/i.test(
       fullText
     );
   const hasGameWord = /\b(game|games|gaming|steam|fps|play|playable|run)\b/i.test(fullText);
@@ -184,13 +184,36 @@ async function collectAll(config) {
 
   const ua = "LowSpecRadar/1.0 (+https://lowspecgames.com)";
 
-  // 1. Reddit RSS
+  // 1. Reddit via Arctic Shift public API (avoids Reddit HTTP 429 on GitHub Actions IPs)
   for (const sub of config.reddit_subreddits || []) {
     try {
-      const xml = await fetchWithTimeout(`https://www.reddit.com/r/${encodeURIComponent(sub)}/new/.rss?limit=25`, {
-        "User-Agent": ua,
-      });
-      items.push(...parseAtomFeed(xml, { source: "reddit", sub }));
+      const raw = await fetchWithTimeout(
+        `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${encodeURIComponent(
+          sub
+        )}&limit=25&sort=desc`,
+        { "User-Agent": ua }
+      );
+      const parsed = JSON.parse(raw);
+      const rows = Array.isArray(parsed?.data) ? parsed.data : [];
+      for (const post of rows) {
+        const title = decodeHtmlEntities(post.title || "");
+        if (!title || /^\[?\s*(removed|deleted)/i.test(title)) continue;
+        const body = decodeHtmlEntities(post.selftext || "");
+        if (/^\[?(removed|deleted)\]?$/i.test(body)) continue;
+        const permalink = post.permalink
+          ? `https://www.reddit.com${post.permalink}`
+          : post.url || "";
+        if (!permalink) continue;
+        items.push({
+          id: `reddit:${post.id || permalink}`,
+          source: "reddit",
+          sub: post.subreddit || sub,
+          title,
+          url: permalink,
+          snippet: body.slice(0, 320),
+          timestamp: (post.created_utc || 0) * 1000 || Date.now(),
+        });
+      }
     } catch (err) {
       errors.push(`reddit:r/${sub} -> ${err.message}`);
     }
