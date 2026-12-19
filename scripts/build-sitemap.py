@@ -47,18 +47,30 @@ def main():
                 (args.limit,),
             ).fetchall()
 
+    public_dir = args.output.parent
+    guide_paths = sorted(
+        f"/{p.parent.relative_to(public_dir).as_posix()}/"
+        for folder in ("games-for", "alternatives")
+        for p in (public_dir / folder).glob("*/index.html")
+        if (public_dir / folder).exists()
+    )
+
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         f"  <url><loc>{SITE_ORIGIN}/</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>",
     ]
+    for gpath in guide_paths:
+        lines.append(
+            f"  <url><loc>{SITE_ORIGIN}{gpath}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>"
+        )
     for (appid,) in rows:
         lines.append(
             f"  <url><loc>{SITE_ORIGIN}/game/{appid}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>"
         )
     lines.append("</urlset>")
     args.output.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {args.output} with {len(rows) + 1} URLs.")
+    print(f"Wrote {args.output} with {1 + len(guide_paths) + len(rows)} URLs ({len(guide_paths)} guide pages + {len(rows)} games).")
 
 
 if __name__ == "__main__":

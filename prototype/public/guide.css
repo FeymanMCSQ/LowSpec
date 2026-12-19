@@ -1,0 +1,259 @@
+.guide-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.guide-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--muted, #b5a7c8);
+  margin-bottom: 1rem;
+}
+
+.guide-breadcrumb a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-hero {
+  background: var(--surface, #241b2f);
+  border: 1px solid var(--border, #3c2f4f);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.guide-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.18;
+}
+
+.guide-summary {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text, #f3eef9);
+  margin: 0 0 1.25rem;
+}
+
+.guide-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.guide-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border, #3c2f4f);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.guide-stat strong {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--accent, #ff8f70);
+}
+
+.guide-stat span {
+  font-size: 0.82rem;
+  color: var(--muted, #b5a7c8);
+}
+
+.guide-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.guide-section {
+  margin: 2rem 0;
+}
+
+.guide-section h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.guide-section p,
+.guide-section li {
+  line-height: 1.6;
+  color: var(--text, #ece6f5);
+}
+
+.guide-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.guide-box {
+  background: var(--surface, #241b2f);
+  border: 1px solid var(--border, #3c2f4f);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+}
+
+.guide-box h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.guide-box ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.guide-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface, #241b2f);
+  border: 1px solid var(--border, #3c2f4f);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.guide-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #ff8f70);
+}
+
+.guide-card img {
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  display: block;
+  background: #17111f;
+}
+
+.guide-card-body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.guide-card-body h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.guide-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted, #b5a7c8);
+}
+
+.guide-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 226, 179, 0.35);
+  color: #9ff0c8;
+  background: rgba(125, 226, 179, 0.1);
+}
+
+.guide-badge.worth {
+  border-color: rgba(255, 206, 120, 0.4);
+  color: #ffd992;
+  background: rgba(255, 206, 120, 0.1);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface, #241b2f);
+  border: 1px solid var(--border, #3c2f4f);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border, #3c2f4f);
+  font-size: 0.92rem;
+}
+
+.guide-table th {
+  color: var(--muted, #b5a7c8);
+  font-weight: 600;
+}
+
+.guide-faq details {
+  background: var(--surface, #241b2f);
+  border: 1px solid var(--border, #3c2f4f);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.65rem;
+}
+
+.guide-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.guide-faq p {
+  margin: 0.65rem 0 0;
+  color: var(--muted, #cbc0db);
+}
+
+.guide-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.guide-related a {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border, #3c2f4f);
+  background: var(--surface, #241b2f);
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.guide-related a:hover {
+  border-color: var(--accent, #ff8f70);
+}
+
+.footer-guides {
+  font-size: 0.85rem;
+  color: var(--muted, #b5a7c8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.footer-guides a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

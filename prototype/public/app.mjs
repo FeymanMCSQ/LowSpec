@@ -1,4 +1,5 @@
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
+import { initAnalytics, trackEvent } from "./analytics.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { collectGameCsv, collectGameJson, copyText, formatDiscordCatalogue, saveCsv, saveJson, wireHardwareExports } from "./exports.mjs";
 import {
@@ -134,6 +135,7 @@ async function runExport(format) {
     request.signal.throwIfAborted();
     if (format === "csv") saveCsv(output.parts, "lowspec-games.csv");
     else saveJson(output.payload, "lowspec-games.json");
+    trackEvent("export_used", { format, rows: output.rows });
     status.textContent = `Exported ${number.format(output.rows)} ${output.rows === 1 ? "game" : "games"} as ${upper}.`;
   } catch (error) {
     status.textContent = request.signal.aborted ? "Export cancelled." : error.message;
@@ -153,6 +155,7 @@ $("copy-discord").addEventListener("click", async () => {
   status.hidden = false;
   const text = formatDiscordCatalogue(result, activeFilters, { titleQuery });
   const copied = await copyText(text);
+  if (copied) trackEvent("export_used", { format: "discord", rows: Math.min(result.items.length, 10) });
   const shownCount = Math.min(result.items.length, 10);
   status.textContent = copied
     ? `Copied ${shownCount === 1 ? "1 game" : `top ${shownCount} games`} for Discord.`
@@ -779,6 +782,12 @@ $("profile-form").addEventListener("submit", (event) => {
   saveProfile(active, isSample);
   if (titleQuery) $("view").value = "all";
   else if (!wasConfigured) $("view").value = options.demo ? "actionable" : "best";
+  trackEvent("specs_submitted", {
+    cpu: active?.cpu || "unknown",
+    gpu: active?.gpu || "unknown",
+    ram_gb: active?.ram || 0,
+    source: "form",
+  });
   search(1, true);
 });
 $("view").addEventListener("change", () => {
@@ -1024,18 +1033,43 @@ async function initialize() {
     $("catalogue-status").textContent = options.demo
       ? "Demo catalogue with fictional games and example requirements. No real benchmarks are included."
       : "This catalogue doesn’t include Steam artwork or review details.";
-    $("open-privacy").hidden = options.readOnly;
+    $("open-privacy").hidden = false;
     const local = ["http://127.0.0.1:3000", "http://localhost:3000"].includes(location.origin);
     const windows = /^Win/.test(navigator.userAgentData?.platform || navigator.platform);
-    if (windows && (local || location.origin === "https://lowspec-azure.vercel.app")) {
+    if (windows && (local || ["https://lowspecgames.com", "https://lowspec-azure.vercel.app"].includes(location.origin))) {
       const destination = local ? (location.hostname === "localhost" ? "localhost" : "local") : "detect";
       $("detect-hardware").href = `lowspec-hardware://${destination}`;
       $("native-helper").hidden = false;
     }
+    const urlParams = new URLSearchParams(location.search);
+    const presetCpu = urlParams.get("cpu");
+    const presetGpu = urlParams.get("gpu");
+    const presetRam = Number(urlParams.get("ram"));
+    const presetFrom = urlParams.get("from") || "url";
+    const hasUrlPreset = Boolean(presetCpu && presetGpu && Number.isInteger(presetRam) && presetRam >= 1 && presetRam <= 1024);
     if (hardwareReport) {
       applyHardwareReport(hardwareReport);
       hardwareReport = null;
       if (!active && options.completeCatalogue) search();
+    } else if (hasUrlPreset) {
+      const cpuMatch = findReportedModel(presetCpu, options.cpus);
+      const gpuMatch = findReportedModel(presetGpu, options.gpus);
+      if (cpuMatch) selector.cpu.set(cpuMatch.id);
+      else selector.cpu.prefill(presetCpu);
+      if (gpuMatch) selector.gpu.set(gpuMatch.id);
+      else selector.gpu.prefill(presetGpu);
+      setRamValue($("ram"), presetRam);
+      $("directx").checked = true;
+      active = readFormHardware();
+      if (active) {
+        saveProfile(active, readProfile()?.dxdiag);
+        $("view").value = options.demo ? "actionable" : "best";
+        history.replaceState(null, "", location.pathname);
+        trackEvent("specs_submitted", { cpu: active.cpu, gpu: active.gpu, ram_gb: active.ram, source: presetFrom });
+        search(1, false);
+      } else if (options.completeCatalogue) {
+        search(1, false);
+      }
     } else {
       const saved = readProfile();
       const profile = saved?.hardware;
@@ -1049,6 +1083,7 @@ async function initialize() {
         search(returning?.page ?? 1, false, returning);
       }
     }
+    initAnalytics();
     if (!options.readOnly && !$("opt-out").checked && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1") {
       post("/api/analytics", { event: "page_view" }).catch(() => {});
     }

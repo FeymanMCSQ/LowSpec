@@ -1,6 +1,7 @@
 import { componentMessage, details } from "./evidence.mjs";
 import { artwork, compatibilityReason, componentStatuses, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
+import { initAnalytics, trackEvent } from "./analytics.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { copyText, formatDiscordGame, wireHardwareExports } from "./exports.mjs";
 
@@ -156,6 +157,9 @@ function present(game, sample) {
     steam.href = game.storeUrl;
     steam.target = "_blank";
     steam.rel = "noopener noreferrer";
+    steam.addEventListener("click", () => {
+      trackEvent("steam_clicked", { appid: game.appid, verdict: game.type || "unassessed" });
+    });
     purchase.append(steam);
   }
   sidebar.append(purchase);
@@ -191,6 +195,8 @@ async function loadGame() {
   if (!response.ok) throw new Error(game.error);
   if (pending !== request) return;
   present(game, saved?.isSample);
+  initAnalytics();
+  trackEvent("game_opened", { appid: game.appid, verdict: game.type || "unassessed" });
 }
 
 function showFailure(error) {

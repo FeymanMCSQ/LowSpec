@@ -166,7 +166,7 @@ export default {
             status: game ? 200 : 404,
             headers: {
               "Content-Type": "text/html; charset=utf-8",
-              "Content-Security-Policy": "default-src 'self'; img-src 'self' https://*.steamstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+              "Content-Security-Policy": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com; img-src 'self' https://*.steamstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
               "Referrer-Policy": "no-referrer",
               "X-Content-Type-Options": "nosniff",
               ...(game
