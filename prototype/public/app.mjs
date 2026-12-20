@@ -1,5 +1,6 @@
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { initAnalytics, trackEvent } from "./analytics.mjs";
+import { loadCommunityTests, matchCommunityTestForGpu } from "./community-tests.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { collectGameCsv, collectGameJson, copyText, formatDiscordCatalogue, saveCsv, saveJson, wireHardwareExports } from "./exports.mjs";
 import {
@@ -282,6 +283,17 @@ function card(game) {
       checks.append(create("span", partial.gapText, "check-gap"));
       body.append(checks);
     }
+  }
+  const communityHit = matchCommunityTestForGpu(game.appid, active?.gpu);
+  if (communityHit) {
+    const isPlayable = communityHit.outcome === "playable";
+    body.append(
+      create(
+        "span",
+        isPlayable ? `Video proof: Ran on ${communityHit.gpuLabel}` : `Video proof: Failed on ${communityHit.gpuLabel}`,
+        `community-card-pill ${isPlayable ? "playable" : "failed"}`
+      )
+    );
   }
   body.append(tagList(game, 2));
   if (options.gameMetadata) link.append(artwork(game.headerImage, game.name));
@@ -1034,6 +1046,7 @@ async function initialize() {
       ? "Demo catalogue with fictional games and example requirements. No real benchmarks are included."
       : "This catalogue doesn’t include Steam artwork or review details.";
     $("open-privacy").hidden = false;
+    loadCommunityTests();
     const local = ["http://127.0.0.1:3000", "http://localhost:3000"].includes(location.origin);
     const windows = /^Win/.test(navigator.userAgentData?.platform || navigator.platform);
     if (windows && (local || ["https://lowspecgames.com", "https://lowspec-azure.vercel.app"].includes(location.origin))) {

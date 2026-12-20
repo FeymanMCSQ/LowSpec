@@ -1,0 +1,5042 @@
+{
+  "generatedAt": "2026-12-20",
+  "contributors": [
+    {
+      "id": "somnath-lowest-end-gaming",
+      "name": "Lowest-end gaming (Somnath Das)",
+      "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+      "rigLabel": "Intel Core i5-8265U · Intel UHD 620 · 16 GB dual-channel DDR4",
+      "gpu": "intel uhd graphics 620",
+      "playableCount": 250,
+      "failedCount": 64,
+      "totalVideosScanned": 482
+    }
+  ],
+  "totalGames": 314,
+  "games": {
+    "220": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/OZIBDJX0ULA",
+        "videoTitle": "Playing Half-life 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "730": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/kCjKyG_Gs6g",
+        "videoTitle": "Playing Counter Strike 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "8140": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/qQ4P8z8qCkE",
+        "videoTitle": "Playing Tomb Raider: Underworld On Intel UHD 620 iGPU"
+      }
+    ],
+    "8850": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xQ-1aXsseP8",
+        "videoTitle": "Playing BioShock 2 Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "8870": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/JiM8XaTIgPc",
+        "videoTitle": "Playing BioShock Infinite on Intel UHD 620 iGPU"
+      }
+    ],
+    "9200": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/9wlpOWPvwMQ",
+        "videoTitle": "Playing RAGE On Intel UHD 620 iGPU"
+      }
+    ],
+    "12200": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/qKsSDIkTm0I",
+        "videoTitle": "Playing Bully: Scholarship Edition On Intel UHD 620 iGPU"
+      }
+    ],
+    "19900": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/pKnddXWbxfA",
+        "videoTitle": "Playing Far Cry 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "19980": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Jf-oyJjb38A",
+        "videoTitle": "Playing Prince of Persia (2008) On Intel UHD 620 iGPU"
+      }
+    ],
+    "21690": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/IKuS39N5Jak",
+        "videoTitle": "Playing Resident Evil 5 On Intel UHD 620 iGPU"
+      }
+    ],
+    "22380": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/caegyuKMa0g",
+        "videoTitle": "Playing Fallout: New Vegas on Intel UHD 620 iGPU"
+      }
+    ],
+    "34830": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8VHKIxpOBdg",
+        "videoTitle": "Playing Sniper: Ghost Warrior on Intel UHD 620 iGPU"
+      }
+    ],
+    "34870": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/O0H3INnrCa0",
+        "videoTitle": "Playing Sniper: Ghost Warrior 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "35140": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/UO-eywEgn_Q",
+        "videoTitle": "Playing Batman: Arkham Asylum On Intel UHD 620 iGPU"
+      }
+    ],
+    "42680": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/zEN9VTnys4Q",
+        "videoTitle": "Playing Call of Duty: Modern Warfare 3 (2011) On Intel UHD 620 iGPU"
+      }
+    ],
+    "42700": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/7WUSPVtbRhE",
+        "videoTitle": "Playing Call of Duty: Black Ops On Intel UHD 620 iGPU"
+      }
+    ],
+    "48190": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/OSka67aAQZI",
+        "videoTitle": "Playing Assassin's Creed: Brotherhood On Intel UHD 620 iGPU"
+      }
+    ],
+    "50130": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/WufiOqJygUs",
+        "videoTitle": "Playing Mafia II on Intel UHD 620 iGPU"
+      }
+    ],
+    "67370": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/_AAtpBeJoRA",
+        "videoTitle": "Playing The Darkness II on Intel UHD 620 iGPU"
+      }
+    ],
+    "108710": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/s1wbzsvxS0I",
+        "videoTitle": "Playing Alan Wake Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "108800": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/rGyZZPvgaJo",
+        "videoTitle": "Playing Crysis 2: Maximum Edition On Intel UHD 620 iGPU"
+      }
+    ],
+    "115320": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ZHfSYSWepHU",
+        "videoTitle": "Playing Prototype 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "200260": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/wnl0kMGW_no",
+        "videoTitle": "Playing Batman: Arkham City - Game of the Year Edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "201810": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-sfeMdrzvLk",
+        "videoTitle": "Playing Wolfenstein: The New Order On Intel UHD 620 iGPU"
+      }
+    ],
+    "201870": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/zGY5g5VpCtc",
+        "videoTitle": "Playing Assassin's Creed Revelations On Intel UHD 620 iGPU"
+      }
+    ],
+    "202970": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dN-eLl9a0P4",
+        "videoTitle": "Playing Call of Duty: Black Ops II On Intel UHD 620 iGPU"
+      }
+    ],
+    "203160": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Eg__8VrFiFQ",
+        "videoTitle": "Playing Tomb Raider Definitive Edition using Intel UHD 620 iGPU"
+      }
+    ],
+    "204100": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ezS4n4dmamE",
+        "videoTitle": "Playing Max Payne 3 On Intel UHD 620 iGPU"
+      }
+    ],
+    "204450": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/brJO3XbHfh4",
+        "videoTitle": "Playing Call of Juarez: Gunslinger On Intel UHD 620 iGPU"
+      }
+    ],
+    "205100": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dffN5h8eDtk",
+        "videoTitle": "Playing Dishonored On Intel UHD 620 iGPU"
+      }
+    ],
+    "209160": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/IOt2raOhwBQ",
+        "videoTitle": "Playing Call of Duty: Ghosts On Intel UHD 620 iGPU"
+      }
+    ],
+    "209650": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/INAbTj804yE",
+        "videoTitle": "Playing Call of Duty: Advanced Warfare on Intel UHD 620 iGPU"
+      }
+    ],
+    "214490": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xqizqCj-vXI",
+        "videoTitle": "Playing Alien: Isolation On Intel UHD 620 iGPU"
+      }
+    ],
+    "220240": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dn9AjYZ5Xjk",
+        "videoTitle": "Playing Far Cry 3 on Intel UHD 620 iGPU"
+      }
+    ],
+    "220440": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Cu-Nb7T3ZGA",
+        "videoTitle": "Playing DmC Devil May Cry on Intel UHD 620 iGPU"
+      }
+    ],
+    "221040": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dYfgXubm1m0",
+        "videoTitle": "Playing Resident Evil 6 On Intel UHD 620 iGPU"
+      }
+    ],
+    "222480": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ozPr1hqlvko",
+        "videoTitle": "Playing Resident Evil: Revelations On Intel UHD 620 iGPU"
+      }
+    ],
+    "223100": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/XDykRJFVb3E",
+        "videoTitle": "Playing Homefront: The Revolution On Intel UHD 620 iGPU"
+      }
+    ],
+    "230410": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/JPZ-bddbnIE",
+        "videoTitle": "Playing Warframe On Intel UHD 620 iGPU"
+      }
+    ],
+    "233290": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/TlHTB9ZSrAE",
+        "videoTitle": "Playing Murdered: Soul Suspect On Intel UHD 620 iGPU"
+      }
+    ],
+    "234080": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/YraylZCULeU",
+        "videoTitle": "Playing Castlevania: Lords of Shadow on Intel UHD 620 iGPU"
+      }
+    ],
+    "234140": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Hh-vSYS5qNs",
+        "videoTitle": "Playing Mad Max On Intel UHD 620 iGPU"
+      }
+    ],
+    "235460": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/S28xhLqyUWA",
+        "videoTitle": "Playing Metal Gear Rising: Revengeance on Intel UHD 620 iGPU"
+      }
+    ],
+    "235600": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/hfAZckZ3n_g",
+        "videoTitle": "Playing Tom Clancy's Splinter Cell: Blacklist on Intel UHD 620 iGPU"
+      }
+    ],
+    "238320": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xdrP7UTBZAU",
+        "videoTitle": "Playing Outlast On Intel UHD 620 iGPU"
+      }
+    ],
+    "239140": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Mew9TtRCygk",
+        "videoTitle": "Playing Dying Light on Intel UHD 620 iGPU"
+      }
+    ],
+    "239250": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/2NuIYdamePo",
+        "videoTitle": "Playing Castlevania: Lords of Shadow 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "242640": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/y8FWbMHzd60",
+        "videoTitle": "Playing Styx: Master of Shadows On Intel UHD 620 iGPU"
+      }
+    ],
+    "249680": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/QP5bZmYooR8",
+        "videoTitle": "Playing Marlow Briggs and the Mask of Death on Intel UHD 620 iGPU"
+      }
+    ],
+    "252950": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/B4KsW6lXRhk",
+        "videoTitle": "Playing Rocket League On Intel UHD 620 iGPU"
+      }
+    ],
+    "257420": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/LFw7Tr59EOo",
+        "videoTitle": "Playing Serious Sam 4 On Intel UHD 620 iGPU"
+      }
+    ],
+    "261570": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/BeG1BfoxVY0",
+        "videoTitle": "Playing Ori and the Blind Forest on Intel UHD 620 iGPU"
+      }
+    ],
+    "268910": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/_zcXx0MSSfU",
+        "videoTitle": "Playing Cuphead On Intel UHD 620 iGPU"
+      }
+    ],
+    "271590": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/KxxqIidgZio",
+        "videoTitle": "Playing GTA V on Intel UHD 620 iGPU"
+      }
+    ],
+    "287290": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8qlxT_PGI6M",
+        "videoTitle": "Playing Resident Evil: Revelations 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "287700": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/DGwfPAni24Y",
+        "videoTitle": "Playing Metal Gear Solid V: The Phantom Pain On Intel UHD 620 iGPU"
+      }
+    ],
+    "289650": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/6PKxnwpd0Q8",
+        "videoTitle": "Playing Assassin’s Creed Unity on Intel UHD 620 iGPU"
+      }
+    ],
+    "292030": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Oj93nKiViEs",
+        "videoTitle": "Playing The Witcher 3 using Intel UHD 620 iGPU"
+      }
+    ],
+    "292730": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/6-MhVoPkzS0",
+        "videoTitle": "Playing Call of Duty: Infinite Warfare on Intel UHD 620 iGPU"
+      }
+    ],
+    "297860": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/zDjEj-iODko",
+        "videoTitle": "Playing Split/Second on Intel UHD 620 iGPU"
+      }
+    ],
+    "298110": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/qkmAK1X4nk8",
+        "videoTitle": "Playing Far Cry 4 on Intel UHD 620 iGPU | The 30-Minute Secret Ending"
+      }
+    ],
+    "302510": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/1JUiXHrelvc",
+        "videoTitle": "Playing Ryse: Son of Rome On Intel UHD 620 iGPU"
+      }
+    ],
+    "307690": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/4xX4Lc6GSQw",
+        "videoTitle": "Playing Sleeping Dogs on Intel UHD 620 iGPU | Limited Vs Definitive Edition |"
+      }
+    ],
+    "311210": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/QW3jAzcachA",
+        "videoTitle": "Playing Call of Duty: Black Ops III On Intel UHD 620 iGPU"
+      }
+    ],
+    "311560": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Qqqn5SR5V6I",
+        "videoTitle": "Playing Assassin's Creed Rogue On Intel UHD 620 iGPU"
+      }
+    ],
+    "312660": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/mK5FsyJmv28",
+        "videoTitle": "Playing Sniper Elite 4 On Intel UHD 620 iGPU"
+      }
+    ],
+    "315210": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dMeLhph9pAo",
+        "videoTitle": "Playing Suicide Squad: Kill the Justice League on Intel UHD 620 iGPU"
+      }
+    ],
+    "324800": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/vkGBezXeHYI",
+        "videoTitle": "Playing Shadow Warrior 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "337000": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/gMbS85ubT3k",
+        "videoTitle": "Playing Deus Ex: Mankind Divided on Intel UHD 620 iGPU"
+      }
+    ],
+    "350080": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/FWw7x-WmmJE",
+        "videoTitle": "Playing Wolfenstein: The Old Blood using Intel UHD 620 iGPU"
+      }
+    ],
+    "355790": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/FFvdkUrS4i0",
+        "videoTitle": "Playing Styx: Shards of Darkness on Intel UHD 620 iGPU"
+      }
+    ],
+    "360430": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/p5ScgTvkQuw",
+        "videoTitle": "Playing Mafia III Definitive Edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "367520": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/7RG2U-Oj8j0",
+        "videoTitle": "Playing Hollow Knight on Intel UHD 620 iGPU"
+      }
+    ],
+    "368070": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RMSikjp4-mw",
+        "videoTitle": "Playing Sniper Ghost Warrior 3 on Intel UHD 620 iGPU"
+      }
+    ],
+    "368500": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/F195Hvrb2qA",
+        "videoTitle": "Playing Assassin's Creed Syndicate on Intel UHD 620 iGPU"
+      }
+    ],
+    "371660": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/wEUUjIJvfnU",
+        "videoTitle": "Playing Far Cry: Primal on Intel UHD 620 iGPU"
+      }
+    ],
+    "377160": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/LDFgsu6WUWQ",
+        "videoTitle": "Playing Fallout 4: Game of the Year Edition On Intel UHD 620 iGPU"
+      }
+    ],
+    "379430": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/_BNZb2zAyjE",
+        "videoTitle": "Playing Kingdom Come: Deliverance On Intel UHD 620 iGPU"
+      }
+    ],
+    "379720": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/TWvilwzBvwQ",
+        "videoTitle": "Playing Doom (2016) on Intel UHD 620 iGPU"
+      }
+    ],
+    "383780": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/itZyAYOAGs4",
+        "videoTitle": "Playing Judgement On Intel UHD 620 iGPU"
+      }
+    ],
+    "388410": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/uQ7wDp1I-z8",
+        "videoTitle": "Playing Darksiders II Deathinitive Edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "389730": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/1NWHDSyV_kI",
+        "videoTitle": "Playing Tekken 7 On Intel UHD 620 iGPU"
+      }
+    ],
+    "397540": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/MUYX4E2u_iU",
+        "videoTitle": "Playing Borderlands 3 On Intel UHD 620 iGPU"
+      }
+    ],
+    "403640": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5IcM1yjvvDI",
+        "videoTitle": "Playing Dishonored 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "412020": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Jaw7wPPtTKc",
+        "videoTitle": "Playing Metro Exodus using Intel UHD 620 iGPU"
+      }
+    ],
+    "414340": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/iTCedAddg6s",
+        "videoTitle": "Playing Hellblade: Senua’s Sacrifice – Enhanced Edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "414700": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/agqrxmrZf_Q",
+        "videoTitle": "Playing Outlast 2 using Intel UHD 620 iGPU"
+      }
+    ],
+    "418370": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dfC0X5YoYks",
+        "videoTitle": "Playing Resident Evil 7: Biohazard on Intel UHD 620 iGPU"
+      }
+    ],
+    "427290": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/paP6lG_naKU",
+        "videoTitle": "Playing Vampyr On Intel UHD 620 iGPU"
+      }
+    ],
+    "447040": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xugi370Bm64",
+        "videoTitle": "Playing Watch Dogs 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "460790": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8UuCbyougSY",
+        "videoTitle": "Playing Bayonetta on Intel UHD 620 iGPU"
+      }
+    ],
+    "460930": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/k0wlPh7hnT8",
+        "videoTitle": "Playing Tom Clancy's Ghost Recon Wildlands on Intel UHD 620 iGPU"
+      }
+    ],
+    "462780": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/sz9u7XewWpE",
+        "videoTitle": "Playing Darksiders Warmastered Edition using Intel UHD 620 iGPU"
+      }
+    ],
+    "474960": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/KFVPgIL1D7s",
+        "videoTitle": "Playing Quantum Break On Intel UHD 620 iGPU"
+      }
+    ],
+    "476600": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/roetOQ1XBHA",
+        "videoTitle": "Playing Call of Duty: WWII on Intel UHD 620 iGPU"
+      }
+    ],
+    "480490": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0KjTyqdMoDs",
+        "videoTitle": "Playing Prey (2006) On Intel UHD 620 iGPU"
+      }
+    ],
+    "489830": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/wxxdEhJVHCc",
+        "videoTitle": "Playing the Elder Scrolls V: Skyrim Anniversary Edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "548570": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dGebj1wT09E",
+        "videoTitle": "Playing Rage 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "552520": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/yOfeQXoOzmY",
+        "videoTitle": "Playing Far Cry 5 on Intel UHD 620 iGPU"
+      }
+    ],
+    "578080": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/s00rcu2gh1U",
+        "videoTitle": "Playing PUBG: Battlegrounds on Intel UHD 620 iGPU"
+      }
+    ],
+    "578650": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8pRoDuGq88Y",
+        "videoTitle": "Playing The Outer Worlds on Intel UHD 620 iGPU"
+      }
+    ],
+    "582160": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/iiUPr3zgsFw",
+        "videoTitle": "Playing Assassin's Creed Origins using Intel UHD 620 iGPU"
+      }
+    ],
+    "601150": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/KoLJhAIN84I",
+        "videoTitle": "Playing Devil May Cry 5 On Intel UHD 620 iGPU"
+      }
+    ],
+    "606280": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/KmRpkMBw0Uk",
+        "videoTitle": "Playing Darksiders III on Intel UHD 620 iGPU"
+      }
+    ],
+    "612880": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/1GB6W8Itzo0",
+        "videoTitle": "Playing Wolfenstein II: The New Colossus On Intel UHD 620 iGPU"
+      }
+    ],
+    "618330": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Im81Xg5lTbc",
+        "videoTitle": "Playing Within the Cosmos on Intel UHD 620 iGPU"
+      }
+    ],
+    "629820": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Ykn6XmgGJMc",
+        "videoTitle": "Playing Maneater On Intel UHD 620 iGPU"
+      }
+    ],
+    "632470": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/iNzulhP96ac",
+        "videoTitle": "Playing Disco Elysium: The Final Cut On Intel UHD 620 iGPU"
+      }
+    ],
+    "667720": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/BIgsLjwLE6o",
+        "videoTitle": "Playing Red Faction: Guerrilla On Intel UHD 620 iGPU | Original Vs Re-Mars-tered |"
+      }
+    ],
+    "668580": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/H2qyyIp0qHc",
+        "videoTitle": "Playing Atomic Heart on Intel UHD 620 iGPU"
+      }
+    ],
+    "692850": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/MCZQ0WrYCBM",
+        "videoTitle": "Playing Bloodstained: Ritual of the Night On Intel UHD 620 iGPU"
+      }
+    ],
+    "697580": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/mx6_osjXs0M",
+        "videoTitle": "Trying to Play Screamer (2026) On Intel UHD 620 iGPU"
+      }
+    ],
+    "699130": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/1pXjTpDdSsk",
+        "videoTitle": "Playing World War Z On Intel UHD 620 iGPU"
+      }
+    ],
+    "710920": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/k6gQ9ZqD_MQ",
+        "videoTitle": "Playing Darksiders Genesis on Intel UHD 620 iGPU"
+      }
+    ],
+    "730390": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/gaRTayrb_g0",
+        "videoTitle": "Playing Raji: An Ancient Epic On Intel UHD 620 iGPU"
+      }
+    ],
+    "742420": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/uLzpiKz9aPI",
+        "videoTitle": "Playing Saints Row (2022) On Intel UHD 620 iGPU"
+      }
+    ],
+    "750920": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5MNleCAZckk",
+        "videoTitle": "Playing Shadow of the Tomb Raider on Intel UHD 620 iGPU"
+      }
+    ],
+    "752590": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/SqSiBSrlzb0",
+        "videoTitle": "Playing A Plague Tale: Innocence On Intel UHD 620 iGPU"
+      }
+    ],
+    "782330": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/iEvv9-baRH4",
+        "videoTitle": "Playing Doom: Eternal  on Intel UHD 620 iGPU"
+      }
+    ],
+    "801800": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-5K3CaWNFRw",
+        "videoTitle": "Playing Atomfall on Intel UHD 620 iGPU"
+      }
+    ],
+    "812140": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RkSR9L86Utk",
+        "videoTitle": "Playing Assassin's Creed Odyssey on Intel UHD 620 iGPU"
+      }
+    ],
+    "870780": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/bIo6JcmBnEI",
+        "videoTitle": "Playing Control on Intel UHD 620 iGPU"
+      }
+    ],
+    "883710": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/WYss1plzKWE",
+        "videoTitle": "Playing Resident Evil 2: Remake on Intel UHD 620 iGPU"
+      }
+    ],
+    "892970": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ax9R2iNXb0o",
+        "videoTitle": "Playing Valheim On Intel UHD 620 iGPU"
+      }
+    ],
+    "911400": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RcbLXeX1WXM",
+        "videoTitle": "Playing Assassin's Creed III: Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "934700": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0AgmE0MCffs",
+        "videoTitle": "Playing Dead Island 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "939960": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dFpFg1lfKSk",
+        "videoTitle": "Playing Far Cry: New Dawn on Intel UHD 620 iGPU"
+      }
+    ],
+    "952060": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/UANQgfhwPKs",
+        "videoTitle": "Playing Resident Evil 3: Remake on Intel UHD 620 iGPU"
+      }
+    ],
+    "976310": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/U13V84YYvV0",
+        "videoTitle": "Playing Mortal Kombat 11 On Intel UHD 620 iGPU"
+      }
+    ],
+    "990080": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/41q1S5g7gGg",
+        "videoTitle": "Playing Hogwarts Legacy on Intel UHD 620 iGPU"
+      }
+    ],
+    "1016800": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/UuNWjUqzy3c",
+        "videoTitle": "Playing Chernobylite on Intel UHD 620 iGPU"
+      }
+    ],
+    "1029690": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/mqY6O4gD4uw",
+        "videoTitle": "Trying to Play Sniper Elite 5 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1030300": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Bo2Anqo9YQY",
+        "videoTitle": "Playing Hollow Knight: Silksong on Intel UHD 620 iGPU"
+      }
+    ],
+    "1030840": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/fzRx5rNbtS8",
+        "videoTitle": "Playing Mafia: Definitive Edition using Intel UHD 620 iGPU"
+      }
+    ],
+    "1056960": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/F-XtL_UJI_4",
+        "videoTitle": "Playing Wolfenstein: Youngblood on Intel UHD 620 iGPU"
+      }
+    ],
+    "1065310": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xPJJePT27Zs",
+        "videoTitle": "Playing Evil West on Intel UHD 620 iGPU"
+      }
+    ],
+    "1085660": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/qVi7FhhxUs0",
+        "videoTitle": "Playing Destiny 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1086940": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/MUTvrD5QlyU",
+        "videoTitle": "Playing Baldur's Gate 3 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1091500": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xDrgXhSaeIU",
+        "videoTitle": "Playing Cyberpunk 2077 using Intel UHD 620 iGPU"
+      }
+    ],
+    "1092660": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/El7c5dG4AGA",
+        "videoTitle": "Playing Blair Witch on Intel UHD 620 iGPU"
+      }
+    ],
+    "1097840": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/I9xldzXL0rg",
+        "videoTitle": "Playing Gears 5 on Intel UHD 620 iGPU"
+      }
+    ],
+    "1113000": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/YuPOoRVwmjo",
+        "videoTitle": "Playing Persona 4 Golden On Intel UHD 620 iGPU"
+      }
+    ],
+    "1114150": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/LVpwVs1lqDE",
+        "videoTitle": "Playing CarX Street on Intel UHD 620 iGPU"
+      }
+    ],
+    "1139900": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/t5sfjJqe9Mk",
+        "videoTitle": "Playing Ghostrunner using Intel UHD 620 iGPU"
+      }
+    ],
+    "1144200": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/qObUj34HYtc",
+        "videoTitle": "Playing Ready Or Not On Intel UHD 620 iGPU"
+      }
+    ],
+    "1145350": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RsD2OeKYMQQ",
+        "videoTitle": "Playing Hades II on Intel UHD 620 iGPU"
+      }
+    ],
+    "1151340": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/l0K_q_OvJbk",
+        "videoTitle": "Playing Fallout 76 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1174180": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/u7hBwmKyUw4",
+        "videoTitle": "Playing Red Dead Redemption 2 using Intel UHD 620 iGPU"
+      }
+    ],
+    "1178830": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/056C7QjIHzc",
+        "videoTitle": "Playing Bright Memory: Infinite on Intel UHD 620 iGPU"
+      }
+    ],
+    "1196590": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/exbR0Tr3qJ8",
+        "videoTitle": "Playing Resident Evil Village on Intel UHD 620 iGPU"
+      }
+    ],
+    "1203220": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/f-CLaEEniGI",
+        "videoTitle": "Playing NARAKA BLADEPOINT On Intel UHD 620 iGPU"
+      }
+    ],
+    "1222140": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-CKkKbP5HBY",
+        "videoTitle": "Trying to Play Detroit: Become Human On Intel UHD 620 iGPU"
+      }
+    ],
+    "1222370": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/vHeNZ2s9bZU",
+        "videoTitle": "Playing Necromunda: Hired Gun on Intel UHD 620 iGPU"
+      }
+    ],
+    "1237970": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/PA9ZDl_TfyI",
+        "videoTitle": "Playing Titanfall 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "1245620": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/gPREc4CCDuQ",
+        "videoTitle": "Trying to Play Elden Ring on Intel UHD 620 iGPU"
+      }
+    ],
+    "1252330": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/J8iLPP7is-s",
+        "videoTitle": "Playing Deathloop on Intel UHD 620 iGPU"
+      }
+    ],
+    "1259420": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/TTXZviKRxac",
+        "videoTitle": "Playing Days Gone on Intel UHD 620 iGPU"
+      }
+    ],
+    "1272080": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RlqMwUZHPF8",
+        "videoTitle": "Playing Payday 3 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1282690": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/2iCFf246k7Y",
+        "videoTitle": "Playing Crysis 3 using Intel UHD 620 iGPU"
+      }
+    ],
+    "1283400": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ncS2ERcje-k",
+        "videoTitle": "Trying to Play Steelrising On Intel UHD 620 iGPU"
+      }
+    ],
+    "1297900": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Q9BjZMD-f8I",
+        "videoTitle": "Trying to play Gothic 1 Remake On Intel UHD 620 iGPU"
+      }
+    ],
+    "1332010": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-uRX6HGhbQ4",
+        "videoTitle": "Playing Stray on Intel UHD 620 iGPU"
+      }
+    ],
+    "1338770": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-iIicsY0YUw",
+        "videoTitle": "Playing Sniper Ghost Warrior Contracts 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "1340990": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/b8opP8Xmw8E",
+        "videoTitle": "Trying to play Rise of the Rōnin on Intel UHD 620 iGPU"
+      }
+    ],
+    "1382070": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Ara08i1PVOY",
+        "videoTitle": "Playing Viewfinder On Intel UHD 620 iGPU"
+      }
+    ],
+    "1392860": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xreEjQ28bDo",
+        "videoTitle": "Playing Little Nightmares III on Intel UHD 620 iGPU"
+      }
+    ],
+    "1402110": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/N9r2gQUqRTE",
+        "videoTitle": "Playing Eternights On Intel UHD 620 iGPU"
+      }
+    ],
+    "1429890": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/9AcTWCBO12k",
+        "videoTitle": "Playing Singularity On Intel UHD 620 iGPU"
+      }
+    ],
+    "1430190": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/opnw_dM5unI",
+        "videoTitle": "Trying to play Killing Floor 3 on Intel UHD 620 iGPU"
+      }
+    ],
+    "1449110": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/yGRXKotzfZE",
+        "videoTitle": "Trying to play The Outer Worlds 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1506830": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/t_7d98hBvxM",
+        "videoTitle": "Playing FIFA 22 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1507120": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/CGPthzQkn_0",
+        "videoTitle": "Playing The Spirit of the Samurai On Intel UHD 620 iGPU"
+      }
+    ],
+    "1551360": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0U2NSEPKCBA",
+        "videoTitle": "Playing Forza Horizon 5 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1575990": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/AEVxN7G71Ec",
+        "videoTitle": "Playing Twisted Tower On Intel UHD 620 iGPU"
+      }
+    ],
+    "1583230": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/GlSEgaHL37U",
+        "videoTitle": "Playing High on Life On Intel UHD 620 iGPU"
+      }
+    ],
+    "1587130": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/CP7XD8WTWWc",
+        "videoTitle": "Playing Blood West on Intel UHD 620 iGPU"
+      }
+    ],
+    "1593500": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Nc3D7agfoFs",
+        "videoTitle": "Playing God of War (2018) using Intel UHD 620 iGPU"
+      }
+    ],
+    "1597080": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/e1S9jIqqDNA",
+        "videoTitle": "Playing Killer Bean On Intel UHD 620 iGPU"
+      }
+    ],
+    "1620730": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/bmidaJRt07Q",
+        "videoTitle": "Trying to play Hell is Us on Intel UHD 620 iGPU"
+      }
+    ],
+    "1627720": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RnMj_Hlb8zw",
+        "videoTitle": "Playing Lies of P on Intel UHD 620 iGPU"
+      }
+    ],
+    "1636440": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/mPSOwIzXo0E",
+        "videoTitle": "Trying to Play Silent Hill: Townfall On Intel UHD 620 iGPU"
+      }
+    ],
+    "1643320": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/eoYXrdwGRUA",
+        "videoTitle": "Trying to Play S.T.A.L.K.E.R. 2: Heart of Chornobyl on Intel UHD 620 iGPU"
+      }
+    ],
+    "1645630": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/dAJojaef-hE",
+        "videoTitle": "Playing FEROCIOUS On Intel UHD 620 iGPU"
+      }
+    ],
+    "1659040": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/IngIuyr2fsQ",
+        "videoTitle": "Playing Hitman: World of Assassination on Intel UHD 620 iGPU"
+      }
+    ],
+    "1663850": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/hcR8z_LGSk4",
+        "videoTitle": "Playing Replaced On Intel UHD 620 iGPU"
+      }
+    ],
+    "1671200": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xar5EI_EdkU",
+        "videoTitle": "Playing Honkai Impact 3rd On Intel UHD 620 iGPU"
+      }
+    ],
+    "1687950": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/NWhVp6pd4b0",
+        "videoTitle": "Playing Persona 5 Royal On Intel UHD 620 iGPU"
+      }
+    ],
+    "1712100": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8A6HQPfehpU",
+        "videoTitle": "Trying To Play Carmageddon Rogue Shift On Intel UHD 620 iGPU"
+      }
+    ],
+    "1716740": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/H36XwD7Fzt4",
+        "videoTitle": "Trying to play Starfield on Intel UHD 620 iGPU"
+      }
+    ],
+    "1718460": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/DT-TO4TRScE",
+        "videoTitle": "Playing Terminator 2D: No Fate On Intel UHD 620 iGPU"
+      }
+    ],
+    "1729740": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8Az1plWtt7k",
+        "videoTitle": "Trying to Play LUTO On Intel UHD 620 iGPU"
+      }
+    ],
+    "1778820": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/yBS_pbAAlp8",
+        "videoTitle": "Playing Tekken 8 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1790600": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RUnVRcs4nhI",
+        "videoTitle": "Playing Dragon Ball: Sparking! Zero On Intel UHD 620 iGPU"
+      }
+    ],
+    "1808500": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/u_2Ountu3wM",
+        "videoTitle": "Trying to Play ARC Raiders On Intel UHD 620 iGPU"
+      }
+    ],
+    "1817070": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0p9diyekuxY",
+        "videoTitle": "Playing Marvel's Spider Man Remastered on Intel UHD 620 iGPU"
+      }
+    ],
+    "1817190": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/meauxILmjD4",
+        "videoTitle": "Playing Marvel's Spider-Man: Miles Morales on Intel UHD 620 iGPU"
+      }
+    ],
+    "1850570": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5H8RgKZ9FQg",
+        "videoTitle": "Playing Death Stranding Director's Cut on Intel UHD 620 iGPU"
+      }
+    ],
+    "1877020": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5q8eSGO5eOA",
+        "videoTitle": "Playing Jujutsu Kaisen: Cursed Clash On Intel UHD 620 iGPU"
+      }
+    ],
+    "1880610": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/L14rLhCZFK4",
+        "videoTitle": "Playing Deliver At All Costs on Intel UHD 620 iGPU"
+      }
+    ],
+    "1903340": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/QzNopfv6MsU",
+        "videoTitle": "Playing Clair Obscur: Expedition 33 On Intel UHD 620 iGPU (Finally)"
+      }
+    ],
+    "1912410": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/chba6PmntKU",
+        "videoTitle": "Playing Minecraft Dungeons II On Intel UHD 620 iGPU"
+      }
+    ],
+    "1933000": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Ij6rCjynqs0",
+        "videoTitle": "Playing Luna Abyss On Intel UHD 620 iGPU (Completed)"
+      }
+    ],
+    "1934570": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Q07kZfPWnA8",
+        "videoTitle": "Playing South of Midnight on Intel UHD 620 iGPU"
+      }
+    ],
+    "1941540": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/fxNnljcreF4",
+        "videoTitle": "Trying to Play Mafia: The Old Country On Intel UHD 620 iGPU"
+      }
+    ],
+    "1962700": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/7JTv4CqXq5k",
+        "videoTitle": "Trying to Play Subnautica 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1971870": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5E80vuxh9U0",
+        "videoTitle": "Trying to Play Mortal Kombat 1 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1985810": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/_O9wShDYpPU",
+        "videoTitle": "Trying to play Call of Duty Black Ops Cold War on Intel UHD 620 iGPU"
+      }
+    ],
+    "1985820": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/DYdK5BnlvDc",
+        "videoTitle": "Playing Call Of Duty: Vanguard on Intel UHD 620 iGPU"
+      }
+    ],
+    "2000950": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/HvKDRUsHP_g",
+        "videoTitle": "Playing Call of Duty: Modern Warfare Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "2001760": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/vo_DGpdXhZg",
+        "videoTitle": "Playing Beast of Reincarnation On Intel UHD 620 iGPU"
+      }
+    ],
+    "2050650": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/1jhnn-bmqwo",
+        "videoTitle": "Playing Resident Evil 4 Remake on Intel UHD 620 iGPU"
+      }
+    ],
+    "2069250": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-7x1gPSCY6A",
+        "videoTitle": "Trying to Play High On Life 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "2087030": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/FzJ5guCQ6Rc",
+        "videoTitle": "Playing Shatterline on Intel UHD 620 iGPU"
+      }
+    ],
+    "2092840": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/aZlynOUkS7E",
+        "videoTitle": "Trying to Play The Occultist On Intel UHD 620 iGPU"
+      }
+    ],
+    "2101960": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/kK5w_oLA_wY",
+        "videoTitle": "Trying to play Cronos: The New Dawn on Intel UHD 620 iGPU"
+      }
+    ],
+    "2129530": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/2p7AhHUDTwc",
+        "videoTitle": "Playing REANIMAL On Intel UHD 620 iGPU"
+      }
+    ],
+    "2138710": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/eVkZ728GOew",
+        "videoTitle": "Playing Sifu on Intel UHD 620 iGPU"
+      }
+    ],
+    "2144740": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/aLtq4opHwTQ",
+        "videoTitle": "Playing Ghostrunner 2 using Intel UHD 620 iGPU"
+      }
+    ],
+    "2161700": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8qSzIl0Ipr4",
+        "videoTitle": "Playing Persona 3 Reload On Intel UHD 620 iGPU"
+      }
+    ],
+    "2183900": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/DCbf0AcJ-4s",
+        "videoTitle": "Trying to play Warhammer 40,000 Space Marine 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "2201910": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/lPjyVmEq2QM",
+        "videoTitle": "Playing Winds Of Arcana: Ruination On Intel UHD 620 iGPU"
+      }
+    ],
+    "2208920": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/gbtCYrzzMDY",
+        "videoTitle": "Playing Assassin's Creed Valhalla on Intel UHD 620 iGPU"
+      }
+    ],
+    "2215430": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/wusfF39NhFk",
+        "videoTitle": "Trying to play Ghost of Tsushima on Intel UHD 620 iGPU"
+      }
+    ],
+    "2221490": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/axvK1DsX2w0",
+        "videoTitle": "Playing Tom Clancy's The Division 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "2225070": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0g8vi7xZAXE",
+        "videoTitle": "Playing Trackmania On Intel UHD 620 iGPU"
+      }
+    ],
+    "2231380": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/imi1VITPtL0",
+        "videoTitle": "Playing Tom Clancy's Ghost Recon Breakpoint on Intel UHD 620 iGPU"
+      }
+    ],
+    "2239550": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/p926mUwr_qo",
+        "videoTitle": "Trying to play Watch Dogs: Legion on Intel UHD 620 iGPU"
+      }
+    ],
+    "2255370": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/_EBxZ-jfmfU",
+        "videoTitle": "Playing Directive 8020 On Intel UHD 620 iGPU"
+      }
+    ],
+    "2277560": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/GCONFI8JOZE",
+        "videoTitle": "Playing Wuchang: Fallen Feathers on Intel UHD 620 iGPU"
+      }
+    ],
+    "2290180": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/lJaqZOThrLI",
+        "videoTitle": "Playing Riders Republic on Intel UHD 620 iGPU"
+      }
+    ],
+    "2321780": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/yFAxtw6rqxM",
+        "videoTitle": "Playing Starship Troopers Ultimate Bug War On Intel UHD 620 iGPU"
+      }
+    ],
+    "2322010": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-hZ60bE5ovo",
+        "videoTitle": "Trying to play God of War Ragnarök on Intel UHD 620 iGPU"
+      }
+    ],
+    "2353060": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/rAOq45k01bg",
+        "videoTitle": "Trying to Play Invincible VS On Intel UHD 620 iGPU"
+      }
+    ],
+    "2358720": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/jgHlXy5nb4s",
+        "videoTitle": "Playing Black Myth: Wukong On Intel UHD 620 iGPU"
+      }
+    ],
+    "2369390": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/WFEJzByignQ",
+        "videoTitle": "Playing Far Cry 6 On Intel UHD 620 iGPU (Finally)"
+      }
+    ],
+    "2373990": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/oaKtFvN_okY",
+        "videoTitle": "Playing Solo Leveling: ARISE OVERDRIVE On Intel UHD 620 iGPU"
+      }
+    ],
+    "2377280": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/IBUFLh_Ut_g",
+        "videoTitle": "Playing Eriksholm: The Stolen Dream on Intel UHD 620 iGPU"
+      }
+    ],
+    "2384580": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/giQGfGXNxEY",
+        "videoTitle": "Playing Dynasty Warriors: Origins On Intel UHD 620 iGPU"
+      }
+    ],
+    "2399830": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/sV8R9ESZjF4",
+        "videoTitle": "Trying to Play Ark: Survival Ascended On Intel UHD 620 iGPU"
+      }
+    ],
+    "2405060": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/tD6xiI2Otz4",
+        "videoTitle": "Playing KIBORG On Intel UHD 620 iGPU"
+      }
+    ],
+    "2416450": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/sgm39QzGAZM",
+        "videoTitle": "Playing Mouse: P.I. for Hire On Intel UHD 620 iGPU"
+      }
+    ],
+    "2417610": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8BhxH8x9SDE",
+        "videoTitle": "Trying to play METAL GEAR SOLID Δ: SNAKE EATER on Intel UHD 620 iGPU"
+      }
+    ],
+    "2424420": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/JxEQQpG2IdQ",
+        "videoTitle": "Playing Avatar Legends: The Fighting Game On Intel UHD 620 iGPU"
+      }
+    ],
+    "2457220": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/7_gyLyGxJ38",
+        "videoTitle": "Trying to Play Avowed on Intel UHD 620 iGPU"
+      }
+    ],
+    "2483190": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/yi3AT-R5mrI",
+        "videoTitle": "Trying to Play Forza Horizon 6 On Intel UHD 620 iGPU"
+      }
+    ],
+    "2486820": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ziMviZyuQDA",
+        "videoTitle": "Playing Sonic Racing: CrossWorlds on Intel UHD 620 iGPU"
+      }
+    ],
+    "2507950": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/kDCkLRBAezQ",
+        "videoTitle": "Trying to play Delta Force on Intel UHD 620 iGPU"
+      }
+    ],
+    "2515020": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/lrOHb1GQUtE",
+        "videoTitle": "Trying to Play Final Fantasy XVI on Intel UHD 620 iGPU"
+      }
+    ],
+    "2517220": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/CY6wx0Njqz0",
+        "videoTitle": "Playing Entity: The Black Day On Intel UHD 620 iGPU"
+      }
+    ],
+    "2523720": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/kPHNwy6HHLg",
+        "videoTitle": "Playing Gears of War: Reloaded on Intel UHD 620 iGPU"
+      }
+    ],
+    "2523770": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0pkmiE1kCi8",
+        "videoTitle": "Playing The Lord of the Rings: War in the North™ - Legacy Edition On Intel UHD 620 iGPU"
+      }
+    ],
+    "2585270": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xYLQJ11Ecyc",
+        "videoTitle": "Playing Kamla On Intel UHD 620 iGPU"
+      }
+    ],
+    "2592160": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/swDet9jwtOg",
+        "videoTitle": "Playing Dispatch On Intel UHD 620 iGPU"
+      }
+    ],
+    "2622380": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RWx2zMet2oI",
+        "videoTitle": "Trying to play Elden Ring Nightreign On Intel UHD 620 iGPU"
+      }
+    ],
+    "2623190": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/9YTfUDTJXnU",
+        "videoTitle": "Trying to play The Elder Scrolls IV: Oblivion Remastered on Intel UHD 620 iGPU"
+      }
+    ],
+    "2627260": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/4A6GRXeFumk",
+        "videoTitle": "Trying to play Ninja Gaiden 4 On Intel UHD 620 iGPU"
+      }
+    ],
+    "2638890": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/JekIRtv3UQc",
+        "videoTitle": "Trying to Play Onimusha: Way of the Sword On Intel UHD 620 iGPU"
+      }
+    ],
+    "2651280": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ESleFVss34E",
+        "videoTitle": "Trying to Play Marvel's Spider Man 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "2658450": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/pJk-Ahr9xEE",
+        "videoTitle": "Playing Lollipop Chainsaw RePOP on Intel UHD 620 iGPU"
+      }
+    ],
+    "2679460": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/7hdnAN7Tjqo",
+        "videoTitle": "Playing Metaphor: ReFantazio On Intel UHD 620 iGPU"
+      }
+    ],
+    "2680010": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/7mR28HmEZtI",
+        "videoTitle": "Playing The First Berserker: Khazan On Intel UHD 620 iGPU"
+      }
+    ],
+    "2680280": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/P4m2lN9GPrc",
+        "videoTitle": "Playing PAPERHEAD On Intel UHD 620 iGPU"
+      }
+    ],
+    "2698940": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/lcFsFmTRNFw",
+        "videoTitle": "Trying to Play The Crew Motorfest On Intel UHD 620 iGPU"
+      }
+    ],
+    "2717880": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/wcOwQux3A7s",
+        "videoTitle": "Playing The Rogue Prince of Persia on Intel UHD 620 iGPU"
+      }
+    ],
+    "2753000": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/zrqzZN-8sg4",
+        "videoTitle": "Playing GOALS On Intel UHD 620 iGPU"
+      }
+    ],
+    "2767030": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-gRA4-qgLdc",
+        "videoTitle": "Trying to Play Marvel Rivals On Intel UHD 620 iGPU"
+      }
+    ],
+    "2767530": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/olcUDndOn30",
+        "videoTitle": "Playing Wicked Seed On Intel UHD 620 iGPU"
+      }
+    ],
+    "2806640": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/1zSICQhIyas",
+        "videoTitle": "Trying to play The Talos Principle: Reawakened on Intel UHD 620 iGPU"
+      }
+    ],
+    "2825860": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/E_YD9aP_xH4",
+        "videoTitle": "Trying to Play The Sinking City 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "2842040": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/i4BpwOCZYLY",
+        "videoTitle": "Trying to Play Star Wars Outlaws On Intel UHD 620 iGPU"
+      }
+    ],
+    "2853730": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/JtmV-c4Y6Y8",
+        "videoTitle": "Trying to Play Skull and Bones On Intel UHD 620 iGPU"
+      }
+    ],
+    "2909400": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/MQP0JycVc_g",
+        "videoTitle": "Trying to Play Final Fantasy VII Rebirth On Intel UHD 620 iGPU"
+      }
+    ],
+    "2947440": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ZurTuDx62Nw",
+        "videoTitle": "Trying to play Silent Hill f on Intel UHD 620 iGPU"
+      }
+    ],
+    "2988580": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/A_tEvpcEziw",
+        "videoTitle": "Playing Yakuza 0 Director's Cut On Intel UHD 620 iGPU"
+      }
+    ],
+    "3008130": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/L5gAU6Ry-Zw",
+        "videoTitle": "Playing Dying Light: The Beast on Intel UHD 620 iGPU"
+      }
+    ],
+    "3017860": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/aQvs5-ahqGk",
+        "videoTitle": "Trying to Play Doom: The Dark Ages On Intel UHD 620 iGPU"
+      }
+    ],
+    "3035570": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/fPcyHJZeatQ",
+        "videoTitle": "Trying to Play Assassin's Creed Mirage On Intel UHD 620 iGPU | 16GB RAM |"
+      }
+    ],
+    "3041230": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/C3i9tpUewpA",
+        "videoTitle": "Trying to Play Windrose On Intel UHD 620 iGPU"
+      }
+    ],
+    "3050900": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/v24wOPoy1Z0",
+        "videoTitle": "Trying To Play Romeo Is A Dead Man On Intel UHD 620 iGPU"
+      }
+    ],
+    "3115160": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/RTf2YHZ55YQ",
+        "videoTitle": "Playing Warhammer 40,000: Boltgun 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "3159330": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/NUTCqS9F9Fg",
+        "videoTitle": "Trying to Play Assassin's Creed Shadows On Intel UHD 620 iGPU"
+      }
+    ],
+    "3169520": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/P7t8qs5fpaI",
+        "videoTitle": "Playing Warhammer 40,000 Space Marine: Master Crafted Edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "3183280": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/zFlFQbiFV4c",
+        "videoTitle": "Playing Game of Thrones: Kingsroad On Intel UHD 620 iGPU"
+      }
+    ],
+    "3259780": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/YlcHced34Ys",
+        "videoTitle": "Playing Final Fantasy Resonance On Intel UHD 620 iGPU"
+      }
+    ],
+    "3280350": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Cns5gN84z5Q",
+        "videoTitle": "Trying to Play Death Stranding 2: On the Beach On Intel UHD 620 iGPU"
+      }
+    ],
+    "3290690": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/06JBum_6oUo",
+        "videoTitle": "Trying To Play Styx Blades Of Greed On Intel UHD 620 iGPU"
+      }
+    ],
+    "3292260": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/-3AT8HlQuYs",
+        "videoTitle": "Trying to play Amenti on Intel UHD 620 iGPU"
+      }
+    ],
+    "3321460": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ZkdgpmFfgq0",
+        "videoTitle": "Trying to Play Crimson Desert On Intel UHD 620 iGPU"
+      }
+    ],
+    "3357650": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/EC51A0zuR00",
+        "videoTitle": "Trying to play Pragmata On Intel UHD 620 iGPU"
+      }
+    ],
+    "3448650": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/34b_jr5M8iU",
+        "videoTitle": "Playing Aliens: Fireteam Elite 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "3513350": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/e3nPqVSUA1s",
+        "videoTitle": "Playing Wuthering Waves On Intel UHD 620 iGPU"
+      }
+    ],
+    "3564740": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/q8XnCs5Mvik",
+        "videoTitle": "Playing Where Winds Meet On Intel UHD 620 iGPU"
+      }
+    ],
+    "3595230": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/bW22rQ6dmZ8",
+        "videoTitle": "Playing Call of Duty: Modern Warfare II (2022) on Intel UHD 620 iGPU"
+      }
+    ],
+    "3595270": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/8FiChT43SIc",
+        "videoTitle": "Playing Call of Duty: Modern Warfare III (2023) on Intel UHD 620 iGPU"
+      }
+    ],
+    "3634520": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/x3lnKBblD2E",
+        "videoTitle": "Trying to Play Samson On Intel UHD 620 iGPU"
+      }
+    ],
+    "3639070": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/S7gLrygchC8",
+        "videoTitle": "Playing Blackwood On Intel UHD 620 iGPU"
+      }
+    ],
+    "3669870": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0w1uDd1SH7k",
+        "videoTitle": "Trying to Play Control Resonant On Intel UHD 620 iGPU"
+      }
+    ],
+    "3681010": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/I0AE-ddD1pM",
+        "videoTitle": "Trying To Play Nioh 3 On Intel UHD 620 iGPU"
+      }
+    ],
+    "3717330": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/qCIQ1sKzdi8",
+        "videoTitle": "Playing Yakuza Kiwami On Intel UHD 620 iGPU"
+      }
+    ],
+    "3751950": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/6NF3KBuiiO8",
+        "videoTitle": "Trying to Play Assassin's Creed Black Flag Resynced On Intel UHD 620 iGPU"
+      }
+    ],
+    "3764200": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/kNrxUI3qeFw",
+        "videoTitle": "Trying to play Resident Evil Requiem On Intel UHD 620 iGPU"
+      }
+    ],
+    "3768760": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/J1nkKNYzYlE",
+        "videoTitle": "Trying to Play 007 First Light On Intel UHD 620 iGPU"
+      }
+    ],
+    "3787240": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0oP2q54CfBk",
+        "videoTitle": "Trying to Play Marvel Tokon: Fighting Souls On Intel UHD 620 iGPU"
+      }
+    ],
+    "3884860": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/BF3qnVeLe1c",
+        "videoTitle": "Playing The Wolf Among Us Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "3929740": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/EZRrO5lEdbU",
+        "videoTitle": "Playing Tom Clancy's Splinter Cell: Pandora Tomorrow On Intel UHD 620 iGPU"
+      }
+    ],
+    "3937550": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/C0s-tpgGAts",
+        "videoTitle": "Playing Yakuza Kiwami 3 & Dark Ties On Intel UHD 620 iGPU"
+      }
+    ],
+    "4115450": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/zd0WP0UTC-I",
+        "videoTitle": "Trying to Play Phantom Blade Zero On Intel UHD 620 iGPU"
+      }
+    ],
+    "4126040": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/JXJF-B_h00I",
+        "videoTitle": "Playing Aniimo On Intel UHD 620 iGPU"
+      }
+    ],
+    "4162040": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/XIHzfrx__VU",
+        "videoTitle": "Playing Zenless Zone Zero On Intel UHD 620 iGPU"
+      }
+    ],
+    "4231820": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Ui1_en1Tn50",
+        "videoTitle": "Playing Castlevania: Belmont's Curse On Intel UHD 620 iGPU"
+      }
+    ],
+    "4251460": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5rkWz3mlrFg",
+        "videoTitle": "Playing Godzilla: Destroy All Monsters Melee Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "4384550": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/WsDx7cbUI14",
+        "videoTitle": "Playing Call of Duty Black Ops 6 on Intel UHD 620 iGPU"
+      }
+    ],
+    "4732690": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xAklrL9RiUw",
+        "videoTitle": "Playing Arknights: Endfield On Intel UHD 620 iGPU"
+      }
+    ],
+    "4783780": [
+      {
+        "creatorId": "somnath-lowest-end-gaming",
+        "creator": "Lowest-end gaming (Somnath Das)",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/DMYBc2r4ZGw",
+        "videoTitle": "Playing Call of Duty: Modern Warfare 4 - Beta On Intel UHD 620 iGPU"
+      }
+    ]
+  }
+}

@@ -473,3 +473,93 @@ dialog::backdrop { background: var(--shade); }
   .card-link:hover .artwork img, .card-link:focus-visible .artwork img { transform: scale(1.03); }
   .spotlight:hover img, .spotlight:focus-visible img { transform: scale(1.035); }
 }
+
+.community-tests {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border, #3c2f4f);
+}
+.community-tests h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted, #b5a7c8);
+}
+.community-test-item + .community-test-item {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.community-test-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.community-outcome,
+.community-card-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+.community-card-pill {
+  margin-top: 4px;
+  align-self: flex-start;
+}
+.community-outcome.playable,
+.community-card-pill.playable {
+  color: #9ff0c8;
+  background: rgba(125, 226, 179, 0.12);
+  border: 1px solid rgba(125, 226, 179, 0.35);
+}
+.community-outcome.failed,
+.community-card-pill.failed {
+  color: #ffb3b3;
+  background: rgba(255, 118, 118, 0.12);
+  border: 1px solid rgba(255, 118, 118, 0.35);
+}
+.community-match {
+  font-size: 11px;
+  color: var(--accent, #ff8f70);
+  font-weight: 600;
+}
+.community-rig {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--muted, #c8bcd8);
+}
+.community-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.community-watch {
+  color: var(--accent, #ff8f70);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin-right: 4px;
+}
+.community-by {
+  color: var(--muted, #b5a7c8);
+}
+.community-credit {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.community-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted, #a99bbe);
+}

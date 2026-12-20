@@ -2,6 +2,7 @@ import { componentMessage, details } from "./evidence.mjs";
 import { artwork, compatibilityReason, componentStatuses, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { initAnalytics, trackEvent } from "./analytics.mjs";
+import { getCommunityTestsSync, loadCommunityTests } from "./community-tests.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { copyText, formatDiscordGame, wireHardwareExports } from "./exports.mjs";
 
@@ -150,6 +151,57 @@ function present(game, sample) {
     sidebar.append(facts);
   }
   sidebar.append(compatibility(game, sample));
+  const communityRuns = getCommunityTestsSync(game.appid);
+  if (communityRuns.length) {
+    const box = create("section", null, "community-tests");
+    box.append(create("h3", "Real-world video tests"));
+    const selectedGpu = String(game.profile?.gpu || "").toLowerCase();
+    for (const run of communityRuns) {
+      const item = create("div", null, "community-test-item");
+      const isPlayable = run.outcome === "playable";
+      const badgeRow = create("div", null, "community-test-badges");
+      badgeRow.append(
+        create(
+          "span",
+          isPlayable ? `Video proof: Ran on ${run.gpuLabel}` : `Video proof: Failed on ${run.gpuLabel}`,
+          `community-outcome ${isPlayable ? "playable" : "failed"}`
+        )
+      );
+      if (selectedGpu && selectedGpu === run.gpu) {
+        badgeRow.append(create("span", "Matches your GPU", "community-match"));
+      }
+      item.append(badgeRow);
+      item.append(create("p", `${run.cpuLabel} · ${run.gpuLabel} · ${run.ramNote}`, "community-rig"));
+      const links = create("div", null, "community-links");
+      const watch = create("a", "Watch gameplay video ↗", "community-watch");
+      watch.href = run.videoUrl;
+      watch.target = "_blank";
+      watch.rel = "noopener noreferrer";
+      watch.addEventListener("click", () => {
+        trackEvent("community_video_clicked", {
+          appid: game.appid,
+          gpu: run.gpu,
+          outcome: run.outcome,
+          creator: run.creatorId,
+        });
+      });
+      const credit = create("a", run.creator, "community-credit");
+      credit.href = run.channelUrl;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      links.append(watch, create("span", "by ", "community-by"), credit);
+      item.append(links);
+      box.append(item);
+    }
+    box.append(
+      create(
+        "p",
+        "Independent creator footage — watch the video to judge FPS, resolution, and tweaks yourself. Steam's published specs are checked separately above.",
+        "community-note"
+      )
+    );
+    sidebar.append(box);
+  }
   const purchase = create("div", null, "game-purchase");
   purchase.append(create("strong", priceText(game.priceCents)));
   if (game.storeUrl) {
@@ -189,10 +241,14 @@ async function loadGame() {
       query.set(key, value);
     }
   }
-  let response = await fetch(`/api/game?${query}`, { signal: request.signal });
-  if (saved && response.status === 400) response = await fetch(`/api/game?appid=${id}`, { signal: request.signal });
-  const game = await response.json();
-  if (!response.ok) throw new Error(game.error);
+  const [response] = await Promise.all([
+    fetch(`/api/game?${query}`, { signal: request.signal }),
+    loadCommunityTests(),
+  ]);
+  let finalResponse = response;
+  if (saved && finalResponse.status === 400) finalResponse = await fetch(`/api/game?appid=${id}`, { signal: request.signal });
+  const game = await finalResponse.json();
+  if (!finalResponse.ok) throw new Error(game.error);
   if (pending !== request) return;
   present(game, saved?.isSample);
   initAnalytics();
