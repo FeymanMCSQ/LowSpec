@@ -16,8 +16,8 @@ const OUT_PATH = path.join(ROOT, "prototype", "public", "data", "community-tests
 
 const CREATORS = [
   {
-    id: "somnath-lowest-end-gaming",
-    name: "Lowest-end gaming (Somnath Das)",
+    id: "lowest-end-gaming",
+    name: "Lowest-end gaming",
     channelUrl: "https://www.youtube.com/@Lowestendgaming",
     permission: "Written email permission granted 2026-12-19",
     rig: {

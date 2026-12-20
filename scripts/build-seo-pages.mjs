@@ -48,7 +48,7 @@ const HARDWARE_GUIDES = [
     profileSummary: "Intel Core i5-8250U · Intel UHD Graphics 620 · 8 GB RAM",
     extraHtml: `    <section class="guide-section">
       <h2>Real-World Video-Tested Games on Intel UHD 620 (314 Steam Titles)</h2>
-      <p>Steam's official minimums often mark games as unplayable on integrated graphics even when they run at 720p Low. Thanks to real-world gameplay testing contributed by <a href="https://www.youtube.com/@Lowestendgaming" target="_blank" rel="noopener noreferrer"><strong>Lowest-end gaming (Somnath Das)</strong></a> on an <strong>Intel Core i5-8265U · Intel UHD 620 · 16 GB dual-channel DDR4</strong> laptop, LowSpec now includes direct YouTube video proof across <strong>250 games tested running</strong> and <strong>64 games tested failing</strong> on UHD 620:</p>
+      <p>Steam's official minimums often mark games as unplayable on integrated graphics even when they run at 720p Low. Thanks to real-world gameplay testing contributed by <a href="https://www.youtube.com/@Lowestendgaming" target="_blank" rel="noopener noreferrer"><strong>Lowest-end gaming</strong></a> on an <strong>Intel Core i5-8265U · Intel UHD 620 · 16 GB dual-channel DDR4</strong> laptop, LowSpec now includes direct YouTube video proof across <strong>250 games tested running</strong> and <strong>64 games tested failing</strong> on UHD 620:</p>
       <table class="guide-table">
         <thead>
           <tr><th>Steam Game</th><th>Real UHD 620 Video Result</th><th>Proof Video</th></tr>

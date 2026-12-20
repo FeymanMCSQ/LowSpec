@@ -21,7 +21,7 @@ LowSpec is **NOT** for hardcore PC builders with RTX 4080 rigs or synthetic-benc
    - **What they search:** `"games that run on gt 1030"`, `"best games for intel hd 4000"`, `"can you run it alternative without download"`.
 
 3. **Low-Spec Content Creators & Community Helpers**
-   - **Examples:** Small-to-mid YouTube benchmarkers (e.g. Somnath Das and similar 1K–25K sub iGPU testers) and `r/lowendgaming` community members.
+   - **Examples:** Small-to-mid YouTube benchmarkers (e.g. Lowest-end gaming and similar 1K–25K sub iGPU testers) and `r/lowendgaming` community members.
    - **Value:** They verify real-world 720p Low playability, link to LowSpec in descriptions/replies, and want a clean, ad-free, trustworthy tool they aren't embarrassed to recommend.
 
 ---
