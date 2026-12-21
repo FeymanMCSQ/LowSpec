@@ -72,17 +72,18 @@ export function evaluateMatch(item, config) {
 
   // For r/lowendgaming, any game recommendation or "can I run" question is high intent.
   const isLowEndSub = item.source === "reddit" && /^lowendgaming$/i.test(item.sub || "");
+  const isSteamSearch = item.source === "steam" && item.fromSearch === true;
   const hasStrongCanRun =
-    /\b(can\s+i\s+run\b|can (my |this |an? )?(laptop|pc|computer|intel|ryzen|vega|iris|uhd|hd|4gb|8gb)[^.?!]{0,40}\brun\b|what\s+(?:\w+\s+){0,2}games\s+can\b|will\s+(?:my|this|it)[^.?!]{0,30}\brun\b|can you run it|games\s+(?:that\s+)?(?:can\s+)?run\s+on\b|games\s+for\s+(?:4gb|8gb|low|intel|vega|iris|potato|integrated|bad\s+laptop))/i.test(
+    /\b(can\s+i\s+run\b|can\s+(this|it)\s+(play|run)\b|can (my |this |an? )?(laptop|pc|computer|intel|ryzen|vega|iris|uhd|hd|4gb|8gb)[^.?!]{0,40}\b(run|play)\b|what\s+(?:\w+\s+){0,2}games\s+can\b|will\s+(?:my|this|it)[^.?!]{0,30}\b(run|play)\b|can'?t\s+run|can you run it|on\s+(a\s+)?low[\s-]*(end|spec)\s+pc|games\s+(?:that\s+)?(?:can\s+)?run\s+on\b|games\s+for\s+(?:4gb|8gb|low|intel|vega|iris|potato|integrated|bad\s+laptop))/i.test(
       fullText
     );
-  const hasGameWord = /\b(game|games|gaming|steam|fps|play|playable|run)\b/i.test(fullText);
+  const hasGameWord = /\b(game|games|gaming|steam|fps|play|playable|run|laptop|pc)\b/i.test(fullText);
 
   if (hasStrongCanRun) {
     return {
       score: hw ? 3 : 2,
       hardware: hw || { label: "Low-Spec PC", preset: "" },
-      reasons: matchedIntents.slice(0, 3),
+      reasons: matchedIntents.length ? matchedIntents.slice(0, 3) : ["can_it_run"],
     };
   }
   if (hw && matchedIntents.length >= 1 && hasGameWord) {
@@ -90,6 +91,13 @@ export function evaluateMatch(item, config) {
       score: 2,
       hardware: hw,
       reasons: matchedIntents.slice(0, 3),
+    };
+  }
+  if (isSteamSearch && (hw || matchedIntents.length >= 1)) {
+    return {
+      score: 2,
+      hardware: hw || { label: "Steam Low-Spec Query", preset: "" },
+      reasons: matchedIntents.length ? matchedIntents.slice(0, 3) : ["steam_search"],
     };
   }
   if (isLowEndSub && matchedIntents.length >= 1 && hasGameWord) {
@@ -143,20 +151,27 @@ export function parseAtomFeed(xml, { source, sub = "" }) {
   return entries;
 }
 
-export function parseSteamForumHtml(html, forumName) {
+export function parseSteamForumHtml(html, forumName, { fromSearch = false } = {}) {
   const entries = [];
+  const seen = new Set();
   const topicRegex =
     /<a[^>]+class="forum_topic_overlay"[^>]+href="([^"]+)"[^>]*>[\s\S]*?<div[^>]+class="forum_topic_name[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
   let match;
   while ((match = topicRegex.exec(html)) !== null) {
     const url = decodeHtmlEntities(match[1]);
     const title = decodeHtmlEntities(match[2]);
-    if (!title || !url) continue;
+    if (!title || !url || seen.has(url)) continue;
+    // Skip game announcement event comments; keep real user discussion threads
+    if (/\/eventcomments\//i.test(url)) continue;
+    seen.add(url);
     const idMatch = url.match(/\/(\d+)\/?$/);
+    const appMatch = url.match(/\/app\/(\d+)\/discussions/i);
     entries.push({
       id: `steam:${idMatch ? idMatch[1] : url}`,
       source: "steam",
       sub: forumName,
+      fromSearch,
+      appid: appMatch ? appMatch[1] : null,
       title,
       url,
       snippet: "",
@@ -219,7 +234,22 @@ async function collectAll(config) {
     }
   }
 
-  // 2. Steam Community Discussions
+  // 2a. Steam Discussions global real-time search across all Steam games
+  for (const query of config.steam_search_queries || []) {
+    try {
+      const searchUrl = `https://steamcommunity.com/discussions/forum/search/?q=${encodeURIComponent(
+        query
+      )}&sort=time`;
+      const html = await fetchWithTimeout(searchUrl, {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/125.0",
+      });
+      items.push(...parseSteamForumHtml(html, `Steam Search (${query.replaceAll('"', "")})`, { fromSearch: true }));
+    } catch (err) {
+      errors.push(`steam_search:${query} -> ${err.message}`);
+    }
+  }
+
+  // 2b. Steam Community Discussions forums
   for (const forum of config.steam_forums || []) {
     try {
       const html = await fetchWithTimeout(forum.url, {
@@ -275,6 +305,9 @@ async function collectAll(config) {
 }
 
 export function buildLowSpecReplyUrl(item, hardware) {
+  if (item.appid) {
+    return `https://lowspecgames.com/game/${item.appid}`;
+  }
   const shortId = String(item.id)
     .replace(/[^a-zA-Z0-9]/g, "")
     .slice(-16)

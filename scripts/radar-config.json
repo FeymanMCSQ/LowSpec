@@ -1,6 +1,6 @@
 {
   "max_alerts_per_run": 8,
-  "max_age_hours": 72,
+  "max_age_hours": 168,
   "reddit_subreddits": [
     "lowendgaming",
     "Steam",
@@ -8,34 +8,23 @@
     "pcgaming",
     "laptops"
   ],
+  "steam_search_queries": [
+    "\"can my laptop run\"",
+    "\"can my pc run\"",
+    "\"will my laptop run\"",
+    "\"will my pc run\"",
+    "\"on low end pc\"",
+    "\"low end pc\" games",
+    "\"no graphics card\""
+  ],
   "steam_forums": [
     {
       "name": "Steam Hardware & OS",
       "url": "https://steamcommunity.com/discussions/forum/11/"
     },
     {
-      "name": "Steam Help & Tips",
-      "url": "https://steamcommunity.com/discussions/forum/1/"
-    },
-    {
       "name": "Steam Games & Tech",
       "url": "https://steamcommunity.com/discussions/forum/7/"
-    },
-    {
-      "name": "GTA V Legacy Discussions",
-      "url": "https://steamcommunity.com/app/271590/discussions/"
-    },
-    {
-      "name": "Subnautica Discussions",
-      "url": "https://steamcommunity.com/app/264710/discussions/"
-    },
-    {
-      "name": "Baldur's Gate 3 Discussions",
-      "url": "https://steamcommunity.com/app/1086940/discussions/"
-    },
-    {
-      "name": "Lethal Company Discussions",
-      "url": "https://steamcommunity.com/app/1966720/discussions/"
     }
   ],
   "hacker_news_queries": [
@@ -51,9 +40,13 @@
     "can my laptop run",
     "can my pc run",
     "can i run",
+    "can this play",
+    "can it play",
     "will it run",
     "will my laptop run",
     "will my pc run",
+    "cant run",
+    "can't run",
     "games for",
     "playable",
     "low end pc",
@@ -81,6 +74,13 @@
     "buying advice",
     "for sale",
     "wtb",
-    "wts"
+    "wts",
+    "eventcomments",
+    "won't start",
+    "won't launch",
+    "crash dump",
+    "constant crashing",
+    "instant crash",
+    "workaround"
   ]
 }
