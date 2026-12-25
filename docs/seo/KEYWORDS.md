@@ -57,11 +57,34 @@ Top single-game queries where `systemrequirementslab.com` and `pcgamebenchmark.c
 
 ---
 
-## 4. Already Shipped (Wave 1 — Live on `lowspecgames.com`)
+## 4. Shipped Waves (Live on `lowspecgames.com`)
 
+### Wave 1
 - `/games-for/intel-uhd-620/`
 - `/games-for/intel-iris-xe/`
 - `/games-for/intel-hd-4000/`
 - `/games-for/amd-radeon-vega-8/`
 - `/games-for/4gb-ram-laptop/`
 - `/alternatives/can-you-run-it/`
+
+### Wave 2
+- `/guides/how-to-check-pc-specs/` (`how to check pc specs`, 5,400/mo KD 13)
+- `/guides/is-can-you-run-it-safe/` (`is can you run it safe`, 590/mo KD 10)
+- `/games-for/8gb-ram-laptop/` (`8gb ram games`, 720/mo KD 0)
+- `/games-for/low-end-pc/` (`low end pc games`, 320/mo KD 11; `steam games for low end pc`, 70/mo KD 0)
+- `/games-for/free-multiplayer-low-end-pc/` (`free multiplayer games on steam for low end pc`, 90/mo KD 2)
+- `/games-for/intel-hd-graphics/` (`games for intel hd graphics`, 70/mo KD 0)
+
+### Wave 3 (2026-12-25 — DataForSEO batch \$0.0157, remaining balance ~\$0.61)
+- `/games-for/integrated-graphics/` (`games for integrated graphics`, 50/mo KD 0; `games without graphics card`, 10/mo KD 0)
+- `/games-for/gtx-750-ti/` (`gtx 750 ti games`, 50/mo KD 4)
+- `/games-for/gt-1030/` (`gt 1030 games`, 20/mo KD 7)
+- `/games-for/intel-n100/` (`intel n100 gaming`, 20/mo KD 1)
+- `/guides/can-intel-uhd-620-run-gta-5/` (`can my pc run gta 5`, 320/mo; `can my laptop run gta 5`, 50/mo; `can you run it gta v`, 480/mo — backed by `Lowest-end gaming`'s real UHD 620 gameplay proof)
+
+### Wave 4 Backlog (Verified KD 0–7 on 2026-12-25)
+- `/games-for/gtx-1050-ti/` (`gtx 1050 ti games`, 30/mo KD 0)
+- `/games-for/gtx-1650/` (`gtx 1650 games`, 30/mo KD 0)
+- `/guides/can-my-laptop-run-skyrim/` (`can my laptop run skyrim`, 30/mo KD 0)
+- `/guides/can-my-laptop-run-sims-4/` (`can my laptop run sims 4`, 30/mo KD 7)
+- `/games-for/open-world-low-end-pc/` (`open world games for low end pc`, 20/mo KD 1)

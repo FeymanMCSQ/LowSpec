@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#271d30">
-  <title>LowSpec — What Games Can My PC or Laptop Run? (154K+ Steam Games)</title>
-  <meta name="description" content="Check what Steam games your laptop or low-spec PC can actually run. Enter your CPU, Intel/AMD/NVIDIA graphics, and RAM — or drop a Windows DxDiag file — free with zero downloads.">
+  <title>LowSpec — Low-Spec PC Games &amp; What Games Can My Laptop Run?</title>
+  <meta name="description" content="Find low-spec PC games your laptop or older desktop can actually run. Filter 154,000+ Steam games by CPU, integrated or budget GPU, and RAM — free, zero downloads.">
   <link rel="canonical" href="https://lowspecgames.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LowSpec">
-  <meta property="og:title" content="LowSpec — What Games Can My PC or Laptop Run?">
-  <meta property="og:description" content="Enter your CPU, integrated or budget GPU, and RAM to filter 154,000+ Steam games your laptop or low-spec PC can actually run — free, zero downloads.">
+  <meta property="og:title" content="LowSpec — Low-Spec PC Games &amp; What Games Can My Laptop Run?">
+  <meta property="og:description" content="Filter 154,000+ Steam games by your real CPU, integrated or budget GPU, and RAM to see what low-spec PC games your laptop can actually run — free, zero downloads.">
   <meta property="og:url" content="https://lowspecgames.com/">
   <meta property="og:image" content="https://lowspecgames.com/assets/icon.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="LowSpec — What Games Can My PC or Laptop Run?">
+  <meta name="twitter:title" content="LowSpec — Low-Spec PC Games &amp; What Games Can My Laptop Run?">
   <meta name="twitter:description" content="Filter 154,000+ Steam games by your real CPU, integrated or budget GPU, and RAM — free, zero downloads.">
   <script type="application/ld+json">
   {
@@ -67,6 +67,14 @@
           <div class="hardware-helper">
             <button type="button" class="text-button" id="open-helper" disabled>Import Windows specs</button>
             <button type="button" class="text-button" id="sample" disabled>Try an example</button>
+          </div>
+          <div class="hardware-presets" id="hardware-presets" aria-label="Quick hardware presets" hidden>
+            <span class="hardware-presets-label">Quick setups:</span>
+            <button type="button" class="preset-chip" data-cpu="intel core i5-8250u" data-gpu="intel uhd graphics 620" data-ram="8">Intel UHD 620 (8 GB)</button>
+            <button type="button" class="preset-chip" data-cpu="intel core i5-1240p" data-gpu="intel iris xe 80 eu" data-ram="16">Intel Iris Xe (16 GB)</button>
+            <button type="button" class="preset-chip" data-cpu="intel core i5-3317u" data-gpu="intel hd graphics 4000" data-ram="4">Intel HD 4000 (4 GB)</button>
+            <button type="button" class="preset-chip" data-cpu="amd ryzen 7 5800h" data-gpu="amd radeon vega 8" data-ram="8">Radeon Vega 8 (8 GB)</button>
+            <button type="button" class="preset-chip" data-cpu="intel n100" data-gpu="intel uhd graphics 24eu" data-ram="8">Intel N100 (8 GB)</button>
           </div>
           <p class="form-note" id="hardware-report" role="status" hidden></p>
           <div class="detected-gpus" id="detected-gpus" hidden></div>
@@ -233,6 +241,7 @@
       <nav class="footer-guides" aria-label="Popular hardware and low-spec guides">
         <span>Guides:</span>
         <a href="/games-for/low-end-pc/">Low-End PC Games</a> ·
+        <a href="/games-for/integrated-graphics/">Integrated Graphics</a> ·
         <a href="/games-for/8gb-ram-laptop/">8GB RAM Laptops</a> ·
         <a href="/games-for/4gb-ram-laptop/">4GB RAM Laptops</a> ·
         <a href="/games-for/free-multiplayer-low-end-pc/">Free Multiplayer</a> ·
@@ -240,7 +249,11 @@
         <a href="/games-for/intel-iris-xe/">Intel Iris Xe</a> ·
         <a href="/games-for/intel-hd-graphics/">Intel HD Graphics</a> ·
         <a href="/games-for/intel-hd-4000/">Intel HD 4000</a> ·
+        <a href="/games-for/intel-n100/">Intel N100</a> ·
         <a href="/games-for/amd-radeon-vega-8/">Radeon Vega 8</a> ·
+        <a href="/games-for/gt-1030/">GT 1030</a> ·
+        <a href="/games-for/gtx-750-ti/">GTX 750 Ti</a> ·
+        <a href="/guides/can-intel-uhd-620-run-gta-5/">GTA V on UHD 620</a> ·
         <a href="/guides/how-to-check-pc-specs/">Check PC Specs</a> ·
         <a href="/guides/is-can-you-run-it-safe/">Is Can You Run It Safe?</a> ·
         <a href="/alternatives/can-you-run-it/">CYRI Alternative</a>

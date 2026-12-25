@@ -262,9 +262,9 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/low-end-pc",
     shortLabel: "Low-End PC Games",
-    title: "Best Low-End PC Games on Steam (2026) — Verified Playable Picks",
-    metaDescription: "Discover the best low-end and low-spec PC games on Steam that actually run on potato PCs and everyday laptops. Filter 154,152 titles by your real CPU, GPU, and RAM.",
-    h1: "Best Low-End PC Games on Steam (Verified for Real Hardware)",
+    title: "Best Steam Games for Low-End PCs (2026) — Verified Playable Picks",
+    metaDescription: "Discover the best low-end and low-spec Steam games that actually run on potato PCs and everyday laptops. Filter 154,152 titles by your real CPU, GPU, and RAM.",
+    h1: "Best Steam Games for Low-End PCs (Verified for Real Hardware)",
     tldr: "Instead of a recycled 10-game blog list, LowSpec checks all 154,152 Steam games against real low-end hardware limits (shared VRAM, OpenGL/Vulkan caps, CPU and RAM minimums). Below are top-rated games verified on a modest Core i5-7200U + Intel HD 620 + 8 GB RAM laptop.",
     summary: "Whether you have an old office desktop, a 6-year-old student laptop, or a true 'potato PC' with 4 GB RAM, start with these verified hits — or plug in your exact specs to filter by Free, Under $5, Co-op, RPG, or Hidden Gems.",
     profile: { cpu: "intel core i5-7200u", gpu: "intel hd graphics 620", ram: 8, modernDirectX: true },
@@ -388,9 +388,172 @@ const HARDWARE_GUIDES = [
       },
     ],
   },
+  // === WAVE 3 (DataForSEO-backed integrated, mini-PC & budget GPU hubs) ===
+  {
+    slug: "games-for/integrated-graphics",
+    shortLabel: "Integrated Graphics",
+    title: "Best Steam Games for Integrated Graphics (No Graphics Card, 2026)",
+    metaDescription: "Find verified Steam games that run on laptops and desktops without a dedicated graphics card. Real shared-VRAM, OpenGL, and Vulkan checks across 154,152 titles.",
+    h1: "Best Steam Games for Integrated Graphics (No Dedicated GPU)",
+    tldr: "You do not need a dedicated graphics card to enjoy thousands of top-rated Steam games. LowSpec separates titles that strictly demand dedicated VRAM from games that run smoothly on Intel HD/UHD, Intel Iris Xe, Intel N100, and AMD Radeon Vega integrated graphics.",
+    summary: "Checked against a typical no-GPU laptop baseline (Intel Core i5-8250U + Intel UHD Graphics 620 + 8 GB RAM). Pick your exact integrated chip in the table below or open the live filter to customize your CPU and RAM.",
+    profile: { cpu: "intel core i5-8250u", gpu: "intel uhd graphics 620", ram: 8, modernDirectX: true },
+    profileSummary: "No Dedicated GPU · Intel Core i5-8250U · Intel UHD Graphics 620 · 8 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Compare Integrated Graphics Tiers</h2>
+      <p>Not all integrated GPUs perform the same. Jump straight to the hardware guide matching your laptop or mini PC:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Integrated GPU</th><th>Found In</th><th>API Limits (Windows)</th><th>Dedicated Guide</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Intel HD 4000 / 4600</strong></td><td>Older 3rd–4th gen Core laptops &amp; office PCs</td><td>OpenGL 4.0–4.3 · No Vulkan</td><td><a href="/games-for/intel-hd-4000/">Intel HD 4000 &rarr;</a></td></tr>
+          <tr><td><strong>Intel UHD Graphics 24EU (N100)</strong></td><td>2023–2026 budget mini PCs &amp; fanless laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3 (single-channel RAM)</td><td><a href="/games-for/intel-n100/">Intel N100 &rarr;</a></td></tr>
+          <tr><td><strong>Intel UHD 620 / HD 620</strong></td><td>7th–10th gen student &amp; business laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3</td><td><a href="/games-for/intel-uhd-620/">Intel UHD 620 &rarr;</a></td></tr>
+          <tr><td><strong>AMD Radeon Vega 8</strong></td><td>Ryzen 5 / Ryzen 7 thin-and-light laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3 + FSR</td><td><a href="/games-for/amd-radeon-vega-8/">Radeon Vega 8 &rarr;</a></td></tr>
+          <tr><td><strong>Intel Iris Xe (80 / 96 EU)</strong></td><td>11th–13th gen Core i5 / i7 laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3 (needs dual-channel RAM)</td><td><a href="/games-for/intel-iris-xe/">Intel Iris Xe &rarr;</a></td></tr>
+        </tbody>
+      </table>
+    </section>`,
+    strengths: [
+      "Filters out games that explicitly require a dedicated graphics card or 4+ GB VRAM",
+      "Covers thousands of 95%+ rated indies, roguelikes, strategy games, RPGs, and pre-2016 3D hits",
+      "Works 100% in your browser — no Detection.exe download required",
+    ],
+    limits: [
+      "Integrated GPUs share system RAM — dual-channel memory (2 sticks) gives a major speed boost over a single stick",
+      "Modern Unreal Engine 5 and ray-traced AAA titles are not viable on integrated graphics",
+      "Older chips (Intel HD 4000/4600) lack Windows Vulkan drivers and cap at OpenGL 4.0–4.3",
+    ],
+    faqs: [
+      {
+        q: "Can a laptop with no graphics card run Steam games?",
+        a: "Yes. Every modern Windows laptop has built-in integrated graphics (Intel UHD, Intel Iris Xe, or AMD Radeon). Thousands of Steam games — from Stardew Valley, Hollow Knight, Hades, and Terraria to Portal 2, Civ V, and classic 3D RPGs — run comfortably without a dedicated GPU.",
+      },
+      {
+        q: "How do I know which integrated graphics chip my laptop has?",
+        a: "Press Windows + R, type dxdiag, press Enter, and click the Display tab. Or follow our 30-second How to Check PC Specs guide to drop your DxDiag.txt straight into LowSpec locally.",
+      },
+      {
+        q: "Why does RAM matter so much for integrated graphics gaming?",
+        a: "Because integrated GPUs have no dedicated video memory and borrow your system RAM. Having two matching RAM sticks (dual-channel) doubles memory bandwidth, which directly increases framerates on Intel UHD, Iris Xe, and AMD Vega laptops.",
+      },
+    ],
+  },
+  {
+    slug: "games-for/intel-n100",
+    shortLabel: "Intel N100",
+    title: "Best Steam Games for Intel N100 Mini PCs & Laptops (2026)",
+    metaDescription: "Browse verified playable Steam games for Intel N100 mini PCs (Beelink, GMKtec) and budget laptops. Real Alder Lake-N UHD 24EU checks across 154,152 Steam titles.",
+    h1: "Best Steam Games for Intel N100 Mini PCs & Budget Laptops",
+    tldr: "Intel N100 (4 Alder Lake-N E-cores + 24 EU Xe-LP UHD Graphics up to 750 MHz) supports modern APIs (DirectX 12, OpenGL 4.6, Vulkan 1.3) in a tiny 6W–15W package. Its main ceiling is single-channel RAM and low GPU clock — making it awesome for 2D indies, emulation-class titles, strategy games, and classic 3D hits at 720p Low.",
+    summary: "Checked against an Intel N100 + Intel UHD Graphics 24EU + 8 GB RAM baseline so every listed pick works on both 8 GB N100 laptops and 16 GB mini PCs (like Beelink Mini S12 Pro or GMKtec NucBox G3). Have 16 GB RAM? Open the live filter and bump System memory to 16 GiB in one click.",
+    profile: { cpu: "intel n100", gpu: "intel uhd graphics 24eu", ram: 8, modernDirectX: true },
+    profileSummary: "Intel N100 · Intel UHD Graphics 24EU (Alder Lake-N) · 8 GB RAM",
+    strengths: [
+      "Full modern Windows driver stack: DirectX 12, OpenGL 4.6, and Vulkan 1.3 (unlike old Celeron/HD 4000 chips)",
+      "4 modern Alder Lake-N cores easily handle 2D indies, roguelikes, turn-based strategy, and older 3D PC classics",
+      "Tiny power draw (6W–15W) makes N100 mini PCs great quiet living-room indie boxes",
+    ],
+    limits: [
+      "Memory controller is strictly single-channel — limits peak GPU memory bandwidth in heavier 3D games",
+      "24 EU Xe-LP graphics cap at 750 MHz, roughly on par with or slightly below dual-channel UHD 620 in 3D workloads",
+      "Heavy modern AAA titles and competitive shooters past 720p Low will struggle",
+    ],
+    faqs: [
+      {
+        q: "Is an Intel N100 mini PC good for Steam gaming?",
+        a: "For 2D indie hits, deckbuilders, pixel RPGs, visual novels, strategy classics, and 2005–2014 3D games at 720p Low, yes — an Intel N100 mini PC runs thousands of Steam games quietly and cheaply. It is not built for modern 2023–2026 AAA releases.",
+      },
+      {
+        q: "Does adding a second RAM stick give Intel N100 dual-channel memory?",
+        a: "No. Intel's N100 memory controller only supports a single channel (DDR4-3200, DDR5-4800, or LPDDR5-4800). Upgrading from 8 GB to 16 GB helps avoid out-of-memory stutters, though bandwidth remains single-channel.",
+      },
+      {
+        q: "How does Intel N100 compare to Intel UHD 620 or Iris Xe?",
+        a: "N100 uses newer Xe-LP architecture (24 EU, 750 MHz) with full Vulkan 1.3 support, landing near Intel UHD 620 in real games, while Intel Iris Xe (80–96 EU) on dual-channel RAM is roughly 2–3x faster in 3D workloads.",
+      },
+    ],
+  },
+  {
+    slug: "games-for/gt-1030",
+    shortLabel: "NVIDIA GT 1030",
+    title: "Best Steam Games for NVIDIA GT 1030 (GDDR5 vs DDR4, 2026)",
+    metaDescription: "Find verified playable Steam games for NVIDIA GeForce GT 1030 budget desktops (Dell OptiPlex & low-profile builds). Separate GDDR5 and DDR4 checks across 154,152 games.",
+    h1: "Best Steam Games for NVIDIA GT 1030 PCs",
+    tldr: "The NVIDIA GeForce GT 1030 GDDR5 (2 GB VRAM, 30W low-profile) is a huge step above old integrated graphics because it has dedicated VRAM and Pascal DirectX 12 / Vulkan support — comfortably running thousands of indies, esports titles, and 2010–2019 3D hits at 720p–1080p.",
+    summary: "Checked against a classic budget desktop build (Intel Core i5-4570 + NVIDIA GT 1030 GDDR5 + 8 GB RAM). Using the slower GT 1030 DDR4 card or 16 GB RAM? Open the live filter and select GT 1030 DDR4 directly.",
+    profile: { cpu: "intel core i5-4570", gpu: "nvidia gt 1030 gddr5", ram: 8, modernDirectX: true },
+    profileSummary: "Intel Core i5-4570 · NVIDIA GT 1030 (GDDR5, 2 GB) · 8 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Important: GT 1030 GDDR5 vs. GT 1030 DDR4</h2>
+      <p>NVIDIA released two completely different cards under the same "GT 1030" name. LowSpec models both separately so your game list stays honest:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Variant</th><th>Memory Bandwidth</th><th>Real-World Gaming Impact</th><th>Live Filter</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>GT 1030 GDDR5 (2 GB)</strong></td><td>48.1 GB/s (6008 MHz)</td><td>Plays esports &amp; 2010–2019 3D games cleanly at 720p–1080p Low/Med</td><td><a href="/?cpu=intel+core+i5-4570&amp;gpu=nvidia+gt+1030+gddr5&amp;ram=8&amp;from=gt-1030-gddr5">Filter GDDR5 &rarr;</a></td></tr>
+          <tr><td><strong>GT 1030 DDR4 (2 GB)</strong></td><td>16.8 GB/s (2100 MHz)</td><td>Roughly half the 3D speed of GDDR5 — treat it like an integrated GPU</td><td><a href="/?cpu=intel+core+i5-4570&amp;gpu=nvidia+gt+1030+ddr4&amp;ram=8&amp;from=gt-1030-ddr4">Filter DDR4 &rarr;</a></td></tr>
+        </tbody>
+      </table>
+    </section>`,
+    strengths: [
+      "2 GB dedicated GDDR5 VRAM passes dedicated-GPU checks that block integrated graphics",
+      "Modern Pascal architecture supports DirectX 12 (12_1), OpenGL 4.6, and Vulkan 1.3",
+      "30W low-profile card drops into older Dell OptiPlex / HP office towers without a PSU upgrade",
+    ],
+    limits: [
+      "2 GB VRAM caps texture quality and locks out modern 4 GB / 6 GB / 8 GB minimum AAA titles",
+      "The DDR4 revision has nearly 3x less memory bandwidth than GDDR5 and performs much worse in 3D games",
+      "No hardware DLSS or ray tracing support",
+    ],
+    faqs: [
+      {
+        q: "Can a GT 1030 still run good Steam games in 2026?",
+        a: "Yes — the GDDR5 version still plays thousands of Steam games, including esports classics, acclaimed indies, and older AAA hits like GTA V Legacy, Skyrim, Fallout: New Vegas, Portal 2, and Dishonored at 720p–1080p.",
+      },
+      {
+        q: "How do I check if my GT 1030 is GDDR5 or DDR4?",
+        a: "Check the box, GPU-Z ('Memory Type'), or Task Manager. GDDR5 models run at 30W with ~48 GB/s bandwidth, while DDR4 models run at 20W with ~16.8 GB/s bandwidth.",
+      },
+    ],
+  },
+  {
+    slug: "games-for/gtx-750-ti",
+    shortLabel: "NVIDIA GTX 750 Ti",
+    title: "Best Steam Games for NVIDIA GTX 750 Ti PCs (2026)",
+    metaDescription: "Discover verified playable Steam games for the NVIDIA GeForce GTX 750 Ti (2 GB GDDR5). Real DirectX 11_0, VRAM, and CPU checks across 154,152 Steam titles.",
+    h1: "Best Steam Games for NVIDIA GTX 750 Ti",
+    tldr: "More than a decade on, the NVIDIA GTX 750 Ti (2 GB GDDR5, 86.4 GB/s bandwidth, 60W) still punches above modern budget integrated graphics in classic DirectX 11 games — running huge libraries of 2010–2020 Steam hits, esports titles, and indies cleanly at 720p–1080p.",
+    summary: "Checked against a classic budget gaming PC setup (Intel Core i5-4570 + NVIDIA GTX 750 Ti + 8 GB RAM). Paired with a newer CPU or 16 GB RAM? Open the live filter and swap your processor and RAM in seconds.",
+    profile: { cpu: "intel core i5-4570", gpu: "nvidia gtx 750 ti", ram: 8, modernDirectX: true },
+    profileSummary: "Intel Core i5-4570 · NVIDIA GTX 750 Ti (2 GB GDDR5) · 8 GB RAM",
+    strengths: [
+      "86.4 GB/s dedicated GDDR5 memory bandwidth outperforms GT 1030 and most laptop iGPUs in older 3D titles",
+      "2 GB dedicated VRAM satisfies publisher dedicated-GPU checks on thousands of Steam classics",
+      "60W PCIe-powered card remains one of the best-value budget desktop GPUs for classic PC libraries",
+    ],
+    limits: [
+      "First-gen Maxwell caps at DirectX 11_0 hardware feature level — modern DirectX 12_1 / 12_2 games fail to launch",
+      "2 GB VRAM buffer blocks modern AAA games demanding 4–8 GB VRAM",
+      "NVIDIA has moved Maxwell cards to legacy driver support — newer games won't receive day-one optimizations",
+    ],
+    faqs: [
+      {
+        q: "Is the GTX 750 Ti still faster than Intel UHD 620 or GT 1030?",
+        a: "In DirectX 11 3D games, yes — the GTX 750 Ti has 640 shaders and 86.4 GB/s of dedicated GDDR5 bandwidth, substantially beating Intel UHD 620 and outperforming the GT 1030 GDDR5 in most pre-2020 titles. Its main limitation is its older DX11_0 feature level and 2 GB VRAM.",
+      },
+      {
+        q: "Why do some 2024–2026 games refuse to launch on a GTX 750 Ti?",
+        a: "Many newer releases require DirectX 12 Feature Level 12_0/12_1, mesh shaders, or 4–8 GB of VRAM. LowSpec filters those hard requirements automatically so you only see Steam games that match your card's capabilities.",
+      },
+    ],
+  },
 ];
 
 const EXTRA_GUIDES = [
+  { slug: "guides/can-intel-uhd-620-run-gta-5", label: "Can Intel UHD 620 Run GTA V?" },
   { slug: "guides/how-to-check-pc-specs", label: "How to Check PC Specs" },
   { slug: "guides/is-can-you-run-it-safe", label: "Is Can You Run It Safe?" },
   { slug: "alternatives/can-you-run-it", label: "Can You Run It Alternative" },
@@ -1061,9 +1224,164 @@ ${renderHeader()}
   return { slug };
 }
 
+function buildCanUhd620RunGta5() {
+  const slug = "guides/can-intel-uhd-620-run-gta-5";
+  const canonical = `${SITE_ORIGIN}/${slug}/`;
+  const title = "Can Intel UHD 620 Run GTA 5? (Legacy vs Enhanced + Real Video Proof) | LowSpec";
+  const description = "Can your Intel UHD 620 laptop or low-end PC run GTA V? Honest breakdown of GTA V Legacy vs Enhanced, dual-channel RAM impact, real YouTube gameplay proof, and instant spec check.";
+
+  const faqs = [
+    {
+      q: "Can Intel UHD 620 run GTA V Legacy?",
+      a: "Yes — GTA V Legacy can run on Intel UHD 620 at 720p Normal/Low settings, especially on laptops with 16 GB dual-channel RAM. Real gameplay footage contributed by Lowest-end gaming on an Intel Core i5-8265U + UHD 620 + 16 GB dual-channel laptop shows it running in-game. Single-channel 8 GB laptops will experience noticeably lower framerates and more stutters.",
+    },
+    {
+      q: "Can Intel UHD 620 run GTA V Enhanced (2025)?",
+      a: "No — Grand Theft Auto V Enhanced raises system requirements dramatically (requiring a dedicated GPU like GTX 1630 / RX 6400 with 4 GB VRAM and 8–16 GB RAM). Low-spec laptops with integrated graphics should stick to Grand Theft Auto V Legacy.",
+    },
+    {
+      q: "Can an 8GB RAM laptop with no graphics card run GTA 5?",
+      a: "It depends heavily on your integrated GPU and whether your 8 GB RAM is dual-channel (2x4 GB) or a single 8 GB stick. On single-channel 8 GB UHD 620 laptops, Windows plus shared graphics memory leave very little headroom, causing driving stutters. Upgrading to 16 GB dual-channel RAM makes a night-and-day difference.",
+    },
+    {
+      q: "How can I check if MY exact laptop can run GTA V without downloading Detection.exe?",
+      a: "Open LowSpec's GTA V Legacy page (/game/271590), click Check my PC, and type your exact CPU, GPU, and RAM — or drop a standard Windows DxDiag.txt file locally in your browser.",
+    },
+  ];
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "LowSpec", item: `${SITE_ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: "Intel UHD 620", item: `${SITE_ORIGIN}/games-for/intel-uhd-620/` },
+        { "@type": "ListItem", position: 3, name: "Can Intel UHD 620 Run GTA V?", item: canonical },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+
+  const html = `${renderHead({ title, description, canonical, jsonLd })}
+<body data-guide-slug="${slug}">
+${renderHeader()}
+  <main class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">LowSpec</a> <span aria-hidden="true">/</span> <a href="/games-for/intel-uhd-620/">Intel UHD 620</a> <span aria-hidden="true">/</span> <span>Can Intel UHD 620 Run GTA V?</span>
+    </nav>
+
+    <section class="guide-hero">
+      <h1>Can Intel UHD 620 (or a Low-End Laptop) Run GTA V?</h1>
+      <div class="guide-tldr"><strong>Short answer:</strong> <strong>GTA V Legacy</strong> — <strong>Yes, at 720p Normal/Low</strong> on dual-channel RAM laptops (verified with real gameplay footage below). <strong>GTA V Enhanced</strong> — <strong>No</strong>; it requires a modern 4 GB dedicated GPU. Steam's official minimums still require a 1 GB dedicated GPU, so shared-memory laptops always sit in the borderline zone.</div>
+      <p class="guide-summary">Want to check your exact CPU, GPU, and RAM against GTA V Legacy or Enhanced without downloading an .exe scanner? Use the instant checker below.</p>
+      <div class="guide-cta-row">
+        <a class="primary" href="/game/271590" data-cta="hero_gta_legacy">Check GTA V Legacy on your PC &rarr;</a>
+        <a class="secondary" href="/games-for/intel-uhd-620/" data-cta="hero_uhd620_list">All verified Intel UHD 620 games</a>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Real-World Video Proof on Intel UHD 620</h2>
+      <p>Instead of guessing or quoting made-up FPS calculators, here is real-world gameplay footage contributed to LowSpec by <a href="https://www.youtube.com/@Lowestendgaming" target="_blank" rel="noopener noreferrer"><strong>Lowest-end gaming</strong></a>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Test Hardware</th><th>Game Edition</th><th>Observed Result</th><th>Gameplay Video</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Intel Core i5-8265U · Intel UHD Graphics 620 · 16 GB dual-channel DDR4</strong></td>
+            <td><a href="/game/271590">Grand Theft Auto V Legacy</a></td>
+            <td>Ran in-game at low settings on UHD 620</td>
+            <td><a href="https://youtu.be/KxxqIidgZio" target="_blank" rel="noopener noreferrer">Watch real UHD 620 test &nearr;</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Laptop thermals, power limits (15W vs 25W), and single- vs dual-channel RAM cause real variance between laptops with the exact same UHD 620 chip.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>GTA V Legacy vs. GTA V Enhanced on Low-End Hardware</h2>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Hardware Setup</th><th>GTA V Legacy (<a href="/game/271590">AppID 271590</a>)</th><th>GTA V Enhanced (<a href="/game/3240220">AppID 3240220</a>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Intel HD 4000 · 4 GB RAM</strong></td><td>Below minimum (RAM &amp; GPU bottleneck)</td><td>Not supported</td></tr>
+          <tr><td><strong>Intel UHD 620 · 8 GB (single-channel)</strong></td><td>Borderline — 720p Low, expect driving stutters</td><td>Not supported (lacks dedicated 4 GB VRAM)</td></tr>
+          <tr><td><strong>Intel UHD 620 · 16 GB (dual-channel)</strong></td><td>Playable at 720p Normal/Low (video-tested)</td><td>Below minimum</td></tr>
+          <tr><td><strong>Intel Iris Xe / AMD Radeon Vega 8 · 16 GB</strong></td><td>Runs comfortably at 720p–900p Normal</td><td>Below dedicated GPU minimum</td></tr>
+          <tr><td><strong>NVIDIA GT 1030 GDDR5 / GTX 750 Ti · 8 GB+</strong></td><td>Meets/exceeds minimum cleanly (720p–1080p)</td><td>Below 4 GB VRAM minimum</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section">
+      <h2>4 Practical Settings Tips Before You Download 110+ GB</h2>
+      <div class="guide-points">
+        <div class="guide-box">
+          <h3>What Actually Helps</h3>
+          <ul>
+            <li><strong>Download GTA V Legacy</strong>, not Enhanced, on any integrated or 2 GB GPU.</li>
+            <li><strong>Run 720p (1280&times;720)</strong> with Shadows, Grass, and Reflection MSAA on Normal/Off.</li>
+            <li><strong>Dual-channel RAM (2 sticks)</strong> is the single biggest upgrade for Intel UHD 620 and Iris Xe.</li>
+            <li>Close Chrome, Discord, and background apps before launching on 8 GB RAM laptops.</li>
+          </ul>
+        </div>
+        <div class="guide-box">
+          <h3>Check Similar Open-World Games</h3>
+          <ul>
+            <li><a href="/game/200260">Batman: Arkham City GOTY</a> — video-tested running on UHD 620</li>
+            <li><a href="/game/241930">Middle-earth: Shadow of Mordor</a> — video-tested running on UHD 620</li>
+            <li><a href="/game/403640">Dishonored 2</a> — video-tested running on UHD 620</li>
+            <li><a href="/game/22380">Fallout: New Vegas</a> — classic open-world RPG for any low-end PC</li>
+          </ul>
+        </div>
+      </div>
+      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+        <a class="primary" href="/game/271590" data-cta="mid_gta_check">Check GTA V Legacy against your exact PC &rarr;</a>
+        <a class="secondary" href="/guides/how-to-check-pc-specs/" data-cta="mid_check_specs">Not sure what GPU you have? Check in 10s</a>
+      </div>
+    </section>
+
+    <section class="guide-section guide-faq">
+      <h2>Frequently Asked Questions</h2>
+      ${faqs.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join("\n      ")}
+    </section>
+
+    <section class="guide-section">
+      <h2>Related Hardware &amp; Low-Spec Guides</h2>
+      <div class="guide-related">
+        ${renderRelatedLinks(slug)}
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>LowSpec is an independent, free Steam game finder for low-spec PCs — honest hardware evidence, never fake FPS promises.</p>
+      <a href="/">Back to LowSpec game finder</a>
+    </footer>
+  </main>
+</body>
+</html>
+`;
+
+  const outPath = path.join(PUBLIC_DIR, slug, "index.html");
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, html, "utf8");
+  return { slug };
+}
+
 const db = new DatabaseSync(DB_PATH, { readOnly: true });
 try {
   const results = HARDWARE_GUIDES.map((guide) => buildHardwareGuide(guide, db));
+  results.push(buildCanUhd620RunGta5());
   results.push(buildHowToCheckPcSpecs());
   results.push(buildIsCanYouRunItSafe());
   results.push(buildCanYouRunItAlternative());

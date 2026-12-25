@@ -765,6 +765,44 @@ function useSample() {
   search();
 }
 
+function applyQuickPreset(cpu, gpu, ram) {
+  if (!options) return;
+  const cpuMatch = findReportedModel(cpu, options.cpus);
+  const gpuMatch = findReportedModel(gpu, options.gpus);
+  if (!cpuMatch || !gpuMatch) return;
+  $("hardware-report").hidden = true;
+  $("detected-gpus").hidden = true;
+  $("field-error").hidden = true;
+  selector.cpu.set(cpuMatch.id);
+  selector.gpu.set(gpuMatch.id);
+  setRamValue($("ram"), ram);
+  $("directx").checked = true;
+  const wasConfigured = Boolean(active);
+  active = { cpu: cpuMatch.id, gpu: gpuMatch.id, ram, modernDirectX: true };
+  if (!$("ranking").hidden && !validateYears()) return;
+  activeFilters = readFilters();
+  isSample = false;
+  saveProfile(active, isSample);
+  if (titleQuery) $("view").value = "all";
+  else if (!wasConfigured) $("view").value = options.demo ? "actionable" : "best";
+  trackEvent("specs_submitted", {
+    cpu: active.cpu,
+    gpu: active.gpu,
+    ram_gb: active.ram,
+    source: "quick_preset",
+  });
+  search(1, true);
+}
+
+const presetsBar = $("hardware-presets");
+if (presetsBar) {
+  presetsBar.addEventListener("click", (event) => {
+    const chip = event.target.closest(".preset-chip");
+    if (!chip || !options) return;
+    applyQuickPreset(chip.dataset.cpu, chip.dataset.gpu, Number(chip.dataset.ram));
+  });
+}
+
 $("profile-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!options) return;
@@ -1038,6 +1076,7 @@ async function initialize() {
     setRanking();
     showCollection("all");
     for (const id of ["cpu", "gpu", "ram", "find", "sample", "open-helper"]) $(id).disabled = false;
+    if (presetsBar) presetsBar.hidden = !options.completeCatalogue;
     document.querySelector(".results").setAttribute("aria-busy", "false");
     $("empty").hidden = true;
     $("result-caption").textContent = options.completeCatalogue ? "Opening the catalogue…" : "Choose your hardware or try an example.";

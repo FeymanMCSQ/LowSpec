@@ -124,6 +124,11 @@ button:disabled, select:disabled { opacity: .65; cursor: default; }
 #hardware-options[open] .hardware-hint { display: none; }
 #hardware-options[open] .hardware-helper { margin-block: 0 8px; }
 .panel-heading, .hardware-helper, .detected-gpus { display: flex; align-items: center; gap: 6px 15px; flex-wrap: wrap; }
+.hardware-presets { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.hardware-presets[hidden] { display: none; }
+.hardware-presets-label { color: var(--muted); font-size: 12px; font-weight: 650; margin-inline-end: 2px; }
+.preset-chip { min-height: 30px; padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--raised); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color .15s, color .15s; }
+.preset-chip:hover { border-color: var(--accent); color: var(--accent); }
 .panel-heading { justify-content: space-between; margin-block-end: 9px; }
 .panel-heading h2 { font-size: 21px; letter-spacing: -.025em; }
 .filter-fields { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(100px, .65fr) auto; align-items: end; gap: 10px; }
