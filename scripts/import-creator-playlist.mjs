@@ -33,6 +33,23 @@ const CREATORS = [
       { id: "PL7GXx7pWNPJeJPV8rt-q_InnXMpZ3Brvb", outcome: "failed" },
     ],
   },
+  {
+    id: "gpu-benchmark-library",
+    name: "GPU Benchmark Library",
+    channelUrl: "https://www.youtube.com/@gamingbenchmarks7309",
+    permission: "Written email permission granted 2026-12-26",
+    rig: {
+      cpu: "intel core i7-3770",
+      cpuLabel: "Intel Core i7-3770",
+      gpu: "intel hd graphics 4000",
+      gpuLabel: "Intel HD 4000",
+      ramGb: 8,
+      ramNote: "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+    },
+    chapterVideos: [
+      { videoId: "pEccZeKFKwg", outcome: "playable" },
+    ],
+  },
 ];
 
 // Explicit safe aliases for common YouTube title shorthand -> exact Steam title
@@ -94,17 +111,45 @@ const TITLE_ALIASES = new Map([
   ["forza horizon 4", "forza horizon 4"],
   ["nier replicant", "nier replicant ver 1 22474487139"],
   ["star wars jedi fallen order", "star wars jedi fallen order"],
+  ["assassin s creed 3", "assassin s creed iii"],
+  ["call of duty modern warfare", "call of duty 4 modern warfare 2007"],
+  ["call of duty modern warfare 2", "call of duty modern warfare 2 2009"],
+  ["dead space", "dead space 2008"],
+  ["deus ex human revolution", "deus ex human revolution director s cut"],
+  ["fear", "f e a r"],
+  ["fear 2", "f e a r 2 project origin"],
+  ["fear 3", "f e a r 3"],
+  ["kane lynch 2", "kane lynch 2 dog days"],
+  ["kane lynch dead men", "kane lynch dead men"],
+  ["mass effect", "mass effect 2007"],
+  ["mass effect 2", "mass effect 2 2010 edition"],
+  ["mass effect 3", "mass effect 3 n7 digital deluxe edition 2012"],
+  ["need for speed most wanted 2012", "need for speed most wanted"],
+  ["saints row iv", "saints row iv re elected"],
+  ["serious sam 3", "serious sam 3 bfe"],
+  ["splinter cell blacklist", "tom clancy s splinter cell blacklist"],
+  ["splinter cell conviction", "tom clancy s splinter cell conviction"],
+  ["the elder scrolls iv oblivion", "the elder scrolls iv oblivion game of the year edition 2009"],
+  ["the elder scrolls v skyrim", "the elder scrolls v skyrim"],
+  ["prince of persia 2008", "prince of persia"],
+  ["s t a l k e r call of pripyat", "s t a l k e r call of pripyat"],
+  ["s t a l k e r clear sky", "s t a l k e r clear sky"],
+  ["s t a l k e r shadow of chernobyl", "s t a l k e r shadow of chernobyl"],
 ]);
+
+// Classics whose original editions are delisted on Steam (avoid matching unrelated indie or heavier Remastered editions)
+const CHAPTER_SKIP_TITLES = new Set(["area 51", "crysis", "burnout paradise"]);
 
 const SKIP_VIDEO_PATTERN =
   /\b(pc\s*port|emulator|rpcs3|yuzu|ryujinx|cemu|xenia|shadps4|pcsx2|4\s+new\s+games|5\s+new\s+games|3\s+new\s+games|part\s*\d+|zelda|bloodborne|driveclub|killzone|infamous\s+second\s+son|shadow\s+of\s+the\s+colossus|the\s+order\s*1886|dante'?s\s+inferno|god\s+of\s+war\s+iii|uncharted.*nathan\s+drake|gears\s+of\s+war.*judgment|forza\s+horizon\s+2|driver.*san\s+francisco)\b/i;
 
 function norm(str) {
   return String(str || "")
+    .replace(/[™®©]/g, " ")
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[™®©:'’".,!?()[\]–—\-_/\\|+&]/g, " ")
+    .replace(/[:'’".,!?()[\]–—\-_/\\|+&]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -228,6 +273,47 @@ async function fetchFullPlaylist(playlistId) {
   return { videos: all, pages };
 }
 
+function parseTimestampToSeconds(ts) {
+  const parts = String(ts || "").split(":").map(Number);
+  if (parts.some((n) => !Number.isFinite(n))) return 0;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
+}
+
+async function fetchChapterVideo(videoId) {
+  const res = await fetch("https://www.youtube.com/youtubei/v1/player", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0" },
+    body: JSON.stringify({
+      videoId,
+      context: { client: { clientName: "WEB", clientVersion: "2.20250101.00.00" } },
+    }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} fetching chapters for ${videoId}`);
+  const data = await res.json();
+  const vd = data.videoDetails || {};
+  const videoTitle = vd.title || videoId;
+  const desc = vd.shortDescription || "";
+  const chapters = [];
+  for (const line of desc.split(/\r?\n/)) {
+    const m = line.trim().match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+)$/);
+    if (!m) continue;
+    const sec = parseTimestampToSeconds(m[1]);
+    const gameTitle = m[2].trim();
+    if (!gameTitle) continue;
+    chapters.push({
+      videoId,
+      timestamp: m[1],
+      seconds: sec,
+      title: gameTitle,
+      url: sec > 0 ? `https://youtu.be/${videoId}?t=${sec}` : `https://youtu.be/${videoId}`,
+      fullTitle: `${gameTitle} (${m[1]} in ${videoTitle})`,
+    });
+  }
+  return { chapters, videoTitle };
+}
+
 function loadSteamTitleIndex(db) {
   const rows = db
     .prepare(
@@ -306,7 +392,7 @@ async function run() {
     let totalVideos = 0;
     const seenAppForCreator = new Set();
 
-    for (const pl of creator.playlists) {
+    for (const pl of creator.playlists || []) {
       console.log(`Fetching playlist ${pl.id} (${pl.outcome}) for ${creator.name}...`);
       const { videos, pages } = await fetchFullPlaylist(pl.id);
       totalVideos += videos.length;
@@ -340,6 +426,50 @@ async function run() {
         if (pl.outcome === "playable") playableMatched++;
         else failedMatched++;
       }
+    }
+
+    for (const cv of creator.chapterVideos || []) {
+      console.log(`Fetching chapter video ${cv.videoId} (${cv.outcome}) for ${creator.name}...`);
+      const { chapters } = await fetchChapterVideo(cv.videoId);
+      totalVideos += chapters.length;
+      const unmatched = [];
+      let matched = 0;
+
+      for (const ch of chapters) {
+        if (CHAPTER_SKIP_TITLES.has(norm(ch.title))) {
+          unmatched.push(ch.title);
+          continue;
+        }
+        const hit = matchSteamTitle(ch.title, index);
+        if (!hit) {
+          unmatched.push(ch.title);
+          continue;
+        }
+        const appKey = String(hit.appid);
+        const dedupKey = `${creator.id}:${appKey}`;
+        if (seenAppForCreator.has(dedupKey)) continue;
+        seenAppForCreator.add(dedupKey);
+
+        if (!byAppid[appKey]) byAppid[appKey] = [];
+        byAppid[appKey].push({
+          creatorId: creator.id,
+          creator: creator.name,
+          channelUrl: creator.channelUrl,
+          outcome: cv.outcome,
+          gpu: creator.rig.gpu,
+          gpuLabel: creator.rig.gpuLabel,
+          cpu: creator.rig.cpu,
+          cpuLabel: creator.rig.cpuLabel,
+          ramGb: creator.rig.ramGb,
+          ramNote: creator.rig.ramNote,
+          videoUrl: ch.url,
+          videoTitle: ch.fullTitle,
+        });
+        matched++;
+        if (cv.outcome === "playable") playableMatched++;
+        else failedMatched++;
+      }
+      console.log(`  matched ${matched}/${chapters.length} chapters; unmatched (${unmatched.length}): ${unmatched.join(", ")}`);
     }
 
     contributors.push({

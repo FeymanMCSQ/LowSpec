@@ -47,8 +47,8 @@ const HARDWARE_GUIDES = [
     profile: { cpu: "intel core i5-8250u", gpu: "intel uhd graphics 620", ram: 8, modernDirectX: true },
     profileSummary: "Intel Core i5-8250U · Intel UHD Graphics 620 · 8 GB RAM",
     extraHtml: `    <section class="guide-section">
-      <h2>Real-World Video-Tested Games on Intel UHD 620 (314 Steam Titles)</h2>
-      <p>Steam's official minimums often mark games as unplayable on integrated graphics even when they run at 720p Low. Thanks to real-world gameplay testing contributed by <a href="https://www.youtube.com/@Lowestendgaming" target="_blank" rel="noopener noreferrer"><strong>Lowest-end gaming</strong></a> on an <strong>Intel Core i5-8265U · Intel UHD 620 · 16 GB dual-channel DDR4</strong> laptop, LowSpec now includes direct YouTube video proof across <strong>250 games tested running</strong> and <strong>64 games tested failing</strong> on UHD 620:</p>
+      <h2>Real-World Video-Tested Games on Intel UHD 620 (364 Steam Titles)</h2>
+      <p>Steam's official minimums often mark games as unplayable on integrated graphics even when they run at 720p Low. Thanks to real-world gameplay testing contributed by <a href="https://www.youtube.com/@Lowestendgaming" target="_blank" rel="noopener noreferrer"><strong>Lowest-end gaming</strong></a> on an <strong>Intel Core i5-8265U · Intel UHD 620 · 16 GB dual-channel DDR4</strong> laptop, LowSpec now includes direct YouTube video proof across <strong>291 games tested running</strong> and <strong>73 games tested failing</strong> on UHD 620:</p>
       <table class="guide-table">
         <thead>
           <tr><th>Steam Game</th><th>Real UHD 620 Video Result</th><th>Proof Video</th></tr>
@@ -64,7 +64,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/1222140">Detroit: Become Human</a></td><td>Failed to run on Intel UHD 620</td><td><a href="https://youtu.be/-CKkKbP5HBY" target="_blank" rel="noopener noreferrer">Watch test &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Click any of the 314 video-tested Steam games inside LowSpec to see the creator's real footage right next to Steam's official hardware checks.</p>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Click any of the 364 video-tested Steam games inside LowSpec to see the creator's real footage right next to Steam's official hardware checks.</p>
     </section>`,
     strengths: [
       "Full OpenGL 4.6 and Vulkan 1.3 driver support on Windows 10/11",
@@ -136,6 +136,26 @@ const HARDWARE_GUIDES = [
     summary: "Over a decade later, thousands of beloved Steam games still run smoothly on HD 4000. Below are top-rated titles verified against a Core i5-3317U + Intel HD Graphics 4000 + 4 GB RAM baseline.",
     profile: { cpu: "intel core i5-3317u", gpu: "intel hd graphics 4000", ram: 4, modernDirectX: true },
     profileSummary: "Intel Core i5-3317U · Intel HD Graphics 4000 · 4 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on Intel HD 4000 (73 Steam Titles)</h2>
+      <p>Want to see actual 720p gameplay before installing? Thanks to real-world benchmark footage contributed by <a href="https://www.youtube.com/@gamingbenchmarks7309" target="_blank" rel="noopener noreferrer"><strong>GPU Benchmark Library</strong></a> on an <strong>Intel Core i7-3770 · Intel HD Graphics 4000 · 8 GB DDR3 1600 MHz (2&times;4 GB dual-channel)</strong> system (<a href="https://youtu.be/pEccZeKFKwg" target="_blank" rel="noopener noreferrer">watch the full 100-game compilation &nearr;</a>), LowSpec links directly to exact gameplay timestamps across <strong>73 matching Steam titles</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real HD 4000 Video Result</th><th>Direct Timestamp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/35140">Batman: Arkham Asylum GOTY</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=150" target="_blank" rel="noopener noreferrer">Watch at 2:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/8870">BioShock Infinite</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=300" target="_blank" rel="noopener noreferrer">Watch at 5:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/49520">Borderlands 2</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=330" target="_blank" rel="noopener noreferrer">Watch at 5:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/205100">Dishonored</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=870" target="_blank" rel="noopener noreferrer">Watch at 14:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/22380">Fallout: New Vegas</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=1020" target="_blank" rel="noopener noreferrer">Watch at 17:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/235460">Metal Gear Rising: Revengeance</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=1770" target="_blank" rel="noopener noreferrer">Watch at 29:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/286690">Metro 2033 Redux</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=1800" target="_blank" rel="noopener noreferrer">Watch at 30:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/203160">Tomb Raider (2013)</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=2850" target="_blank" rel="noopener noreferrer">Watch at 47:30 &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: This test rig used a desktop Core i7-3770 with 8 GB dual-channel RAM. Older 4 GB single-channel HD 4000 laptops will run slower than desktop dual-channel setups.</p>
+    </section>`,
     strengths: [
       "Massive library of beloved 2D indies, visual novels, strategy games, and 2005–2013 classics",
       "DirectX 11 hardware support covers a huge chunk of Steam's golden-era catalog",

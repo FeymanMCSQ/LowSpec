@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-26",
   "contributors": [
     {
       "id": "lowest-end-gaming",
@@ -7,12 +7,22 @@
       "channelUrl": "https://www.youtube.com/@Lowestendgaming",
       "rigLabel": "Intel Core i5-8265U · Intel UHD 620 · 16 GB dual-channel DDR4",
       "gpu": "intel uhd graphics 620",
-      "playableCount": 250,
-      "failedCount": 64,
-      "totalVideosScanned": 482
+      "playableCount": 291,
+      "failedCount": 73,
+      "totalVideosScanned": 486
+    },
+    {
+      "id": "gpu-benchmark-library",
+      "name": "GPU Benchmark Library",
+      "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+      "rigLabel": "Intel Core i7-3770 · Intel HD 4000 · 8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+      "gpu": "intel hd graphics 4000",
+      "playableCount": 73,
+      "failedCount": 0,
+      "totalVideosScanned": 100
     }
   ],
-  "totalGames": 314,
+  "totalGames": 408,
   "games": {
     "220": [
       {
@@ -46,6 +56,86 @@
         "videoTitle": "Playing Counter Strike 2 On Intel UHD 620 iGPU"
       }
     ],
+    "2210": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2130",
+        "videoTitle": "Quake 4 (35:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "2610": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1230",
+        "videoTitle": "Gun (20:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "4500": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2340",
+        "videoTitle": "S.T.A.L.K.E.R. Shadow of Chernobyl (39:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "6880": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1440",
+        "videoTitle": "Just Cause (24:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "7940": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=540",
+        "videoTitle": "Call of Duty Modern Warfare (9:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
     "8140": [
       {
         "creatorId": "lowest-end-gaming",
@@ -62,20 +152,20 @@
         "videoTitle": "Playing Tomb Raider: Underworld On Intel UHD 620 iGPU"
       }
     ],
-    "8850": [
+    "8190": [
       {
-        "creatorId": "lowest-end-gaming",
-        "creator": "Lowest-end gaming",
-        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
         "outcome": "playable",
-        "gpu": "intel uhd graphics 620",
-        "gpuLabel": "Intel UHD 620",
-        "cpu": "intel core i5-8265u",
-        "cpuLabel": "Intel Core i5-8265U",
-        "ramGb": 16,
-        "ramNote": "16 GB dual-channel DDR4",
-        "videoUrl": "https://youtu.be/xQ-1aXsseP8",
-        "videoTitle": "Playing BioShock 2 Remastered On Intel UHD 620 iGPU"
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1410",
+        "videoTitle": "Just Cause 2 (23:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "8870": [
@@ -92,6 +182,36 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/JiM8XaTIgPc",
         "videoTitle": "Playing BioShock Infinite on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=300",
+        "videoTitle": "BioShock Infinite (5:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "8980": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=390",
+        "videoTitle": "Borderlands (6:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "9200": [
@@ -108,6 +228,52 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/9wlpOWPvwMQ",
         "videoTitle": "Playing RAGE On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2160",
+        "videoTitle": "Rage (36:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "10150": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2100",
+        "videoTitle": "Prototype (35:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "10180": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=510",
+        "videoTitle": "Call of Duty Modern Warfare 2 (8:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "12200": [
@@ -126,6 +292,118 @@
         "videoTitle": "Playing Bully: Scholarship Edition On Intel UHD 620 iGPU"
       }
     ],
+    "13520": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1080",
+        "videoTitle": "Far Cry (18:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "15100": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/suCaMFIoQyc",
+        "videoTitle": "Playing Assassin's Creed Director's Cut On Intel UHD 620 iGPU"
+      }
+    ],
+    "15390": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=420",
+        "videoTitle": "Brothers in Arms Hell's Highway (7:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "16450": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1110",
+        "videoTitle": "FEAR 2 (18:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "17410": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1860",
+        "videoTitle": "Mirror's Edge (31:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "17460": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1650",
+        "videoTitle": "Mass Effect (27:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "17470": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=780",
+        "videoTitle": "Dead Space (13:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
     "19900": [
       {
         "creatorId": "lowest-end-gaming",
@@ -140,6 +418,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/pKnddXWbxfA",
         "videoTitle": "Playing Far Cry 2 on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1050",
+        "videoTitle": "Far Cry 2 (17:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "19980": [
@@ -156,6 +448,68 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Jf-oyJjb38A",
         "videoTitle": "Playing Prince of Persia (2008) On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2040",
+        "videoTitle": "Prince of Persia 2008 (34:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "20510": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2310",
+        "videoTitle": "S.T.A.L.K.E.R. Clear Sky (38:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "21090": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1170",
+        "videoTitle": "FEAR (19:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "21100": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1140",
+        "videoTitle": "FEAR 3 (19:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "21690": [
@@ -174,6 +528,54 @@
         "videoTitle": "Playing Resident Evil 5 On Intel UHD 620 iGPU"
       }
     ],
+    "21980": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=570",
+        "videoTitle": "Call of Juarez Bound in Blood (9:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "22300": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=990",
+        "videoTitle": "Fallout 3 (16:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "22330": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2730",
+        "videoTitle": "The Elder Scrolls IV Oblivion (45:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
     "22380": [
       {
         "creatorId": "lowest-end-gaming",
@@ -188,6 +590,128 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/caegyuKMa0g",
         "videoTitle": "Playing Fallout: New Vegas on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1020",
+        "videoTitle": "Fallout New Vegas (17:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "24880": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/za19Fg0J-uo",
+        "videoTitle": "Playing The Saboteur On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2820",
+        "videoTitle": "The Saboteur (47:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "28000": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1470",
+        "videoTitle": "Kane & Lynch 2 (24:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "33220": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2610",
+        "videoTitle": "Splinter Cell Conviction (43:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "33320": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/yTrkm1LtACY",
+        "videoTitle": "Playing Prince of Persia: The Forgotten Sands on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2070",
+        "videoTitle": "Prince of Persia The Forgotten Sands (34:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "34010": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg",
+        "videoTitle": "Alpha Protocol (0:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "34830": [
@@ -236,6 +760,98 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/UO-eywEgn_Q",
         "videoTitle": "Playing Batman: Arkham Asylum On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=150",
+        "videoTitle": "Batman Arkham Asylum (2:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "40300": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2250",
+        "videoTitle": "Risen (37:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "41070": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2460",
+        "videoTitle": "Serious Sam 3 (41:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "41700": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2280",
+        "videoTitle": "S.T.A.L.K.E.R. Call of Pripyat (38:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "42670": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/9AcTWCBO12k",
+        "videoTitle": "Playing Singularity On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2490",
+        "videoTitle": "Singularity (41:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "42680": [
@@ -268,6 +884,82 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/7WUSPVtbRhE",
         "videoTitle": "Playing Call of Duty: Black Ops On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=480",
+        "videoTitle": "Call of Duty Black Ops (8:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "45740": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=660",
+        "videoTitle": "Dead Rising 2 (11:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "47780": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=720",
+        "videoTitle": "Dead Space 2 (12:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "47790": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Iyya0xiebpE",
+        "videoTitle": "Playing Medal of Honor (2010) On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1680",
+        "videoTitle": "Medal of Honor 2010 (28:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "48190": [
@@ -284,6 +976,36 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/OSka67aAQZI",
         "videoTitle": "Playing Assassin's Creed: Brotherhood On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=90",
+        "videoTitle": "Assassin's Creed Brotherhood (1:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "49520": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=330",
+        "videoTitle": "Borderlands 2 (5:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "50130": [
@@ -300,6 +1022,84 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/WufiOqJygUs",
         "videoTitle": "Playing Mafia II on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1560",
+        "videoTitle": "Mafia 2 (26:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "55110": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2190",
+        "videoTitle": "Red Faction Armageddon (36:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "55230": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2400",
+        "videoTitle": "Saints Row The Third (40:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "57900": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=960",
+        "videoTitle": "Duke Nukem Forever (16:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "65560": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1980",
+        "videoTitle": "Painkiller Redemption (33:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "67370": [
@@ -316,6 +1116,36 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/_AAtpBeJoRA",
         "videoTitle": "Playing The Darkness II on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2700",
+        "videoTitle": "The Darkness II (45:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "72850": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2760",
+        "videoTitle": "The Elder Scrolls V Skyrim (46:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "108710": [
@@ -350,6 +1180,22 @@
         "videoTitle": "Playing Crysis 2: Maximum Edition On Intel UHD 620 iGPU"
       }
     ],
+    "110800": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1530",
+        "videoTitle": "L.A. Noire (25:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
     "115320": [
       {
         "creatorId": "lowest-end-gaming",
@@ -380,6 +1226,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/wnl0kMGW_no",
         "videoTitle": "Playing Batman: Arkham City - Game of the Year Edition on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=180",
+        "videoTitle": "Batman Arkham City (3:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "201810": [
@@ -430,6 +1290,36 @@
         "videoTitle": "Playing Call of Duty: Black Ops II On Intel UHD 620 iGPU"
       }
     ],
+    "203140": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/njt4MIyWNYw",
+        "videoTitle": "Playing Hitman Absolution on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1260",
+        "videoTitle": "Hitman Absolution (21:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
     "203160": [
       {
         "creatorId": "lowest-end-gaming",
@@ -444,6 +1334,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Eg__8VrFiFQ",
         "videoTitle": "Playing Tomb Raider Definitive Edition using Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2850",
+        "videoTitle": "Tomb Raider 2013 (47:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "204100": [
@@ -492,6 +1396,112 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/dffN5h8eDtk",
         "videoTitle": "Playing Dishonored On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=870",
+        "videoTitle": "Dishonored (14:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "206420": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/eYncWilo-YQ",
+        "videoTitle": "Playing Saints Row IV on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2370",
+        "videoTitle": "Saints Row IV (39:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "208480": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=60",
+        "videoTitle": "Assassin's Creed 3 (1:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "208650": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/WzOVYohZDhA",
+        "videoTitle": "Playing Batman: Arkham Knight On Intel UHD 620 iGPU"
+      }
+    ],
+    "209000": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/0BoL49yy9Dw",
+        "videoTitle": "Playing Batman: Arkham Origins using Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=210",
+        "videoTitle": "Batman Arkham Origins (3:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "209160": [
@@ -524,6 +1534,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/INAbTj804yE",
         "videoTitle": "Playing Call of Duty: Advanced Warfare on Intel UHD 620 iGPU"
+      }
+    ],
+    "212630": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/BjJ3m6_4jmE",
+        "videoTitle": "Playing Tom Clancy's Ghost Recon: Future Soldier  on Intel UHD 620 iGPU"
       }
     ],
     "214490": [
@@ -572,6 +1598,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Cu-Nb7T3ZGA",
         "videoTitle": "Playing DmC Devil May Cry on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=900",
+        "videoTitle": "DmC Devil May Cry (15:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "221040": [
@@ -620,6 +1660,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/XDykRJFVb3E",
         "videoTitle": "Playing Homefront: The Revolution On Intel UHD 620 iGPU"
+      }
+    ],
+    "225540": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/A5IT3Ma5mpU",
+        "videoTitle": "Playing Just Cause 3 on Intel UHD 620 iGPU"
       }
     ],
     "230410": [
@@ -700,6 +1756,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/S28xhLqyUWA",
         "videoTitle": "Playing Metal Gear Rising: Revengeance on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1770",
+        "videoTitle": "Metal Gear Rising Revengeance (29:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "235600": [
@@ -716,6 +1786,36 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/hfAZckZ3n_g",
         "videoTitle": "Playing Tom Clancy's Splinter Cell: Blacklist on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2580",
+        "videoTitle": "Splinter Cell Blacklist (43:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "238010": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=840",
+        "videoTitle": "Deus Ex Human Revolution (14:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "238320": [
@@ -766,6 +1866,22 @@
         "videoTitle": "Playing Castlevania: Lords of Shadow 2 on Intel UHD 620 iGPU"
       }
     ],
+    "241930": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5fgLGHaKyOM",
+        "videoTitle": "Playing Middle earth: Shadow of Mordor On Intel UHD 620 iGPU"
+      }
+    ],
     "242640": [
       {
         "creatorId": "lowest-end-gaming",
@@ -780,6 +1896,38 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/y8FWbMHzd60",
         "videoTitle": "Playing Styx: Master of Shadows On Intel UHD 620 iGPU"
+      }
+    ],
+    "245280": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/btJyiO31mzA",
+        "videoTitle": "Playing Enslaved: Odyssey to the West On Intel UHD 620 iGPU"
+      }
+    ],
+    "247430": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1290",
+        "videoTitle": "Hitman Contracts (21:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "249680": [
@@ -846,6 +1994,22 @@
         "videoTitle": "Playing Ori and the Blind Forest on Intel UHD 620 iGPU"
       }
     ],
+    "261640": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=360",
+        "videoTitle": "Borderlands The Pre-Sequel (6:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
     "268910": [
       {
         "creatorId": "lowest-end-gaming",
@@ -878,6 +2042,22 @@
         "videoTitle": "Playing GTA V on Intel UHD 620 iGPU"
       }
     ],
+    "286690": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1800",
+        "videoTitle": "Metro 2033 Redux (30:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
     "287290": [
       {
         "creatorId": "lowest-end-gaming",
@@ -892,6 +2072,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/8qlxT_PGI6M",
         "videoTitle": "Playing Resident Evil: Revelations 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "287390": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1830",
+        "videoTitle": "Metro Last Light Redux (30:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "287700": [
@@ -1052,6 +2248,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Qqqn5SR5V6I",
         "videoTitle": "Playing Assassin's Creed Rogue On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=120",
+        "videoTitle": "Assassin's Creed Rogue (2:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "312660": [
@@ -1102,6 +2312,22 @@
         "videoTitle": "Playing Shadow Warrior 2 On Intel UHD 620 iGPU"
       }
     ],
+    "335300": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/3YJH_WcA0yM",
+        "videoTitle": "Playing DARK SOULS II: Scholar of the First Sin on Intel UHD 620 iGPU"
+      }
+    ],
     "337000": [
       {
         "creatorId": "lowest-end-gaming",
@@ -1150,6 +2376,22 @@
         "videoTitle": "Playing Styx: Shards of Darkness on Intel UHD 620 iGPU"
       }
     ],
+    "356190": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ua3Xi-kirdQ",
+        "videoTitle": "Playing Middle-earth: Shadow of War On Intel UHD 620 iGPU"
+      }
+    ],
     "360430": [
       {
         "creatorId": "lowest-end-gaming",
@@ -1164,6 +2406,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/p5ScgTvkQuw",
         "videoTitle": "Playing Mafia III Definitive Edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "365590": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ti5UujrU66w",
+        "videoTitle": "Playing Tom Clancy's The Division on Intel UHD 620 iGPU"
       }
     ],
     "367520": [
@@ -1326,6 +2584,22 @@
         "videoTitle": "Playing Tekken 7 On Intel UHD 620 iGPU"
       }
     ],
+    "391220": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/zwtt6tDX680",
+        "videoTitle": "Playing Rise of the Tomb Raider on Intel UHD 620 iGPU"
+      }
+    ],
     "397540": [
       {
         "creatorId": "lowest-end-gaming",
@@ -1356,6 +2630,38 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/5IcM1yjvvDI",
         "videoTitle": "Playing Dishonored 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "409710": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5ck-WEJgI8I",
+        "videoTitle": "Playing BioShock Remastered on Intel UHD 620 iGPU"
+      }
+    ],
+    "409720": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/xQ-1aXsseP8",
+        "videoTitle": "Playing BioShock 2 Remastered On Intel UHD 620 iGPU"
       }
     ],
     "412020": [
@@ -1420,6 +2726,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/dfC0X5YoYks",
         "videoTitle": "Playing Resident Evil 7: Biohazard on Intel UHD 620 iGPU"
+      }
+    ],
+    "427190": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=690",
+        "videoTitle": "Dead Rising (11:30 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "427290": [
@@ -1566,6 +2888,38 @@
         "videoTitle": "Playing the Elder Scrolls V: Skyrim Anniversary Edition on Intel UHD 620 iGPU"
       }
     ],
+    "524220": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/UbYUN-Yb22I",
+        "videoTitle": "Playing NieR: Automata On Intel UHD 620 iGPU"
+      }
+    ],
+    "532790": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/mLXHA82SzR0",
+        "videoTitle": "Trying to play Vampire: The Masquerade – Bloodlines 2  On Intel UHD 620 iGPU"
+      }
+    ],
     "548570": [
       {
         "creatorId": "lowest-end-gaming",
@@ -1596,6 +2950,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/yOfeQXoOzmY",
         "videoTitle": "Playing Far Cry 5 on Intel UHD 620 iGPU"
+      }
+    ],
+    "570940": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/26s5edk9OYI",
+        "videoTitle": "Playing Dark Souls Remastered on Intel UHD 620 iGPU"
       }
     ],
     "578080": [
@@ -1694,6 +3064,22 @@
         "videoTitle": "Playing Wolfenstein II: The New Colossus On Intel UHD 620 iGPU"
       }
     ],
+    "614570": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/LAeTzzmSuYs",
+        "videoTitle": "Playing Dishonored: Death of the Outsider On Intel UHD 620 iGPU"
+      }
+    ],
     "618330": [
       {
         "creatorId": "lowest-end-gaming",
@@ -1742,6 +3128,22 @@
         "videoTitle": "Playing Disco Elysium: The Final Cut On Intel UHD 620 iGPU"
       }
     ],
+    "646910": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/tUy7GjyXjjI",
+        "videoTitle": "Playing The Crew 2 on Intel UHD 620 iGPU"
+      }
+    ],
     "667720": [
       {
         "creatorId": "lowest-end-gaming",
@@ -1756,6 +3158,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/BIgsLjwLE6o",
         "videoTitle": "Playing Red Faction: Guerrilla On Intel UHD 620 iGPU | Original Vs Re-Mars-tered |"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=2220",
+        "videoTitle": "Red Faction Guerrilla (37:00 in Intel HD 4000 | 100 Games Tested | 2026)"
       }
     ],
     "668580": [
@@ -1948,6 +3364,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/RkSR9L86Utk",
         "videoTitle": "Playing Assassin's Creed Odyssey on Intel UHD 620 iGPU"
+      }
+    ],
+    "814380": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ekZ9EHG3rlo",
+        "videoTitle": "Playing Sekiro: Shadows Die Twice on Intel UHD 620 iGPU"
       }
     ],
     "870780": [
@@ -2286,6 +3718,22 @@
         "videoTitle": "Playing Persona 4 Golden On Intel UHD 620 iGPU"
       }
     ],
+    "1113560": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/yMzROIAmjfU",
+        "videoTitle": "Playing Nier Replicant ver.1.22474487139... On Intel UHD 620 iGPU"
+      }
+    ],
     "1114150": [
       {
         "creatorId": "lowest-end-gaming",
@@ -2364,6 +3812,38 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/l0K_q_OvJbk",
         "videoTitle": "Playing Fallout 76 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1151640": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/BTyMx1ROtGU",
+        "videoTitle": "Playing Horizon zero dawn complete edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "1172380": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/B53d9sa1Wjo",
+        "videoTitle": "Playing Star Wars Jedi: Fallen Order on Intel UHD 620 iGPU"
       }
     ],
     "1174180": [
@@ -2462,6 +3942,54 @@
         "videoTitle": "Playing Necromunda: Hired Gun on Intel UHD 620 iGPU"
       }
     ],
+    "1222680": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/h6VI6LXn6-0",
+        "videoTitle": "Playing Need for Speed Heat On Intel UHD 620 iGPU"
+      }
+    ],
+    "1222690": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/d4rylum2w8Q",
+        "videoTitle": "Playing Dragon Age: Inquisition On Intel UHD 620 iGPU"
+      }
+    ],
+    "1222730": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/DPiSB-DOJnM",
+        "videoTitle": "Trying to Play Star Wars: Squadrons On Intel UHD 620 iGPU"
+      }
+    ],
     "1237970": [
       {
         "creatorId": "lowest-end-gaming",
@@ -2476,6 +4004,144 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/PA9ZDl_TfyI",
         "videoTitle": "Playing Titanfall 2 on Intel UHD 620 iGPU"
+      }
+    ],
+    "1238000": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/EVQYe2omv4M",
+        "videoTitle": "Playing Mass Effect: Andromeda on Intel UHD 620 iGPU"
+      }
+    ],
+    "1238020": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/NvJ6tEpzeEo",
+        "videoTitle": "Playing Mass Effect 3 On Intel UHD 620 iGPU | Original Vs Legendary Edition |"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1620",
+        "videoTitle": "Mass Effect 3 (27:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "1238060": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5lKv8xkh_AA",
+        "videoTitle": "Playing Dead Space 3 On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=750",
+        "videoTitle": "Dead Space 3 (12:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "1238820": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/r-yC2ecYfhk",
+        "videoTitle": "Playing Battlefield 3 on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=240",
+        "videoTitle": "Battlefield 3 (4:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "1238840": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/JqHY1YwhZcw",
+        "videoTitle": "Playing Battlefield 1 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1238860": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/cu7v2egwA88",
+        "videoTitle": "Playing Battlefield 4 on Intel UHD 620 iGPU"
       }
     ],
     "1245620": [
@@ -2524,6 +4190,52 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/TTXZviKRxac",
         "videoTitle": "Playing Days Gone on Intel UHD 620 iGPU"
+      }
+    ],
+    "1262560": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/ejGuRjsSaXM",
+        "videoTitle": "Playing Need for Speed: Most Wanted (2005) on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1920",
+        "videoTitle": "Need for Speed Most Wanted 2012 (32:00 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
+    "1262580": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/EUD1YXK00hU",
+        "videoTitle": "Playing need for speed payback using Intel UHD 620 iGPU"
       }
     ],
     "1272080": [
@@ -2588,6 +4300,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Q9BjZMD-f8I",
         "videoTitle": "Trying to play Gothic 1 Remake On Intel UHD 620 iGPU"
+      }
+    ],
+    "1328660": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/uUlq2nm1ALI",
+        "videoTitle": "Playing Need for Speed Hot Pursuit Remastered On Intel UHD 620 iGPU"
       }
     ],
     "1332010": [
@@ -2686,22 +4414,6 @@
         "videoTitle": "Playing Eternights On Intel UHD 620 iGPU"
       }
     ],
-    "1429890": [
-      {
-        "creatorId": "lowest-end-gaming",
-        "creator": "Lowest-end gaming",
-        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
-        "outcome": "playable",
-        "gpu": "intel uhd graphics 620",
-        "gpuLabel": "Intel UHD 620",
-        "cpu": "intel core i5-8265u",
-        "cpuLabel": "Intel Core i5-8265U",
-        "ramGb": 16,
-        "ramNote": "16 GB dual-channel DDR4",
-        "videoUrl": "https://youtu.be/9AcTWCBO12k",
-        "videoTitle": "Playing Singularity On Intel UHD 620 iGPU"
-      }
-    ],
     "1430190": [
       {
         "creatorId": "lowest-end-gaming",
@@ -2764,6 +4476,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/CGPthzQkn_0",
         "videoTitle": "Playing The Spirit of the Samurai On Intel UHD 620 iGPU"
+      }
+    ],
+    "1544020": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/zaOpFTcI2B4",
+        "videoTitle": "Playing The Callisto Protocol On Intel UHD 620 iGPU"
       }
     ],
     "1551360": [
@@ -2958,6 +4686,22 @@
         "videoTitle": "Playing Hitman: World of Assassination on Intel UHD 620 iGPU"
       }
     ],
+    "1659420": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/P4CpX9f-Z4A",
+        "videoTitle": "Trying to play Uncharted Legacy of Thieves Collection on Intel UHD 620 iGPU"
+      }
+    ],
     "1663850": [
       {
         "creatorId": "lowest-end-gaming",
@@ -3068,6 +4812,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/8Az1plWtt7k",
         "videoTitle": "Trying to Play LUTO On Intel UHD 620 iGPU"
+      }
+    ],
+    "1774580": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/LMguMuAFKm4",
+        "videoTitle": "Trying to play Star Wars Jedi: Survivor on Intel UHD 620 iGPU"
       }
     ],
     "1778820": [
@@ -3196,6 +4956,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/L14rLhCZFK4",
         "videoTitle": "Playing Deliver At All Costs on Intel UHD 620 iGPU"
+      }
+    ],
+    "1888160": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/VZljCiFHV0c",
+        "videoTitle": "Playing Armored Core VI Fires of Rubicon on Intel UHD 620 iGPU"
       }
     ],
     "1903340": [
@@ -3518,6 +5294,22 @@
         "videoTitle": "Playing Persona 3 Reload On Intel UHD 620 iGPU"
       }
     ],
+    "2172010": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/Y7J9_efu6_c",
+        "videoTitle": "Trying to Play Until Dawn on Intel UHD 620 iGPU"
+      }
+    ],
     "2183900": [
       {
         "creatorId": "lowest-end-gaming",
@@ -3564,6 +5356,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/gbtCYrzzMDY",
         "videoTitle": "Playing Assassin's Creed Valhalla on Intel UHD 620 iGPU"
+      }
+    ],
+    "2215200": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/5O0wdzRprys",
+        "videoTitle": "Playing Lego Batman: Legacy of the Dark Knight On Intel UHD 620 iGPU"
       }
     ],
     "2215430": [
@@ -3758,6 +5566,22 @@
         "videoTitle": "Playing Black Myth: Wukong On Intel UHD 620 iGPU"
       }
     ],
+    "2362420": [
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "intel hd graphics 4000",
+        "gpuLabel": "Intel HD 4000",
+        "cpu": "intel core i7-3770",
+        "cpuLabel": "Intel Core i7-3770",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pEccZeKFKwg?t=1590",
+        "videoTitle": "Mass Effect 2 (26:30 in Intel HD 4000 | 100 Games Tested | 2026)"
+      }
+    ],
     "2369390": [
       {
         "creatorId": "lowest-end-gaming",
@@ -3884,6 +5708,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/8BhxH8x9SDE",
         "videoTitle": "Trying to play METAL GEAR SOLID Δ: SNAKE EATER on Intel UHD 620 iGPU"
+      }
+    ],
+    "2420110": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/TBmCYZCXgn4",
+        "videoTitle": "Trying to Play Horizon Forbidden West using Intel UHD 620 iGPU"
       }
     ],
     "2424420": [
@@ -4028,6 +5868,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/0pkmiE1kCi8",
         "videoTitle": "Playing The Lord of the Rings: War in the North™ - Legacy Edition On Intel UHD 620 iGPU"
+      }
+    ],
+    "2531310": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/jXqaebgVkQU",
+        "videoTitle": "Trying to Play The Last of Us Part II Remastered on Intel UHD 620 iGPU"
       }
     ],
     "2585270": [
@@ -4302,6 +6158,22 @@
         "videoTitle": "Trying to play The Talos Principle: Reawakened on Intel UHD 620 iGPU"
       }
     ],
+    "2807960": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/jQWomE_L1_4",
+        "videoTitle": "Trying to Play Battlefield 6 On Intel UHD 620 iGPU"
+      }
+    ],
     "2825860": [
       {
         "creatorId": "lowest-end-gaming",
@@ -4316,6 +6188,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/E_YD9aP_xH4",
         "videoTitle": "Trying to Play The Sinking City 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "2840770": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "failed",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/bCMoO_SxtZs",
+        "videoTitle": "Trying to Play Avatar: Frontiers of Pandora On Intel UHD 620 iGPU"
       }
     ],
     "2842040": [
@@ -4638,6 +6526,22 @@
         "videoTitle": "Trying to play Pragmata On Intel UHD 620 iGPU"
       }
     ],
+    "3378960": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/_z3_IQwHldc",
+        "videoTitle": "Playing Lost Soul Aside on Intel UHD 620 iGPU"
+      }
+    ],
     "3448650": [
       {
         "creatorId": "lowest-end-gaming",
@@ -4652,6 +6556,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/34b_jr5M8iU",
         "videoTitle": "Playing Aliens: Fireteam Elite 2 On Intel UHD 620 iGPU"
+      }
+    ],
+    "3489700": [
+      {
+        "creatorId": "lowest-end-gaming",
+        "creator": "Lowest-end gaming",
+        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "outcome": "playable",
+        "gpu": "intel uhd graphics 620",
+        "gpuLabel": "Intel UHD 620",
+        "cpu": "intel core i5-8265u",
+        "cpuLabel": "Intel Core i5-8265U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel DDR4",
+        "videoUrl": "https://youtu.be/SdZAbtqyWSE",
+        "videoTitle": "Playing Stellar Blade On Intel UHD 620 iGPU"
       }
     ],
     "3513350": [
