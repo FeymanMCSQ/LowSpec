@@ -101,6 +101,26 @@ const HARDWARE_GUIDES = [
     summary: "Checked against a Core i5-1240P + Intel Iris Xe 80 EU + 16 GB RAM setup. If your laptop has a Core i7 (96 EU) or 8 GB RAM, open the live filter and swap your exact chip in two clicks.",
     profile: { cpu: "intel core i5-1240p", gpu: "intel iris xe 80 eu", ram: 16, modernDirectX: true },
     profileSummary: "Intel Core i5-1240P · Intel Iris Xe 80 EU · 16 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on Intel Iris Xe (149 Steam Titles)</h2>
+      <p>Want to see actual Intel Iris Xe gameplay before downloading? Thanks to real-world gameplay footage contributed by <a href="https://www.youtube.com/@G00DF3LLA-HQ" target="_blank" rel="noopener noreferrer"><strong>G00DF3LLA HQ</strong></a> on an <strong>Intel Core i5-1135G7 · Intel Iris Xe Graphics (80 EU) · 8 GB DDR4 3200 MHz (2&times;4 GB dual-channel)</strong> laptop (<a href="https://www.youtube.com/playlist?list=PLZZWyajGbrsE" target="_blank" rel="noopener noreferrer">browse the full Iris Xe playlist &nearr;</a>), LowSpec now links directly to gameplay footage across <strong>149 matching Steam games</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real Iris Xe (80 EU) Video Test</th><th>Proof Video</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/1174180">Red Dead Redemption 2</a></td><td>Tested on Intel Iris Xe 80 EU (8 GB dual-channel)</td><td><a href="https://youtu.be/G1zOdXNYrso" target="_blank" rel="noopener noreferrer">Watch gameplay &nearr;</a></td></tr>
+          <tr><td><a href="/game/1245620">ELDEN RING</a></td><td>Tested on Intel Iris Xe 80 EU (8 GB dual-channel)</td><td><a href="https://youtu.be/Z17Y3d1wrt0" target="_blank" rel="noopener noreferrer">Watch gameplay &nearr;</a></td></tr>
+          <tr><td><a href="/game/292030">The Witcher 3: Wild Hunt</a></td><td>Tested on Intel Iris Xe 80 EU (8 GB dual-channel)</td><td><a href="https://youtu.be/yAEu4TF-rgg" target="_blank" rel="noopener noreferrer">Watch gameplay &nearr;</a></td></tr>
+          <tr><td><a href="/game/1593500">God of War</a></td><td>Tested on Intel Iris Xe 80 EU (8 GB dual-channel)</td><td><a href="https://youtu.be/hPCZTL9QIGo" target="_blank" rel="noopener noreferrer">Watch gameplay &nearr;</a></td></tr>
+          <tr><td><a href="/game/2050650">Resident Evil 4</a></td><td>Tested on Intel Iris Xe 80 EU (8 GB dual-channel)</td><td><a href="https://youtu.be/yNXzygEybbA" target="_blank" rel="noopener noreferrer">Watch gameplay &nearr;</a></td></tr>
+          <tr><td><a href="/game/3240220">Grand Theft Auto V Enhanced</a></td><td>Tested on Intel Iris Xe 80 EU (8 GB dual-channel)</td><td><a href="https://youtu.be/cExPHlKn7Pc" target="_blank" rel="noopener noreferrer">Watch gameplay &nearr;</a></td></tr>
+          <tr><td><a href="/game/730">Counter-Strike 2</a></td><td>Tested on Intel Iris Xe 80 EU (8 GB dual-channel)</td><td><a href="https://youtu.be/u6fRjROOj8k" target="_blank" rel="noopener noreferrer">Watch gameplay &nearr;</a></td></tr>
+          <tr><td><a href="/game/1030300">Hollow Knight: Silksong</a></td><td>Tested on Intel Iris Xe 80 EU (8 GB dual-channel)</td><td><a href="https://youtu.be/CgADX-HCw18" target="_blank" rel="noopener noreferrer">Watch gameplay &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was captured on an 8 GB dual-channel Core i5-1135G7 laptop. 16 GB dual-channel Iris Xe (80 EU or 96 EU) laptops typically have extra memory headroom, while single-channel 8 GB laptops run noticeably slower.</p>
+    </section>`,
     strengths: [
       "Strong compute throughput for an iGPU — roughly comparable to entry-level GT 1030 / MX350 class in many titles",
       "Supports modern APIs (DirectX 12, OpenGL 4.6, Vulkan 1.3)",

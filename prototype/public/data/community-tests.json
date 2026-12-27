@@ -50,9 +50,23 @@
       "failedCount": 0,
       "uniqueGamesCount": 11,
       "totalVideosScanned": 11
+    },
+    {
+      "id": "g00df3lla-hq",
+      "name": "G00DF3LLA HQ",
+      "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+      "rigLabel": "Intel Core i5-1135G7 · Intel Iris Xe (80 EU) · 8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+      "gpu": "intel iris xe 80 eu",
+      "gpus": [
+        "intel iris xe 80 eu"
+      ],
+      "playableCount": 149,
+      "failedCount": 0,
+      "uniqueGamesCount": 149,
+      "totalVideosScanned": 204
     }
   ],
-  "totalGames": 519,
+  "totalGames": 581,
   "games": {
     "220": [
       {
@@ -302,6 +316,20 @@
         "ramNote": "12 GB DDR5 4800 MHz (Chuwi MiniBook X)",
         "videoUrl": "https://youtu.be/G3Zr4O_LWDQ?t=297",
         "videoTitle": "Counter-Strike 2 (4:57 in G3Zr4O_LWDQ)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/u6fRjROOj8k",
+        "videoTitle": "Counter-Strike 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2210": [
@@ -2134,6 +2162,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=1125",
         "videoTitle": "Fallout New Vegas (18:45 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pMPUdZ8y4Nw",
+        "videoTitle": "Fallout: New Vegas | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "24880": [
@@ -2974,6 +3016,20 @@
         "ramNote": "720p/1080p test bench",
         "videoUrl": "https://youtu.be/p-kpMSOctpU?t=480",
         "videoTitle": "Call of Duty Black Ops (8:00 in 100 FPS Games for Low End PC | Tested on Intel UHD 630)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/PtO6Qcjmtrg",
+        "videoTitle": "CALL OF DUTY: BLACK OPS | GAMEPLAY | INTEL IRIS XE GRAPHICS"
       }
     ],
     "45740": [
@@ -3608,6 +3664,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/Ud6UqJqNjII?t=2610",
         "videoTitle": "The Elder Scrolls V Skyrim (43:30 in 100 Open World Games For Low End PC | Tested On Intel UHD 630)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/AJbBs2JNr00",
+        "videoTitle": "The Elder Scrolls V: Skyrim | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "108710": [
@@ -3740,6 +3810,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=1815",
         "videoTitle": "L.A. Noire (30:15 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/m5cetliaY-Q",
+        "videoTitle": "L.A. Noire | Gameplay | Iris Xe Graphics"
       }
     ],
     "115320": [
@@ -3856,6 +3940,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=165",
         "videoTitle": "Arkham City (2:45 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/vRmU7GGAmII",
+        "videoTitle": "Batman: Arkham City Game of the Year Edition | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "201810": [
@@ -3928,6 +4026,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2910",
         "videoTitle": "Wolfenstein The New Order (48:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/gdD0OoqQyhM",
+        "videoTitle": "Wolfenstein: The New Order | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "201870": [
@@ -3960,6 +4072,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/dN-eLl9a0P4",
         "videoTitle": "Playing Call of Duty: Black Ops II On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/g-6_W9uDS_c",
+        "videoTitle": "CALL OF DUTY: BLACK OPS II | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
       }
     ],
     "203140": [
@@ -4224,6 +4350,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=945",
         "videoTitle": "Dishonored (15:45 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/d-ZRpNNhaPo",
+        "videoTitle": "DISHONORED DEFINITIVE EDITION | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
       }
     ],
     "206420": [
@@ -4282,6 +4422,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=2010",
         "videoTitle": "Saints Row 4 (33:30 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/YmeSHlOlKOE",
+        "videoTitle": "SAINTS ROW IV: RE-ELECTED | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
       }
     ],
     "208200": [
@@ -4414,6 +4568,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=576",
         "videoTitle": "Batman: Arkham Knight (9:36 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/jEX01NN075E",
+        "videoTitle": "Batman: Arkham Knight | DXVK | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "209000": [
@@ -4608,6 +4776,22 @@
         "videoTitle": "Playing Alien: Isolation On Intel UHD 620 iGPU"
       }
     ],
+    "218620": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/bqb-lFzkNCI",
+        "videoTitle": "Payday 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "220240": [
       {
         "creatorId": "lowest-end-gaming",
@@ -4650,6 +4834,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=870",
         "videoTitle": "Far Cry 3 (14:30 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/MdpawRKIvI0",
+        "videoTitle": "Far Cry 3 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "220440": [
@@ -5384,6 +5582,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=720",
         "videoTitle": "Dying Light (12:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/b_NrrTlhgvc",
+        "videoTitle": "Dying Light Enhanced Edition | Epic Games | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "239160": [
@@ -5560,6 +5772,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=1650",
         "videoTitle": "Middle-earth Shadow of Mordor (27:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/1fckdTfRlYU",
+        "videoTitle": "Middle-Earth: Shadow of Mordor | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "242640": [
@@ -5758,6 +5984,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/B4KsW6lXRhk",
         "videoTitle": "Playing Rocket League On Intel UHD 620 iGPU"
+      }
+    ],
+    "255710": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/yBlylD5co3c",
+        "videoTitle": "CITIES: SKYLINES | INTEL IRIS XE INTEGRATED GRAPHICS | GAMEPLAY"
       }
     ],
     "256190": [
@@ -6200,6 +6442,22 @@
         "videoTitle": "Grand Theft Auto V (1:30 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "275850": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/H6ckIOpUJhA",
+        "videoTitle": "No Man's Sky | Latest Update | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "286690": [
       {
         "creatorId": "gpu-benchmark-library",
@@ -6388,6 +6646,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=333",
         "videoTitle": "Metal Gear Solid V The Phantom Pain (5:33 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/IUS6a-b9nUM",
+        "videoTitle": "Metal Gear Solid V: The Phantom Pain | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "289070": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/4keG9T3Vgkg",
+        "videoTitle": "Civilization 6 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "289280": [
@@ -6590,6 +6878,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1002",
         "videoTitle": "The Witcher 3 Next-Gen (16:42 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/yAEu4TF-rgg",
+        "videoTitle": "THE WITCHER 3: WILD HUNT | NEXT GEN UPDATE | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
       }
     ],
     "292730": [
@@ -6750,6 +7052,36 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=840",
         "videoTitle": "Far Cry 4 (14:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/naQ3HVgbpVY",
+        "videoTitle": "Far Cry 4 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "300380": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/6q6AwwKYup0",
+        "videoTitle": "Road Redemption (Road Rash Sequel) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "302510": [
@@ -6780,6 +7112,22 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=1980",
         "videoTitle": "Ryse Son of Rome (33:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      }
+    ],
+    "304430": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/0y2jKXCRJcM",
+        "videoTitle": "INSIDE | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "307690": [
@@ -6824,6 +7172,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=2190",
         "videoTitle": "Sleeping Dogs (36:30 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/AahXiwGCesY",
+        "videoTitle": "SLEEPING DOGS | DEFINITIVE EDITION | GAMEPLAY | INTEL IRIS XE GRAPHICS"
       }
     ],
     "311210": [
@@ -7332,6 +7694,22 @@
         "videoTitle": "Deus Ex - Mankind Divided (33:25 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "346110": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/7hhuMsMq9OA",
+        "videoTitle": "ARK: Survival Evolved | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "350080": [
       {
         "creatorId": "lowest-end-gaming",
@@ -7402,6 +7780,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2940",
         "videoTitle": "Wolfenstein The Old Blood (49:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/uckQOSrYGu0",
+        "videoTitle": "Wolfenstein: The Old Blood | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "355790": [
@@ -7504,6 +7896,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=697",
         "videoTitle": "Middle earth Shadow of War (11:37 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/1lGyYIaJVF4",
+        "videoTitle": "Middle-earth: Shadow of War | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "360430": [
@@ -7592,6 +7998,22 @@
         "videoTitle": "Mafia 3 (24:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
       }
     ],
+    "361420": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/wXwJYxsVEgc",
+        "videoTitle": "Astroneer | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "365590": [
       {
         "creatorId": "lowest-end-gaming",
@@ -7606,6 +8028,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/ti5UujrU66w",
         "videoTitle": "Playing Tom Clancy's The Division on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Qee31L0N0io",
+        "videoTitle": "Tom Clancy's The Division | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "367500": [
@@ -7796,6 +8232,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=60",
         "videoTitle": "Assassins Creed Syndicate (1:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/L_ADokunPeo",
+        "videoTitle": "Assassin's Creed Syndicate | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "371660": [
@@ -7868,6 +8318,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=930",
         "videoTitle": "Far Cry Primal (15:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/X4xOc8zuv3Q",
+        "videoTitle": "Far Cry Primal | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "374320": [
@@ -8070,6 +8534,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=1410",
         "videoTitle": "Kingdom Come Deliverance (23:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/lHJJqocrSTw",
+        "videoTitle": "Kingdom Come: Deliverance | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "379720": [
@@ -8220,6 +8698,22 @@
         "videoTitle": "Playing Judgement On Intel UHD 620 iGPU"
       }
     ],
+    "383870": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/znhBJRmnJHQ",
+        "videoTitle": "Firewatch | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "388410": [
       {
         "creatorId": "lowest-end-gaming",
@@ -8350,6 +8844,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2070",
         "videoTitle": "Rise of the Tomb Raider (34:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/JuQZ_NoD_O0",
+        "videoTitle": "RISE OF THE TOMB RAIDER | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
       }
     ],
     "397540": [
@@ -8450,6 +8958,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1184",
         "videoTitle": "Borderlands 3 (19:44 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/UDU0WvBxre0",
+        "videoTitle": "Borderlands 3 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "403640": [
@@ -8816,6 +9338,22 @@
         "videoTitle": "Outlast 2 (29:23 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "418240": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/92o5_iIguVc",
+        "videoTitle": "SHADOW TACTICS: BLADES OF SHOGUN | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
+      }
+    ],
     "418370": [
       {
         "creatorId": "lowest-end-gaming",
@@ -9088,6 +9626,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2790",
         "videoTitle": "Watch Dogs 2 (46:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/FV32V291s5E",
+        "videoTitle": "Watch Dogs 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "460790": [
@@ -9336,6 +9888,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=758",
         "videoTitle": "Quantum Break (12:38 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/MFhUWZ0gbeE",
+        "videoTitle": "Quantum Break | XBox Game Pass PC | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "476600": [
@@ -9526,6 +10092,22 @@
         "videoTitle": "System Shock Remake (41:00 in GTX 750 1 GB in 2025 | Test in 100 Games | 1080p)"
       }
     ],
+    "485510": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/0sPxNwyTBPA",
+        "videoTitle": "Nioh: The Complete Edition | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "489830": [
       {
         "creatorId": "lowest-end-gaming",
@@ -9568,6 +10150,22 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=2160",
         "videoTitle": "Skyrim Special Edition (36:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      }
+    ],
+    "490110": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/2Pnh010v64c",
+        "videoTitle": "The Precinct | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "495420": [
@@ -9654,6 +10252,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2675",
         "videoTitle": "State of Decay 2 (44:35 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/c8Kc6kQ52Lg",
+        "videoTitle": "State of Decay 2 (Juggernaut Edition) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "501590": [
@@ -9772,6 +10384,36 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/UbYUN-Yb22I",
         "videoTitle": "Playing NieR: Automata On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Pz7OP7deUOc",
+        "videoTitle": "NieR:Automata | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "529660": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/aTSEEkfErDU",
+        "videoTitle": "Mages of Mystralia | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "532790": [
@@ -10074,6 +10716,36 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=870",
         "videoTitle": "Far Cry 5 (14:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/ONtN7Ly0Jb0",
+        "videoTitle": "Far Cry 5 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "553420": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/M6F8qZwefMM",
+        "videoTitle": "Tunic | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "560430": [
@@ -10394,6 +11066,22 @@
         "videoTitle": "Assassin's Creed Origins (0:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
       }
     ],
+    "595520": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/rRFxmkibJdA",
+        "videoTitle": "Final Fantasy XII The Zodiac Age | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "601150": [
       {
         "creatorId": "lowest-end-gaming",
@@ -10492,6 +11180,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1276",
         "videoTitle": "Devil May Cry 5 (21:16 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/fU4S6x_jyi4",
+        "videoTitle": "Devil May Cry 5 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "601430": [
@@ -10642,6 +11344,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/LAeTzzmSuYs",
         "videoTitle": "Playing Dishonored: Death of the Outsider On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Q1Tz-songwI",
+        "videoTitle": "Dishonored: Death Of The Outsider | Gameplay | Intel Core I5 1135g7 | Iris Xe Graphics"
       }
     ],
     "617290": [
@@ -10732,6 +11448,22 @@
         "videoTitle": "Playing Within the Cosmos on Intel UHD 620 iGPU"
       }
     ],
+    "629760": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/8tcnA_iXlpA",
+        "videoTitle": "Mordhau | Epic Games | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "629820": [
       {
         "creatorId": "lowest-end-gaming",
@@ -10762,6 +11494,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/iNzulhP96ac",
         "videoTitle": "Playing Disco Elysium: The Final Cut On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Hfu_Fi3Nuto",
+        "videoTitle": "Disco Elysium | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "638970": [
@@ -11010,6 +11756,22 @@
         "videoTitle": "Atomic Heart (43:03 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "675260": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Zuy00WKcXYo",
+        "videoTitle": "Batman: The Enemy Within | The Telltale Series | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "690790": [
       {
         "creatorId": "gpu-benchmark-library",
@@ -11142,6 +11904,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=2880",
         "videoTitle": "World War Z (48:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/YfNmxj3loEE",
+        "videoTitle": "World War Z: Aftermath | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "710920": [
@@ -11174,6 +11950,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/gaRTayrb_g0",
         "videoTitle": "Playing Raji: An Ancient Epic On Intel UHD 620 iGPU"
+      }
+    ],
+    "731490": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/wvhyi7tqzwY",
+        "videoTitle": "Crash Bandicoot N. Sane Trilogy | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "742420": [
@@ -11246,6 +12038,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2522",
         "videoTitle": "Saints Row 2022 (42:02 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/OkeLgebkowI",
+        "videoTitle": "Saints Row | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "750920": [
@@ -11346,6 +12152,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=818",
         "videoTitle": "Shadow of the Tomb Raider (13:38 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Tb5OZXb4Flo",
+        "videoTitle": "Shadow of the Tomb Raider | Gameplay | Intel iris Xe Graphics"
       }
     ],
     "752590": [
@@ -11448,6 +12268,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p/720p",
         "videoUrl": "https://youtu.be/Xsm5ZXNz8gk?t=1950",
         "videoTitle": "One Piece World Seeker (32:30 in 100 Open World Games For Low End GPU | Tested on GTX 750 Ti)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/VSn8LSUUcfI",
+        "videoTitle": "ONE PIECE: WORLD SEEKER | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
       }
     ],
     "782330": [
@@ -11578,6 +12412,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/-5K3CaWNFRw",
         "videoTitle": "Playing Atomfall on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/A-cQ9Kzocqo",
+        "videoTitle": "Atomfall | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "812140": [
@@ -11622,6 +12470,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/nbgXrFEkvys?t=60",
         "videoTitle": "Assassin's Creed Odyssey (1:00 in GTX 750 1 GB in 2025 | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/5Ot32WDkcQA",
+        "videoTitle": "Assassin’s Creed® Odyssey | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "814380": [
@@ -11722,6 +12584,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1551",
         "videoTitle": "Sekiro Shadows Die Twice (25:51 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/1KJBrsCenQI",
+        "videoTitle": "Sekiro: Shadows Die Twice | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "842100": [
@@ -11882,6 +12758,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=515",
         "videoTitle": "Control (8:35 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/LYrKkxLEoZw",
+        "videoTitle": "CONTROL | GAMEPLAY | INTEL IRIS XE GRAPHICS"
+      }
+    ],
+    "883360": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/bdlvbAXOkW4",
+        "videoTitle": "Beyond Blue | Epic Games | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "883710": [
@@ -11988,6 +12894,22 @@
         "videoTitle": "Playing Assassin's Creed III: Remastered On Intel UHD 620 iGPU"
       }
     ],
+    "920210": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/b57fgburDL0",
+        "videoTitle": "LEGO Star Wars: The Skywalker Saga | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "934700": [
       {
         "creatorId": "lowest-end-gaming",
@@ -12072,6 +12994,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1672",
         "videoTitle": "Dead Island 2 (27:52 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/-lwu7v6iLsY",
+        "videoTitle": "Dead Island 2 | Online & Single Player Mode | Gameplay  | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "934780": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/elfg_zhwpu4",
+        "videoTitle": "American Fugitive | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "939960": [
@@ -12172,6 +13124,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=900",
         "videoTitle": "Far Cry New Dawn (15:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/lMeWEBAIyvQ",
+        "videoTitle": "Far Cry New Dawn | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "952060": [
@@ -12392,6 +13358,22 @@
         "videoTitle": "Playing Mortal Kombat 11 On Intel UHD 620 iGPU"
       }
     ],
+    "976730": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/kq6HR9o--EE",
+        "videoTitle": "Halo: The Master Chief Collection | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "990080": [
       {
         "creatorId": "lowest-end-gaming",
@@ -12506,6 +13488,22 @@
         "videoTitle": "Hogwarts Legacy (2:00 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "997010": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/HR1V8ytnCfU",
+        "videoTitle": "Police Simulator: Patrol Officers | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1016800": [
       {
         "creatorId": "lowest-end-gaming",
@@ -12520,6 +13518,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/UuNWjUqzy3c",
         "videoTitle": "Playing Chernobylite on Intel UHD 620 iGPU"
+      }
+    ],
+    "1020790": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/nePYIdsAhY4",
+        "videoTitle": "NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1029690": [
@@ -12608,6 +13622,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/eF8Q_rB2f7w?t=1290",
         "videoTitle": "Hollow Knight Silksong (21:30 in Intel UHD 630 VS 1080p | Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/CgADX-HCw18",
+        "videoTitle": "Hollow Knight: Silksong | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1030840": [
@@ -12694,6 +13722,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2189",
         "videoTitle": "Mafia Definitive Edition (36:29 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/FSldWMlMBDk",
+        "videoTitle": "Mafia: Definitive Edition | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1036890": [
@@ -12880,6 +13922,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2401",
         "videoTitle": "Wolfenstein Youngblood (40:01 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/8Mfh7rk6ZNg",
+        "videoTitle": "Wolfenstein: Youngblood | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "1057090": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/rq6alWXh5kQ",
+        "videoTitle": "ORI AND THE WILL OF THE WISPS | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
       }
     ],
     "1065310": [
@@ -13026,6 +14098,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/MUTvrD5QlyU",
         "videoTitle": "Playing Baldur's Gate 3 On Intel UHD 620 iGPU"
+      }
+    ],
+    "1087760": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/bSsyhEtHrFE",
+        "videoTitle": "The Gunk | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1088850": [
@@ -13202,6 +14290,20 @@
         "ramNote": "12 GB DDR5 4800 MHz (Chuwi MiniBook X)",
         "videoUrl": "https://youtu.be/G3Zr4O_LWDQ?t=256",
         "videoTitle": "Fall Guys (4:16 in G3Zr4O_LWDQ)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/WVnKm-sC5kY",
+        "videoTitle": "FALL GUYS | GAMEPLAY | INTEL IRIS XE GRAPHICS"
       }
     ],
     "1097840": [
@@ -13290,6 +14392,38 @@
         "videoTitle": "Gears 5 (21:47 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "1106340": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/9qktZTDOp70",
+        "videoTitle": "LEGEND BOWL | SUPER BOWL LVI | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS | GAMEPLAY"
+      }
+    ],
+    "1110910": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/9ohA030z2VM",
+        "videoTitle": "Mortal Shell | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1113000": [
       {
         "creatorId": "lowest-end-gaming",
@@ -13304,6 +14438,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/YuPOoRVwmjo",
         "videoTitle": "Playing Persona 4 Golden On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Su4q8-MVH9A",
+        "videoTitle": "Persona 4 Golden | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1113560": [
@@ -13336,6 +14484,38 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/LVpwVs1lqDE",
         "videoTitle": "Playing CarX Street on Intel UHD 620 iGPU"
+      }
+    ],
+    "1120810": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/9sQvRAT5cLU",
+        "videoTitle": "Eastern Exorcist | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "1124300": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/4jPxlZezlLs",
+        "videoTitle": "Humankind | Epic Games | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1139900": [
@@ -13408,6 +14588,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=1050",
         "videoTitle": "Ghostrunner (17:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/G9tJezGtB-Y",
+        "videoTitle": "Ghostrunner | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1144200": [
@@ -13728,6 +14922,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2370",
         "videoTitle": "Star Wars Jedi Fallen Order (39:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/qB7rDXWJtz0",
+        "videoTitle": "Star Wars Jedi: Fallen Order | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1172470": [
@@ -13772,6 +14980,36 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=60",
         "videoTitle": "Apex Legends (1:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/48mtXLK9xi4",
+        "videoTitle": "Apex Legends | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "1172620": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/MiE6i_EynTQ",
+        "videoTitle": "Sea of Thieves | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1174180": [
@@ -13872,6 +15110,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=788",
         "videoTitle": "Red Dead Redemption 2 (13:08 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/G1zOdXNYrso",
+        "videoTitle": "Red Dead Redemption 2 | DirectX 12 vs Vulkan | Gameplay | Intel Iris Xe Graphics"
       }
     ],
     "1178830": [
@@ -14088,6 +15340,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2040",
         "videoTitle": "Resident Evil Village (34:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/BelXosQtPJk",
+        "videoTitle": "Resident Evil Village | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1203220": [
@@ -14134,6 +15400,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2462",
         "videoTitle": "Detroit Become Human (41:02 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/4n0M7TmaAyE",
+        "videoTitle": "Detroit: Become Human | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1222370": [
@@ -14378,6 +15658,36 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=720",
         "videoTitle": "Dragon Age Inquisition (12:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/bZD8EffUKlk",
+        "videoTitle": "Dragon Age: Inquisition | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "1222700": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/twkbwm4qVd0",
+        "videoTitle": "A Way Out | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1222730": [
@@ -14484,6 +15794,22 @@
         "videoTitle": "Mirror's Edge Catalyst (23:49 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "1235140": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/McI8sKt5NS4",
+        "videoTitle": "Yakuza: Like a Dragon | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1237950": [
       {
         "creatorId": "gpu-benchmark-library",
@@ -14554,6 +15880,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2340",
         "videoTitle": "Star Wars Battlefront 2 (39:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/o4Zbw-uTK9o",
+        "videoTitle": "Star Wars Battlefront II | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1237970": [
@@ -14640,6 +15980,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1581",
         "videoTitle": "Titanfall 2 (26:21 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/EOnrQpiQv9s",
+        "videoTitle": "Titanfall 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "1237980": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Vocv2dHN6Kc",
+        "videoTitle": "Star Wars: Battlefront (2015) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1238000": [
@@ -14784,6 +16154,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=1230",
         "videoTitle": "Mass Effect 3 (20:30 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/2KCYO0oyOtM",
+        "videoTitle": "Mass Effect 3 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1238060": [
@@ -14942,6 +16326,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1154",
         "videoTitle": "Battlefield V (19:14 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/7P_dASnM-Ro",
+        "videoTitle": "Battlefield V | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1238820": [
@@ -15058,6 +16456,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=210",
         "videoTitle": "Battlefield 1 (3:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/JrjHEdtjxgY",
+        "videoTitle": "Battlefield 1 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1238860": [
@@ -15088,6 +16500,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p 60 FPS",
         "videoUrl": "https://youtu.be/2hZJMICR-3g?t=210",
         "videoTitle": "Battlefield 4 (3:30 in 100 Games That Run at 1080p 60 FPS on a Low End GPU | Tested on GTX 750 Ti)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/6VD7zEtU8ms",
+        "videoTitle": "Battlefield 4 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1238880": [
@@ -15192,6 +16618,22 @@
         "videoTitle": "Halo Infinite (34:57 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "1244460": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/oI5HBiKVV0o",
+        "videoTitle": "Jurassic World Evolution 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1245620": [
       {
         "creatorId": "lowest-end-gaming",
@@ -15262,6 +16704,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1824",
         "videoTitle": "Elden Ring (30:24 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Z17Y3d1wrt0",
+        "videoTitle": "Elden Ring | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1252330": [
@@ -15506,6 +16962,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=2325",
         "videoTitle": "NFS Most Wanted (38:45 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/fes52py0pCU",
+        "videoTitle": "Need for Speed: Most Wanted (2012) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1262580": [
@@ -15698,6 +17168,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/ncS2ERcje-k",
         "videoTitle": "Trying to Play Steelrising On Intel UHD 620 iGPU"
+      }
+    ],
+    "1286680": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/IJXRBz6frDA",
+        "videoTitle": "Tiny Tina's Wonderlands | DX11 and DX12 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1297900": [
@@ -16114,6 +17600,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/xreEjQ28bDo",
         "videoTitle": "Playing Little Nightmares III on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/N-N_OaNwEBs",
+        "videoTitle": "Little Nightmares III | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1402110": [
@@ -16174,6 +17674,22 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=1410",
         "videoTitle": "Killing Floor 3 (23:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      }
+    ],
+    "1446780": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/N9djg_x7Bz4",
+        "videoTitle": "Monster Hunter Rise | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1449110": [
@@ -16334,6 +17850,22 @@
         "videoTitle": "Final Fantasy VII – Remake (40:32 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "1465360": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/O_hrh1BnvSU",
+        "videoTitle": "SnowRunner | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1475810": [
       {
         "creatorId": "gpu-benchmark-library",
@@ -16448,6 +17980,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1124",
         "videoTitle": "Banishers Ghosts of New Eden (18:44 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/tfEGBYh1Bjo",
+        "videoTitle": "Banishers: Ghosts of New Eden | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1496790": [
@@ -16506,6 +18052,22 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2066",
         "videoTitle": "Gotham Knights (34:26 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      }
+    ],
+    "1497440": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/QgJOWVN5y7I",
+        "videoTitle": "Cocoon | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1506830": [
@@ -16756,6 +18318,22 @@
         "videoTitle": "Forza Horizon 5 (27:22 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "1562430": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/sXBpag2bkUY",
+        "videoTitle": "Dredge | Fishing Role-Playing Adventure | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1575990": [
       {
         "creatorId": "lowest-end-gaming",
@@ -16944,6 +18522,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI",
         "videoTitle": "God Of War (0:00 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/hPCZTL9QIGo",
+        "videoTitle": "God of War | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1597080": [
@@ -16962,6 +18554,22 @@
         "videoTitle": "Playing Killer Bean On Intel UHD 620 iGPU"
       }
     ],
+    "1608230": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Rvhh-EINDlA",
+        "videoTitle": "Planet of Lana | XBox Gamepass | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1620730": [
       {
         "creatorId": "lowest-end-gaming",
@@ -16976,6 +18584,38 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/bmidaJRt07Q",
         "videoTitle": "Trying to play Hell is Us on Intel UHD 620 iGPU"
+      }
+    ],
+    "1622710": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/4RAOoS7uSV8",
+        "videoTitle": "Oceanhorn 2: Knights of the Lost Realm | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "1623730": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/fzHflNnUfwU",
+        "videoTitle": "Palworld | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1627720": [
@@ -17452,6 +19092,22 @@
         "videoTitle": "Dead Space 2023 (8:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
       }
     ],
+    "1701380": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/Or4XBEH5FaE",
+        "videoTitle": "Cricket 22 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1712100": [
       {
         "creatorId": "lowest-end-gaming",
@@ -17720,6 +19376,22 @@
         "videoTitle": "Playing Dragon Ball: Sparking! Zero On Intel UHD 620 iGPU"
       }
     ],
+    "1805480": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/KYj6Kr8TpsY",
+        "videoTitle": "Like a Dragon: Ishin! (2023 Remake) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1808500": [
       {
         "creatorId": "lowest-end-gaming",
@@ -17908,6 +19580,22 @@
         "videoTitle": "Spider-Man Miles Morales (38:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
       }
     ],
+    "1817230": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/SVvI055Xb6A",
+        "videoTitle": "Hi-Fi Rush | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1845910": [
       {
         "creatorId": "gpu-benchmark-library",
@@ -18068,6 +19756,22 @@
         "videoTitle": "Death Stranding (20:15 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "1876590": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/7w5sBn_9E3E",
+        "videoTitle": "I Am Your Beast | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "1877020": [
       {
         "creatorId": "lowest-end-gaming",
@@ -18218,6 +19922,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=360",
         "videoTitle": "Clair Obscur Expedition 33 (6:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/ql3R9muLVvA",
+        "videoTitle": "Clair Obscur: Expedition 33 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1912410": [
@@ -18234,6 +19952,54 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/chba6PmntKU",
         "videoTitle": "Playing Minecraft Dungeons II On Intel UHD 620 iGPU"
+      }
+    ],
+    "1913210": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/i3V2miXHvzc",
+        "videoTitle": "AEW Fight Forever | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "1928420": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/_gai9HM5ojg",
+        "videoTitle": "Farlight 84 | PC | Gameplay | Intel Iris Xe Graphics"
+      }
+    ],
+    "1931770": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/ZyzgfSnJ-Es",
+        "videoTitle": "Chants of Sennaar | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1933000": [
@@ -18266,6 +20032,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Q07kZfPWnA8",
         "videoTitle": "Playing South of Midnight on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/_aWzAkTrKLE",
+        "videoTitle": "South of Midnight | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "1941540": [
@@ -18394,6 +20174,20 @@
         "ramNote": "720p/1080p test bench",
         "videoUrl": "https://youtu.be/p-kpMSOctpU?t=2850",
         "videoTitle": "Warhammer 40,000 Boltgun (47:30 in 100 FPS Games for Low End PC | Tested on Intel UHD 630)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/OlUcikGeVZY",
+        "videoTitle": "Warhammer 40,000: Boltgun | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2050650": [
@@ -18466,6 +20260,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1490",
         "videoTitle": "Resident Evil 4 Remake (24:50 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/yNXzygEybbA",
+        "videoTitle": "Resident Evil 4 Remake | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "2051620": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/FnIno0kwbIA",
+        "videoTitle": "ENLISTED | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS | AMD FSR"
       }
     ],
     "2069250": [
@@ -18510,6 +20334,22 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=1230",
         "videoTitle": "High On Life 2 (20:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      }
+    ],
+    "2073850": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/kyjIYh5k0-0",
+        "videoTitle": "The Finals | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2087030": [
@@ -18760,6 +20600,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=849",
         "videoTitle": "Sifu (14:09 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/j9-sMZ6GZYU",
+        "videoTitle": "Sifu | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2144740": [
@@ -18874,6 +20728,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1338",
         "videoTitle": "Ghostrunner 2 (22:18 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/pxGYK0260jk",
+        "videoTitle": "Ghostrunner 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2161700": [
@@ -18890,6 +20758,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/8qSzIl0Ipr4",
         "videoTitle": "Playing Persona 3 Reload On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/csB5TTy1YJ4",
+        "videoTitle": "Persona 3 Reload | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2172010": [
@@ -18950,6 +20832,22 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=2880",
         "videoTitle": "Warhammer 40,000 Space Marine 2 (48:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      }
+    ],
+    "2192790": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/h5qDmpdnJiA",
+        "videoTitle": "The Walking Dead: Destinies | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2201910": [
@@ -19274,6 +21172,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2371",
         "videoTitle": "Watch Dogs Legion (39:31 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/PW1GflhMJEg",
+        "videoTitle": "Watch Dogs Legion | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "2254740": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/waugb37Yj6Q",
+        "videoTitle": "Persona 5 Tactica | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2255370": [
@@ -19306,6 +21234,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/GCONFI8JOZE",
         "videoTitle": "Playing Wuchang: Fallen Feathers on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/votU7d1asLY",
+        "videoTitle": "WUCHANG: Fallen Feathers | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2290180": [
@@ -19322,6 +21264,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/lJaqZOThrLI",
         "videoTitle": "Playing Riders Republic on Intel UHD 620 iGPU"
+      }
+    ],
+    "2316580": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/CFQr3YhA5zE",
+        "videoTitle": "Tales of Kenzera: Zau | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2321780": [
@@ -19412,6 +21370,22 @@
         "videoTitle": "God Of War Ragnarok (1:00 in RX 570 4 GB | Test in 100 Games | 1080p)"
       }
     ],
+    "2322380": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/dCcS8f62k6E",
+        "videoTitle": "SpongeBob SquarePants™: The Patrick Star Game | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "2353060": [
       {
         "creatorId": "lowest-end-gaming",
@@ -19484,6 +21458,36 @@
         "ramNote": "12 GB DDR5 4800 MHz (Chuwi MiniBook X)",
         "videoUrl": "https://youtu.be/G3Zr4O_LWDQ?t=453",
         "videoTitle": "Overwatch 2 (7:33 in G3Zr4O_LWDQ)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/0YFbXZwVHuY",
+        "videoTitle": "Overwatch 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics #overwatch2"
+      }
+    ],
+    "2358260": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/-lMM6sTbgTo",
+        "videoTitle": "Cricket 24 🏏| Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2358720": [
@@ -19862,6 +21866,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=606",
         "videoTitle": "Avowed (10:06 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/CazGx-HUSJs",
+        "videoTitle": "Avowed | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2483190": [
@@ -19938,6 +21956,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=630",
         "videoTitle": "Delta Force (10:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/bt7lj3OrYSs",
+        "videoTitle": "Delta Force | AMD FSR 2.0 | Intel XeSS | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2515020": [
@@ -20000,6 +22032,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/kPHNwy6HHLg",
         "videoTitle": "Playing Gears of War: Reloaded on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/d3AftEU4gpg",
+        "videoTitle": "Gears of War: Reloaded (2025) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2523770": [
@@ -20110,6 +22156,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=2610",
         "videoTitle": "The Elder Scrolls IV Oblivion Remastered (43:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/AxdWodh6DFg",
+        "videoTitle": "The Elder Scrolls IV: Oblivion Remastered | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2627260": [
@@ -20218,6 +22278,22 @@
         "videoTitle": "Playing Lollipop Chainsaw RePOP on Intel UHD 620 iGPU"
       }
     ],
+    "2661300": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/dX5ScL23Y3A",
+        "videoTitle": "Grounded 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "2668510": [
       {
         "creatorId": "gpu-benchmark-library",
@@ -20232,6 +22308,36 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p/720p",
         "videoUrl": "https://youtu.be/Xsm5ZXNz8gk?t=2160",
         "videoTitle": "Red Dead Redemption (36:00 in 100 Open World Games For Low End GPU | Tested on GTX 750 Ti)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/A5ZqP8JCuTk",
+        "videoTitle": "Red Dead Redemption (PC) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "2677660": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/VF6fbIy5ka0",
+        "videoTitle": "Indiana Jones and the Great Circle Tested on Intel Core i5 1135g7 with Iris Xe Graphics"
       }
     ],
     "2679460": [
@@ -20264,6 +22370,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/7mR28HmEZtI",
         "videoTitle": "Playing The First Berserker: Khazan On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/TkFePnpS_H0",
+        "videoTitle": "The First Berserker: Khazan | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2680280": [
@@ -20312,6 +22432,36 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/wcOwQux3A7s",
         "videoTitle": "Playing The Rogue Prince of Persia on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/df1IK8_HHbY",
+        "videoTitle": "The Rogue Prince of Persia | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "2751000": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/meiT1E4r0WA",
+        "videoTitle": "Prince of Persia: The Lost Crown | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2753000": [
@@ -20344,6 +22494,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/-gRA4-qgLdc",
         "videoTitle": "Trying to Play Marvel Rivals On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/3q7T3tKb_Zg",
+        "videoTitle": "Marvel Rivals | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "2767530": [
@@ -20516,6 +22680,22 @@
         "videoTitle": "Trying to Play Final Fantasy VII Rebirth On Intel UHD 620 iGPU"
       }
     ],
+    "2933130": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/5OvyECFz-ZE",
+        "videoTitle": "The Lord of the Rings: Return to Moria | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
     "2947440": [
       {
         "creatorId": "lowest-end-gaming",
@@ -20648,6 +22828,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/aQvs5-ahqGk",
         "videoTitle": "Trying to Play Doom: The Dark Ages On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/gouMvx3Darc",
+        "videoTitle": "Doom: The Dark Ages | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "3035570": [
@@ -20804,6 +22998,20 @@
         "ramNote": "12 GB DDR5 4800 MHz (Chuwi MiniBook X)",
         "videoUrl": "https://youtu.be/G3Zr4O_LWDQ?t=105",
         "videoTitle": "Grand Theft Auto V Enhanced (1:45 in G3Zr4O_LWDQ)"
+      },
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/cExPHlKn7Pc",
+        "videoTitle": "GTA V Enhanced Edition PC with Online Mode | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "3259780": [
@@ -20864,6 +23072,22 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=540",
         "videoTitle": "Death Stranding 2 On the Beach (9:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      }
+    ],
+    "3287520": [
+      {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/ZQuULkwfbhY",
+        "videoTitle": "NINJA GAIDEN 2 Black | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
     "3290690": [

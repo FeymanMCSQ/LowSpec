@@ -298,6 +298,23 @@ const CREATORS = [
       },
     ],
   },
+  {
+    id: "g00df3lla-hq",
+    name: "G00DF3LLA HQ",
+    channelUrl: "https://www.youtube.com/@G00DF3LLA-HQ",
+    permission: "Written email permission + 149-game list approved 2026-12-27",
+    rig: {
+      cpu: "intel core i5-1135g7",
+      cpuLabel: "Intel Core i5-1135G7",
+      gpu: "intel iris xe 80 eu",
+      gpuLabel: "Intel Iris Xe (80 EU)",
+      ramGb: 8,
+      ramNote: "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+    },
+    playlists: [
+      { id: "PLZZWyajGbrsE", outcome: "playable" },
+    ],
+  },
 ];
 
 // Explicit safe aliases for common YouTube title shorthand -> exact Steam title
@@ -447,13 +464,21 @@ const TITLE_ALIASES = new Map([
   ["arkham origins", "batman arkham origins"],
   ["gun 2005", "gun"],
   ["borderlands 2009", "borderlands game of the year"],
+  ["nioh the complete edition", "nioh complete edition"],
+  ["gta v enhanced edition pc with online mode", "grand theft auto v enhanced"],
+  ["world war z aftermath", "world war z"],
+  ["batman the enemy within", "batman the enemy within the telltale series"],
+  ["disco elysium", "disco elysium the final cut"],
+  ["sea of thieves", "sea of thieves 2025 edition"],
+  ["civilization 6", "sid meier s civilization vi"],
+  ["shadow tactics blades of shogun", "shadow tactics blades of the shogun"],
 ]);
 
 // Classics whose original editions are delisted on Steam (avoid matching unrelated indie or heavier Remastered editions)
 const CHAPTER_SKIP_TITLES = new Set(["area 51", "crysis", "burnout paradise"]);
 
 const SKIP_VIDEO_PATTERN =
-  /\b(pc\s*port|emulator|rpcs3|yuzu|ryujinx|cemu|xenia|shadps4|pcsx2|4\s+new\s+games|5\s+new\s+games|3\s+new\s+games|part\s*\d+|zelda|bloodborne|driveclub|killzone|infamous\s+second\s+son|shadow\s+of\s+the\s+colossus|the\s+order\s*1886|dante'?s\s+inferno|god\s+of\s+war\s+iii|uncharted.*nathan\s+drake|gears\s+of\s+war.*judgment|forza\s+horizon\s+2|driver.*san\s+francisco)\b/i;
+  /\b(pc\s*port|emulator|rpcs3|yuzu|ryujinx|cemu|xenia|xemu|shadps4|pcsx2|ppsspp|60\+\s*games|12\s+best\s+games|4\s+new\s+games|5\s+new\s+games|3\s+new\s+games|part\s*\d+|zelda|bloodborne|driveclub|killzone|infamous\s+second\s+son|shadow\s+of\s+the\s+colossus|the\s+order\s*1886|dante'?s\s+inferno|god\s+of\s+war\s+iii|uncharted.*nathan\s+drake|gears\s+of\s+war.*judgment|forza\s+horizon\s+2|driver.*san\s+francisco|fortnite|genshin\s+impact|valorant)\b/i;
 
 function norm(str) {
   return String(str || "")
@@ -468,12 +493,14 @@ function norm(str) {
 
 function cleanVideoTitle(title) {
   let s = String(title || "")
-    .replace(/^(playing|trying to play|testing|can intel uhd 620 run|benchmarking)\s+/i, "")
-    .replace(/\s+(on|using|with)\s+(my\s+)?intel\s+uhd\s*(graphics\s*)?620.*$/i, "")
+    .replace(/^(playing|trying to play|testing|can intel (uhd 620|iris xe) run|benchmarking)\s+/i, "")
+    .replace(/\s+(on|using|with)\s+(my\s+)?intel\s+(uhd\s*(graphics\s*)?620|iris\s+xe|i5[\s-]*1135g7).*$/i, "")
     .replace(/\s*\|.*$/i, "")
-    .replace(/\s*-\s*intel\s+uhd.*$/i, "")
-    .replace(/\s*\(intel\s+uhd.*?\)/i, "")
+    .replace(/\s+tested\s+on\s+intel.*$/i, "")
+    .replace(/\s*[-–—]\s*intel\s+(uhd|iris).*$/i, "")
+    .replace(/\s*\((intel\s+(uhd|iris)|pc|2023\s*remake|road\s*rash\s*sequel)[^)]*\)/gi, "")
     .replace(/\s*#\w+/g, "")
+    .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
     .trim();
   return s;
 }
@@ -713,10 +740,12 @@ async function run() {
       console.log(`  fetched ${videos.length} videos across ${pages} page(s)`);
 
       for (const v of videos) {
+        const cleanedForSkip = norm(cleanVideoTitle(v.title));
+        if (CHAPTER_SKIP_TITLES.has(cleanedForSkip)) continue;
         const hit = matchSteamTitle(v.title, index);
         if (!hit) continue;
         const appKey = String(hit.appid);
-        const dedupKey = `${creator.id}:${appKey}`;
+        const dedupKey = `${creator.id}:${creator.rig.gpu}:${appKey}`;
         // Playable playlist is processed first; don't overwrite a playable test with a failed duplicate
         if (seenAppForCreator.has(dedupKey)) continue;
         seenAppForCreator.add(dedupKey);
