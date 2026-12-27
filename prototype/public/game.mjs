@@ -2,7 +2,7 @@ import { componentMessage, details } from "./evidence.mjs";
 import { artwork, compatibilityReason, componentStatuses, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { initAnalytics, trackEvent } from "./analytics.mjs";
-import { getCommunityTestsSync, loadCommunityTests } from "./community-tests.mjs";
+import { getCommunityTestsSync, gpuMatches, loadCommunityTests } from "./community-tests.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { copyText, formatDiscordGame, wireHardwareExports } from "./exports.mjs";
 
@@ -156,7 +156,12 @@ function present(game, sample) {
     const box = create("section", null, "community-tests");
     box.append(create("h3", "Real-world video tests"));
     const selectedGpu = String(game.profile?.gpu || "").toLowerCase();
-    for (const run of communityRuns) {
+    const orderedRuns = [...communityRuns].sort((a, b) => {
+      const aMatch = gpuMatches(selectedGpu, a.gpu) ? 1 : 0;
+      const bMatch = gpuMatches(selectedGpu, b.gpu) ? 1 : 0;
+      return bMatch - aMatch;
+    });
+    const renderRunItem = (run) => {
       const item = create("div", null, "community-test-item");
       const isPlayable = run.outcome === "playable";
       const badgeRow = create("div", null, "community-test-badges");
@@ -167,7 +172,7 @@ function present(game, sample) {
           `community-outcome ${isPlayable ? "playable" : "failed"}`
         )
       );
-      if (selectedGpu && selectedGpu === run.gpu) {
+      if (gpuMatches(selectedGpu, run.gpu)) {
         badgeRow.append(create("span", "Matches your GPU", "community-match"));
       }
       item.append(badgeRow);
@@ -191,7 +196,23 @@ function present(game, sample) {
       credit.rel = "noopener noreferrer";
       links.append(watch, create("span", "by ", "community-by"), credit);
       item.append(links);
-      box.append(item);
+      return item;
+    };
+    const VISIBLE_LIMIT = 3;
+    for (const run of orderedRuns.slice(0, VISIBLE_LIMIT)) {
+      box.append(renderRunItem(run));
+    }
+    if (orderedRuns.length > VISIBLE_LIMIT) {
+      const rest = orderedRuns.slice(VISIBLE_LIMIT);
+      const more = create("details", null, "community-more");
+      more.append(
+        create(
+          "summary",
+          `Show ${rest.length} more hardware video ${rest.length === 1 ? "test" : "tests"}`
+        )
+      );
+      for (const run of rest) more.append(renderRunItem(run));
+      box.append(more);
     }
     box.append(
       create(

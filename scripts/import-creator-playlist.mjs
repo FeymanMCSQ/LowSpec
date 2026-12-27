@@ -37,7 +37,7 @@ const CREATORS = [
     id: "gpu-benchmark-library",
     name: "GPU Benchmark Library",
     channelUrl: "https://www.youtube.com/@gamingbenchmarks7309",
-    permission: "Written email permission granted 2026-12-26",
+    permission: "Written email permission granted 2026-12-26 (multi-GPU compilations invited 2026-12-26)",
     rig: {
       cpu: "intel core i7-3770",
       cpuLabel: "Intel Core i7-3770",
@@ -47,7 +47,255 @@ const CREATORS = [
       ramNote: "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
     },
     chapterVideos: [
-      { videoId: "pEccZeKFKwg", outcome: "playable" },
+      {
+        videoId: "pEccZeKFKwg",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i7-3770",
+          cpuLabel: "Intel Core i7-3770",
+          gpu: "intel hd graphics 4000",
+          gpuLabel: "Intel HD 4000",
+          ramGb: 8,
+          ramNote: "8 GB DDR3 1600 MHz (2x4 GB dual-channel)",
+        },
+      },
+      {
+        videoId: "mzCeS10gWyc",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-3470",
+          cpuLabel: "Intel Core i5-3470",
+          gpu: "intel hd graphics 2500",
+          gpuLabel: "Intel HD 2500",
+          ramGb: 8,
+          ramNote: "8 GB DDR3 1600 MHz dual-channel",
+        },
+      },
+      {
+        videoId: "tWJAkQCb_ns",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "nvidia gt 1030 gddr5",
+          gpuLabel: "NVIDIA GT 1030 (2 GB)",
+          ramGb: 32,
+          ramNote: "32 GB DDR4 2666 MHz dual-channel · 720p",
+        },
+      },
+      {
+        videoId: "kw6QyUUiEfw",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "nvidia gtx 750 ti",
+          gpuLabel: "NVIDIA GTX 750 Ti",
+          ramGb: 32,
+          ramNote: "32 GB DDR4 2666 MHz dual-channel · 1080p/720p",
+        },
+      },
+      {
+        videoId: "Xsm5ZXNz8gk",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "nvidia gtx 750 ti",
+          gpuLabel: "NVIDIA GTX 750 Ti",
+          ramGb: 32,
+          ramNote: "32 GB DDR4 2666 MHz dual-channel · 1080p/720p",
+        },
+      },
+      {
+        videoId: "2hZJMICR-3g",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "nvidia gtx 750 ti",
+          gpuLabel: "NVIDIA GTX 750 Ti",
+          ramGb: 32,
+          ramNote: "32 GB DDR4 2666 MHz dual-channel · 1080p 60 FPS",
+        },
+      },
+      {
+        videoId: "46H7f86Y2GM",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "nvidia gtx 750 ti",
+          gpuLabel: "NVIDIA GTX 750 Ti",
+          ramGb: 32,
+          ramNote: "1080p test bench",
+        },
+      },
+      {
+        videoId: "nbgXrFEkvys",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "nvidia gtx 750",
+          gpuLabel: "NVIDIA GTX 750 (1 GB)",
+          ramGb: 32,
+          ramNote: "1080p test bench",
+        },
+      },
+      {
+        videoId: "OAGbyNMuInM",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "intel uhd graphics 630",
+          gpuLabel: "Intel UHD 630",
+          ramGb: 32,
+          ramNote: "32 GB DDR4 2666 MHz dual-channel · 720p",
+        },
+      },
+      {
+        videoId: "b1HBTscURAc",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "intel uhd graphics 630",
+          gpuLabel: "Intel UHD 630",
+          ramGb: 32,
+          ramNote: "Desktop i5-10400 test bench",
+        },
+      },
+      {
+        videoId: "Ud6UqJqNjII",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "intel uhd graphics 630",
+          gpuLabel: "Intel UHD 630",
+          ramGb: 32,
+          ramNote: "1080p test bench",
+        },
+      },
+      {
+        videoId: "p-kpMSOctpU",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "intel uhd graphics 630",
+          gpuLabel: "Intel UHD 630",
+          ramGb: 32,
+          ramNote: "720p/1080p test bench",
+        },
+      },
+      {
+        videoId: "wMYDmJnsG_Y",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "intel uhd graphics 630",
+          gpuLabel: "Intel UHD 630",
+          ramGb: 32,
+          ramNote: "Desktop i5-10400 test bench",
+        },
+      },
+      {
+        videoId: "eF8Q_rB2f7w",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "intel uhd graphics 630",
+          gpuLabel: "Intel UHD 630",
+          ramGb: 32,
+          ramNote: "1080p test bench",
+        },
+      },
+      {
+        videoId: "XAZd0NLy0JI",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "nvidia gtx 1050 2gb",
+          gpuLabel: "NVIDIA GTX 1050 (2 GB)",
+          ramGb: 32,
+          ramNote: "1080p test bench",
+        },
+      },
+      {
+        videoId: "Zk-VFDdybFY",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "nvidia gtx 1050 ti",
+          gpuLabel: "NVIDIA GTX 1050 Ti",
+          ramGb: 32,
+          ramNote: "32 GB DDR4 2666 MHz dual-channel · 1080p",
+        },
+      },
+      {
+        videoId: "EskLDzS30mI",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "amd radeon rx 570",
+          gpuLabel: "AMD RX 570 (4 GB)",
+          ramGb: 32,
+          ramNote: "1080p test bench",
+        },
+      },
+      {
+        videoId: "5l9682z8mBU",
+        outcome: "playable",
+        rig: {
+          cpu: "intel core i5-10400",
+          cpuLabel: "Intel Core i5-10400",
+          gpu: "amd radeon rx 570",
+          gpuLabel: "AMD RX 570 (4 GB)",
+          ramGb: 32,
+          ramNote: "1440p test bench",
+        },
+      },
+    ],
+  },
+  {
+    id: "beisepimp",
+    name: "Beisepimp",
+    channelUrl: "https://www.youtube.com/@Beisepimp",
+    permission: "Written email permission granted 2026-12-26",
+    rig: {
+      cpu: "intel n100",
+      cpuLabel: "Intel N100",
+      gpu: "intel uhd graphics 24eu",
+      gpuLabel: "Intel UHD 24EU (N100)",
+      ramGb: 12,
+      ramNote: "12 GB DDR5 4800 MHz (Chuwi MiniBook X)",
+    },
+    chapterVideos: [
+      {
+        videoId: "G3Zr4O_LWDQ",
+        outcome: "playable",
+        explicitChapters: [
+          { timestamp: "1:45", seconds: 105, title: "Grand Theft Auto V Enhanced" },
+          { timestamp: "3:18", seconds: 198, title: "Left 4 Dead 2" },
+          { timestamp: "4:16", seconds: 256, title: "Fall Guys" },
+          { timestamp: "4:57", seconds: 297, title: "Counter-Strike 2" },
+          { timestamp: "5:25", seconds: 325, title: "Cyberpunk 2077" },
+          { timestamp: "5:48", seconds: 348, title: "Dead by Daylight" },
+          { timestamp: "7:33", seconds: 453, title: "Overwatch 2" },
+          { timestamp: "8:41", seconds: 521, title: "Half-Life 2" },
+          { timestamp: "9:02", seconds: 542, title: "Risen 3 - Titan Lords" },
+          { timestamp: "9:02", seconds: 542, title: "Dota 2" },
+          { timestamp: "9:02", seconds: 542, title: "Euro Truck Simulator 2" },
+        ],
+      },
     ],
   },
 ];
@@ -135,6 +383,70 @@ const TITLE_ALIASES = new Map([
   ["s t a l k e r call of pripyat", "s t a l k e r call of pripyat"],
   ["s t a l k e r clear sky", "s t a l k e r clear sky"],
   ["s t a l k e r shadow of chernobyl", "s t a l k e r shadow of chernobyl"],
+  ["saboteur", "the saboteur"],
+  ["oblivion", "the elder scrolls iv oblivion game of the year edition 2009"],
+  ["chaos theory", "tom clancy s splinter cell chaos theory"],
+  ["conviction", "tom clancy s splinter cell conviction"],
+  ["grand theft auto 5", "grand theft auto v legacy"],
+  ["grand theft auto 4", "grand theft auto iv the complete edition"],
+  ["skyrim special edition", "the elder scrolls v skyrim special edition"],
+  ["dying light 2", "dying light 2 stay human reloaded edition"],
+  ["dying light 2 stay human", "dying light 2 stay human reloaded edition"],
+  ["kingdom come deliverance 2", "kingdom come deliverance ii"],
+  ["silent hill 2 remake", "silent hill 2"],
+  ["dead space 2023", "dead space"],
+  ["resident evil 7", "resident evil 7 biohazard"],
+  ["call of duty black ops 3", "call of duty black ops iii"],
+  ["call of duty ww2", "call of duty wwii"],
+  ["call of duty 4 modern warfare", "call of duty 4 modern warfare 2007"],
+  ["call of duty modern warfare 3", "call of duty modern warfare 3 2011"],
+  ["battlefield 5", "battlefield v"],
+  ["dark souls 2", "dark souls ii scholar of the first sin"],
+  ["dark souls 3", "dark souls iii"],
+  ["doom 2016", "doom"],
+  ["hitman 3", "hitman world of assassination"],
+  ["mafia 3", "mafia iii definitive edition"],
+  ["just cause 4", "just cause 4 reloaded"],
+  ["ghost recon wildlands", "tom clancy s ghost recon wildlands"],
+  ["star wars battlefront 2", "star wars battlefront ii"],
+  ["state of decay 2", "state of decay 2 juggernaut edition"],
+  ["mount blade 2 bannerlord", "mount blade ii bannerlord"],
+  ["marvel s spider man", "marvel s spider man remastered"],
+  ["marvels spider man", "marvel s spider man remastered"],
+  ["spider man miles morales", "marvel s spider man miles morales"],
+  ["final fantasy vii remake", "final fantasy vii remake intergrade"],
+  ["final fantasy 7 remake", "final fantasy vii remake intergrade"],
+  ["nioh 2", "nioh 2 the complete edition"],
+  ["remnant 2", "remnant ii"],
+  ["uncharted 4", "uncharted legacy of thieves collection"],
+  ["thief 2014", "thief"],
+  ["system shock remake", "system shock"],
+  ["plague tale innocence", "a plague tale innocence"],
+  ["bully", "bully scholarship edition"],
+  ["dragon s dogma", "dragon s dogma dark arisen"],
+  ["dead rising 3", "dead rising 3 apocalypse edition"],
+  ["bulletstorm", "bulletstorm full clip edition"],
+  ["max payne 2", "max payne 2 the fall of max payne"],
+  ["hellblade senuas sacrifice enhanced", "hellblade senua s sacrifice"],
+  ["saints row 4", "saints row iv re elected"],
+  ["saints row 2022", "saints row"],
+  ["alone in the dark 2024", "alone in the dark"],
+  ["the witcher 3 next gen", "the witcher 3 wild hunt"],
+  ["ac 2", "assassin s creed 2"],
+  ["ac brotherhood", "assassin s creed brotherhood"],
+  ["ac 3", "assassin s creed iii"],
+  ["ac rogue", "assassin s creed rogue"],
+  ["assassins creed 3", "assassin s creed iii"],
+  ["assassins creed 4 black flag", "assassin s creed iv black flag"],
+  ["assassins creed iv black flag", "assassin s creed iv black flag"],
+  ["assassins creed mirage", "assassin s creed mirage"],
+  ["assassins creed syndicate", "assassin s creed syndicate"],
+  ["assassins creed valhalla", "assassin s creed valhalla"],
+  ["arkham asylum", "batman arkham asylum game of the year edition"],
+  ["arkham city", "batman arkham city game of the year edition"],
+  ["arkham origins", "batman arkham origins"],
+  ["gun 2005", "gun"],
+  ["borderlands 2009", "borderlands game of the year"],
 ]);
 
 // Classics whose original editions are delisted on Steam (avoid matching unrelated indie or heavier Remastered editions)
@@ -372,7 +684,9 @@ function matchSteamTitle(rawVideoTitle, index) {
   const stripped = index.stripEd(aliased);
   if (stripped.length >= 6 && index.noEdition.has(stripped)) {
     const candidate = index.noEdition.get(stripped);
-    if ((candidate.positive ?? 0) >= 1000) return candidate;
+    const targetIsRemaster = /\bremaster(ed)?\b/i.test(candidate.name);
+    const sourceIsRemaster = /\bremaster(ed)?\b/i.test(rawVideoTitle);
+    if ((candidate.positive ?? 0) >= 1000 && (!targetIsRemaster || sourceIsRemaster)) return candidate;
   }
 
   return null;
@@ -429,8 +743,22 @@ async function run() {
     }
 
     for (const cv of creator.chapterVideos || []) {
-      console.log(`Fetching chapter video ${cv.videoId} (${cv.outcome}) for ${creator.name}...`);
-      const { chapters } = await fetchChapterVideo(cv.videoId);
+      const rig = cv.rig || creator.rig;
+      let chapters;
+      if (Array.isArray(cv.explicitChapters) && cv.explicitChapters.length) {
+        console.log(`Loading ${cv.explicitChapters.length} explicit chapters for ${cv.videoId} (${rig.gpuLabel}, ${cv.outcome}) for ${creator.name}...`);
+        chapters = cv.explicitChapters.map((ec) => ({
+          videoId: cv.videoId,
+          timestamp: ec.timestamp,
+          seconds: ec.seconds,
+          title: ec.title,
+          url: ec.seconds > 0 ? `https://youtu.be/${cv.videoId}?t=${ec.seconds}` : `https://youtu.be/${cv.videoId}`,
+          fullTitle: `${ec.title} (${ec.timestamp} in ${cv.videoId})`,
+        }));
+      } else {
+        console.log(`Fetching chapter video ${cv.videoId} (${rig.gpuLabel}, ${cv.outcome}) for ${creator.name}...`);
+        ({ chapters } = await fetchChapterVideo(cv.videoId));
+      }
       totalVideos += chapters.length;
       const unmatched = [];
       let matched = 0;
@@ -446,7 +774,7 @@ async function run() {
           continue;
         }
         const appKey = String(hit.appid);
-        const dedupKey = `${creator.id}:${appKey}`;
+        const dedupKey = `${creator.id}:${rig.gpu}:${appKey}`;
         if (seenAppForCreator.has(dedupKey)) continue;
         seenAppForCreator.add(dedupKey);
 
@@ -456,12 +784,12 @@ async function run() {
           creator: creator.name,
           channelUrl: creator.channelUrl,
           outcome: cv.outcome,
-          gpu: creator.rig.gpu,
-          gpuLabel: creator.rig.gpuLabel,
-          cpu: creator.rig.cpu,
-          cpuLabel: creator.rig.cpuLabel,
-          ramGb: creator.rig.ramGb,
-          ramNote: creator.rig.ramNote,
+          gpu: rig.gpu,
+          gpuLabel: rig.gpuLabel,
+          cpu: rig.cpu,
+          cpuLabel: rig.cpuLabel,
+          ramGb: rig.ramGb,
+          ramNote: rig.ramNote,
           videoUrl: ch.url,
           videoTitle: ch.fullTitle,
         });
@@ -469,17 +797,40 @@ async function run() {
         if (cv.outcome === "playable") playableMatched++;
         else failedMatched++;
       }
-      console.log(`  matched ${matched}/${chapters.length} chapters; unmatched (${unmatched.length}): ${unmatched.join(", ")}`);
+      console.log(`  matched ${matched}/${chapters.length} chapters; unmatched (${unmatched.length}): ${unmatched.slice(0, 15).join(", ")}${unmatched.length > 15 ? " ..." : ""}`);
     }
+
+    const gpuList = Array.from(
+      new Set([
+        ...(creator.playlists?.length ? [creator.rig.gpu] : []),
+        ...(creator.chapterVideos || []).map((cv) => (cv.rig || creator.rig).gpu),
+      ])
+    );
+    const gpuLabels = Array.from(
+      new Set([
+        ...(creator.playlists?.length ? [creator.rig.gpuLabel] : []),
+        ...(creator.chapterVideos || []).map((cv) => (cv.rig || creator.rig).gpuLabel),
+      ])
+    );
+    const uniqueApps = new Set(
+      Object.entries(byAppid)
+        .filter(([, runs]) => runs.some((r) => r.creatorId === creator.id))
+        .map(([appid]) => appid)
+    ).size;
 
     contributors.push({
       id: creator.id,
       name: creator.name,
       channelUrl: creator.channelUrl,
-      rigLabel: `${creator.rig.cpuLabel} · ${creator.rig.gpuLabel} · ${creator.rig.ramNote}`,
-      gpu: creator.rig.gpu,
+      rigLabel:
+        gpuLabels.length > 1
+          ? `${gpuLabels.length} GPUs (${gpuLabels.join(" · ")})`
+          : `${creator.rig.cpuLabel} · ${creator.rig.gpuLabel} · ${creator.rig.ramNote}`,
+      gpu: gpuList[0],
+      gpus: gpuList,
       playableCount: playableMatched,
       failedCount: failedMatched,
+      uniqueGamesCount: uniqueApps,
       totalVideosScanned: totalVideos,
     });
   }

@@ -47,8 +47,8 @@ const HARDWARE_GUIDES = [
     profile: { cpu: "intel core i5-8250u", gpu: "intel uhd graphics 620", ram: 8, modernDirectX: true },
     profileSummary: "Intel Core i5-8250U · Intel UHD Graphics 620 · 8 GB RAM",
     extraHtml: `    <section class="guide-section">
-      <h2>Real-World Video-Tested Games on Intel UHD 620 (364 Steam Titles)</h2>
-      <p>Steam's official minimums often mark games as unplayable on integrated graphics even when they run at 720p Low. Thanks to real-world gameplay testing contributed by <a href="https://www.youtube.com/@Lowestendgaming" target="_blank" rel="noopener noreferrer"><strong>Lowest-end gaming</strong></a> on an <strong>Intel Core i5-8265U · Intel UHD 620 · 16 GB dual-channel DDR4</strong> laptop, LowSpec now includes direct YouTube video proof across <strong>291 games tested running</strong> and <strong>73 games tested failing</strong> on UHD 620:</p>
+      <h2>Real-World Video-Tested Games on Intel UHD 620 (369 Steam Titles)</h2>
+      <p>Steam's official minimums often mark games as unplayable on integrated graphics even when they run at 720p Low. Thanks to real-world gameplay testing contributed by <a href="https://www.youtube.com/@Lowestendgaming" target="_blank" rel="noopener noreferrer"><strong>Lowest-end gaming</strong></a> on an <strong>Intel Core i5-8265U · Intel UHD 620 · 16 GB dual-channel DDR4</strong> laptop, LowSpec now includes direct YouTube video proof across <strong>295 games tested running</strong> and <strong>74 games tested failing</strong> on UHD 620:</p>
       <table class="guide-table">
         <thead>
           <tr><th>Steam Game</th><th>Real UHD 620 Video Result</th><th>Proof Video</th></tr>
@@ -64,7 +64,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/1222140">Detroit: Become Human</a></td><td>Failed to run on Intel UHD 620</td><td><a href="https://youtu.be/-CKkKbP5HBY" target="_blank" rel="noopener noreferrer">Watch test &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Click any of the 364 video-tested Steam games inside LowSpec to see the creator's real footage right next to Steam's official hardware checks.</p>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Click any of the 369 video-tested Steam games inside LowSpec to see the creator's real footage right next to Steam's official hardware checks.</p>
     </section>`,
     strengths: [
       "Full OpenGL 4.6 and Vulkan 1.3 driver support on Windows 10/11",
@@ -470,6 +470,26 @@ const HARDWARE_GUIDES = [
     summary: "Checked against an Intel N100 + Intel UHD Graphics 24EU + 8 GB RAM baseline so every listed pick works on both 8 GB N100 laptops and 16 GB mini PCs (like Beelink Mini S12 Pro or GMKtec NucBox G3). Have 16 GB RAM? Open the live filter and bump System memory to 16 GiB in one click.",
     profile: { cpu: "intel n100", gpu: "intel uhd graphics 24eu", ram: 8, modernDirectX: true },
     profileSummary: "Intel N100 · Intel UHD Graphics 24EU (Alder Lake-N) · 8 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on Intel N100 (11 Steam Titles)</h2>
+      <p>Want to see actual Intel N100 gameplay before installing? Thanks to real-world testing contributed by <a href="https://www.youtube.com/@Beisepimp" target="_blank" rel="noopener noreferrer"><strong>Beisepimp</strong></a> on a <strong>Chuwi MiniBook X (Intel N100 · Intel UHD Graphics 24EU · 12 GB DDR5 4800 MHz)</strong> (<a href="https://youtu.be/G3Zr4O_LWDQ" target="_blank" rel="noopener noreferrer">watch the full 16-game N100 test &nearr;</a>), LowSpec links directly to exact timestamps across <strong>11 matching Steam games</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real Intel N100 Video Test</th><th>Direct Timestamp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/3240220">Grand Theft Auto V Enhanced</a></td><td>Tested on Intel N100 (12 GB DDR5, 720p &amp; 1080p)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=105" target="_blank" rel="noopener noreferrer">Watch at 1:45 &nearr;</a></td></tr>
+          <tr><td><a href="/game/550">Left 4 Dead 2</a></td><td>Tested on Intel N100 (12 GB DDR5)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=198" target="_blank" rel="noopener noreferrer">Watch at 3:18 &nearr;</a></td></tr>
+          <tr><td><a href="/game/730">Counter-Strike 2</a></td><td>Tested on Intel N100 (12 GB DDR5)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=297" target="_blank" rel="noopener noreferrer">Watch at 4:57 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1091500">Cyberpunk 2077</a></td><td>Tested on Intel N100 (12 GB DDR5)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=325" target="_blank" rel="noopener noreferrer">Watch at 5:25 &nearr;</a></td></tr>
+          <tr><td><a href="/game/381210">Dead by Daylight</a></td><td>Tested on Intel N100 (12 GB DDR5)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=348" target="_blank" rel="noopener noreferrer">Watch at 5:48 &nearr;</a></td></tr>
+          <tr><td><a href="/game/2357570">Overwatch 2</a></td><td>Tested on Intel N100 (12 GB DDR5)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=453" target="_blank" rel="noopener noreferrer">Watch at 7:33 &nearr;</a></td></tr>
+          <tr><td><a href="/game/220">Half-Life 2</a></td><td>Tested on Intel N100 (12 GB DDR5)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=521" target="_blank" rel="noopener noreferrer">Watch at 8:41 &nearr;</a></td></tr>
+          <tr><td><a href="/game/227300">Euro Truck Simulator 2</a></td><td>Tested on Intel N100 (12 GB DDR5)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=542" target="_blank" rel="noopener noreferrer">Watch at 9:02 &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Tested on a 12 GB DDR5 laptop. 8 GB DDR4 N100 laptops may see lower framerates in memory-heavy 3D titles.</p>
+    </section>`,
     strengths: [
       "Full modern Windows driver stack: DirectX 12, OpenGL 4.6, and Vulkan 1.3 (unlike old Celeron/HD 4000 chips)",
       "4 modern Alder Lake-N cores easily handle 2D indies, roguelikes, turn-based strategy, and older 3D PC classics",
@@ -517,6 +537,26 @@ const HARDWARE_GUIDES = [
           <tr><td><strong>GT 1030 DDR4 (2 GB)</strong></td><td>16.8 GB/s (2100 MHz)</td><td>Roughly half the 3D speed of GDDR5 — treat it like an integrated GPU</td><td><a href="/?cpu=intel+core+i5-4570&amp;gpu=nvidia+gt+1030+ddr4&amp;ram=8&amp;from=gt-1030-ddr4">Filter DDR4 &rarr;</a></td></tr>
         </tbody>
       </table>
+    </section>
+    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on NVIDIA GT 1030 (94 Steam Titles)</h2>
+      <p>Want to watch real 720p footage before installing? Thanks to benchmark footage contributed by <a href="https://www.youtube.com/@gamingbenchmarks7309" target="_blank" rel="noopener noreferrer"><strong>GPU Benchmark Library</strong></a> on an <strong>Intel Core i5-10400 · NVIDIA GT 1030 (2 GB) · 32 GB DDR4 2666 MHz dual-channel</strong> test bench (<a href="https://youtu.be/tWJAkQCb_ns" target="_blank" rel="noopener noreferrer">watch the full 100-game compilation &nearr;</a>), LowSpec links directly to exact timestamps across <strong>94 matching Steam titles</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real GT 1030 Video Test</th><th>Direct Timestamp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/730">Counter-Strike 2</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=420" target="_blank" rel="noopener noreferrer">Watch at 7:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1245620">ELDEN RING</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=810" target="_blank" rel="noopener noreferrer">Watch at 13:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/292030">The Witcher 3: Wild Hunt</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=2730" target="_blank" rel="noopener noreferrer">Watch at 45:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1091500">Cyberpunk 2077</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=450" target="_blank" rel="noopener noreferrer">Watch at 7:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1174180">Red Dead Redemption 2</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=1950" target="_blank" rel="noopener noreferrer">Watch at 32:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/814380">Sekiro: Shadows Die Twice</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=2160" target="_blank" rel="noopener noreferrer">Watch at 36:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1551360">Forza Horizon 5</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=1020" target="_blank" rel="noopener noreferrer">Watch at 17:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/782330">DOOM Eternal</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=720" target="_blank" rel="noopener noreferrer">Watch at 12:00 &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was captured on a Core i5-10400 with 32 GB RAM. Older 8 GB RAM office PCs or DDR4 GT 1030 cards will run slower than this test bench.</p>
     </section>`,
     strengths: [
       "2 GB dedicated GDDR5 VRAM passes dedicated-GPU checks that block integrated graphics",
@@ -549,6 +589,26 @@ const HARDWARE_GUIDES = [
     summary: "Checked against a classic budget gaming PC setup (Intel Core i5-4570 + NVIDIA GTX 750 Ti + 8 GB RAM). Paired with a newer CPU or 16 GB RAM? Open the live filter and swap your processor and RAM in seconds.",
     profile: { cpu: "intel core i5-4570", gpu: "nvidia gtx 750 ti", ram: 8, modernDirectX: true },
     profileSummary: "Intel Core i5-4570 · NVIDIA GTX 750 Ti (2 GB GDDR5) · 8 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on NVIDIA GTX 750 Ti (195 Steam Titles)</h2>
+      <p>See actual gameplay footage before downloading. Thanks to four 100-game compilations contributed by <a href="https://www.youtube.com/@gamingbenchmarks7309" target="_blank" rel="noopener noreferrer"><strong>GPU Benchmark Library</strong></a> on an <strong>Intel Core i5-10400 · NVIDIA GTX 750 Ti (2 GB) · 32 GB DDR4 2666 MHz dual-channel</strong> bench (<a href="https://youtu.be/kw6QyUUiEfw" target="_blank" rel="noopener noreferrer">watch the 2026 100-game anniversary benchmark &nearr;</a>), LowSpec links directly to exact timestamps across <strong>195 matching Steam games</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real GTX 750 Ti Video Test</th><th>Direct Timestamp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/730">Counter-Strike 2</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/kw6QyUUiEfw?t=390" target="_blank" rel="noopener noreferrer">Watch at 6:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/271590">Grand Theft Auto V Legacy</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/kw6QyUUiEfw?t=1230" target="_blank" rel="noopener noreferrer">Watch at 20:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/292030">The Witcher 3: Wild Hunt</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/kw6QyUUiEfw?t=2730" target="_blank" rel="noopener noreferrer">Watch at 45:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1174180">Red Dead Redemption 2</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/kw6QyUUiEfw?t=2070" target="_blank" rel="noopener noreferrer">Watch at 34:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/239140">Dying Light</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/Xsm5ZXNz8gk?t=750" target="_blank" rel="noopener noreferrer">Watch at 12:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/374320">DARK SOULS III</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/46H7f86Y2GM?t=570" target="_blank" rel="noopener noreferrer">Watch at 9:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/377160">Fallout 4</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/kw6QyUUiEfw?t=870" target="_blank" rel="noopener noreferrer">Watch at 14:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/489830">Skyrim Special Edition</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/kw6QyUUiEfw?t=2370" target="_blank" rel="noopener noreferrer">Watch at 39:30 &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was recorded on a desktop Core i5-10400 with 32 GB dual-channel RAM. Older 4-core / 8 GB RAM rigs may see lower framerates in CPU-heavy open-world games.</p>
+    </section>`,
     strengths: [
       "86.4 GB/s dedicated GDDR5 memory bandwidth outperforms GT 1030 and most laptop iGPUs in older 3D titles",
       "2 GB dedicated VRAM satisfies publisher dedicated-GPU checks on thousands of Steam classics",

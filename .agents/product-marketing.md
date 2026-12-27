@@ -21,12 +21,13 @@
 
 ## 4. Verified Proof Points (Use Only Verified Facts — Never Inflate)
 - **Catalogue coverage:** 154,152 Steam games indexed with hardware, RAM, VRAM, and graphics API checks.
-- **Real creator co-marketing proof (408 unique Steam games across 2 official partners):**
-  - **Lowest-end gaming** (`@Lowestendgaming`, channel name ONLY): 364 real-world Intel UHD 620 gameplay tests live on individual game pages (291 ran, 73 failed) and `/games-for/intel-uhd-620/`, linking directly out to YouTube.
-  - **GPU Benchmark Library** (`@gamingbenchmarks7309`, channel name ONLY): 73 timestamped 720p Intel HD 4000 tests (`i7-3770`, `8 GB DDR3 1600 MHz 2x4 GB dual-channel`) live on matching game pages and `/games-for/intel-hd-4000/`, jumping directly to each game's chapter timestamp on YouTube.
+- **Real creator co-marketing proof (517+ unique Steam games / 1,457 video proof links across 3 official partners):**
+  - **Lowest-end gaming** (`@Lowestendgaming`, channel name ONLY): 369 real-world Intel UHD 620 gameplay tests live on individual game pages (295 ran, 74 failed) and `/games-for/intel-uhd-620/`, linking directly out to YouTube.
+  - **GPU Benchmark Library** (`@gamingbenchmarks7309`, channel name ONLY): 1,077 timestamped gameplay tests across 9 GPUs (Intel HD 4000, Intel HD 2500, Intel UHD 630, NVIDIA GT 1030, GTX 750 1GB, GTX 750 Ti, GTX 1050 2GB, GTX 1050 Ti, AMD RX 570 4GB) covering 329 unique Steam games, featured on `/games-for/intel-hd-4000/`, `/games-for/gt-1030/`, and `/games-for/gtx-750-ti/`.
+  - **Beisepimp** (`@Beisepimp`, channel name ONLY): 11 timestamped Intel N100 gameplay tests (`Chuwi MiniBook X · Intel N100 · UHD 24EU · 12 GB DDR5 4800 MHz`) live on matching game pages and `/games-for/intel-n100/`.
 - **Dedicated hardware pages live (17 static SEO guides):** Including `/games-for/intel-uhd-620/`, `/games-for/intel-iris-xe/`, `/games-for/intel-hd-4000/`, `/games-for/amd-radeon-vega-8/`, `/games-for/intel-n100/` (9,357 checked games), `/games-for/gt-1030/` (33,978 checked games), `/games-for/gtx-750-ti/` (36,440 checked games), `/games-for/integrated-graphics/`, `/games-for/8gb-ram-laptop/`, `/games-for/4gb-ram-laptop/`, `/guides/can-intel-uhd-620-run-gta-5/`.
 - **Honest early-stage traffic status (as of Dec 25, 2026):** Launched Dec 19, 2026 (~102 users in Week 1; ranking positions 5 to 6 on Google for `"low spec"` / `"low specs"` / `"lowspec"` with 231 impressions in the first 5 days; 1 outbound `community_video_clicked` event recorded in Week 1). **Do NOT claim "thousands of daily visitors" or "guaranteed views" — always be honest about being newly launched and growing via Google search.**
-- **Open creator hardware slots (currently zero video links):** Intel Iris Xe (2 creators currently reviewing), Intel N100, AMD Radeon Vega 8, NVIDIA GT 1030, NVIDIA GTX 750 Ti.
+- **Open creator hardware slots (currently zero video links):** Intel Iris Xe (`G00DF3LLA HQ` reviewing 149-game list, `UsernamedTV` reviewing 33-game 96 EU list), AMD Radeon Vega 8, 4GB RAM compilations (`Rage - Low End Gaming` approved).
 
 ## 5. Voice, Guardrails & Things to Avoid
 - **Voice:** Plain, direct, helpful peer. Short sentences, zero em dashes, zero corporate jargon, zero fake flattery.
@@ -34,5 +35,6 @@
 - **Deliverability hygiene:** Avoid literal spam triggers (`free`, `100%`, `guaranteed`, `quick question`) in cold outreach subjects and bodies; send plain-feeling colleague-style notes.
 
 ## Changelog
+- **1.2.0 (2026-12-27):** Imported 17 additional GPU Benchmark Library multi-GPU compilations (1,077 total timestamped links across 9 GPUs; 513 unique video-tested Steam games site-wide) and featured GT 1030 (94) & GTX 750 Ti (195) tables on Wave 3 guides.
 - **1.1.0 (2026-12-26):** Added GPU Benchmark Library (73 timestamped Intel HD 4000 games) and updated Lowest-end gaming count to 364 after fixing TM/R title normalization (408 unique Steam games total).
 - **1.0.0 (2026-12-26):** Initial grounded product marketing context created from `docs/PRODUCT_SPEC.md`, `docs/seo/CUSTOMERS.md`, and Week 1 verified Search Console/GA4 data.

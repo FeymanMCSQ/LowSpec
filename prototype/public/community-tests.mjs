@@ -21,9 +21,22 @@ export function getCommunityTestsSync(appid) {
   return Array.isArray(list) ? list : [];
 }
 
+export function gpuMatches(selectedGpu, runGpu) {
+  const a = String(selectedGpu || "").toLowerCase().trim();
+  const b = String(runGpu || "").toLowerCase().trim();
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if ((a === "nvidia gtx 1050" && b === "nvidia gtx 1050 2gb") || (a === "nvidia gtx 1050 2gb" && b === "nvidia gtx 1050")) {
+    return true;
+  }
+  if ((a === "nvidia gt 1030" && b === "nvidia gt 1030 gddr5") || (a === "nvidia gt 1030 gddr5" && b === "nvidia gt 1030")) {
+    return true;
+  }
+  return false;
+}
+
 export function matchCommunityTestForGpu(appid, activeGpu) {
   const list = getCommunityTestsSync(appid);
   if (!list.length || !activeGpu) return null;
-  const gpuKey = String(activeGpu).toLowerCase().trim();
-  return list.find((item) => item.gpu === gpuKey) || null;
+  return list.find((item) => gpuMatches(activeGpu, item.gpu)) || null;
 }
