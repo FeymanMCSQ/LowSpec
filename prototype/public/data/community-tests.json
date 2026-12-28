@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27",
+  "generatedAt": "2026-12-28",
   "contributors": [
     {
       "id": "lowest-end-gaming",
@@ -64,9 +64,23 @@
       "failedCount": 0,
       "uniqueGamesCount": 149,
       "totalVideosScanned": 204
+    },
+    {
+      "id": "azz-channel",
+      "name": "Azz Channel",
+      "channelUrl": "https://www.youtube.com/@Azz_Channel",
+      "rigLabel": "AMD Ryzen 3 3200G · AMD Radeon Vega 8 · 16 GB dual-channel RAM",
+      "gpu": "amd radeon vega 8",
+      "gpus": [
+        "amd radeon vega 8"
+      ],
+      "playableCount": 27,
+      "failedCount": 0,
+      "uniqueGamesCount": 27,
+      "totalVideosScanned": 27
     }
   ],
-  "totalGames": 581,
+  "totalGames": 590,
   "games": {
     "220": [
       {
@@ -330,6 +344,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/u6fRjROOj8k",
         "videoTitle": "Counter-Strike 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=183",
+        "videoTitle": "Counter-Strike 2 (3:03 in NUp_uFy7BSE)"
       }
     ],
     "2210": [
@@ -6356,6 +6384,22 @@
         "videoTitle": "Playing Cuphead On Intel UHD 620 iGPU"
       }
     ],
+    "270880": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=39",
+        "videoTitle": "American Truck Simulator (0:39 in NUp_uFy7BSE)"
+      }
+    ],
     "271590": [
       {
         "creatorId": "lowest-end-gaming",
@@ -10878,6 +10922,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=1830",
         "videoTitle": "PUBG Battlegrounds (30:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=927",
+        "videoTitle": "PUBG: BATTLEGROUNDS (15:27 in NUp_uFy7BSE)"
       }
     ],
     "578650": [
@@ -14258,6 +14316,20 @@
         "ramNote": "12 GB DDR5 4800 MHz (Chuwi MiniBook X)",
         "videoUrl": "https://youtu.be/G3Zr4O_LWDQ?t=325",
         "videoTitle": "Cyberpunk 2077 (5:25 in G3Zr4O_LWDQ)"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=223",
+        "videoTitle": "Cyberpunk 2077 (3:43 in NUp_uFy7BSE)"
       }
     ],
     "1092660": [
@@ -15124,6 +15196,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/G1zOdXNYrso",
         "videoTitle": "Red Dead Redemption 2 | DirectX 12 vs Vulkan | Gameplay | Intel Iris Xe Graphics"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=967",
+        "videoTitle": "Red Dead Redemption 2 (16:07 in NUp_uFy7BSE)"
       }
     ],
     "1178830": [
@@ -17200,6 +17286,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Q9BjZMD-f8I",
         "videoTitle": "Trying to play Gothic 1 Remake On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=541",
+        "videoTitle": "Gothic 1 Remake (9:01 in NUp_uFy7BSE)"
       }
     ],
     "1310410": [
@@ -18616,6 +18716,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/fzHflNnUfwU",
         "videoTitle": "Palworld | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=846",
+        "videoTitle": "Palworld (14:06 in NUp_uFy7BSE)"
       }
     ],
     "1627720": [
@@ -18938,6 +19052,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1032",
         "videoTitle": "Uncharted 4 (17:12 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=1116",
+        "videoTitle": "UNCHARTED: Legacy of Thieves Collection (18:36 in NUp_uFy7BSE)"
       }
     ],
     "1663850": [
@@ -18954,6 +19082,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/hcR8z_LGSk4",
         "videoTitle": "Playing Replaced On Intel UHD 620 iGPU"
+      }
+    ],
+    "1665460": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=402",
+        "videoTitle": "eFootball (6:42 in NUp_uFy7BSE)"
       }
     ],
     "1671200": [
@@ -20158,6 +20302,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/vo_DGpdXhZg",
         "videoTitle": "Playing Beast of Reincarnation On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=110",
+        "videoTitle": "Beast of Reincarnation (1:50 in NUp_uFy7BSE)"
       }
     ],
     "2005010": [
@@ -20966,6 +21124,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/5O0wdzRprys",
         "videoTitle": "Playing Lego Batman: Legacy of the Dark Knight On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=648",
+        "videoTitle": "LEGO Batman: Legacy of the Dark Knight (10:48 in NUp_uFy7BSE)"
       }
     ],
     "2215430": [
@@ -21188,6 +21360,22 @@
         "videoTitle": "Watch Dogs Legion | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
+    "2244210": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=362",
+        "videoTitle": "Echoes of Aincrad (6:02 in NUp_uFy7BSE)"
+      }
+    ],
     "2254740": [
       {
         "creatorId": "g00df3lla-hq",
@@ -21368,6 +21556,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=60",
         "videoTitle": "God Of War Ragnarok (1:00 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=485",
+        "videoTitle": "God of War Ragnarok (8:05 in NUp_uFy7BSE)"
       }
     ],
     "2322380": [
@@ -21400,6 +21602,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/rAOq45k01bg",
         "videoTitle": "Trying to Play Invincible VS On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=617",
+        "videoTitle": "Invincible VS (10:17 in NUp_uFy7BSE)"
       }
     ],
     "2357570": [
@@ -21822,6 +22038,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/JxEQQpG2IdQ",
         "videoTitle": "Playing Avatar Legends: The Fighting Game On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=79",
+        "videoTitle": "Avatar Legends: The Fighting Game (1:19 in NUp_uFy7BSE)"
       }
     ],
     "2457220": [
@@ -22062,6 +22292,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/0pkmiE1kCi8",
         "videoTitle": "Playing The Lord of the Rings: War in the North™ - Legacy Edition On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=445",
+        "videoTitle": "The Lord of the Rings: War in the North - Legacy Edition (7:25 in NUp_uFy7BSE)"
       }
     ],
     "2531310": [
@@ -22078,6 +22322,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/jXqaebgVkQU",
         "videoTitle": "Trying to Play The Last of Us Part II Remastered on Intel UHD 620 iGPU"
+      }
+    ],
+    "2584270": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=779",
+        "videoTitle": "Mortal Shell II (12:59 in NUp_uFy7BSE)"
       }
     ],
     "2585270": [
@@ -22526,6 +22786,22 @@
         "videoTitle": "Playing Wicked Seed On Intel UHD 620 iGPU"
       }
     ],
+    "2806050": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=577",
+        "videoTitle": "Halo: Campaign Evolved (9:37 in NUp_uFy7BSE)"
+      }
+    ],
     "2806640": [
       {
         "creatorId": "lowest-end-gaming",
@@ -22586,6 +22862,22 @@
         "videoTitle": "Battlefield 6 (4:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
       }
     ],
+    "2815070": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=1050",
+        "videoTitle": "RIDE 6 (17:30 in NUp_uFy7BSE)"
+      }
+    ],
     "2825860": [
       {
         "creatorId": "lowest-end-gaming",
@@ -22600,6 +22892,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/E_YD9aP_xH4",
         "videoTitle": "Trying to Play The Sinking City 2 On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=1085",
+        "videoTitle": "The Sinking City 2 (18:05 in NUp_uFy7BSE)"
       }
     ],
     "2840770": [
@@ -22984,6 +23290,22 @@
         "videoTitle": "Playing Game of Thrones: Kingsroad On Intel UHD 620 iGPU"
       }
     ],
+    "3199170": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=140",
+        "videoTitle": "Blood Strike (2:20 in NUp_uFy7BSE)"
+      }
+    ],
     "3240220": [
       {
         "creatorId": "beisepimp",
@@ -23072,6 +23394,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=540",
         "videoTitle": "Death Stranding 2 On the Beach (9:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=320",
+        "videoTitle": "DEATH STRANDING 2: ON THE BEACH (5:20 in NUp_uFy7BSE)"
       }
     ],
     "3287520": [
@@ -23152,6 +23488,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/EC51A0zuR00",
         "videoTitle": "Trying to play Pragmata On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=886",
+        "videoTitle": "PRAGMATA (14:46 in NUp_uFy7BSE)"
       }
     ],
     "3378960": [
@@ -23462,6 +23812,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=2010",
         "videoTitle": "Resident Evil Requiem (33:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=1010",
+        "videoTitle": "Resident Evil Requiem (16:50 in NUp_uFy7BSE)"
       }
     ],
     "3768760": [
@@ -23494,6 +23858,36 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/0oP2q54CfBk",
         "videoTitle": "Trying to Play Marvel Tokon: Fighting Souls On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=699",
+        "videoTitle": "MARVEL Tokon: Fighting Souls (11:39 in NUp_uFy7BSE)"
+      }
+    ],
+    "3875050": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=739",
+        "videoTitle": "MotoGP 26 (12:19 in NUp_uFy7BSE)"
       }
     ],
     "3884860": [
@@ -23680,6 +24074,22 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=300",
         "videoTitle": "Call of Duty Black Ops 6 (5:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      }
+    ],
+    "4570720": [
+      {
+        "creatorId": "azz-channel",
+        "creator": "Azz Channel",
+        "channelUrl": "https://www.youtube.com/@Azz_Channel",
+        "outcome": "playable",
+        "gpu": "amd radeon vega 8",
+        "gpuLabel": "AMD Radeon Vega 8",
+        "cpu": "amd ryzen 3 3200g",
+        "cpuLabel": "AMD Ryzen 3 3200G",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM",
+        "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=272",
+        "videoTitle": "DragonSword : Awakening (4:32 in NUp_uFy7BSE)"
       }
     ],
     "4732690": [

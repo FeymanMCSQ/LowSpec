@@ -211,6 +211,26 @@ const HARDWARE_GUIDES = [
     summary: "Checked on an AMD Ryzen 7 5800H + Radeon Vega 8 + 8 GB RAM baseline. If your laptop has 16 GB RAM or a Ryzen 5 3500U / 5500U, open the live filter to customize your exact specs.",
     profile: { cpu: "amd ryzen 7 5800h", gpu: "amd radeon vega 8", ram: 8, modernDirectX: true },
     profileSummary: "AMD Ryzen 7 5800H · AMD Radeon Vega 8 · 8 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on AMD Radeon Vega 8 (27 Steam Titles)</h2>
+      <p>See real Radeon Vega 8 gameplay before installing. Thanks to benchmark footage contributed by <a href="https://www.youtube.com/@Azz_Channel" target="_blank" rel="noopener noreferrer"><strong>Azz Channel</strong></a> on an <strong>AMD Ryzen 3 3200G · AMD Radeon Vega 8 · 16 GB dual-channel RAM</strong> system (<a href="https://youtu.be/NUp_uFy7BSE" target="_blank" rel="noopener noreferrer">watch the full 30-game 2026 Vega 8 benchmark &nearr;</a>), LowSpec links directly to exact timestamps across <strong>27 matching Steam titles</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real Vega 8 Video Test</th><th>Direct Timestamp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/730">Counter-Strike 2</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=183" target="_blank" rel="noopener noreferrer">Watch at 3:03 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1174180">Red Dead Redemption 2</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=967" target="_blank" rel="noopener noreferrer">Watch at 16:07 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1091500">Cyberpunk 2077</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=223" target="_blank" rel="noopener noreferrer">Watch at 3:43 &nearr;</a></td></tr>
+          <tr><td><a href="/game/578080">PUBG: BATTLEGROUNDS</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=927" target="_blank" rel="noopener noreferrer">Watch at 15:27 &nearr;</a></td></tr>
+          <tr><td><a href="/game/270880">American Truck Simulator</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=39" target="_blank" rel="noopener noreferrer">Watch at 0:39 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1623730">Palworld</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=846" target="_blank" rel="noopener noreferrer">Watch at 14:06 &nearr;</a></td></tr>
+          <tr><td><a href="/game/2322010">God of War Ragnar&ouml;k</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=485" target="_blank" rel="noopener noreferrer">Watch at 8:05 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1659420">UNCHARTED: Legacy of Thieves Collection</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=1116" target="_blank" rel="noopener noreferrer">Watch at 18:36 &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was recorded on a desktop Ryzen 3 3200G with 16 GB dual-channel RAM. 8 GB single-channel Vega 8 laptops will see lower framerates and tighter memory headroom.</p>
+    </section>`,
     strengths: [
       "Mature AMD Adrenalin drivers with full DirectX 12, OpenGL 4.6, and Vulkan 1.3 support",
       "Strong shader performance for esports, indie hits, and older AAA games at 720p–900p",
@@ -647,6 +667,160 @@ const HARDWARE_GUIDES = [
       {
         q: "Why do some 2024–2026 games refuse to launch on a GTX 750 Ti?",
         a: "Many newer releases require DirectX 12 Feature Level 12_0/12_1, mesh shaders, or 4–8 GB of VRAM. LowSpec filters those hard requirements automatically so you only see Steam games that match your card's capabilities.",
+      },
+    ],
+  },
+  // === WAVE 4 (High-demand GPU hubs with Day-1 real creator video proof) ===
+  {
+    slug: "games-for/intel-uhd-630",
+    shortLabel: "Intel UHD 630",
+    title: "Best Steam Games for Intel UHD 630 PCs (2026) — 233 Video-Tested Picks",
+    metaDescription: "Find verified playable Steam games for Intel UHD Graphics 630 (8th–10th gen Intel desktops & laptops), backed by 233 timestamped gameplay videos and real hardware checks.",
+    h1: "Best Steam Games for Intel UHD 630 (No Graphics Card)",
+    tldr: "Intel UHD Graphics 630 (8th–10th gen desktop Core i3/i5/i7 CPUs like i5-10400 and i5-8400, plus H-series laptops) supports DirectX 12, OpenGL 4.6, and Vulkan 1.3. With dual-channel RAM, it comfortably runs thousands of indies, esports titles, and classic 3D hits at 720p Low.",
+    summary: "Checked against a common desktop office/budget build (Intel Core i5-10400 + Intel UHD Graphics 630 + 8 GB RAM). Have 16 GB or 32 GB dual-channel RAM? Open the live filter and bump System memory in one click.",
+    profile: { cpu: "intel core i5-10400", gpu: "intel uhd graphics 630", ram: 8, modernDirectX: true },
+    profileSummary: "Intel Core i5-10400 · Intel UHD Graphics 630 · 8 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on Intel UHD 630 (233 Steam Titles)</h2>
+      <p>See real UHD 630 footage before installing. Thanks to six multi-game benchmark compilations contributed by <a href="https://www.youtube.com/@gamingbenchmarks7309" target="_blank" rel="noopener noreferrer"><strong>GPU Benchmark Library</strong></a> on an <strong>Intel Core i5-10400 · Intel UHD Graphics 630</strong> test bench (<a href="https://youtu.be/b1HBTscURAc" target="_blank" rel="noopener noreferrer">watch the 250-game UHD 630 mega benchmark &nearr;</a> or <a href="https://youtu.be/OAGbyNMuInM" target="_blank" rel="noopener noreferrer">100 games in 2026 &nearr;</a>), LowSpec links directly to exact timestamps across <strong>233 matching Steam games</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real UHD 630 Video Test</th><th>Direct Timestamp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/730">Counter-Strike 2</a></td><td>Tested at 720p on Intel UHD 630 (i5-10400)</td><td><a href="https://youtu.be/OAGbyNMuInM?t=390" target="_blank" rel="noopener noreferrer">Watch at 6:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/271590">Grand Theft Auto V Legacy</a></td><td>Tested at 720p on Intel UHD 630 (i5-10400)</td><td><a href="https://youtu.be/OAGbyNMuInM?t=1080" target="_blank" rel="noopener noreferrer">Watch at 18:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/550">Left 4 Dead 2</a></td><td>Tested on Intel UHD 630 (Top 250 compilation)</td><td><a href="https://youtu.be/b1HBTscURAc?t=1830" target="_blank" rel="noopener noreferrer">Watch at 30:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/239140">Dying Light</a></td><td>Tested at 720p on Intel UHD 630 (i5-10400)</td><td><a href="https://youtu.be/OAGbyNMuInM?t=780" target="_blank" rel="noopener noreferrer">Watch at 13:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/374320">DARK SOULS III</a></td><td>Tested at 720p on Intel UHD 630 (i5-10400)</td><td><a href="https://youtu.be/OAGbyNMuInM?t=480" target="_blank" rel="noopener noreferrer">Watch at 8:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/377160">Fallout 4</a></td><td>Tested at 720p on Intel UHD 630 (i5-10400)</td><td><a href="https://youtu.be/OAGbyNMuInM?t=840" target="_blank" rel="noopener noreferrer">Watch at 14:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1091500">Cyberpunk 2077</a></td><td>Tested on Intel UHD 630 (i5-10400)</td><td><a href="https://youtu.be/wMYDmJnsG_Y?t=510" target="_blank" rel="noopener noreferrer">Watch at 8:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1174180">Red Dead Redemption 2</a></td><td>Tested on Intel UHD 630 (Open World 100)</td><td><a href="https://youtu.be/Ud6UqJqNjII?t=2070" target="_blank" rel="noopener noreferrer">Watch at 34:30 &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was captured on a desktop Core i5-10400 with dual-channel RAM. Single-channel 8 GB office PCs run noticeably slower on integrated graphics.</p>
+    </section>`,
+    strengths: [
+      "Desktop 65W power budget sustains full 1.1–1.2 GHz GPU clocks without thin-laptop thermal throttling",
+      "Full DirectX 12, OpenGL 4.6, and Vulkan 1.3 driver support on Windows 10/11",
+      "Paired with dual-channel DDR4-2666/2933, it outperforms laptop UHD 620 across most 3D games",
+    ],
+    limits: [
+      "No dedicated VRAM — titles requiring a dedicated graphics card fail hard requirement checks",
+      "Only 24 Execution Units (Gen 9.5) — modern Unreal Engine 5 and heavy 2024–2026 AAA games struggle even at 720p Low",
+      "Single-stick 8 GB office desktops cut memory bandwidth in half until a second stick is added",
+    ],
+    faqs: [
+      {
+        q: "Is Intel UHD 630 faster than Intel UHD 620?",
+        a: "Yes — both have 24 Execution Units, but UHD 630 runs at higher sustained desktop/H-series clocks and higher memory speeds, giving roughly 10–25% better 3D performance than a power-limited 15W UHD 620 laptop.",
+      },
+      {
+        q: "Can Intel UHD 630 run GTA V, CS2, or Fallout 4 without a graphics card?",
+        a: "Yes at 720p Low with dual-channel RAM — you can watch real timestamped footage of GTA V, Counter-Strike 2, Fallout 4, and 230 more Steam games in the table above before downloading.",
+      },
+    ],
+  },
+  {
+    slug: "games-for/gtx-1050-ti",
+    shortLabel: "NVIDIA GTX 1050 Ti",
+    title: "Best Steam Games for NVIDIA GTX 1050 Ti (2026) — 85 Video-Tested Picks",
+    metaDescription: "Browse verified playable Steam games for the NVIDIA GeForce GTX 1050 Ti (4 GB GDDR5), with 85 timestamped 1080p gameplay proofs and real hardware checks.",
+    h1: "Best Steam Games for NVIDIA GTX 1050 Ti (4 GB)",
+    tldr: "The NVIDIA GTX 1050 Ti (4 GB GDDR5, 75W Pascal) remains one of the most popular budget desktop and laptop GPUs in 2026. Its 4 GB VRAM buffer and DirectX 12 (12_1) / Vulkan 1.3 support unlock tens of thousands of Steam games at 1080p Low to Medium.",
+    summary: "Checked against a typical budget desktop build (Intel Core i5-10400 + NVIDIA GTX 1050 Ti + 8 GB RAM). Running 16 GB RAM or an older quad-core CPU? Open the live filter and swap your exact parts.",
+    profile: { cpu: "intel core i5-10400", gpu: "nvidia gtx 1050 ti", ram: 8, modernDirectX: true },
+    profileSummary: "Intel Core i5-10400 · NVIDIA GTX 1050 Ti (4 GB GDDR5) · 8 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on NVIDIA GTX 1050 Ti (85 Steam Titles)</h2>
+      <p>Watch real 1080p GTX 1050 Ti performance before installing. Thanks to a 100-game 2026 benchmark contributed by <a href="https://www.youtube.com/@gamingbenchmarks7309" target="_blank" rel="noopener noreferrer"><strong>GPU Benchmark Library</strong></a> on an <strong>Intel Core i5-10400 · NVIDIA GTX 1050 Ti (4 GB) · 32 GB DDR4 2666 MHz dual-channel</strong> bench (<a href="https://youtu.be/Zk-VFDdybFY" target="_blank" rel="noopener noreferrer">watch the full 100-game 1080p benchmark &nearr;</a>), LowSpec links directly to exact timestamps across <strong>85 matching Steam titles</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real GTX 1050 Ti Video Test</th><th>Direct Timestamp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/730">Counter-Strike 2</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=390" target="_blank" rel="noopener noreferrer">Watch at 6:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1245620">ELDEN RING</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=780" target="_blank" rel="noopener noreferrer">Watch at 13:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/292030">The Witcher 3: Wild Hunt</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=2730" target="_blank" rel="noopener noreferrer">Watch at 45:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1091500">Cyberpunk 2077</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=420" target="_blank" rel="noopener noreferrer">Watch at 7:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1174180">Red Dead Redemption 2</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=1920" target="_blank" rel="noopener noreferrer">Watch at 32:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/990080">Hogwarts Legacy</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=1320" target="_blank" rel="noopener noreferrer">Watch at 22:00 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1551360">Forza Horizon 5</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=990" target="_blank" rel="noopener noreferrer">Watch at 16:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/782330">DOOM Eternal</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=660" target="_blank" rel="noopener noreferrer">Watch at 11:00 &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was captured on a Core i5-10400 with 32 GB RAM. Older 8 GB RAM rigs should filter strictly for 8 GB minimum titles.</p>
+    </section>`,
+    strengths: [
+      "4 GB dedicated GDDR5 VRAM passes far more modern Steam checks than 2 GB GT 1030 or GTX 750 Ti cards",
+      "75W PCIe-powered Pascal card runs DirectX 12 (12_1), OpenGL 4.6, and Vulkan 1.3",
+      "Handles esports, indies, and huge 2014–2022 AAA hits at 1080p Low/Medium (especially with AMD FSR)",
+    ],
+    limits: [
+      "No hardware ray tracing, mesh shaders (DX12_2), or DLSS — mandatory ray-traced 2025/2026 titles will not launch",
+      "4 GB VRAM hits stuttering ceilings in newer 6 GB / 8 GB minimum releases",
+      "112 GB/s memory bandwidth limits high-resolution texture packs and 1440p gaming",
+    ],
+    faqs: [
+      {
+        q: "Can a GTX 1050 Ti still run modern games at 1080p in 2026?",
+        a: "Yes for esports, indies, and most pre-2023 AAA games at 1080p Low/Medium (often using FSR upscaling). Games that strictly require DirectX 12 Ultimate mesh shaders, hardware ray tracing, or 6–8 GB VRAM are filtered out automatically by LowSpec.",
+      },
+      {
+        q: "How much faster is the GTX 1050 Ti than the GTX 750 Ti?",
+        a: "The GTX 1050 Ti doubles VRAM from 2 GB to 4 GB, jumps from DX11_0 to DX12_1, and delivers roughly 40–60% higher real-world gaming performance than the GTX 750 Ti.",
+      },
+    ],
+  },
+  {
+    slug: "games-for/rx-570",
+    shortLabel: "AMD RX 570",
+    title: "Best Steam Games for AMD Radeon RX 570 (2026) — 138 Video-Tested Picks",
+    metaDescription: "Discover verified playable Steam games for the AMD Radeon RX 570 (4 GB & 8 GB), backed by 138 timestamped 1080p/1440p gameplay videos and real hardware checks.",
+    h1: "Best Steam Games for AMD Radeon RX 570",
+    tldr: "The AMD Radeon RX 570 (2,048 Polaris shaders, 224 GB/s GDDR5 bandwidth) is still a budget 1080p powerhouse — substantially faster than the GTX 1050 Ti in raw rasterization and capable of playing huge Steam libraries at 1080p Medium to High.",
+    summary: "Checked against a classic budget desktop build (Intel Core i5-10400 + AMD Radeon RX 570 + 8 GB RAM). Running 16 GB RAM or a Ryzen 5 CPU? Open the live filter to customize your exact build.",
+    profile: { cpu: "intel core i5-10400", gpu: "amd radeon rx 570", ram: 8, modernDirectX: true },
+    profileSummary: "Intel Core i5-10400 · AMD Radeon RX 570 · 8 GB RAM",
+    extraHtml: `    <section class="guide-section">
+      <h2>Real-World Video-Tested Games on AMD RX 570 4 GB (138 Steam Titles)</h2>
+      <p>Watch real 1080p and 1440p RX 570 gameplay before installing. Thanks to two 100-game compilations contributed by <a href="https://www.youtube.com/@gamingbenchmarks7309" target="_blank" rel="noopener noreferrer"><strong>GPU Benchmark Library</strong></a> on an <strong>Intel Core i5-10400 · AMD RX 570 (4 GB)</strong> test bench (<a href="https://youtu.be/EskLDzS30mI" target="_blank" rel="noopener noreferrer">watch 100 games at 1080p &nearr;</a> or <a href="https://youtu.be/5l9682z8mBU" target="_blank" rel="noopener noreferrer">100 games at 1440p &nearr;</a>), LowSpec links directly to exact timestamps across <strong>138 matching Steam games</strong>:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Steam Game</th><th>Real RX 570 4 GB Video Test</th><th>Direct Timestamp</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/game/271590">Grand Theft Auto V Legacy</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=90" target="_blank" rel="noopener noreferrer">Watch at 1:30 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1245620">ELDEN RING</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=1824" target="_blank" rel="noopener noreferrer">Watch at 30:24 &nearr;</a></td></tr>
+          <tr><td><a href="/game/292030">The Witcher 3: Wild Hunt</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=1002" target="_blank" rel="noopener noreferrer">Watch at 16:42 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1091500">Cyberpunk 2077</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=485" target="_blank" rel="noopener noreferrer">Watch at 8:05 &nearr;</a></td></tr>
+          <tr><td><a href="/game/1174180">Red Dead Redemption 2</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=788" target="_blank" rel="noopener noreferrer">Watch at 13:08 &nearr;</a></td></tr>
+          <tr><td><a href="/game/374320">DARK SOULS III</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=2888" target="_blank" rel="noopener noreferrer">Watch at 48:08 &nearr;</a></td></tr>
+          <tr><td><a href="/game/814380">Sekiro: Shadows Die Twice</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=1551" target="_blank" rel="noopener noreferrer">Watch at 25:51 &nearr;</a></td></tr>
+          <tr><td><a href="/game/990080">Hogwarts Legacy</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=120" target="_blank" rel="noopener noreferrer">Watch at 2:00 &nearr;</a></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was recorded on a 4 GB RX 570. The 8 GB RX 570 model avoids VRAM texture stutters in heavier modern titles.</p>
+    </section>`,
+    strengths: [
+      "224 GB/s memory bandwidth (double the GTX 1050 Ti) delivers strong 1080p Medium–High framerates",
+      "Full Vulkan and DirectX 12 (12_0) support across thousands of modern and classic Steam releases",
+      "Works with AMD FSR upscaling to keep demanding open-world titles smooth at 1080p",
+    ],
+    limits: [
+      "Polaris architecture caps at DirectX 12_0 — no hardware ray tracing or DX12_2 mesh shaders",
+      "4 GB RX 570 cards hit VRAM limits on modern 6–8 GB minimum AAA titles (8 GB cards hold up better)",
+      "AMD moved Polaris to maintenance-branch Windows drivers rather than day-one game-ready releases",
+    ],
+    faqs: [
+      {
+        q: "Is the AMD RX 570 faster than the GTX 1050 Ti?",
+        a: "Yes — by a wide margin. The RX 570 has roughly double the memory bandwidth (224 GB/s vs 112 GB/s) and significantly more compute throughput, making it ~35–55% faster in most 1080p games.",
+      },
+      {
+        q: "Does an RX 570 4 GB still hold up in 2026?",
+        a: "For 1080p gaming on indies, esports, and 2015–2023 AAA games, yes. Its main ceilings in 2026 are its 4 GB VRAM buffer and lack of DX12 Ultimate mesh-shader / ray-tracing hardware, which LowSpec filters cleanly.",
       },
     ],
   },
