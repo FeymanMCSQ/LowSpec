@@ -33,6 +33,30 @@
   line-height: 1.18;
 }
 
+.guide-game-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.guide-game-header img {
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border, #3c2f4f);
+  display: block;
+  background: #17111f;
+}
+
+@media (max-width: 720px) {
+  .guide-game-header {
+    grid-template-columns: 1fr;
+  }
+}
+
 .guide-summary {
   font-size: 1.05rem;
   line-height: 1.6;

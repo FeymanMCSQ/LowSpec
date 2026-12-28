@@ -1011,6 +1011,25 @@ function buildHardwareGuide(guide, db) {
     ? `Filter all ${totalPlayable.toLocaleString("en-US")} free multiplayer games &rarr;`
     : `Filter all ${totalPlayable.toLocaleString("en-US")} ${escapeHtml(guide.shortLabel)} games &rarr;`;
 
+  const hubCanRun = CAN_RUN_SPECS
+    .filter((s) => CAN_RUN_GPU_META[s.gpu]?.hubSlug === guide.slug)
+    .map((s) => ({
+      slug: `guides/can-${CAN_RUN_GPU_META[s.gpu].gpuSlug}-run-${s.gameSlug}`,
+      label: `Can ${CAN_RUN_GPU_META[s.gpu].gpuName} run ${s.shortGame}?`,
+    }));
+  if (guide.slug === "games-for/intel-uhd-620") {
+    hubCanRun.unshift({ slug: "guides/can-intel-uhd-620-run-gta-5", label: "Can Intel UHD 620 run GTA 5?" });
+  }
+  const hubCanRunHtml = hubCanRun.length
+    ? `    <section class="guide-section">
+      <h2>Popular &ldquo;Can ${escapeHtml(guide.shortLabel)} Run...&rdquo; Video-Verified Checks</h2>
+      <p>Inspect real gameplay footage and exact Steam requirements for top searched titles on ${escapeHtml(guide.shortLabel)}:</p>
+      <div class="guide-related">
+        ${hubCanRun.map((c) => `<a href="/${c.slug}/">${escapeHtml(c.label)}</a>`).join("\n        ")}
+      </div>
+    </section>\n\n`
+    : "";
+
   const html = `${renderHead({ title: guide.title, description: guide.metaDescription, canonical, jsonLd })}
 <body data-guide-slug="${escapeHtml(guide.slug)}">
 ${renderHeader()}
@@ -1068,7 +1087,7 @@ ${cardsHtml}
       ${guide.faqs.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join("\n      ")}
     </section>
 
-    <section class="guide-section">
+${hubCanRunHtml}    <section class="guide-section">
       <h2>More Low-Spec Guides</h2>
       <div class="guide-related">
         ${renderRelatedLinks(guide.slug)}
@@ -1652,14 +1671,545 @@ ${renderHeader()}
   return { slug };
 }
 
+const COMMUNITY_TESTS_PATH = path.join(PUBLIC_DIR, "data/community-tests.json");
+
+const CAN_RUN_GPU_META = {
+  "intel iris xe 80 eu": {
+    gpuSlug: "intel-iris-xe",
+    gpuName: "Intel Iris Xe",
+    hubSlug: "games-for/intel-iris-xe",
+    profile: { cpu: "intel core i5-1240p", gpu: "intel iris xe 80 eu", ram: 16, modernDirectX: true },
+    profileLabel: "Intel Core i5-1240P, Intel Iris Xe (80 EU), 16 GB RAM",
+    kind: "igpu",
+    apiSummary: "DirectX 12, OpenGL 4.6, Vulkan 1.3 (shared system memory)",
+    tips: [
+      "Verify your laptop runs dual-channel RAM (2 sticks). Single-channel memory forces Intel drivers into slower UHD mode.",
+      "Start at 720p Low with AMD FSR or Intel XeSS enabled where supported before testing 900p or 1080p.",
+      "Plug in your laptop charger and set Windows Power Mode to Best Performance so the CPU/iGPU wattage does not throttle.",
+      "Close Chrome, Discord hardware acceleration, and background overlays on 8 GB laptops to free shared graphics memory.",
+    ],
+  },
+  "intel uhd graphics 620": {
+    gpuSlug: "intel-uhd-620",
+    gpuName: "Intel UHD 620",
+    hubSlug: "games-for/intel-uhd-620",
+    profile: { cpu: "intel core i5-8250u", gpu: "intel uhd graphics 620", ram: 8, modernDirectX: true },
+    profileLabel: "Intel Core i5-8250U, Intel UHD Graphics 620, 8 GB RAM",
+    kind: "igpu",
+    apiSummary: "DirectX 12, OpenGL 4.6, Vulkan 1.3 (shared system memory)",
+    tips: [
+      "Target 720p (1280x720) or lower resolution scale with shadows, reflections, and anti-aliasing on Low or Off.",
+      "Dual-channel RAM (2x4 GB or 2x8 GB) noticeably improves frame pacing on Intel UHD 620 compared to a single stick.",
+      "Watch laptop thermals: 15W ultrabooks throttle much harder than 25W laptops using the exact same UHD 620 chip.",
+      "Close browser tabs and background apps before launching demanding 3D games on 8 GB RAM systems.",
+    ],
+  },
+  "intel uhd graphics 630": {
+    gpuSlug: "intel-uhd-630",
+    gpuName: "Intel UHD 630",
+    hubSlug: "games-for/intel-uhd-630",
+    profile: { cpu: "intel core i5-10400", gpu: "intel uhd graphics 630", ram: 8, modernDirectX: true },
+    profileLabel: "Intel Core i5-10400, Intel UHD Graphics 630, 8 GB RAM",
+    kind: "igpu",
+    apiSummary: "DirectX 12, OpenGL 4.6, Vulkan 1.3 (desktop/H-series shared memory)",
+    tips: [
+      "Use 720p Low and enable FSR or dynamic resolution scaling when available for smoother frame pacing.",
+      "Make sure your desktop or laptop has two RAM sticks installed (dual-channel); single-channel office PCs lose major iGPU bandwidth.",
+      "Keep Intel graphics drivers updated via Intel Driver & Support Assistant for DirectX 12 and Vulkan fixes.",
+      "Desktop 65W CPUs like the i5-10400 sustain higher UHD 630 clocks than thin laptops, so expect lower speeds on 8 GB single-stick office PCs.",
+    ],
+  },
+  "intel hd graphics 4000": {
+    gpuSlug: "intel-hd-4000",
+    gpuName: "Intel HD 4000",
+    hubSlug: "games-for/intel-hd-4000",
+    profile: { cpu: "intel core i5-3317u", gpu: "intel hd graphics 4000", ram: 4, modernDirectX: true },
+    profileLabel: "Intel Core i5-3317U, Intel HD Graphics 4000, 4 GB RAM",
+    kind: "legacy-igpu",
+    apiSummary: "DirectX 11, OpenGL 4.0 max, NO Windows Vulkan driver",
+    tips: [
+      "Intel HD 4000 caps at OpenGL 4.0 and has zero Windows Vulkan support, so stick to DirectX 9 or DirectX 11 renderers.",
+      "Run 720p (1280x720) or 1024x768 with shadows, ambient occlusion, and post-processing turned off.",
+      "Dual-channel DDR3 (8 GB total) makes a big difference over older 4 GB single-stick Ivy Bridge laptops.",
+      "Close all background programs before launching because Windows + shared video memory quickly exhaust 4 GB RAM.",
+    ],
+  },
+  "amd radeon vega 8": {
+    gpuSlug: "amd-radeon-vega-8",
+    gpuName: "AMD Radeon Vega 8",
+    hubSlug: "games-for/amd-radeon-vega-8",
+    profile: { cpu: "amd ryzen 7 5800h", gpu: "amd radeon vega 8", ram: 8, modernDirectX: true },
+    profileLabel: "AMD Ryzen 7 5800H, AMD Radeon Vega 8, 8 GB RAM",
+    kind: "igpu",
+    apiSummary: "DirectX 12, OpenGL 4.6, Vulkan 1.3 + AMD FSR support",
+    tips: [
+      "Dual-channel RAM (16 GB total) is huge for Ryzen APUs because Windows reserves 512 MB to 2 GB for Vega 8.",
+      "Enable AMD FSR (Quality or Balanced) at 720p to 900p Low/Medium for demanding 3D titles.",
+      "Keep AMD Adrenalin drivers current and play plugged into AC power on Ryzen laptops.",
+      "Desktop Ryzen APUs (like 3200G/5600G/5700G) have higher power budgets than thin 15W U-series laptops.",
+    ],
+  },
+  "intel uhd graphics 24eu": {
+    gpuSlug: "intel-n100",
+    gpuName: "Intel N100",
+    hubSlug: "games-for/intel-n100",
+    profile: { cpu: "intel n100", gpu: "intel uhd graphics 24eu", ram: 8, modernDirectX: true },
+    profileLabel: "Intel N100, Intel UHD Graphics 24EU, 8 GB RAM",
+    kind: "igpu",
+    apiSummary: "DirectX 12, OpenGL 4.6, Vulkan 1.3 (single-channel memory controller)",
+    tips: [
+      "Intel N100 only supports single-channel RAM, so 720p Low with upscaling (FSR/XeSS) is the realistic ceiling for 3D games.",
+      "DDR5 / LPDDR5 N100 mini PCs and laptops (12 GB or 16 GB) handle heavy textures better than 8 GB DDR4 units.",
+      "Check BIOS TDP settings on mini PCs (Beelink, GMKtec): raising power limit from 6W to 12W-15W reduces clock drops.",
+      "Close browser tabs before launching so the 4 Alder Lake-N E-cores are not fighting background tasks.",
+    ],
+  },
+  "nvidia gt 1030 gddr5": {
+    gpuSlug: "gt-1030",
+    gpuName: "NVIDIA GT 1030",
+    hubSlug: "games-for/gt-1030",
+    profile: { cpu: "intel core i5-4570", gpu: "nvidia gt 1030 gddr5", ram: 8, modernDirectX: true },
+    profileLabel: "Intel Core i5-4570, NVIDIA GT 1030 GDDR5 (2 GB), 8 GB RAM",
+    kind: "dgpu-2gb",
+    apiSummary: "DirectX 12 (12_1), OpenGL 4.6, Vulkan 1.3, 2 GB dedicated GDDR5 VRAM",
+    tips: [
+      "Confirm your card is the GDDR5 version (48 GB/s) and not the much slower DDR4 version (16.8 GB/s).",
+      "Keep texture quality on Low or Medium to stay inside the 2 GB dedicated VRAM buffer and prevent stutters.",
+      "Use 720p or 900p with AMD FSR upscaling for demanding post-2020 3D titles.",
+      "Pair the GT 1030 with at least 8 GB to 16 GB system RAM so modern games do not spill into disk paging.",
+    ],
+  },
+  "nvidia gtx 750 ti": {
+    gpuSlug: "gtx-750-ti",
+    gpuName: "NVIDIA GTX 750 Ti",
+    hubSlug: "games-for/gtx-750-ti",
+    profile: { cpu: "intel core i5-4570", gpu: "nvidia gtx 750 ti", ram: 8, modernDirectX: true },
+    profileLabel: "Intel Core i5-4570, NVIDIA GTX 750 Ti (2 GB), 8 GB RAM",
+    kind: "dgpu-2gb",
+    apiSummary: "DirectX 11_0 hardware feature level, OpenGL 4.6, Vulkan 1.3, 2 GB GDDR5",
+    tips: [
+      "The GTX 750 Ti uses 1st-gen Maxwell (DirectX 11_0 feature level), so games requiring DirectX 12_1/12_2 cannot launch.",
+      "Keep textures on Low/Medium to stay under the 2 GB VRAM cap and avoid frame-time spikes.",
+      "720p to 1080p Low/Medium works great on pre-2020 DirectX 11 classics where its 86.4 GB/s bandwidth shines.",
+      "On older 4-core / 8 GB RAM desktops, CPU bottlenecks can appear in dense open-world cities.",
+    ],
+  },
+  "nvidia gtx 1050 ti": {
+    gpuSlug: "gtx-1050-ti",
+    gpuName: "NVIDIA GTX 1050 Ti",
+    hubSlug: "games-for/gtx-1050-ti",
+    profile: { cpu: "intel core i5-10400", gpu: "nvidia gtx 1050 ti", ram: 8, modernDirectX: true },
+    profileLabel: "Intel Core i5-10400, NVIDIA GTX 1050 Ti (4 GB), 8 GB RAM",
+    kind: "dgpu-4gb",
+    apiSummary: "DirectX 12 (12_1), OpenGL 4.6, Vulkan 1.3, 4 GB dedicated GDDR5 VRAM",
+    tips: [
+      "Target 1080p Low/Medium with AMD FSR (Quality or Balanced) on newer AAA games to keep framerates steady.",
+      "Watch the 4 GB VRAM ceiling: dropping texture quality one step prevents stutter in modern open-world titles.",
+      "Pascal cards lack hardware ray tracing and DX12_2 mesh shaders, so keep ray tracing completely off.",
+      "If your PC only has 8 GB system RAM, upgrading to 16 GB eliminates stutter in newer 12-16 GB minimum games.",
+    ],
+  },
+  "amd radeon rx 570": {
+    gpuSlug: "rx-570",
+    gpuName: "AMD RX 570",
+    hubSlug: "games-for/rx-570",
+    profile: { cpu: "intel core i5-10400", gpu: "amd radeon rx 570", ram: 8, modernDirectX: true },
+    profileLabel: "Intel Core i5-10400, AMD Radeon RX 570 (4 GB), 8 GB RAM",
+    kind: "dgpu-4gb",
+    apiSummary: "DirectX 12 (12_0), OpenGL 4.6, Vulkan 1.3, 224 GB/s GDDR5 bandwidth",
+    tips: [
+      "Target 1080p Medium to High in older titles and 1080p Low/Medium with AMD FSR in newer AAA games.",
+      "On 4 GB RX 570 cards, lower texture detail if VRAM usage hits 3.8 GB+ to avoid sudden frame drops (8 GB models have extra headroom).",
+      "Polaris lacks hardware ray tracing and DX12_2 mesh shaders; keep ray tracing disabled.",
+      "Ensure your system has 16 GB RAM for modern open-world titles so system memory does not bottleneck the GPU.",
+    ],
+  },
+};
+
+// 50 curated high-search video-verified "Can [GPU] run [Game]?" pages across all 10 hardware hubs
+const CAN_RUN_SPECS = [
+  // Intel Iris Xe (7)
+  { gpu: "intel iris xe 80 eu", appid: 730, gameSlug: "counter-strike-2", shortGame: "Counter-Strike 2" },
+  { gpu: "intel iris xe 80 eu", appid: 1245620, gameSlug: "elden-ring", shortGame: "ELDEN RING" },
+  { gpu: "intel iris xe 80 eu", appid: 292030, gameSlug: "the-witcher-3", shortGame: "The Witcher 3" },
+  { gpu: "intel iris xe 80 eu", appid: 1174180, gameSlug: "red-dead-redemption-2", shortGame: "Red Dead Redemption 2" },
+  { gpu: "intel iris xe 80 eu", appid: 1623730, gameSlug: "palworld", shortGame: "Palworld" },
+  { gpu: "intel iris xe 80 eu", appid: 1593500, gameSlug: "god-of-war", shortGame: "God of War" },
+  { gpu: "intel iris xe 80 eu", appid: 2050650, gameSlug: "resident-evil-4", shortGame: "Resident Evil 4" },
+  // Intel UHD 620 (6 new + bespoke can-intel-uhd-620-run-gta-5 = 7)
+  { gpu: "intel uhd graphics 620", appid: 730, gameSlug: "counter-strike-2", shortGame: "Counter-Strike 2" },
+  { gpu: "intel uhd graphics 620", appid: 1245620, gameSlug: "elden-ring", shortGame: "ELDEN RING" },
+  { gpu: "intel uhd graphics 620", appid: 292030, gameSlug: "the-witcher-3", shortGame: "The Witcher 3" },
+  { gpu: "intel uhd graphics 620", appid: 1091500, gameSlug: "cyberpunk-2077", shortGame: "Cyberpunk 2077" },
+  { gpu: "intel uhd graphics 620", appid: 1174180, gameSlug: "red-dead-redemption-2", shortGame: "Red Dead Redemption 2" },
+  { gpu: "intel uhd graphics 620", appid: 1086940, gameSlug: "baldurs-gate-3", shortGame: "Baldur's Gate 3" },
+  // Intel UHD 630 (5)
+  { gpu: "intel uhd graphics 630", appid: 271590, gameSlug: "gta-5", shortGame: "GTA 5" },
+  { gpu: "intel uhd graphics 630", appid: 730, gameSlug: "counter-strike-2", shortGame: "Counter-Strike 2" },
+  { gpu: "intel uhd graphics 630", appid: 1091500, gameSlug: "cyberpunk-2077", shortGame: "Cyberpunk 2077" },
+  { gpu: "intel uhd graphics 630", appid: 1174180, gameSlug: "red-dead-redemption-2", shortGame: "Red Dead Redemption 2" },
+  { gpu: "intel uhd graphics 630", appid: 377160, gameSlug: "fallout-4", shortGame: "Fallout 4" },
+  // Intel HD 4000 (5)
+  { gpu: "intel hd graphics 4000", appid: 72850, gameSlug: "skyrim", shortGame: "Skyrim" },
+  { gpu: "intel hd graphics 4000", appid: 49520, gameSlug: "borderlands-2", shortGame: "Borderlands 2" },
+  { gpu: "intel hd graphics 4000", appid: 22380, gameSlug: "fallout-new-vegas", shortGame: "Fallout: New Vegas" },
+  { gpu: "intel hd graphics 4000", appid: 8870, gameSlug: "bioshock-infinite", shortGame: "BioShock Infinite" },
+  { gpu: "intel hd graphics 4000", appid: 205100, gameSlug: "dishonored", shortGame: "Dishonored" },
+  // AMD Radeon Vega 8 (5)
+  { gpu: "amd radeon vega 8", appid: 730, gameSlug: "counter-strike-2", shortGame: "Counter-Strike 2" },
+  { gpu: "amd radeon vega 8", appid: 1091500, gameSlug: "cyberpunk-2077", shortGame: "Cyberpunk 2077" },
+  { gpu: "amd radeon vega 8", appid: 1174180, gameSlug: "red-dead-redemption-2", shortGame: "Red Dead Redemption 2" },
+  { gpu: "amd radeon vega 8", appid: 1623730, gameSlug: "palworld", shortGame: "Palworld" },
+  { gpu: "amd radeon vega 8", appid: 578080, gameSlug: "pubg", shortGame: "PUBG" },
+  // Intel N100 (4)
+  { gpu: "intel uhd graphics 24eu", appid: 730, gameSlug: "counter-strike-2", shortGame: "Counter-Strike 2" },
+  { gpu: "intel uhd graphics 24eu", appid: 570, gameSlug: "dota-2", shortGame: "Dota 2" },
+  { gpu: "intel uhd graphics 24eu", appid: 1091500, gameSlug: "cyberpunk-2077", shortGame: "Cyberpunk 2077" },
+  { gpu: "intel uhd graphics 24eu", appid: 227300, gameSlug: "euro-truck-simulator-2", shortGame: "Euro Truck Simulator 2" },
+  // NVIDIA GT 1030 (4)
+  { gpu: "nvidia gt 1030 gddr5", appid: 730, gameSlug: "counter-strike-2", shortGame: "Counter-Strike 2" },
+  { gpu: "nvidia gt 1030 gddr5", appid: 1245620, gameSlug: "elden-ring", shortGame: "ELDEN RING" },
+  { gpu: "nvidia gt 1030 gddr5", appid: 1091500, gameSlug: "cyberpunk-2077", shortGame: "Cyberpunk 2077" },
+  { gpu: "nvidia gt 1030 gddr5", appid: 1174180, gameSlug: "red-dead-redemption-2", shortGame: "Red Dead Redemption 2" },
+  // NVIDIA GTX 750 Ti (5)
+  { gpu: "nvidia gtx 750 ti", appid: 271590, gameSlug: "gta-5", shortGame: "GTA 5" },
+  { gpu: "nvidia gtx 750 ti", appid: 730, gameSlug: "counter-strike-2", shortGame: "Counter-Strike 2" },
+  { gpu: "nvidia gtx 750 ti", appid: 292030, gameSlug: "the-witcher-3", shortGame: "The Witcher 3" },
+  { gpu: "nvidia gtx 750 ti", appid: 1174180, gameSlug: "red-dead-redemption-2", shortGame: "Red Dead Redemption 2" },
+  { gpu: "nvidia gtx 750 ti", appid: 489830, gameSlug: "skyrim-special-edition", shortGame: "Skyrim Special Edition" },
+  // NVIDIA GTX 1050 Ti (5)
+  { gpu: "nvidia gtx 1050 ti", appid: 1245620, gameSlug: "elden-ring", shortGame: "ELDEN RING" },
+  { gpu: "nvidia gtx 1050 ti", appid: 1091500, gameSlug: "cyberpunk-2077", shortGame: "Cyberpunk 2077" },
+  { gpu: "nvidia gtx 1050 ti", appid: 1174180, gameSlug: "red-dead-redemption-2", shortGame: "Red Dead Redemption 2" },
+  { gpu: "nvidia gtx 1050 ti", appid: 990080, gameSlug: "hogwarts-legacy", shortGame: "Hogwarts Legacy" },
+  { gpu: "nvidia gtx 1050 ti", appid: 1551360, gameSlug: "forza-horizon-5", shortGame: "Forza Horizon 5" },
+  // AMD RX 570 (4)
+  { gpu: "amd radeon rx 570", appid: 271590, gameSlug: "gta-5", shortGame: "GTA 5" },
+  { gpu: "amd radeon rx 570", appid: 1245620, gameSlug: "elden-ring", shortGame: "ELDEN RING" },
+  { gpu: "amd radeon rx 570", appid: 1091500, gameSlug: "cyberpunk-2077", shortGame: "Cyberpunk 2077" },
+  { gpu: "amd radeon rx 570", appid: 990080, gameSlug: "hogwarts-legacy", shortGame: "Hogwarts Legacy" },
+];
+
+function verdictCopy(type) {
+  switch (type) {
+    case "minimum":
+    case "tested":
+      return { badge: "Meets official minimum", badgeClass: "guide-badge", short: "meets published Steam minimums" };
+    case "likely":
+      return { badge: "Likely playable", badgeClass: "guide-badge", short: "likely playable based on published Steam specs" };
+    case "borderline":
+      return { badge: "Worth trying (borderline)", badgeClass: "guide-badge worth", short: "borderline against official Steam specs, expect low settings" };
+    case "estimated":
+      return { badge: "Below official minimum", badgeClass: "guide-badge worth", short: "below published Steam minimums, requiring low settings or upscaling" };
+    case "below":
+      return { badge: "Below hard minimum", badgeClass: "guide-badge worth", short: "fails at least one published Steam minimum requirement" };
+    default:
+      return { badge: "Partial specs listed", badgeClass: "guide-badge worth", short: "published Steam specs are incomplete for automated scoring" };
+  }
+}
+
+function summarizeCheck(check) {
+  if (!check) return "No minimum specified";
+  const state = check.state;
+  if (state === "meets") return "Passes minimum check";
+  if (state === "borderline") return `Borderline (${String(check.evidence || "close to minimum").replaceAll("_", " ")})`;
+  if (state === "below" || state === "estimated_below") {
+    const ev = String(check.evidence || "below minimum").replaceAll("_", " ");
+    return `Below official minimum (${ev})`;
+  }
+  return `Unverified (${String(check.evidence || "incomplete requirement text").replaceAll("_", " ")})`;
+}
+
+function buildCanGpuRunGameGuides(db) {
+  const community = JSON.parse(fs.readFileSync(COMMUNITY_TESTS_PATH, "utf8"));
+  const reqById = new Map(db.prepare("SELECT * FROM requirement_groups").all().map((r) => [r.group_id, r]));
+  const gameStmt = db.prepare(`
+    SELECT d.appid, d.group_id, d.price_cents, t.name, t.genres,
+           gc.header_image, gc.positive, gc.negative
+    FROM discovery_titles d
+    JOIN titles t ON t.appid = d.appid
+    JOIN game_cards gc ON gc.appid = d.appid
+    WHERE d.appid = ?
+  `);
+
+  // Index all planned can-run slugs so sibling pages cross-link cleanly
+  const slugByPair = new Map([["intel uhd graphics 620:271590", "guides/can-intel-uhd-620-run-gta-5"]]);
+  const specsByGpu = new Map();
+  for (const spec of CAN_RUN_SPECS) {
+    const meta = CAN_RUN_GPU_META[spec.gpu];
+    const slug = `guides/can-${meta.gpuSlug}-run-${spec.gameSlug}`;
+    slugByPair.set(`${spec.gpu}:${spec.appid}`, slug);
+    if (!specsByGpu.has(spec.gpu)) specsByGpu.set(spec.gpu, []);
+    specsByGpu.get(spec.gpu).push({ ...spec, slug });
+  }
+
+  const assessorCache = new Map();
+  const getAssessor = (gpuKey) => {
+    if (!assessorCache.has(gpuKey)) {
+      assessorCache.set(gpuKey, assessmentFor(CAN_RUN_GPU_META[gpuKey].profile));
+    }
+    return assessorCache.get(gpuKey);
+  };
+
+  const generated = [];
+
+  for (const spec of CAN_RUN_SPECS) {
+    const meta = CAN_RUN_GPU_META[spec.gpu];
+    const slug = `guides/can-${meta.gpuSlug}-run-${spec.gameSlug}`;
+    const canonical = `${SITE_ORIGIN}/${slug}/`;
+    const game = gameStmt.get(spec.appid);
+    if (!game) throw new Error(`Missing Steam game ${spec.appid} for ${slug}`);
+
+    const allRuns = community.games[String(spec.appid)] || [];
+    const gpuRuns = allRuns.filter((r) => r.gpu === spec.gpu);
+    if (!gpuRuns.length) throw new Error(`Missing community video proof for ${spec.gpu} on appid ${spec.appid}`);
+    const otherGpuRuns = allRuns.filter((r) => r.gpu !== spec.gpu);
+
+    const reqRow = reqById.get(game.group_id);
+    const assessment = reqRow ? getAssessor(spec.gpu)(reqRow) : { type: "unknown", tier: { components: null } };
+    const vCopy = verdictCopy(assessment.type);
+    const primaryRun = gpuRuns[0];
+    const isFailedTest = gpuRuns.every((r) => r.outcome === "failed");
+
+    const minRamGb = reqRow?.ram_mib ? `${Math.round((reqRow.ram_mib / 1024) * 10) / 10} GB` : "Check Steam page";
+    const genres = JSON.parse(game.genres || "[]").slice(0, 3).join(", ") || "PC Game";
+    const reviewsText = formatReviews(game.positive, game.negative) || "Check Steam";
+    const priceText = formatPrice(game.price_cents);
+
+    const title = `Can ${meta.gpuName} Run ${spec.shortGame}? Real Video Test & Specs | LowSpec`;
+    const description = `Can ${meta.gpuName} run ${game.name}? See LowSpec's honest Steam hardware check plus real YouTube gameplay footage from ${primaryRun.creator}, RAM caveats, and instant PC spec check.`;
+
+    const tldrAnswer = isFailedTest
+      ? `Real-world testing on ${meta.gpuName} showed ${spec.shortGame} failing to run smoothly. Watch the footage from ${primaryRun.creator} below before downloading, or check your exact CPU and RAM on LowSpec.`
+      : assessment.type === "minimum" || assessment.type === "likely"
+        ? `Yes. ${spec.shortGame} passes LowSpec's hardware check on a standard ${meta.gpuName} baseline (${vCopy.short}), and real gameplay footage from ${primaryRun.creator} confirms it running on ${primaryRun.cpuLabel} with ${primaryRun.ramNote}.`
+        : `${spec.shortGame} sits below or borderline against Steam's official minimums on ${meta.gpuName} (${vCopy.short}), but real-world gameplay footage from ${primaryRun.creator} shows how it actually behaves on ${primaryRun.cpuLabel} with ${primaryRun.ramNote}. Watch the clip below before downloading so you know what settings and compromises to expect.`;
+
+    const faqs = [
+      {
+        q: `Can ${meta.gpuName} run ${spec.shortGame}?`,
+        a: tldrAnswer,
+      },
+      {
+        q: `How much RAM do I need to play ${spec.shortGame} on ${meta.gpuName}?`,
+        a: `Steam lists ${minRamGb} minimum RAM for ${game.name}. ${meta.kind === "igpu" || meta.kind === "legacy-igpu" ? `Because ${meta.gpuName} shares system memory with Windows, running 16 GB dual-channel RAM gives noticeably smoother frame pacing than single-channel 8 GB setups.` : `Having at least ${minRamGb} (ideally 16 GB for modern releases) keeps background Windows processes from starving the game.`}`,
+      },
+      {
+        q: `Does ${meta.gpuName} meet the official graphics API and VRAM requirements for ${spec.shortGame}?`,
+        a: `${meta.gpuName} supports ${meta.apiSummary}. LowSpec checks CPU, GPU, RAM, and API support separately and never invents fake FPS numbers. Open the ${game.name} page on LowSpec (/game/${game.appid}) to run an instant check for your exact processor and memory.`,
+      },
+    ];
+
+    const jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "LowSpec", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: meta.gpuName, item: `${SITE_ORIGIN}/${meta.hubSlug}/` },
+          { "@type": "ListItem", position: 3, name: `Can ${meta.gpuName} Run ${spec.shortGame}?`, item: canonical },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ];
+
+    const comps = assessment.tier?.components;
+    const cpuCheckText = summarizeCheck(comps?.cpu);
+    const gpuCheckText = summarizeCheck(comps?.gpu);
+    const ramCheckText = summarizeCheck(comps?.ram);
+
+    const proofRowsHtml = gpuRuns
+      .map(
+        (r) => `          <tr>
+            <td><strong>${escapeHtml(r.cpuLabel)} &middot; ${escapeHtml(r.gpuLabel)} &middot; ${escapeHtml(r.ramNote)}</strong></td>
+            <td><a href="${escapeHtml(r.channelUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.creator)}</a></td>
+            <td>${r.outcome === "failed" ? "Tested failing / unplayable" : "Real gameplay captured on hardware"}</td>
+            <td><a href="${escapeHtml(r.videoUrl)}" target="_blank" rel="noopener noreferrer">Watch real test &nearr;</a></td>
+          </tr>`
+      )
+      .join("\n");
+
+    const compareSectionHtml = otherGpuRuns.length
+      ? `    <section class="guide-section">
+      <h2>Other Low-Spec GPU Video Tests for ${escapeHtml(spec.shortGame)}</h2>
+      <p>Comparing hardware or considering an upgrade? Here are other real creator video tests for ${escapeHtml(game.name)} in LowSpec:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>GPU &amp; Test Rig</th><th>Creator</th><th>Guide / Proof</th></tr>
+        </thead>
+        <tbody>
+${otherGpuRuns
+  .slice(0, 8)
+  .map((r) => {
+    const siblingSlug = slugByPair.get(`${r.gpu}:${spec.appid}`);
+    const siblingLink = siblingSlug
+      ? `<a href="/${siblingSlug}/">Full ${escapeHtml(r.gpuLabel)} breakdown</a> &middot; `
+      : "";
+    return `          <tr>
+            <td><strong>${escapeHtml(r.gpuLabel)}</strong> (${escapeHtml(r.cpuLabel)}, ${escapeHtml(r.ramNote)})</td>
+            <td><a href="${escapeHtml(r.channelUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.creator)}</a></td>
+            <td>${siblingLink}<a href="${escapeHtml(r.videoUrl)}" target="_blank" rel="noopener noreferrer">Watch video &nearr;</a></td>
+          </tr>`;
+  })
+  .join("\n")}
+        </tbody>
+      </table>
+    </section>`
+      : "";
+
+    const sameGpuSiblings = (specsByGpu.get(spec.gpu) || []).filter((s) => s.slug !== slug);
+    if (spec.gpu === "intel uhd graphics 620") {
+      sameGpuSiblings.unshift({ slug: "guides/can-intel-uhd-620-run-gta-5", shortGame: "GTA 5" });
+    }
+    const siblingPillsHtml = sameGpuSiblings
+      .map((s) => `<a href="/${s.slug}/">Can ${escapeHtml(meta.gpuName)} run ${escapeHtml(s.shortGame)}?</a>`)
+      .join("\n        ");
+
+    const presetUrl = `/?cpu=${encodeURIComponent(meta.profile.cpu)}&gpu=${encodeURIComponent(meta.profile.gpu)}&ram=${meta.profile.ram}&from=${encodeURIComponent(slug)}`;
+
+    const html = `${renderHead({ title, description, canonical, jsonLd })}
+<body data-guide-slug="${escapeHtml(slug)}">
+${renderHeader()}
+  <main class="guide-shell">
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">LowSpec</a> <span aria-hidden="true">/</span> <a href="/${meta.hubSlug}/">${escapeHtml(meta.gpuName)}</a> <span aria-hidden="true">/</span> <span>Can ${escapeHtml(meta.gpuName)} Run ${escapeHtml(spec.shortGame)}?</span>
+    </nav>
+
+    <section class="guide-hero">
+      <div class="guide-game-header">
+        <div>
+          <h1>Can ${escapeHtml(meta.gpuName)} Run ${escapeHtml(spec.shortGame)}?</h1>
+          <span class="${vCopy.badgeClass}">${escapeHtml(vCopy.badge)}</span>
+        </div>
+        ${game.header_image ? `<img src="${escapeHtml(game.header_image)}" alt="${escapeHtml(game.name)} Steam header" width="460" height="215">` : ""}
+      </div>
+      <div class="guide-tldr"><strong>Short answer:</strong> ${escapeHtml(tldrAnswer)}</div>
+      <div class="guide-stats">
+        <div class="guide-stat"><strong>${escapeHtml(minRamGb)}</strong><span>Steam minimum RAM</span></div>
+        <div class="guide-stat"><strong>${escapeHtml(priceText)}</strong><span>Steam price (${escapeHtml(genres)})</span></div>
+        <div class="guide-stat"><strong>${escapeHtml(reviewsText)}</strong><span>Steam user reviews</span></div>
+      </div>
+      <div class="guide-cta-row">
+        <a class="primary" href="/game/${game.appid}" data-cta="hero_check_game">Check ${escapeHtml(spec.shortGame)} on your exact PC &rarr;</a>
+        <a class="secondary" href="/${meta.hubSlug}/" data-cta="hero_gpu_hub">All verified ${escapeHtml(meta.gpuName)} games</a>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Real-World Video Proof on ${escapeHtml(meta.gpuName)}</h2>
+      <p>LowSpec never invents fake FPS numbers. Watch real ${escapeHtml(meta.gpuName)} gameplay footage contributed by <a href="${escapeHtml(primaryRun.channelUrl)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(primaryRun.creator)}</strong></a> to judge settings and frame pacing yourself:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Test Rig</th><th>Contributor</th><th>Observed Result</th><th>Direct Video Proof</th></tr>
+        </thead>
+        <tbody>
+${proofRowsHtml}
+        </tbody>
+      </table>
+      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Real-world framerates depend on laptop power limits, cooling, drivers, and whether your system runs single-channel or dual-channel RAM.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>Official Steam Requirements vs. ${escapeHtml(meta.gpuName)} Baseline</h2>
+      <p>Here is how LowSpec evaluates <strong>${escapeHtml(game.name)}</strong> against a standard <strong>${escapeHtml(meta.profileLabel)}</strong> baseline:</p>
+      <table class="guide-table">
+        <thead>
+          <tr><th>Component</th><th>LowSpec Check Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Graphics Capabilities</strong></td><td>${escapeHtml(meta.apiSummary)}</td></tr>
+          <tr><td><strong>CPU Assessment</strong></td><td>${escapeHtml(cpuCheckText)}</td></tr>
+          <tr><td><strong>GPU Assessment</strong></td><td>${escapeHtml(gpuCheckText)}</td></tr>
+          <tr><td><strong>RAM Assessment</strong></td><td>${escapeHtml(ramCheckText)} (Steam minimum: ${escapeHtml(minRamGb)})</td></tr>
+        </tbody>
+      </table>
+      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+        <a class="primary" href="/game/${game.appid}" data-cta="mid_game_check">Inspect full requirement evidence for ${escapeHtml(spec.shortGame)} &rarr;</a>
+        <a class="secondary" href="${presetUrl}" data-cta="mid_gpu_filter">Filter all 154,152 Steam games for ${escapeHtml(meta.gpuName)}</a>
+      </div>
+    </section>
+
+${compareSectionHtml}
+
+    <section class="guide-section">
+      <h2>Practical Setup Tips for ${escapeHtml(meta.gpuName)}</h2>
+      <div class="guide-points">
+        <div class="guide-box">
+          <h3>Before You Download ${escapeHtml(spec.shortGame)}</h3>
+          <ul>
+            ${meta.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("\n            ")}
+          </ul>
+        </div>
+        <div class="guide-box">
+          <h3>Check Your Exact PC (No .exe Download)</h3>
+          <ul>
+            <li>Enter your exact CPU, GPU, and RAM on the <a href="/game/${game.appid}">${escapeHtml(game.name)} checker page</a>.</li>
+            <li>Not sure what GPU or RAM you have? Follow our 10-second <a href="/guides/how-to-check-pc-specs/">DxDiag specs guide</a>.</li>
+            <li>Compare more playable titles in the <a href="/${meta.hubSlug}/">${escapeHtml(meta.gpuName)} game hub</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-faq">
+      <h2>Frequently Asked Questions</h2>
+      ${faqs.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join("\n      ")}
+    </section>
+
+    <section class="guide-section">
+      <h2>More Video-Verified ${escapeHtml(meta.gpuName)} Game Checks</h2>
+      <div class="guide-related">
+        ${siblingPillsHtml}
+        <a href="/${meta.hubSlug}/">All ${escapeHtml(meta.gpuName)} games</a>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>All Hardware Guides</h2>
+      <div class="guide-related">
+        ${renderRelatedLinks(slug)}
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>LowSpec is an independent, free Steam game finder for low-spec PCs. Real hardware evidence and creator footage, never fake FPS promises.</p>
+      <a href="/">Back to LowSpec game finder</a>
+    </footer>
+  </main>
+</body>
+</html>
+`;
+
+    const outPath = path.join(PUBLIC_DIR, slug, "index.html");
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, html, "utf8");
+    generated.push({ slug, appid: spec.appid, gpu: spec.gpu, verdict: assessment.type });
+  }
+
+  return generated;
+}
+
+const onlyCanRun = process.argv.includes("--only-can-run");
 const db = new DatabaseSync(DB_PATH, { readOnly: true });
 try {
-  const results = HARDWARE_GUIDES.map((guide) => buildHardwareGuide(guide, db));
-  results.push(buildCanUhd620RunGta5());
-  results.push(buildHowToCheckPcSpecs());
-  results.push(buildIsCanYouRunItSafe());
-  results.push(buildCanYouRunItAlternative());
-  console.log(JSON.stringify({ generated: results }, null, 2));
+  const results = [];
+  if (!onlyCanRun) {
+    results.push(...HARDWARE_GUIDES.map((guide) => buildHardwareGuide(guide, db)));
+    results.push(buildCanUhd620RunGta5());
+    results.push(buildHowToCheckPcSpecs());
+    results.push(buildIsCanYouRunItSafe());
+    results.push(buildCanYouRunItAlternative());
+  }
+  const canRunResults = buildCanGpuRunGameGuides(db);
+  console.log(JSON.stringify({ coreGuides: results.length, canRunGuides: canRunResults.length, sample: canRunResults.slice(0, 5) }, null, 2));
 } finally {
   db.close();
 }
