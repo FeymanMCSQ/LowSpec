@@ -776,6 +776,14 @@ function useSample() {
   search();
 }
 
+function setRamValue(select, ram) {
+  if (!select) return;
+  if (![...select.options].some(({ value }) => value === String(ram))) {
+    option(select, String(ram), `${ram} GiB`);
+  }
+  select.value = String(ram);
+}
+
 function applyQuickPreset(cpu, gpu, ram) {
   if (!options) return;
   const cpuMatch = findReportedModel(cpu, options.cpus);
@@ -786,11 +794,7 @@ function applyQuickPreset(cpu, gpu, ram) {
   $("field-error").hidden = true;
   selector.cpu.set(cpuMatch.id);
   selector.gpu.set(gpuMatch.id);
-  const ramSelect = $("ram");
-  if (![...ramSelect.options].some(({ value }) => value === String(ram))) {
-    option(ramSelect, String(ram), `${ram} GiB`);
-  }
-  ramSelect.value = String(ram);
+  setRamValue($("ram"), ram);
   $("directx").checked = true;
   const wasConfigured = Boolean(active);
   active = { cpu: cpuMatch.id, gpu: gpuMatch.id, ram, modernDirectX: true };
