@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "contributors": [
     {
       "id": "lowest-end-gaming",
@@ -11,8 +11,8 @@
         "intel uhd graphics 620"
       ],
       "playableCount": 295,
-      "failedCount": 74,
-      "uniqueGamesCount": 369,
+      "failedCount": 73,
+      "uniqueGamesCount": 368,
       "totalVideosScanned": 486
     },
     {
@@ -32,7 +32,7 @@
         "nvidia gtx 1050 ti",
         "amd radeon rx 570"
       ],
-      "playableCount": 1077,
+      "playableCount": 1081,
       "failedCount": 0,
       "uniqueGamesCount": 329,
       "totalVideosScanned": 1950
@@ -60,9 +60,9 @@
       "gpus": [
         "intel iris xe 80 eu"
       ],
-      "playableCount": 149,
+      "playableCount": 150,
       "failedCount": 0,
-      "uniqueGamesCount": 149,
+      "uniqueGamesCount": 150,
       "totalVideosScanned": 204
     },
     {
@@ -78,9 +78,24 @@
       "failedCount": 0,
       "uniqueGamesCount": 27,
       "totalVideosScanned": 27
+    },
+    {
+      "id": "just-gaming",
+      "name": "Just Gaming",
+      "channelUrl": "https://www.youtube.com/@JustGaming995",
+      "rigLabel": "2 GPUs (Intel Iris Xe (80 EU) · Intel Iris Xe (96 EU))",
+      "gpu": "intel iris xe 80 eu",
+      "gpus": [
+        "intel iris xe 80 eu",
+        "intel iris xe 96 eu"
+      ],
+      "playableCount": 203,
+      "failedCount": 0,
+      "uniqueGamesCount": 203,
+      "totalVideosScanned": 243
     }
   ],
-  "totalGames": 590,
+  "totalGames": 649,
   "games": {
     "220": [
       {
@@ -138,6 +153,20 @@
         "ramNote": "12 GB DDR5 4800 MHz (Chuwi MiniBook X)",
         "videoUrl": "https://youtu.be/G3Zr4O_LWDQ?t=521",
         "videoTitle": "Half-Life 2 (8:41 in G3Zr4O_LWDQ)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/YI0mTqM_dVY",
+        "videoTitle": "Half-Life 2 | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P Max Settings Performance Test"
       }
     ],
     "420": [
@@ -358,6 +387,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=183",
         "videoTitle": "Counter-Strike 2 (3:03 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/ZIsw15R5uJA",
+        "videoTitle": "Counter-Strike 2 Tested on Intel Iris Xe | i5-1235U | 720p & 1080p Low Settings"
       }
     ],
     "2210": [
@@ -920,6 +963,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=240",
         "videoTitle": "BioShock Infinite (4:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/oiN6CRlVvZY",
+        "videoTitle": "BioShock: Infinite on Intel Iris Xe | i5-1235U | 16GB RAM | All Settings Tested | 1080P"
       }
     ],
     "8980": [
@@ -2618,6 +2675,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=150",
         "videoTitle": "Arkham Asylum (2:30 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/5jgJDAUz73E",
+        "videoTitle": "Batman: Arkham Asylum Performance Benchmark: i5 1235U with Iris Xe Graphics at 1080p"
       }
     ],
     "39500": [
@@ -4610,6 +4681,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/jEX01NN075E",
         "videoTitle": "Batman: Arkham Knight | DXVK | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Vvzte4zgcJ8",
+        "videoTitle": "Batman Arkham Knight Performance Test: i5 1235U Iris Xe Graphics 16GB RAM | 1080P | 720P"
       }
     ],
     "209000": [
@@ -4682,6 +4767,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=180",
         "videoTitle": "Arkham Origins (3:00 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/eHMSS-9ARa8",
+        "videoTitle": "Batman Arkham Origins on | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | All Settings Tested"
       }
     ],
     "209160": [
@@ -4876,6 +4975,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/MdpawRKIvI0",
         "videoTitle": "Far Cry 3 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/U51j-F8423w",
+        "videoTitle": "Far Cry 3 on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | All Settings Tested.  #bugsonwindows11"
       }
     ],
     "220440": [
@@ -5124,6 +5237,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=1350",
         "videoTitle": "Just Cause 3 (22:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/D_CAbTY7RsM",
+        "videoTitle": "Just Cause 3 Performance Test: i5 1235U Iris Xe Graphics 16GB RAM | 1080P | 720P"
       }
     ],
     "227300": [
@@ -5624,6 +5751,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/b_NrrTlhgvc",
         "videoTitle": "Dying Light Enhanced Edition | Epic Games | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/XMeCMOc5oTc",
+        "videoTitle": "Dying Light on Intel Iris Xe | i5-1235U | 16GB RAM | All Settings Tested | 1080P | 720P"
       }
     ],
     "239160": [
@@ -5682,6 +5823,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2341",
         "videoTitle": "Thief 2014 (39:01 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/3F6cGfZhghM",
+        "videoTitle": "Thief on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | All Settings Tested"
       }
     ],
     "239250": [
@@ -5904,6 +6059,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2850",
         "videoTitle": "Watch Dogs (47:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/NOp-YA4NeLc",
+        "videoTitle": "Watch Dogs on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | 720P | All Settings Tested"
       }
     ],
     "245280": [
@@ -6012,6 +6181,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/B4KsW6lXRhk",
         "videoTitle": "Playing Rocket League On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/AjDMnPyvP5M",
+        "videoTitle": "Rocket League Performance Test | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P Max Settings"
       }
     ],
     "255710": [
@@ -6218,6 +6401,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2827",
         "videoTitle": "Mount & Blade II Bannerlord (47:07 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/aXPLstPKngk",
+        "videoTitle": "Mount & Blade II: Bannerlord Tested on Intel Iris Xe | i5-1235U | 720p Very Low Gameplay"
       }
     ],
     "261570": [
@@ -6278,6 +6475,36 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=345",
         "videoTitle": "Borderlands The Pre-Sequel (5:45 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/CJqK4tMllhM",
+        "videoTitle": "Borderlands: The Pre-Sequel | Performance Test on Intel Iris Xe | i5 1235U | 1080P MaxSettings"
+      }
+    ],
+    "264710": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Fx55CO3e-Ug",
+        "videoTitle": "Subnautica Tested on Intel Iris Xe | 1080p & 720p High Preset Performance"
       }
     ],
     "265550": [
@@ -6366,6 +6593,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2520",
         "videoTitle": "The Evil Within (42:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/W1GrPNO7I4Q",
+        "videoTitle": "The Evil Within | i5-1235U | Iris Xe | 16GB RAM | 1080P Max Settings | Can It Handle the Horror?"
       }
     ],
     "268910": [
@@ -6484,6 +6725,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=90",
         "videoTitle": "Grand Theft Auto V (1:30 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/ZuxYYdT66Bg",
+        "videoTitle": "Grand Theft Auto V Performance Test: i5 1235U Iris Xe Graphics, 16GB RAM | 1080P | 720P"
       }
     ],
     "275850": [
@@ -6530,6 +6785,20 @@
         "ramNote": "720p/1080p test bench",
         "videoUrl": "https://youtu.be/p-kpMSOctpU?t=1890",
         "videoTitle": "Metro 2033 Redux (31:30 in 100 FPS Games for Low End PC | Tested on Intel UHD 630)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/QeMOmi2BZNc",
+        "videoTitle": "Metro 2033 Redux Performance Test On i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P"
       }
     ],
     "287290": [
@@ -6822,6 +7091,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=90",
         "videoTitle": "Assassin's Creed Unity (1:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/l1V-P3--HL8",
+        "videoTitle": "Assassin's Creed Unity on | i5 1235U| Iris Xe | 16GB RAM | 720P | All Settings Tested"
       }
     ],
     "292030": [
@@ -6936,6 +7219,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/yAEu4TF-rgg",
         "videoTitle": "THE WITCHER 3: WILD HUNT | NEXT GEN UPDATE | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/3pni4qzrmEU",
+        "videoTitle": "The Witcher 3 Next-Gen (Remastered) on Intel Iris Xe | 720p vs 1080p Low | 30 FPS Gameplay Test"
       }
     ],
     "292730": [
@@ -7230,6 +7527,36 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/AahXiwGCesY",
         "videoTitle": "SLEEPING DOGS | DEFINITIVE EDITION | GAMEPLAY | INTEL IRIS XE GRAPHICS"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/HyW61EcpzfE",
+        "videoTitle": "Sleeping Dogs Definitive Edition Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p All Settings"
+      }
+    ],
+    "310950": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/20nevcvjlhY",
+        "videoTitle": "Street Fighter V on Intel Iris Xe | i5 1235U | 1080P | 720P | Max Settings Tested"
       }
     ],
     "311210": [
@@ -7418,6 +7745,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=90",
         "videoTitle": "Assassin's Creed Rogue (1:30 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/YlDamTyYh4g",
+        "videoTitle": "Assassin's Creed Rogue on | i5 1235U | Iris Xe | 16GB RAM | 1080P | 720P | All Settings Tested"
       }
     ],
     "312660": [
@@ -7490,6 +7831,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/XAZd0NLy0JI?t=2370",
         "videoTitle": "Sniper Elite 4 (39:30 in GTX 1050 | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/ROmuh9l6Ceg",
+        "videoTitle": "Sniper Elite 4 Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p Low"
       }
     ],
     "315210": [
@@ -7622,6 +7977,22 @@
         "videoTitle": "Shadow Warrior 2 (36:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
       }
     ],
+    "332950": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/gfD9Ho9e4WA",
+        "videoTitle": "Dark Deception Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p/720p Low"
+      }
+    ],
     "335300": [
       {
         "creatorId": "lowest-end-gaming",
@@ -7736,6 +8107,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2005",
         "videoTitle": "Deus Ex - Mankind Divided (33:25 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/hCajEekLbb8",
+        "videoTitle": "Deus Ex: Mankind Divided Performance Test: Intel i5 1235U | Iris Xe | 1080p | 720p"
+      }
+    ],
+    "337320": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/zkWBaxp-_b8",
+        "videoTitle": "Paint the Town Red on Intel Iris Xe | i5-1235U | 16GB RAM | All Settings Tested | 1080P"
       }
     ],
     "346110": [
@@ -7752,6 +8153,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/7hhuMsMq9OA",
         "videoTitle": "ARK: Survival Evolved | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/sSi4-xSViOo",
+        "videoTitle": "ARK: Survival Evolved | Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | All Settings Tested"
       }
     ],
     "350080": [
@@ -7954,6 +8369,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/1lGyYIaJVF4",
         "videoTitle": "Middle-earth: Shadow of War | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/jv2jriiC9GU",
+        "videoTitle": "Middle-earth: Shadow of War Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p Benchmark"
       }
     ],
     "360430": [
@@ -8116,6 +8545,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=1005",
         "videoTitle": "Dragon's Dogma (16:45 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/1ZevikM60-Q",
+        "videoTitle": "Dragon’s Dogma Dark Arisen: Performance Test | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "367520": [
@@ -8376,6 +8819,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/X4xOc8zuv3Q",
         "videoTitle": "Far Cry Primal | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/IBcV8NB71qw",
+        "videoTitle": "Far Cry Primal on Intel Iris Xe | i5-1235U | 1080P | 720P | All Settings Tested"
       }
     ],
     "374320": [
@@ -8520,6 +8977,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=362",
         "videoTitle": "Fallout 4 (6:02 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/81WGXXgUqSA",
+        "videoTitle": "Fallout 4 Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "379430": [
@@ -8592,6 +9063,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/lHJJqocrSTw",
         "videoTitle": "Kingdom Come: Deliverance | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/DUKJ0fkwIQY",
+        "videoTitle": "Kingdom Come: Deliverance | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P Performance Test"
       }
     ],
     "379720": [
@@ -8694,6 +9179,20 @@
         "ramNote": "12 GB DDR5 4800 MHz (Chuwi MiniBook X)",
         "videoUrl": "https://youtu.be/G3Zr4O_LWDQ?t=348",
         "videoTitle": "Dead by Daylight (5:48 in G3Zr4O_LWDQ)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/P9p_8q6QFSM",
+        "videoTitle": "Dead by Daylight | i5-1235U | Iris Xe | 1080p & 720p Low Settings | Performance Test"
       }
     ],
     "383150": [
@@ -8772,6 +9271,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/uQ7wDp1I-z8",
         "videoTitle": "Playing Darksiders II Deathinitive Edition on Intel UHD 620 iGPU"
+      }
+    ],
+    "389140": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/9ey6E1VqtjM",
+        "videoTitle": "Horizon chase turbo on Iris Xe | i5 1235U | Highest Settings Tested | 1080P"
       }
     ],
     "389730": [
@@ -8902,6 +9417,36 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/JuQZ_NoD_O0",
         "videoTitle": "RISE OF THE TOMB RAIDER | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/olGWhjms9YA",
+        "videoTitle": "Rise of the Tomb Raider Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p & 720p All Settings"
+      }
+    ],
+    "394360": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/EvIZtqRI6p8",
+        "videoTitle": "Hearts of Iron IV on Intel Iris Xe Graphics | 1080p MAX Settings Benchmark (40+ FPS!)"
       }
     ],
     "397540": [
@@ -9016,6 +9561,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/UDU0WvBxre0",
         "videoTitle": "Borderlands 3 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/BkX5TPYwEy4",
+        "videoTitle": "Borderlands 3 on Intel Iris Xe | i5-1235U | All Settings Tested | 1080P, 720P"
       }
     ],
     "403640": [
@@ -9088,6 +9647,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=393",
         "videoTitle": "Dishonored 2 (6:33 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/u9dHjNxFPsE",
+        "videoTitle": "Dishonored 2 Tested on Intel Iris Xe | i5-1235U | 1080p & 720p Very Low Settings"
       }
     ],
     "407810": [
@@ -9236,6 +9809,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=667",
         "videoTitle": "Metro Exodus (11:07 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/kNNBreEd2M4",
+        "videoTitle": "Metro Exodus  Performance Test | i5 1235U | Intel Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "414340": [
@@ -9322,6 +9909,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1884",
         "videoTitle": "Hellblade Senua’s Sacrifice Enhanced (31:24 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/jmHg138I-Ag",
+        "videoTitle": "Hellblade Senua's Sacrifice Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "414700": [
@@ -9684,6 +10285,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/FV32V291s5E",
         "videoTitle": "Watch Dogs 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/aUXL4U7TLYs",
+        "videoTitle": "Watch Dogs 2 on Intel Iris Xe | i5-1235U | 1080P | All Settings Tested - Can It Handle It?"
       }
     ],
     "460790": [
@@ -9700,6 +10315,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/8UuCbyougSY",
         "videoTitle": "Playing Bayonetta on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/iGZQBXrKZ3E",
+        "videoTitle": "Bayonetta Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p High"
       }
     ],
     "460810": [
@@ -9816,6 +10445,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1611",
         "videoTitle": "Tom Clancy's Ghost Recon Wildlands (26:51 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/1UwAoaDYvlU",
+        "videoTitle": "Tom Clancy's Ghost Recon Wildlands | i5-1235U | Iris Xe | 16GB RAM | 1080P | 720P | Performance Test"
       }
     ],
     "462780": [
@@ -10194,6 +10837,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=2160",
         "videoTitle": "Skyrim Special Edition (36:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/2-fehOj2weA",
+        "videoTitle": "The Elder Scrolls V: Skyrim Special Edition Tested Intel Iris Xe | i5-1235U + 16GB RAM | 1080p Ultra"
       }
     ],
     "490110": [
@@ -10442,6 +11099,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/Pz7OP7deUOc",
         "videoTitle": "NieR:Automata | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/U2XILwOjvr4",
+        "videoTitle": "NieR: Automata Game of the YoRHa Edition Tested on Intel Iris Xe | i5-1235U | 1080p & 720p"
       }
     ],
     "529660": [
@@ -10560,6 +11231,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1793",
         "videoTitle": "Dying Light 2 Stay Human (29:53 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/SVgn4_2n4qQ",
+        "videoTitle": "Dying Light 2 Stay Human on i5 1235U | Intel Iris Xe | 1080P | 720P | FSR2 | All Settings Tested"
       }
     ],
     "548570": [
@@ -10774,6 +11459,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/ONtN7Ly0Jb0",
         "videoTitle": "Far Cry 5 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/JZh_3DB4hOo",
+        "videoTitle": "Far Cry 5 on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | 720P | All Settings Tested"
       }
     ],
     "553420": [
@@ -10822,6 +11521,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/26s5edk9OYI",
         "videoTitle": "Playing Dark Souls Remastered on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Aa03afsb8Ic",
+        "videoTitle": "Dark Souls Remastered | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P Max Settings Performance Test"
       }
     ],
     "578080": [
@@ -10936,6 +11649,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=927",
         "videoTitle": "PUBG: BATTLEGROUNDS (15:27 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/lpVMu64SBIg",
+        "videoTitle": "PUBG PC Performance Test: i5 1235U Iris Xe Graphics 16GB RAM | 1080P | 720P"
       }
     ],
     "578650": [
@@ -11022,6 +11749,22 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2311",
         "videoTitle": "The Outer Worlds (38:31 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      }
+    ],
+    "582010": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/mgAU1DYKknw",
+        "videoTitle": "MONSTER HUNTER  WORLD on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | 720P | All Settings Tested"
       }
     ],
     "582160": [
@@ -11122,6 +11865,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=30",
         "videoTitle": "Assassin's Creed Origins (0:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/gq3BUmlAgbc",
+        "videoTitle": "Assassin's Creed Origins Performance Test: i5 1235U Iris Xe Graphics 16GB RAM | 1080P | 720P"
       }
     ],
     "595520": [
@@ -11138,6 +11895,22 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/rRFxmkibJdA",
         "videoTitle": "Final Fantasy XII The Zodiac Age | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "597820": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/vhX2J3qvZIs",
+        "videoTitle": "Biomutant on Intel Iris Xe | i5-1235U | All Settings Tested | 1080P | 720P"
       }
     ],
     "601150": [
@@ -11252,6 +12025,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/fU4S6x_jyi4",
         "videoTitle": "Devil May Cry 5 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/oh_Q24jpKx0",
+        "videoTitle": "Devil May Cry 5 Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p/720p Gameplay"
       }
     ],
     "601430": [
@@ -11296,6 +12083,22 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1945",
         "videoTitle": "The Evil Within 2 (32:25 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      }
+    ],
+    "606160": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/UTM0MHkHqJ4",
+        "videoTitle": "ROUTINE Tested on Intel Iris Xe | i5-1235U | 720p Low Smooth Gameplay"
       }
     ],
     "606280": [
@@ -11640,6 +12443,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p/720p",
         "videoUrl": "https://youtu.be/kw6QyUUiEfw?t=2670",
         "videoTitle": "The Crew 2 (44:30 in GTX 750 Ti in 2026 | 12 Years Later | 100 Games Tested | Anniversary Benchmark)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/kfLx_1PSrqs",
+        "videoTitle": "The Crew 2 | Performance Test | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "667720": [
@@ -11812,6 +12629,36 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2583",
         "videoTitle": "Atomic Heart (43:03 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/unCGJ8dcmx4",
+        "videoTitle": "Atomic Heart Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p & 720p Low"
+      }
+    ],
+    "675010": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/D76FZ60SUPg",
+        "videoTitle": "MudRunner Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p Max Settings"
       }
     ],
     "675260": [
@@ -11828,6 +12675,22 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/Zuy00WKcXYo",
         "videoTitle": "Batman: The Enemy Within | The Telltale Series | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "678960": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/EJM6iZlJAL8",
+        "videoTitle": "Code Vein Tested on Intel Iris Xe | i5-1235U | 720p Low/Max & 1080p Max"
       }
     ],
     "690790": [
@@ -11916,6 +12779,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/MCZQ0WrYCBM",
         "videoTitle": "Playing Bloodstained: Ritual of the Night On Intel UHD 620 iGPU"
+      }
+    ],
+    "694280": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Xeafg8s_u8U",
+        "videoTitle": "Zombie Army 4: Dead War | i5-1235U | Iris Xe | 16GB RAM | 1080P Low Settings | Can It Run Smoothly?"
       }
     ],
     "697580": [
@@ -12008,6 +12887,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/gaRTayrb_g0",
         "videoTitle": "Playing Raji: An Ancient Epic On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Vs8r6DYbpPc",
+        "videoTitle": "Raji: An Ancient Epic Tested on Intel Iris Xe | i5-1235U | 720p & 1080p Low/High"
       }
     ],
     "731490": [
@@ -12024,6 +12917,22 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/wvhyi7tqzwY",
         "videoTitle": "Crash Bandicoot N. Sane Trilogy | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "739630": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/IEu7hN4up6g",
+        "videoTitle": "Phasmophobia | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P Performance Test"
       }
     ],
     "742420": [
@@ -12110,6 +13019,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/OkeLgebkowI",
         "videoTitle": "Saints Row | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/XT1gCTxNzDU",
+        "videoTitle": "Saints Row Performance Test: Iris Xe i5-1235U, 16GB RAM | 1080p & 720p Low Settings"
       }
     ],
     "750920": [
@@ -12224,6 +13147,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/Tb5OZXb4Flo",
         "videoTitle": "Shadow of the Tomb Raider | Gameplay | Intel iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/SE6KFWc1-JU",
+        "videoTitle": "Shadow of Tomb Raider on Intel Iris Xe | i5-1235U | All Settings Tested | 1080P, 720P"
       }
     ],
     "752590": [
@@ -12310,6 +13247,36 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU",
         "videoTitle": "A Plague Tale Innocence (0:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/8yvk_oHhMZE",
+        "videoTitle": "A Plague Tale: Innocence on Intel Iris Xe | i5-1235U | All Settings Tested | 1080P & 720P"
+      }
+    ],
+    "753640": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/7bOzgTxgHVA",
+        "videoTitle": "Outer Wilds: Echoes of the Eye Tested on Intel Iris Xe | i5-1235U | 1080p Max & Medium"
       }
     ],
     "755500": [
@@ -12340,6 +13307,22 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/VSn8LSUUcfI",
         "videoTitle": "ONE PIECE: WORLD SEEKER | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS"
+      }
+    ],
+    "756800": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/o8xct3HKpt0",
+        "videoTitle": "Contraband Police on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | All Settings Tested"
       }
     ],
     "782330": [
@@ -12454,6 +13437,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=211",
         "videoTitle": "DOOM Eternal (3:31 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/0ASsN6pkNYg",
+        "videoTitle": "DOOM Eternal Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "801800": [
@@ -12542,6 +13539,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/5Ot32WDkcQA",
         "videoTitle": "Assassin’s Creed® Odyssey | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/50DPMfVKTEw",
+        "videoTitle": "Assassin’s Creed® Odyssey on | i5 1235U| Iris Xe | 16GB RAM | 1080P | 720P | All Settings Tested"
       }
     ],
     "814380": [
@@ -12656,6 +13667,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/1KJBrsCenQI",
         "videoTitle": "Sekiro: Shadows Die Twice | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/UcfOQytdq8w",
+        "videoTitle": "Sekiro: Shadows Die Twice | i5 1235U | Iris Xe | 16GB RAM | 1080P | 720P | Max Settings Tested"
       }
     ],
     "842100": [
@@ -12830,6 +13855,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/LYrKkxLEoZw",
         "videoTitle": "CONTROL | GAMEPLAY | INTEL IRIS XE GRAPHICS"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/JpKB7IfeJkI",
+        "videoTitle": "Control on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | 720P | All Settings Tested"
       }
     ],
     "883360": [
@@ -12918,6 +13957,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=1950",
         "videoTitle": "Resident Evil 2 (32:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/92GLeVkjt_I",
+        "videoTitle": "RESIDENT EVIL 2 on Intel Iris Xe | i5 1235U | 1080P | 720P | FSR | All Settings Tested"
       }
     ],
     "892970": [
@@ -13066,6 +14119,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/-lwu7v6iLsY",
         "videoTitle": "Dead Island 2 | Online & Single Player Mode | Gameplay  | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/OCieG25fsvg",
+        "videoTitle": "Dead Island 2 | i5-1235U | Iris Xe | 16GB RAM | 1080P | 720P | Low Settings | Performance Test"
       }
     ],
     "934780": [
@@ -13296,6 +14363,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=1980",
         "videoTitle": "Resident Evil 3 (33:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/b_8w0Y_YG4Y",
+        "videoTitle": "Resident Evil 3  on Intel Iris Xe | i5 1235U | 16GB RAM | 1080p"
       }
     ],
     "954740": [
@@ -13414,6 +14495,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/U13V84YYvV0",
         "videoTitle": "Playing Mortal Kombat 11 On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/HpxcW0S92Ss",
+        "videoTitle": "Mortal Kombat 11 | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P Max Settings Performance Test"
       }
     ],
     "976730": [
@@ -13544,6 +14639,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=120",
         "videoTitle": "Hogwarts Legacy (2:00 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/g-xzfaMSles",
+        "videoTitle": "Hogwarts Legacy Performance Test: i5 1235U Iris Xe Graphics, 16GB RAM | 1080P | FSR2"
       }
     ],
     "997010": [
@@ -13650,6 +14759,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=2310",
         "videoTitle": "Sniper Elite 5 (38:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/VZmJ4jrIFiQ",
+        "videoTitle": "Sniper Elite 5  Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "1030300": [
@@ -13794,6 +14917,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/FSldWMlMBDk",
         "videoTitle": "Mafia: Definitive Edition | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/cLu--n-GukI",
+        "videoTitle": "Mafia Definitive Edition Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "1036890": [
@@ -13880,6 +15017,22 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=2190",
         "videoTitle": "Shadow Warrior 3 (36:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      }
+    ],
+    "1041720": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/HKmbVdlCTWs",
+        "videoTitle": "Kingdoms of Amalur Re-Reckoning Tested on Intel Iris Xe | i5-1235U | 1080p Max 60FPS"
       }
     ],
     "1056960": [
@@ -14124,6 +15277,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2614",
         "videoTitle": "Evil West (43:34 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/5llbZPWIXss",
+        "videoTitle": "Evil West on i5-1235U | Intel Iris Xe | 16GB RAM | 1080P | All Settings Tested - How Does It Run?"
       }
     ],
     "1085660": [
@@ -14140,6 +15307,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/qVi7FhhxUs0",
         "videoTitle": "Playing Destiny 2 On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/URrHyqlZeQg",
+        "videoTitle": "Destiny 2 | Performance Test | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "1086940": [
@@ -14318,6 +15499,20 @@
         "videoTitle": "Cyberpunk 2077 (5:25 in G3Zr4O_LWDQ)"
       },
       {
+        "creatorId": "g00df3lla-hq",
+        "creator": "G00DF3LLA HQ",
+        "channelUrl": "https://www.youtube.com/@G00DF3LLA-HQ",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1135g7",
+        "cpuLabel": "Intel Core i5-1135G7",
+        "ramGb": 8,
+        "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
+        "videoUrl": "https://youtu.be/frSSoU3WwEs",
+        "videoTitle": "Cyberpunk 2077: Phantom Liberty | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
         "creatorId": "azz-channel",
         "creator": "Azz Channel",
         "channelUrl": "https://www.youtube.com/@Azz_Channel",
@@ -14330,6 +15525,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=223",
         "videoTitle": "Cyberpunk 2077 (3:43 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/fHvJBVbn52o",
+        "videoTitle": "Cyberpunk 2077 Phantom Liberty | i5-1235U | Iris Xe | 16GB RAM | 1080P | 900P | 720P | Low Settings"
       }
     ],
     "1092660": [
@@ -14558,6 +15767,22 @@
         "videoTitle": "Playing CarX Street on Intel UHD 620 iGPU"
       }
     ],
+    "1118520": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/CcsjFoa0XG8",
+        "videoTitle": "Paralives on Intel Iris Xe Graphics | 1080p Low Settings Gameplay & Benchmark (i5-1235U)"
+      }
+    ],
     "1120810": [
       {
         "creatorId": "g00df3lla-hq",
@@ -14674,6 +15899,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/G9tJezGtB-Y",
         "videoTitle": "Ghostrunner | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/DpLVNbwNiOo",
+        "videoTitle": "Ghostrunner on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P  All Settings Tested"
       }
     ],
     "1144200": [
@@ -14690,6 +15929,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/qObUj34HYtc",
         "videoTitle": "Playing Ready Or Not On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/-7ES01aKlaE",
+        "videoTitle": "Ready or Not Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 768p Lowest"
       }
     ],
     "1145350": [
@@ -14706,6 +15959,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/RsD2OeKYMQQ",
         "videoTitle": "Playing Hades II on Intel UHD 620 iGPU"
+      }
+    ],
+    "1145360": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/bflaajoLpkU",
+        "videoTitle": "Hades Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p Smooth Gameplay"
       }
     ],
     "1151340": [
@@ -14808,6 +16077,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=1320",
         "videoTitle": "Horizon Zero Dawn (22:00 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Xlb8xShrmDE",
+        "videoTitle": "Horizon Zero Dawn on Intel Iris Xe | i5-1235U | 1080P | 720P | FSR | All Settings Tested"
       }
     ],
     "1164940": [
@@ -14894,6 +16177,22 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2705",
         "videoTitle": "Trepang2 (45:05 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      }
+    ],
+    "1167630": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/6EfX_yY0kSs",
+        "videoTitle": "Teardown on Intel Iris Xe | i5-1235U | 1080P | 720P | All Settings Tested"
       }
     ],
     "1172380": [
@@ -15066,6 +16365,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/48mtXLK9xi4",
         "videoTitle": "Apex Legends | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Q0PdysJx-yk",
+        "videoTitle": "Apex Legends | i5-1235U | Iris Xe Graphics | 16GB RAM | 720P Low | Performance Test"
       }
     ],
     "1172620": [
@@ -15210,6 +16523,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=967",
         "videoTitle": "Red Dead Redemption 2 (16:07 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/T7aB14yLbzk",
+        "videoTitle": "RDR2 Performance Test: Iris Xe Graphics on i5-1235U | 16GB RAM | 720p Low & Balanced Settings"
       }
     ],
     "1178830": [
@@ -15440,6 +16767,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/BelXosQtPJk",
         "videoTitle": "Resident Evil Village | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/P8NSA3MHcxM",
+        "videoTitle": "Resident Evil Village Tested on Intel Iris Xe | i5-1235U | 720p Low/Med/Max & 1080p Mid-High"
       }
     ],
     "1203220": [
@@ -15456,6 +16797,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/f-CLaEEniGI",
         "videoTitle": "Playing NARAKA BLADEPOINT On Intel UHD 620 iGPU"
+      }
+    ],
+    "1216060": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/9gUN6Abop6I",
+        "videoTitle": "DNF Duel | i5 1235U | Iris Xe Graphics | 1080p All Settings Tested"
       }
     ],
     "1222140": [
@@ -15700,6 +17057,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=727",
         "videoTitle": "Need for Speed Heat (12:07 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/iF3L-daphRc",
+        "videoTitle": "Need for Speed Heat Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 720p Low Settings"
       }
     ],
     "1222690": [
@@ -15896,6 +17267,22 @@
         "videoTitle": "Yakuza: Like a Dragon | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
       }
     ],
+    "1237320": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Nt25do4qgYk",
+        "videoTitle": "Sonic Frontiers Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p & 720p Low/High"
+      }
+    ],
     "1237950": [
       {
         "creatorId": "gpu-benchmark-library",
@@ -15980,6 +17367,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/o4Zbw-uTK9o",
         "videoTitle": "Star Wars Battlefront II | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Fub3FHO5pmY",
+        "videoTitle": "STAR WARS Battlefront II on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P | 720P | All Settings Tested"
       }
     ],
     "1237970": [
@@ -16426,6 +17827,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/7P_dASnM-Ro",
         "videoTitle": "Battlefield V | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/IEV04Nc7PzE",
+        "videoTitle": "Battlefield V | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P & 720P Low Settings Performance Test"
       }
     ],
     "1238820": [
@@ -16470,6 +17885,20 @@
         "ramNote": "Desktop i5-10400 test bench",
         "videoUrl": "https://youtu.be/b1HBTscURAc?t=210",
         "videoTitle": "Battlefield 3 (3:30 in Top 250 Games for Low End PC in 2026 | Tested on Intel UHD 630 | Mega Benchmark)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/k3qOtjNnp74",
+        "videoTitle": "Battlefield 3 | i5-1235U | Intel Iris Xe | 16GB RAM | 1080P | All Settings Tested - How Does It Run?"
       }
     ],
     "1238840": [
@@ -16556,6 +17985,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/JrjHEdtjxgY",
         "videoTitle": "Battlefield 1 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/r_0OCS2m7w0",
+        "videoTitle": "Battlefield 1 Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "1238860": [
@@ -16600,6 +18043,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/6VD7zEtU8ms",
         "videoTitle": "Battlefield 4 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/5Z25uxYydVE",
+        "videoTitle": "Battlefield 4 | i5-1235U | Intel Iris Xe | 16GB RAM | 1080P | 720P | Performance Test"
       }
     ],
     "1238880": [
@@ -16804,6 +18261,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/Z17Y3d1wrt0",
         "videoTitle": "Elden Ring | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/0BSplMFH-YQ",
+        "videoTitle": "ELDEN RING Performance Test: i5 1235U Iris Xe Graphics 16GB RAM | 1080P | 720P"
       }
     ],
     "1252330": [
@@ -16976,6 +18447,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=455",
         "videoTitle": "Days Gone (7:35 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/qyJzclk6vUQ",
+        "videoTitle": "Days Gone on Iris Xe | i5-1235U | 16gb RAM | 1080P | 720P | All Settings tested"
       }
     ],
     "1262560": [
@@ -17062,6 +18547,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/fes52py0pCU",
         "videoTitle": "Need for Speed: Most Wanted (2012) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Wyo6Fh0B4BU",
+        "videoTitle": "NFS Most Wanted Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p High"
       }
     ],
     "1262580": [
@@ -17120,6 +18619,38 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=1560",
         "videoTitle": "Need for Speed Payback (26:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      }
+    ],
+    "1262600": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/UZVnU0T9Huw",
+        "videoTitle": "NFS Rivals Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p Ultra"
+      }
+    ],
+    "1271700": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/-8hzMSFj2QM",
+        "videoTitle": "Hot Wheels Unleashed | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P & 720P Ultra Settings Test"
       }
     ],
     "1272080": [
@@ -17376,6 +18907,22 @@
         "videoTitle": "Nioh 2 (32:00 in GTX 750 Ti | Test in 100 Games)"
       }
     ],
+    "1326470": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/hJB8Ieuatbo",
+        "videoTitle": "Sons of the Forest | Performance Test | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
+      }
+    ],
     "1328660": [
       {
         "creatorId": "lowest-end-gaming",
@@ -17390,6 +18937,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/uUlq2nm1ALI",
         "videoTitle": "Playing Need for Speed Hot Pursuit Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "1330470": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/xolTSsS8tpU",
+        "videoTitle": "F.I.S.T. Performance Test | Iris Xe | i5-1235U | 1080p All settings tested"
       }
     ],
     "1332010": [
@@ -17606,6 +19169,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/b8opP8Xmw8E",
         "videoTitle": "Trying to play Rise of the Rōnin on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/VMbhkkU7GOs",
+        "videoTitle": "Rise of the Ronin FIXED! | Intel iGPUs | i5-1235U | Iris Xe | 1080P Very Low | Performance Test"
       }
     ],
     "1347780": [
@@ -17684,6 +19261,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Ara08i1PVOY",
         "videoTitle": "Playing Viewfinder On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/gJjxCFSO66M",
+        "videoTitle": "Viewfinder Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p & 720p High"
       }
     ],
     "1392860": [
@@ -17850,6 +19441,22 @@
         "videoTitle": "The Outer Worlds 2 (45:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
       }
     ],
+    "1449280": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/eo3DjrsXvzo",
+        "videoTitle": "Ghostbusters Remastered Gameplay | i5 1235U | Iris Xe Graphics | 1080p Performance Test"
+      }
+    ],
     "1462040": [
       {
         "creatorId": "gpu-benchmark-library",
@@ -17948,6 +19555,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2432",
         "videoTitle": "Final Fantasy VII – Remake (40:32 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/zh_S3JqPus0",
+        "videoTitle": "FINAL FANTASY VII REMAKE INTERGRADE Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p/720p Low"
       }
     ],
     "1465360": [
@@ -18094,6 +19715,36 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/tfEGBYh1Bjo",
         "videoTitle": "Banishers: Ghosts of New Eden | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Vl0tHkmNohw",
+        "videoTitle": "Banishers Ghosts of New Eden | Iris Xe | i5-1235U | 16 GB RAM |1080P | 720P"
+      }
+    ],
+    "1494420": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/EPd-ENJ5Pz8",
+        "videoTitle": "Silica on Intel Iris Xe Graphics | i5-1235U Gameplay & Performance Test"
       }
     ],
     "1496790": [
@@ -18152,6 +19803,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2066",
         "videoTitle": "Gotham Knights (34:26 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/HtvLhySx3QI",
+        "videoTitle": "Gotham Knights on Iris Xe | i5-1235U | 1080P | 720P | FSR | XESS | All Settings Tested"
       }
     ],
     "1497440": [
@@ -18200,6 +19865,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/CGPthzQkn_0",
         "videoTitle": "Playing The Spirit of the Samurai On Intel UHD 620 iGPU"
+      }
+    ],
+    "1517290": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/suUXLlm-V2o",
+        "videoTitle": "Battlefield 2042  Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "1530470": [
@@ -18302,6 +19983,52 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=941",
         "videoTitle": "The Callisto Protocol (15:41 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/2VJJsisOqqE",
+        "videoTitle": "The Callisto Protocol | Performance Test | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
+      }
+    ],
+    "1546990": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/HkgXL2HXlTg",
+        "videoTitle": "GTA Vice City Definitive Edition Tested on Intel Iris Xe | i5-1235U | 16GB RAM | 1080p |720p"
+      }
+    ],
+    "1547000": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/LVpKIaarCCc",
+        "videoTitle": "GTA San Andreas Definitive Edition Tested on Intel Iris Xe | i5-1235U | 720p All Settings"
       }
     ],
     "1551360": [
@@ -18416,6 +20143,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1642",
         "videoTitle": "Forza Horizon 5 (27:22 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/DB559pQQKUc",
+        "videoTitle": "Forza Horizon 5 Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "1562430": [
@@ -18448,6 +20189,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/AEVxN7G71Ec",
         "videoTitle": "Playing Twisted Tower On Intel UHD 620 iGPU"
+      }
+    ],
+    "1577120": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/UyDLyugfoV8",
+        "videoTitle": "The Quarry Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p/720p Low Settings"
       }
     ],
     "1583230": [
@@ -18534,6 +20291,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2128",
         "videoTitle": "High on Life (35:28 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/fobS2WCRjJU",
+        "videoTitle": "High on Life | Intel Iris Xe Graphics Test at 1080p & 720p | i5-1235U + 16GB RAM"
       }
     ],
     "1587130": [
@@ -18636,6 +20407,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/hPCZTL9QIGo",
         "videoTitle": "God of War | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/cToNKL3fEks",
+        "videoTitle": "God of War on Intel Iris Xe | i5-1235U | All Settings Tested | 1080P & 720P"
       }
     ],
     "1597080": [
@@ -18730,6 +20515,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=846",
         "videoTitle": "Palworld (14:06 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/zOqyg6wPfEw",
+        "videoTitle": "Palworld Performance Test: Intel i5 1235U Iris Xe Graphics (1080p & 720p)"
       }
     ],
     "1627720": [
@@ -18830,6 +20629,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1702",
         "videoTitle": "Lies of P (28:22 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/M3IfkFqXQOQ",
+        "videoTitle": "Lies of P Performance Test: Iris Xe i5-1235U, 16GB RAM | 1080p & 720p Low Settings"
       }
     ],
     "1636440": [
@@ -19022,6 +20835,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2158",
         "videoTitle": "Hitman 3 (35:58 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/clxhpO9GJwc",
+        "videoTitle": "HITMAN 3 | Performance Test | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P"
       }
     ],
     "1659420": [
@@ -19029,15 +20856,43 @@
         "creatorId": "lowest-end-gaming",
         "creator": "Lowest-end gaming",
         "channelUrl": "https://www.youtube.com/@Lowestendgaming",
-        "outcome": "failed",
+        "outcome": "playable",
         "gpu": "intel uhd graphics 620",
         "gpuLabel": "Intel UHD 620",
         "cpu": "intel core i5-8265u",
         "cpuLabel": "Intel Core i5-8265U",
         "ramGb": 16,
         "ramNote": "16 GB dual-channel DDR4",
-        "videoUrl": "https://youtu.be/P4CpX9f-Z4A",
-        "videoTitle": "Trying to play Uncharted Legacy of Thieves Collection on Intel UHD 620 iGPU"
+        "videoUrl": "https://youtu.be/iWYwmFNKvnQ",
+        "videoTitle": "Playing Uncharted 4: A Thief's End On Intel UHD 620 iGPU | Full Guide |"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "nvidia gtx 1050 2gb",
+        "gpuLabel": "NVIDIA GTX 1050 (2 GB)",
+        "cpu": "intel core i5-10400",
+        "cpuLabel": "Intel Core i5-10400",
+        "ramGb": 32,
+        "ramNote": "1080p test bench",
+        "videoUrl": "https://youtu.be/XAZd0NLy0JI?t=2880",
+        "videoTitle": "Uncharted 4 A Thief's End (48:00 in GTX 1050 | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "nvidia gtx 1050 ti",
+        "gpuLabel": "NVIDIA GTX 1050 Ti",
+        "cpu": "intel core i5-10400",
+        "cpuLabel": "Intel Core i5-10400",
+        "ramGb": 32,
+        "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
+        "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=2820",
+        "videoTitle": "Uncharted 4 A Thief's End (47:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
       },
       {
         "creatorId": "gpu-benchmark-library",
@@ -19066,6 +20921,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=1116",
         "videoTitle": "UNCHARTED: Legacy of Thieves Collection (18:36 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/xNrG8lHAuoE",
+        "videoTitle": "Uncharted: The Lost Legacy on Intel Iris Xe | i5-1235U | 1080P | FSR2 All Settings Tested"
       }
     ],
     "1663850": [
@@ -19082,6 +20951,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/hcR8z_LGSk4",
         "videoTitle": "Playing Replaced On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/sQwuMKQc_0s",
+        "videoTitle": "Replaced Tested on Intel Iris Xe | i5-1235U | 1080p & 720p Low Settings"
       }
     ],
     "1665460": [
@@ -19204,6 +21087,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/NWhVp6pd4b0",
         "videoTitle": "Playing Persona 5 Royal On Intel UHD 620 iGPU"
+      }
+    ],
+    "1689620": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/QvujxOf4r44",
+        "videoTitle": "Bleach Rebirth of Souls | i5 1235U | Iris Xe | 1080P & 720P | Performance Test | Low Settings"
       }
     ],
     "1693980": [
@@ -19414,6 +21313,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=181",
         "videoTitle": "Kingdom Come Deliverance 2 (3:01 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/nkLSKIS2Dao",
+        "videoTitle": "Kingdom Come: Deliverance II | i5-1235U | Iris Xe | 16GB RAM | 1080P | 720P | FSR | Performance Test"
       }
     ],
     "1774580": [
@@ -19518,6 +21431,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/RUnVRcs4nhI",
         "videoTitle": "Playing Dragon Ball: Sparking! Zero On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/rsMgHBs6Mlw",
+        "videoTitle": "DRAGON BALL Sparking! ZERO | i5 1235U | Iris Xe | 16GB Ram | 1080P | 720P | Performance Test"
       }
     ],
     "1805480": [
@@ -19550,6 +21477,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/u_2Ountu3wM",
         "videoTitle": "Trying to Play ARC Raiders On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/AHPMBYjzEV8",
+        "videoTitle": "ARC Raiders on Intel Iris Xe | 720p vs 900p vs 1080p Low Settings | i5-1235U"
       }
     ],
     "1817070": [
@@ -19636,6 +21577,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=302",
         "videoTitle": "Marvel's Spider-Man (5:02 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/XpaUgi15KCk",
+        "videoTitle": "Intel Iris Xe Graphics | Spider-Man Remastered - 1080p, 720p"
       }
     ],
     "1817190": [
@@ -19722,6 +21677,20 @@
         "ramNote": "1440p test bench",
         "videoUrl": "https://youtu.be/5l9682z8mBU?t=2310",
         "videoTitle": "Spider-Man Miles Morales (38:30 in RX 570 4 GB VS 1440p I Test in 100 Games)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/0QyVzC0FBR8",
+        "videoTitle": "Spider-Man Miles Morales RED GLARE FIXED on Intel Iris Xe! | 720p XeSS vs FSR Benchmark"
       }
     ],
     "1817230": [
@@ -19898,6 +21867,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1215",
         "videoTitle": "Death Stranding (20:15 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/JTSOYghxEJA",
+        "videoTitle": "Death Stranding on Intel Iris Xe | i5-1235U | All Settings Tested | 1080P"
       }
     ],
     "1876590": [
@@ -19978,6 +21961,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=971",
         "videoTitle": "The Last of Us Part I (16:11 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/9U50Ba0vRwo",
+        "videoTitle": "The Last of Us Part I  on Intel Iris Xe | i5 1235U | 1080P | 720P | FSR3 | FG | All Settings Tested"
       }
     ],
     "1895880": [
@@ -20036,6 +22033,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=2219",
         "videoTitle": "Ratchet & Clank - Rift Apart (36:59 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/038GF6AisFo",
+        "videoTitle": "Ratchet & Clank Rift Apart on Iris Xe | i5-1235U | 1080P | 720P | FSR | XESS | All Settings Tested"
       }
     ],
     "1903340": [
@@ -20080,22 +22091,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/ql3R9muLVvA",
         "videoTitle": "Clair Obscur: Expedition 33 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
-      }
-    ],
-    "1912410": [
+      },
       {
-        "creatorId": "lowest-end-gaming",
-        "creator": "Lowest-end gaming",
-        "channelUrl": "https://www.youtube.com/@Lowestendgaming",
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
         "outcome": "playable",
-        "gpu": "intel uhd graphics 620",
-        "gpuLabel": "Intel UHD 620",
-        "cpu": "intel core i5-8265u",
-        "cpuLabel": "Intel Core i5-8265U",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
         "ramGb": 16,
-        "ramNote": "16 GB dual-channel DDR4",
-        "videoUrl": "https://youtu.be/chba6PmntKU",
-        "videoTitle": "Playing Minecraft Dungeons II On Intel UHD 620 iGPU"
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/jH_A9baiTwc",
+        "videoTitle": "Clair Obscur: Expedition 33 | Fixed & Tested on Intel Iris Xe | i5 1235U | Low-End PC Gameplay"
       }
     ],
     "1913210": [
@@ -20112,6 +22121,22 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/i3V2miXHvzc",
         "videoTitle": "AEW Fight Forever | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      }
+    ],
+    "1920490": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/DNJ87rRHCgk",
+        "videoTitle": "The Outer Worlds: Spacers Choice Edition Test - i5 1235U | Iris Xe Graphics (Buggy & Glitchy)"
       }
     ],
     "1928420": [
@@ -20208,6 +22233,22 @@
         "videoTitle": "Trying to Play Mafia: The Old Country On Intel UHD 620 iGPU"
       }
     ],
+    "1954200": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Mi0TU15qZxo",
+        "videoTitle": "Kena Bridge of Spirits Tested on Intel Iris Xe | i5-1235U | 1080p & 720p | Performance test"
+      }
+    ],
     "1962700": [
       {
         "creatorId": "lowest-end-gaming",
@@ -20240,6 +22281,22 @@
         "videoTitle": "Trying to Play Mortal Kombat 1 On Intel UHD 620 iGPU"
       }
     ],
+    "1984270": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/dB0w6qLKc8U",
+        "videoTitle": "Digimon Story: Time Stranger Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p All Settings"
+      }
+    ],
     "1985810": [
       {
         "creatorId": "lowest-end-gaming",
@@ -20254,6 +22311,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/_O9wShDYpPU",
         "videoTitle": "Trying to play Call of Duty Black Ops Cold War on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/GkgqM4OKzcY",
+        "videoTitle": "Call of Duty: Black Ops Cold War | i5 1235U | Iris Xe | 16GB RAM | 1080P | 720P | Performance Test"
       }
     ],
     "1985820": [
@@ -20286,6 +22357,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/HvKDRUsHP_g",
         "videoTitle": "Playing Call of Duty: Modern Warfare Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "2001120": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/1XxtcWs6-G4",
+        "videoTitle": "Split Fiction | Performance Test | i5-1235U | Iris Xe | 16GB RAM | 1080P & 720P Low Settings"
       }
     ],
     "2001760": [
@@ -20432,6 +22519,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/yNXzygEybbA",
         "videoTitle": "Resident Evil 4 Remake | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/LuYA2njrx44",
+        "videoTitle": "Resident Evil 4 Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "2051620": [
@@ -20448,6 +22549,36 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/FnIno0kwbIA",
         "videoTitle": "ENLISTED | GAMEPLAY | INTEL CORE i5 1135G7 | IRIS XE GRAPHICS | AMD FSR"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/h0lLDKphIYg",
+        "videoTitle": "Enlisted Tested on Intel Iris Xe | i5-1235U | 720p & 1080p Bare Minimum Settings"
+      }
+    ],
+    "2058180": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/jj1cwT6iolQ",
+        "videoTitle": "Judgment | i5-1235U | Intel Iris Xe | 16GB RAM | 1080P & 720P | Performance Test"
       }
     ],
     "2069250": [
@@ -20508,6 +22639,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/kyjIYh5k0-0",
         "videoTitle": "The Finals | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/ByCNHtkaT2g",
+        "videoTitle": "The Finals Tested on Intel Iris Xe | i5-1235U | 720p Low + XeSS Balanced & Ultra Performance"
       }
     ],
     "2087030": [
@@ -20542,6 +22687,22 @@
         "videoTitle": "Trying to Play The Occultist On Intel UHD 620 iGPU"
       }
     ],
+    "2100160": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/xhGbwN-SIQs",
+        "videoTitle": "MotoGP 23 on Intel Iris Xe | i5-1235U | 16GB RAM | 1080P |  All Settings Tested |"
+      }
+    ],
     "2101960": [
       {
         "creatorId": "lowest-end-gaming",
@@ -20556,6 +22717,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/kK5w_oLA_wY",
         "videoTitle": "Trying to play Cronos: The New Dawn on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 96 eu",
+        "gpuLabel": "Intel Iris Xe (96 EU)",
+        "cpu": "intel core i7-1360p",
+        "cpuLabel": "Intel Core i7-1360P",
+        "ramGb": 16,
+        "ramNote": "16 GB RAM",
+        "videoUrl": "https://youtu.be/zaBIGoG6NS0",
+        "videoTitle": "Cronos: The New Dawn Tested on Intel Iris Xe | i7-1360P + 16GB RAM | 1080p/720p"
       }
     ],
     "2124490": [
@@ -20644,6 +22819,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p/720p",
         "videoUrl": "https://youtu.be/kw6QyUUiEfw?t=2040",
         "videoTitle": "Reanimal (34:00 in GTX 750 Ti in 2026 | 12 Years Later | 100 Games Tested | Anniversary Benchmark)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/eWgE1G6lODs",
+        "videoTitle": "Reanimal Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 720p & 1080p Low/Medium"
       }
     ],
     "2138710": [
@@ -20772,6 +22961,36 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/j9-sMZ6GZYU",
         "videoTitle": "Sifu | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/ozSins0EB5g",
+        "videoTitle": "SIFU on Intel Iris Xe | i5-1235U | 1080P | All Settings tested"
+      }
+    ],
+    "2139460": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/rj-lgJI4J8c",
+        "videoTitle": "Once Human: Performance Test | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "2144740": [
@@ -20900,6 +23119,36 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/pxGYK0260jk",
         "videoTitle": "Ghostrunner 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/YhuZjUypPCc",
+        "videoTitle": "Ghostrunner 2 | i5-1235U | Iris Xe | 16GB RAM | 1080P & 720P Low Settings | Performance Test"
+      }
+    ],
+    "2153350": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/2MYW3cUHpww",
+        "videoTitle": "Brothers: A Tale of Two Sons Remake | i5 1235U | Iris Xe | 1080P & 720P | FSR | All Settings Tested"
       }
     ],
     "2161700": [
@@ -20946,6 +23195,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/Y7J9_efu6_c",
         "videoTitle": "Trying to Play Until Dawn on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/V9PkfSHhPaA",
+        "videoTitle": "Until Dawn Remake | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P & 720P Performance Test"
       }
     ],
     "2183900": [
@@ -21108,6 +23371,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1094",
         "videoTitle": "Assassin's Creed Valhalla (18:14 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/EGZS1VjsDQE",
+        "videoTitle": "Assassin's Creed Valhalla on Intel Iris Xe | i5 1235U | 1080P | 720P | FSR | All Settings Tested"
       }
     ],
     "2215200": [
@@ -21138,6 +23415,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=648",
         "videoTitle": "LEGO Batman: Legacy of the Dark Knight (10:48 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/1SmO8AWpEqU",
+        "videoTitle": "LEGO Batman: Legacy of the Dark Knight Tested on Intel Iris Xe | i5-1235U | 720p Low + FSR FG & XeSS"
       }
     ],
     "2215430": [
@@ -21210,6 +23501,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=30",
         "videoTitle": "Ghost Of Tsushima (0:30 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/sd47ARFTrzY",
+        "videoTitle": "Ghost of Tsushima Director's Cut Tested on Intel Iris Xe | i5-1235U | 720p Very Low + FSR & FG"
       }
     ],
     "2221490": [
@@ -21226,6 +23531,36 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/axvK1DsX2w0",
         "videoTitle": "Playing Tom Clancy's The Division 2 on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/WO6foixd2fs",
+        "videoTitle": "Tom Clancy's The Division 2 Performance Test: i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
+      }
+    ],
+    "2221920": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/pqmAB7GqJeQ",
+        "videoTitle": "Immortals Fenyx Rising Performance Test | i5 1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P"
       }
     ],
     "2225070": [
@@ -21406,6 +23741,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/_EBxZ-jfmfU",
         "videoTitle": "Playing Directive 8020 On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/r3gHVm4Jdzc",
+        "videoTitle": "Directive 8020 Tested on Intel Iris Xe | i5-1235U | 720p Low Native & XeSS Ultra Performance"
       }
     ],
     "2277560": [
@@ -21436,6 +23785,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/votU7d1asLY",
         "videoTitle": "WUCHANG: Fallen Feathers | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/DsQyMsbsMY0",
+        "videoTitle": "Wuchang: Fallen Feathers on Intel Iris Xe | 1080p & 720p Test | i5-1235U + 16GB RAM"
       }
     ],
     "2290180": [
@@ -21570,6 +23933,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=485",
         "videoTitle": "God of War Ragnarok (8:05 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/aZLJC41qriA",
+        "videoTitle": "God of War Ragnarok Retest | i5-1235U | Iris Xe | 1080P | FSR3 | FG | XeSS | Patch 2.0 | Better FPS?"
       }
     ],
     "2322380": [
@@ -21616,6 +23993,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=617",
         "videoTitle": "Invincible VS (10:17 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/CJCzzgAvyAY",
+        "videoTitle": "Invincibles VS Tested on Intel Iris Xe | i5-1235U | 720p Low Gameplay"
       }
     ],
     "2357570": [
@@ -21652,6 +24043,20 @@
         "creator": "GPU Benchmark Library",
         "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
         "outcome": "playable",
+        "gpu": "intel uhd graphics 630",
+        "gpuLabel": "Intel UHD 630",
+        "cpu": "intel core i5-10400",
+        "cpuLabel": "Intel Core i5-10400",
+        "ramGb": 32,
+        "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
+        "videoUrl": "https://youtu.be/OAGbyNMuInM?t=1620",
+        "videoTitle": "Overwatch (27:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
         "gpu": "nvidia gtx 1050 2gb",
         "gpuLabel": "NVIDIA GTX 1050 (2 GB)",
         "cpu": "intel core i5-10400",
@@ -21660,6 +24065,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/XAZd0NLy0JI?t=1710",
         "videoTitle": "Overwatch 2 (28:30 in GTX 1050 | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "gpu-benchmark-library",
+        "creator": "GPU Benchmark Library",
+        "channelUrl": "https://www.youtube.com/@gamingbenchmarks7309",
+        "outcome": "playable",
+        "gpu": "nvidia gtx 1050 ti",
+        "gpuLabel": "NVIDIA GTX 1050 Ti",
+        "cpu": "intel core i5-10400",
+        "cpuLabel": "Intel Core i5-10400",
+        "ramGb": 32,
+        "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
+        "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=1770",
+        "videoTitle": "Overwatch (29:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
       },
       {
         "creatorId": "beisepimp",
@@ -21688,6 +24107,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/0YFbXZwVHuY",
         "videoTitle": "Overwatch 2 | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics #overwatch2"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/p-0qnVwnYYM",
+        "videoTitle": "Overwatch Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p & 720p Low"
       }
     ],
     "2358260": [
@@ -21720,6 +24153,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/jgHlXy5nb4s",
         "videoTitle": "Playing Black Myth: Wukong On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/lBwDmpRsUJw",
+        "videoTitle": "Black Myth: Wukong | i5 1235U | Iris Xe | 16GB Ram | 1080P | 720P | FSR | FG | XeSS Performance Test"
       }
     ],
     "2362420": [
@@ -21850,6 +24297,20 @@
         "ramNote": "1080p test bench",
         "videoUrl": "https://youtu.be/EskLDzS30mI?t=1854",
         "videoTitle": "Far Cry 6 (30:54 in RX 570 4 GB | Test in 100 Games | 1080p)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/ZcKTFA35ZO0",
+        "videoTitle": "Far Cry 6 on Intel Iris Xe | i5 1235U | 1080P | 720P | FSR | All Settings Tested"
       }
     ],
     "2373990": [
@@ -21900,6 +24361,22 @@
         "videoTitle": "Playing Eriksholm: The Stolen Dream on Intel UHD 620 iGPU"
       }
     ],
+    "2383130": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/QMIow9EWmBU",
+        "videoTitle": "Project Mist Tested on Intel Iris Xe | i5-1235U | 1080p & 720p Low Settings"
+      }
+    ],
     "2384580": [
       {
         "creatorId": "lowest-end-gaming",
@@ -21948,6 +24425,38 @@
         "videoTitle": "Playing KIBORG On Intel UHD 620 iGPU"
       }
     ],
+    "2406770": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/85UiGDFTKlY",
+        "videoTitle": "Bodycam on Intel Iris Xe 😳 | i5-1235U Test – Will It Run?"
+      }
+    ],
+    "2407270": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Oel_GDN33V4",
+        "videoTitle": "AI LIMIT on Intel Iris Xe | 1080p, 900p & 720p Low + Steam Deck Preset | i5-1235U"
+      }
+    ],
     "2416450": [
       {
         "creatorId": "lowest-end-gaming",
@@ -21962,6 +24471,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/sgm39QzGAZM",
         "videoTitle": "Playing Mouse: P.I. for Hire On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/HH7deWgB1hA",
+        "videoTitle": "Mouse P.I. For Hire Tested on Intel Iris Xe | i5-1235U | 720p Low/Ultra & 1080p Ultra"
       }
     ],
     "2417610": [
@@ -22052,6 +24575,36 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=79",
         "videoTitle": "Avatar Legends: The Fighting Game (1:19 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/nRMVGd9bYKo",
+        "videoTitle": "Avatar Legends: The Fighting Game Tested on Intel Iris Xe | i5-1235U | 1080p Gameplay (60 FPS)"
+      }
+    ],
+    "2452280": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/ueXSG4yYypg",
+        "videoTitle": "Mecha BREAK | i5-1235U | Iris Xe | 16GB RAM | 1080P & 720P Low Settings | Performance Test"
       }
     ],
     "2457220": [
@@ -22144,6 +24697,22 @@
         "videoTitle": "Playing Sonic Racing: CrossWorlds on Intel UHD 620 iGPU"
       }
     ],
+    "2492040": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/kuSwZOP4ysk",
+        "videoTitle": "FATAL FURY City of the Wolves | i5-1235U | Iris Xe | 1080p & 720p Low | Performance Test"
+      }
+    ],
     "2507950": [
       {
         "creatorId": "lowest-end-gaming",
@@ -22200,6 +24769,20 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/bt7lj3OrYSs",
         "videoTitle": "Delta Force | AMD FSR 2.0 | Intel XeSS | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/33xWoE5dKFQ",
+        "videoTitle": "Delta Force | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P & 720P | Smooth Performance Test"
       }
     ],
     "2515020": [
@@ -22322,6 +24905,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/jXqaebgVkQU",
         "videoTitle": "Trying to Play The Last of Us Part II Remastered on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/ucS-chPMctM",
+        "videoTitle": "The Last of Us Part II Fixed on Intel Iris Xe! | 1080p & 720p Test | i5-1235U + 16GB RAM"
       }
     ],
     "2584270": [
@@ -22338,6 +24935,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=779",
         "videoTitle": "Mortal Shell II (12:59 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/pu9bPbSlp9Y",
+        "videoTitle": "Mortal Shell II Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 720p Low + FSR Test"
       }
     ],
     "2585270": [
@@ -22370,6 +24981,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/swDet9jwtOg",
         "videoTitle": "Playing Dispatch On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/l6ittdAe_rw",
+        "videoTitle": "Dispatch Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p Gameplay Test"
       }
     ],
     "2622380": [
@@ -22446,6 +25071,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/4A6GRXeFumk",
         "videoTitle": "Trying to play Ninja Gaiden 4 On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/qt89tFeQqQo",
+        "videoTitle": "Ninja Gaiden 4 Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p/720p FSR Balanced"
       }
     ],
     "2638890": [
@@ -22520,6 +25159,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=1590",
         "videoTitle": "Marvel's Spider-Man 2 (26:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/-LSePVDuhVg",
+        "videoTitle": "Marvel's Spider-Man 2 on Intel Iris Xe | FIXED! Stable Gameplay (i5-1235U)"
       }
     ],
     "2658450": [
@@ -22582,6 +25235,36 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/A5ZqP8JCuTk",
         "videoTitle": "Red Dead Redemption (PC) | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/xPXqdS2VidA",
+        "videoTitle": "Red Dead Redemption | Iris Xe Graphics | i5-1235U | 2160P, 1440P, 1080P, 720P | All Settings Tested"
+      }
+    ],
+    "2669320": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/5kRqCk5NSqk",
+        "videoTitle": "EA SPORTS FC 25 | i5-1235U | Iris Xe | 16GB RAM | 1080P & 720P Low Settings | Performance Test"
       }
     ],
     "2677660": [
@@ -22614,6 +25297,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/7hdnAN7Tjqo",
         "videoTitle": "Playing Metaphor: ReFantazio On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/FS7WJDT8xlI",
+        "videoTitle": "Metaphor: ReFantazio | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P | 720P | Performance Test"
       }
     ],
     "2680010": [
@@ -22676,6 +25373,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/lcFsFmTRNFw",
         "videoTitle": "Trying to Play The Crew Motorfest On Intel UHD 620 iGPU"
+      }
+    ],
+    "2699820": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/amFl_R0jLc8",
+        "videoTitle": "Shin Chan Shiro of Coal Town | i5-1235U | Intel Iris Xe | 16GB RAM | 1080P Performance Test"
       }
     ],
     "2717880": [
@@ -22908,6 +25621,22 @@
         "videoTitle": "The Sinking City 2 (18:05 in NUp_uFy7BSE)"
       }
     ],
+    "2827820": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/G3refn7XHfI",
+        "videoTitle": "The Relic: First Guardian on Intel Iris Xe | 720p XeSS Gameplay Test | i5-1235U"
+      }
+    ],
     "2840770": [
       {
         "creatorId": "lowest-end-gaming",
@@ -23000,6 +25729,36 @@
         "ramNote": "8 GB DDR4 3200 MHz (2x4 GB dual-channel)",
         "videoUrl": "https://youtu.be/5OvyECFz-ZE",
         "videoTitle": "The Lord of the Rings: Return to Moria | Gameplay | Intel Core i5 1135g7 | Iris Xe Graphics"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/bXJbf8JCN8g",
+        "videoTitle": "The Lord of the Rings: Return to Moria | i5-1235U | Iris Xe | 16GB RAM | 1080P&720P Performance test"
+      }
+    ],
+    "2943650": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/hyBPGbeZaF0",
+        "videoTitle": "FragPunk | i5-1235U | Iris Xe Graphics | 16GB RAM | 1080P & 720P Low | Performance Test"
       }
     ],
     "2947440": [
@@ -23118,6 +25877,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=750",
         "videoTitle": "Dying Light The Beast (12:30 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 96 eu",
+        "gpuLabel": "Intel Iris Xe (96 EU)",
+        "cpu": "intel core i7-1360p",
+        "cpuLabel": "Intel Core i7-1360P",
+        "ramGb": 16,
+        "ramNote": "16 GB RAM",
+        "videoUrl": "https://youtu.be/oTW_SbKNse8",
+        "videoTitle": "Dying Light: The Beast Tested on Intel Iris Xe | i7-1360P + 16GB RAM | 1080p"
       }
     ],
     "3017860": [
@@ -23226,6 +25999,22 @@
         "videoTitle": "Trying To Play Romeo Is A Dead Man On Intel UHD 620 iGPU"
       }
     ],
+    "3059520": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/biIZ3ghDWVI",
+        "videoTitle": "F1 25 Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p/720p Performance Test"
+      }
+    ],
     "3115160": [
       {
         "creatorId": "lowest-end-gaming",
@@ -23258,6 +26047,22 @@
         "videoTitle": "Trying to Play Assassin's Creed Shadows On Intel UHD 620 iGPU"
       }
     ],
+    "3164500": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/XXCoQ4ZDGQI",
+        "videoTitle": "Schedule I Tested on Intel Iris Xe | i5-1235U | 1080p All Settings"
+      }
+    ],
     "3169520": [
       {
         "creatorId": "lowest-end-gaming",
@@ -23288,6 +26093,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/zFlFQbiFV4c",
         "videoTitle": "Playing Game of Thrones: Kingsroad On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/kmTo0oGuvSc",
+        "videoTitle": "Game of Thrones: Kingsroad Tested on Intel Iris Xe | i5-1235U | 720p & 1080p Low Settings"
       }
     ],
     "3199170": [
@@ -23518,6 +26337,68 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/_z3_IQwHldc",
         "videoTitle": "Playing Lost Soul Aside on Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/1z61G85ctj4",
+        "videoTitle": "Lost Soul Aside Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p/900p/768p"
+      }
+    ],
+    "3404260": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Mca6ZkE1W08",
+        "videoTitle": "Dead as Disco Tested on Intel Iris Xe | i5-1235U | 720p Low & 70% Resolution Scale"
+      }
+    ],
+    "3405690": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/hJ8MKYsdubI",
+        "videoTitle": "FC 26 Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 1080p vs 720p Performance"
+      }
+    ],
+    "3440070": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/3v2KRwLybTQ",
+        "videoTitle": "Dinoblade Tested on Intel Iris Xe | i5-1235U + 16GB RAM | 720p Low + TSR Test"
       }
     ],
     "3448650": [
@@ -23550,6 +26431,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/SdZAbtqyWSE",
         "videoTitle": "Playing Stellar Blade On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/MJvunr0LcBo",
+        "videoTitle": "Stellar Blade | i5-1235U | Iris Xe | 16GB RAM | 1080P & 720P Low Settings | Performance Test"
       }
     ],
     "3513350": [
@@ -23566,6 +26461,22 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/e3nPqVSUA1s",
         "videoTitle": "Playing Wuthering Waves On Intel UHD 620 iGPU"
+      }
+    ],
+    "3562580": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/mTV2VICVj4g",
+        "videoTitle": "Agefield High: Rock the School on Intel Iris Xe | i5-1235U | 768p & 720p FSR Test"
       }
     ],
     "3564740": [
@@ -23752,6 +26663,20 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 720p",
         "videoUrl": "https://youtu.be/OAGbyNMuInM?t=2940",
         "videoTitle": "Yakuza Kiwami 2 (49:00 in Intel UHD 630 in 2026 | 100 Games Tested | Better Than You Think)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/PUsdvxZr3VY",
+        "videoTitle": "Yakuza Kiwami 2 Tested on Intel Iris Xe | i5-1235U | 720p All Settings"
       }
     ],
     "3751950": [
@@ -23826,6 +26751,20 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=1010",
         "videoTitle": "Resident Evil Requiem (16:50 in NUp_uFy7BSE)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Cz2iSUfOG1E",
+        "videoTitle": "Resident Evil Requiem FINALLY FIXED on Intel Iris Xe! | Playable with Textures & Good FPS"
       }
     ],
     "3768760": [
@@ -23968,6 +26907,20 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/JXJF-B_h00I",
         "videoTitle": "Playing Aniimo On Intel UHD 620 iGPU"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/2iYEQnr3Uy0",
+        "videoTitle": "Aniimo Tested on Intel Iris Xe | i5-1235U | 1080p Performance ~20-30 FPS"
       }
     ],
     "4162040": [
@@ -24016,6 +26969,38 @@
         "ramNote": "16 GB dual-channel DDR4",
         "videoUrl": "https://youtu.be/5rkWz3mlrFg",
         "videoTitle": "Playing Godzilla: Destroy All Monsters Melee Remastered On Intel UHD 620 iGPU"
+      }
+    ],
+    "4262460": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/Pnz5rEfJqfA",
+        "videoTitle": "Rob Run on Intel Iris Xe Graphics | i5-1235U Gameplay & FPS Test"
+      }
+    ],
+    "4356430": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/qvh-qxjosiA",
+        "videoTitle": "NBA 2K27 Tested on Intel Iris Xe | i5-1235U | 720p Low ~40 FPS"
       }
     ],
     "4384550": [
@@ -24074,6 +27059,36 @@
         "ramNote": "32 GB DDR4 2666 MHz dual-channel · 1080p",
         "videoUrl": "https://youtu.be/Zk-VFDdybFY?t=300",
         "videoTitle": "Call of Duty Black Ops 6 (5:00 in GTX 1050 Ti in 2026 | 100 Games Tested | Can It Still Handle 1080p?)"
+      },
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/K4ndqP_Gw2o",
+        "videoTitle": "Call of Duty: Black Ops 6 | i5-1235U | Iris Xe | 16GB RAM | 1080P | 720P | FSR 3 & XeSS Tested"
+      }
+    ],
+    "4435490": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/juEzo0_hrJA",
+        "videoTitle": "Call of Duty: Modern Warfare 4 on Intel Iris Xe | 720p XeSS vs FSR 1 Performance | i5-1235U"
       }
     ],
     "4570720": [
@@ -24090,6 +27105,22 @@
         "ramNote": "16 GB dual-channel RAM",
         "videoUrl": "https://youtu.be/NUp_uFy7BSE?t=272",
         "videoTitle": "DragonSword : Awakening (4:32 in NUp_uFy7BSE)"
+      }
+    ],
+    "4704690": [
+      {
+        "creatorId": "just-gaming",
+        "creator": "Just Gaming",
+        "channelUrl": "https://www.youtube.com/@JustGaming995",
+        "outcome": "playable",
+        "gpu": "intel iris xe 80 eu",
+        "gpuLabel": "Intel Iris Xe (80 EU)",
+        "cpu": "intel core i5-1235u",
+        "cpuLabel": "Intel Core i5-1235U",
+        "ramGb": 16,
+        "ramNote": "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+        "videoUrl": "https://youtu.be/gvw1V5okT5U",
+        "videoTitle": "Meccha Chameleon Tested on Intel Iris Xe | i5-1235U | 720p Low | 60 FPS Gameplay"
       }
     ],
     "4732690": [

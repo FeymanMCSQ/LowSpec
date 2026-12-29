@@ -1,7 +1,7 @@
 # Product Marketing Context: LowSpec
 
-**Document version:** 1.0.0  
-**Last updated:** 2026-12-26  
+**Document version:** 1.3.0  
+**Last updated:** 2026-12-29  
 **Domain:** https://lowspecgames.com  
 
 ## 1. Product Overview
@@ -21,14 +21,15 @@
 
 ## 4. Verified Proof Points (Use Only Verified Facts — Never Inflate)
 - **Catalogue coverage:** 154,152 Steam games indexed with hardware, RAM, VRAM, and graphics API checks.
-- **Real creator co-marketing proof (590+ unique Steam games / 1,633 video proof links across 5 official partners):**
-  - **Lowest-end gaming** (`@Lowestendgaming`, channel name ONLY): 369 real-world Intel UHD 620 gameplay tests live on individual game pages (295 ran, 74 failed) and `/games-for/intel-uhd-620/`, linking directly out to YouTube.
-  - **GPU Benchmark Library** (`@gamingbenchmarks7309`, channel name ONLY): 1,077 timestamped gameplay tests across 9 GPUs (Intel HD 4000, Intel HD 2500, Intel UHD 630, NVIDIA GT 1030, GTX 750 1GB, GTX 750 Ti, GTX 1050 2GB, GTX 1050 Ti, AMD RX 570 4GB) covering 329 unique Steam games, featured on `/games-for/intel-hd-4000/`, `/games-for/gt-1030/`, `/games-for/gtx-750-ti/`, `/games-for/intel-uhd-630/`, `/games-for/gtx-1050-ti/`, and `/games-for/rx-570/`.
-  - **G00DF3LLA HQ** (`@G00DF3LLA-HQ`, channel name ONLY): 149 Intel Iris Xe (80 EU) gameplay tests (`i5-1135G7 · 8 GB DDR4 3200 MHz 2x4 GB dual-channel`) live on matching game pages and `/games-for/intel-iris-xe/`.
+- **Real creator co-marketing proof (649 unique Steam games / 1,840 video proof links across 6 official partners):**
+  - **Lowest-end gaming** (`@Lowestendgaming`, channel name ONLY): 368 real-world Intel UHD 620 gameplay tests live on individual game pages (295 ran, 73 failed) and `/games-for/intel-uhd-620/`, linking directly out to YouTube.
+  - **GPU Benchmark Library** (`@gamingbenchmarks7309`, channel name ONLY): 1,081 timestamped gameplay tests across 9 GPUs (Intel HD 4000, Intel HD 2500, Intel UHD 630, NVIDIA GT 1030, GTX 750 1GB, GTX 750 Ti, GTX 1050 2GB, GTX 1050 Ti, AMD RX 570 4GB) covering 329 unique Steam games, featured on `/games-for/intel-hd-4000/`, `/games-for/gt-1030/`, `/games-for/gtx-750-ti/`, `/games-for/intel-uhd-630/`, `/games-for/gtx-1050-ti/`, and `/games-for/rx-570/`. Also pinning LowSpec comments live on his YouTube videos.
+  - **Just Gaming** (`@JustGaming995`, channel name ONLY): 203 Intel Iris Xe gameplay tests (`Acer Aspire · i5-1235U · Intel Iris Xe 80 EU · 16 GB dual-channel RAM 2x8 GB`, plus 2 `i7-1360P · Iris Xe 96 EU` tests) live on matching game pages, `/games-for/intel-iris-xe/`, and `can-intel-iris-xe-run-*` guides.
+  - **G00DF3LLA HQ** (`@G00DF3LLA-HQ`, channel name ONLY): 150 Intel Iris Xe (80 EU) gameplay tests (`i5-1135G7 · 8 GB DDR4 3200 MHz 2x4 GB dual-channel`) live on matching game pages and `/games-for/intel-iris-xe/`.
   - **Azz Channel** (`@Azz_Channel`, channel name ONLY): 27 timestamped AMD Radeon Vega 8 gameplay tests (`Ryzen 3 3200G · 16 GB dual-channel RAM`) live on matching game pages and `/games-for/amd-radeon-vega-8/`.
   - **Beisepimp** (`@Beisepimp`, channel name ONLY): 11 timestamped Intel N100 gameplay tests (`Chuwi MiniBook X · Intel N100 · UHD 24EU · 12 GB DDR5 4800 MHz`) live on matching game pages and `/games-for/intel-n100/`.
-- **Dedicated hardware pages live (20 static SEO guides):** Including `/games-for/intel-uhd-620/`, `/games-for/intel-iris-xe/`, `/games-for/intel-hd-4000/`, `/games-for/amd-radeon-vega-8/`, `/games-for/intel-n100/`, `/games-for/gt-1030/`, `/games-for/gtx-750-ti/`, `/games-for/intel-uhd-630/`, `/games-for/gtx-1050-ti/`, `/games-for/rx-570/`, `/games-for/integrated-graphics/`, `/games-for/8gb-ram-laptop/`, `/games-for/4gb-ram-laptop/`, `/guides/can-intel-uhd-620-run-gta-5/`.
-- **Honest early-stage traffic status (as of Dec 25, 2026):** Launched Dec 19, 2026 (~102 users in Week 1; ranking positions 5 to 6 on Google for `"low spec"` / `"low specs"` / `"lowspec"` with 231 impressions in the first 5 days; 1 outbound `community_video_clicked` event recorded in Week 1). **Do NOT claim "thousands of daily visitors" or "guaranteed views" — always be honest about being newly launched and growing via Google search.**
+- **Dedicated hardware & video-verified pages live (70 static SEO guides):** 20 hardware/problem hub guides plus 50 video-verified `"Can [GPU] run [Game]?"` guides (`sitemap-guides.xml` = 71 URLs).
+- **Honest early-stage traffic status (as of Dec 28, 2026):** Launched Dec 19, 2026 (139 total users in GA4; 111 active users in 7 days; 72.7% organic engagement rate and 2m 52s avg engagement time; 13 indexed pages and 485 impressions / 18 clicks in GSC). **Do NOT claim "thousands of daily visitors" or "guaranteed views".**
 - **Open creator hardware slots:** 4GB RAM compilations (`Rage - Low End Gaming` approved), Intel Iris Xe 96 EU (`UsernamedTV` reviewing 33-game list), budget GTX 1650/RTX 3050 (`PC Support & Gaming Test` approved). All core original hardware guides now have live creator video proof.
 
 ## 5. Voice, Guardrails & Things to Avoid

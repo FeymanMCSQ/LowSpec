@@ -364,6 +364,36 @@ const CREATORS = [
       },
     ],
   },
+  {
+    id: "just-gaming",
+    name: "Just Gaming",
+    channelUrl: "https://www.youtube.com/@JustGaming995",
+    permission: "Written email permission + 202-game list approved 2026-12-29",
+    rig: {
+      cpu: "intel core i5-1235u",
+      cpuLabel: "Intel Core i5-1235U",
+      gpu: "intel iris xe 80 eu",
+      gpuLabel: "Intel Iris Xe (80 EU)",
+      ramGb: 16,
+      ramNote: "16 GB dual-channel RAM (2x8 GB, Acer Aspire)",
+    },
+    rigOverrides: [
+      {
+        match: /i7[\s-]*1360p/i,
+        rig: {
+          cpu: "intel core i7-1360p",
+          cpuLabel: "Intel Core i7-1360P",
+          gpu: "intel iris xe 96 eu",
+          gpuLabel: "Intel Iris Xe (96 EU)",
+          ramGb: 16,
+          ramNote: "16 GB RAM",
+        },
+      },
+    ],
+    playlists: [
+      { id: "PLAwT7Trlwlvv_mcvSm0IomRnybzUmb6GA", outcome: "playable" },
+    ],
+  },
 ];
 
 // Explicit safe aliases for common YouTube title shorthand -> exact Steam title
@@ -521,13 +551,36 @@ const TITLE_ALIASES = new Map([
   ["sea of thieves", "sea of thieves 2025 edition"],
   ["civilization 6", "sid meier s civilization vi"],
   ["shadow tactics blades of shogun", "shadow tactics blades of the shogun"],
+  ["spider man remastered", "marvel s spider man remastered"],
+  ["marvel s spider man miles morales", "marvel s spider man miles morales"],
+  ["shadow of tomb raider", "shadow of the tomb raider definitive edition"],
+  ["shadow of the tomb raider", "shadow of the tomb raider definitive edition"],
+  ["pubg pc", "pubg battlegrounds"],
+  ["grand theft auto v", "grand theft auto v legacy"],
+  ["gta san andreas definitive edition", "grand theft auto san andreas the definitive edition"],
+  ["gta vice city definitive edition", "grand theft auto vice city the definitive edition"],
+  ["f i s t", "f i s t forged in shadow torch"],
+  ["ghostbusters remastered", "ghostbusters the video game remastered"],
+  ["the outer worlds spacers choice edition", "the outer worlds spacer s choice edition"],
+  ["uncharted 4 a thief s end", "uncharted legacy of thieves collection"],
+  ["uncharted the lost legacy", "uncharted legacy of thieves collection"],
+  ["the last of us part ii", "the last of us part ii remastered"],
+  ["fc 26", "ea sports fc 26"],
+  ["overwatch", "overwatch 2"],
+  ["cyberpunk 2077 phantom liberty", "cyberpunk 2077"],
+  ["outer wilds echoes of the eye", "outer wilds"],
+  ["until dawn remake", "until dawn"],
+  ["shin chan shiro of coal town", "shin chan shiro and the coal town"],
+  ["invincibles vs", "invincible vs"],
+  ["nier automata game of the yorha edition", "nier automata"],
+  ["ghost of tsushima", "ghost of tsushima director s cut"],
 ]);
 
 // Classics whose original editions are delisted on Steam (avoid matching unrelated indie or heavier Remastered editions)
 const CHAPTER_SKIP_TITLES = new Set(["area 51", "crysis", "burnout paradise"]);
 
 const SKIP_VIDEO_PATTERN =
-  /\b(pc\s*port|emulator|rpcs3|yuzu|ryujinx|cemu|xenia|xemu|shadps4|pcsx2|ppsspp|60\+\s*games|12\s+best\s+games|4\s+new\s+games|5\s+new\s+games|3\s+new\s+games|part\s*\d+|zelda|bloodborne|driveclub|killzone|infamous\s+second\s+son|shadow\s+of\s+the\s+colossus|the\s+order\s*1886|dante'?s\s+inferno|god\s+of\s+war\s+iii|uncharted.*nathan\s+drake|gears\s+of\s+war.*judgment|forza\s+horizon\s+2|driver.*san\s+francisco|fortnite|genshin\s+impact|valorant)\b/i;
+  /\b(pc\s*port|emulator|rpcs3|yuzu|ryujinx|cemu|xenia|xemu|shadps4|pcsx2|ppsspp|switch\s*2|60\+\s*games|12\s+best\s+games|4\s+new\s+games|5\s+new\s+games|3\s+new\s+games|part\s*\d+|zelda|bloodborne|driveclub|killzone|infamous\s+second\s+son|shadow\s+of\s+the\s+colossus|the\s+order\s*1886|dante'?s\s+inferno|god\s+of\s+war\s+iii|uncharted.*nathan\s+drake|gears\s+of\s+war.*judgment|forza\s+horizon\s+2|driver.*san\s+francisco|fortnite|genshin\s+impact|valorant|roblox|minecraft|bgmi|xdefiant|error\s+fix|detailed\s+tutorial|hytale)\b/i;
 
 function norm(str) {
   return String(str || "")
@@ -541,13 +594,23 @@ function norm(str) {
 }
 
 function cleanVideoTitle(title) {
-  let s = String(title || "")
+  let s = String(title || "").trim();
+  const flip = s.match(/^intel\s+iris\s+xe(\s+graphics)?\s*\|\s*(.+)$/i);
+  if (flip) s = flip[2];
+
+  s = s
     .replace(/^(playing|trying to play|testing|can intel (uhd 620|iris xe) run|benchmarking)\s+/i, "")
-    .replace(/\s+(on|using|with)\s+(my\s+)?intel\s+(uhd\s*(graphics\s*)?620|iris\s+xe|i5[\s-]*1135g7).*$/i, "")
     .replace(/\s*\|.*$/i, "")
-    .replace(/\s+tested\s+on\s+intel.*$/i, "")
-    .replace(/\s*[-–—]\s*intel\s+(uhd|iris).*$/i, "")
-    .replace(/\s*\((intel\s+(uhd|iris)|pc|2023\s*remake|road\s*rash\s*sequel)[^)]*\)/gi, "")
+    .replace(/\s+(performance\s+(test|benchmark)|fps\s+test|benchmark)\s*[:\-–—].*$/i, "")
+    .replace(/\s+(performance\s+(test|benchmark)|fps\s+test|benchmark)\s+(on|using|with)\s+.*$/i, "")
+    .replace(/\s+(performance\s+(test|benchmark)|fps\s+test|benchmark|gameplay|retest|playtest)\s*$/i, "")
+    .replace(/\s+(finally\s+)?(fixed|red\s+glare\s+fixed)(\s+on\s+.*)?!?$/i, "")
+    .replace(/\s+tested\s+(on\s+)?(intel\s+)?(uhd|iris|i5|i7).*$/i, "")
+    .replace(/\s+(on|using|with)\s+(my\s+)?(intel\s+)?(uhd\s*(graphics\s*)?620|iris\s+xe|i5[\s-]*1135g7|i5[\s-]*1235u|i7[\s-]*1360p|core\s*i5).*$/i, "")
+    .replace(/\s+test\s*[-–—]\s*(i5|i7|intel).*$/i, "")
+    .replace(/\s*[-–—]\s*(1080p|720p|intel\s+(uhd|iris|core)|i5[\s-]*1235u).*$/i, "")
+    .replace(/\s+(tested|on)\s*$/i, "")
+    .replace(/\s*\((intel\s+(uhd|iris)|pc|2023\s*remake|road\s*rash\s*sequel|remastered)[^)]*\)/gi, "")
     .replace(/\s*#\w+/g, "")
     .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
     .trim();
@@ -793,8 +856,10 @@ async function run() {
         if (CHAPTER_SKIP_TITLES.has(cleanedForSkip)) continue;
         const hit = matchSteamTitle(v.title, index);
         if (!hit) continue;
+        const matchedOverride = (creator.rigOverrides || []).find((o) => o.match.test(v.title));
+        const activeRig = matchedOverride ? matchedOverride.rig : creator.rig;
         const appKey = String(hit.appid);
-        const dedupKey = `${creator.id}:${creator.rig.gpu}:${appKey}`;
+        const dedupKey = `${creator.id}:${activeRig.gpu}:${appKey}`;
         // Playable playlist is processed first; don't overwrite a playable test with a failed duplicate
         if (seenAppForCreator.has(dedupKey)) continue;
         seenAppForCreator.add(dedupKey);
@@ -805,12 +870,12 @@ async function run() {
           creator: creator.name,
           channelUrl: creator.channelUrl,
           outcome: pl.outcome,
-          gpu: creator.rig.gpu,
-          gpuLabel: creator.rig.gpuLabel,
-          cpu: creator.rig.cpu,
-          cpuLabel: creator.rig.cpuLabel,
-          ramGb: creator.rig.ramGb,
-          ramNote: creator.rig.ramNote,
+          gpu: activeRig.gpu,
+          gpuLabel: activeRig.gpuLabel,
+          cpu: activeRig.cpu,
+          cpuLabel: activeRig.cpuLabel,
+          ramGb: activeRig.ramGb,
+          ramNote: activeRig.ramNote,
           videoUrl: v.url,
           videoTitle: v.title,
         });
@@ -881,12 +946,14 @@ async function run() {
     const gpuList = Array.from(
       new Set([
         ...(creator.playlists?.length ? [creator.rig.gpu] : []),
+        ...(creator.rigOverrides || []).map((o) => o.rig.gpu),
         ...(creator.chapterVideos || []).map((cv) => (cv.rig || creator.rig).gpu),
       ])
     );
     const gpuLabels = Array.from(
       new Set([
         ...(creator.playlists?.length ? [creator.rig.gpuLabel] : []),
+        ...(creator.rigOverrides || []).map((o) => o.rig.gpuLabel),
         ...(creator.chapterVideos || []).map((cv) => (cv.rig || creator.rig).gpuLabel),
       ])
     );
