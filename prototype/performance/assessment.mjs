@@ -326,11 +326,16 @@ function assess(row, profile, compare, memo) {
   const lightweightUnparsedCpu = cpu.state === "unknown"
     && ram.state === "meets" && ram.required_mib <= 4096
     && gpu.state === "meets" && !namedGraphics && (lowVideoMemory || strongDedicatedMemory)
-    && ml && ml.gpuRatio >= 2.0;
+    && ml && ml.gpuRatio >= 1.5;
+  const missingRamHighHeadroom = ram.state === "unknown"
+    && requirements.ram_mib == null
+    && profile.ramMiB >= 16384
+    && cpu.state !== "unknown" && gpu.state !== "unknown"
+    && ml && ml.gpuRatio >= 2.0 && ml.probability >= 0.85;
   const mlEligible = Boolean(
     ml && !hardFailure && !sharedTradeoff
     && !requirements.extra_hardware_conditions
-    && ram.state === "meets"
+    && (ram.state === "meets" || missingRamHighHeadroom)
     && (cpu.state !== "unknown" || lightweightUnparsedCpu)
     && gpu.state !== "unknown"
   );
@@ -339,7 +344,8 @@ function assess(row, profile, compare, memo) {
     && !lowDedicatedMemory && !lowVideoMemory
     && gpuChecks.every((c) => c.capabilityOnly)
     && row.era >= 2;
-  const exactMinimumBorderlineCpu = gpu.evidence === "listed_model" && cpu.state === "borderline";
+  const exactMinimumBorderlineCpu = gpu.evidence === "listed_model" && cpu.state === "borderline"
+    && (ml?.cpuHeadroom ?? 0) < 0.25;
   let status = ruleStatus;
   let mlUsed = false;
   if (mlEligible && ruleStatus !== "minimum" && !legacyDxOnlyLimited && !exactMinimumBorderlineCpu) {

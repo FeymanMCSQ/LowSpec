@@ -93,7 +93,12 @@ export function gpuLogPower(gpuId, cpuId = null) {
     variant = HARDWARE_REFERENCE.gpu[entry.variantsOf[0]]?.variants?.[0] ?? null;
   }
   const vec = extractGpuSpecVector(variant);
-  const val = vec ? linearPredict(vec, model.gpuPowerModel) : null;
+  let val = vec ? linearPredict(vec, model.gpuPowerModel) : null;
+  // Single-channel integrated GPUs (such as 6W Intel N100 UHD 24EU) are memory-bandwidth
+  // constrained relative to dual-channel desktop/mobile GPUs of the same architecture.
+  if (val != null && variant?.memory === "shared" && variant?.maxChannels === 1) {
+    val -= 0.42;
+  }
   gpuPowerCache.set(key, val);
   return val;
 }

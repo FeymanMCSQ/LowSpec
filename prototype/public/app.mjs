@@ -387,7 +387,7 @@ function showCollection(view) {
     tested: "Tested on matching hardware",
     minimum: complete ? "Strong matches" : "Meets publisher minimum",
     likely: complete ? "Likely playable" : "Likely compatible",
-    borderline: complete ? "Worth trying" : "Near minimum",
+    borderline: complete ? "Playable with tweaks" : "Near minimum",
     unknown: complete ? "Uncertain or unassessed" : "Compatibility unknown",
     below: complete ? "Known incompatibilities" : "Below stated minimum",
     estimated: "Below estimated requirements",
@@ -941,7 +941,8 @@ $("genre-collections").addEventListener("click", (event) => {
   const tile = event.target.closest("button[data-genre]");
   if (tile) {
     $("more-genres").open = false;
-    openCollection({ genre: tile.dataset.genre, budget: $("budget").value, view: active ? $("view").value : "all" }, true);
+    const nextGenre = activeFilters.genre === tile.dataset.genre ? "" : tile.dataset.genre;
+    openCollection({ genre: nextGenre, budget: $("budget").value, view: active ? $("view").value : "all" }, true);
   }
 });
 $("filters").addEventListener("keydown", (event) => {

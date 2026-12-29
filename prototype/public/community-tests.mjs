@@ -21,15 +21,26 @@ export function getCommunityTestsSync(appid) {
   return Array.isArray(list) ? list : [];
 }
 
+function normGpuKey(raw) {
+  return String(raw || "")
+    .toLowerCase()
+    .replace(/[·•\-_/]+/g, " ")
+    .replace(/\b(nvidia|geforce|desktop)\b/g, "")
+    .replace(/\brx\s+(vega\b)/g, "$1")
+    .replace(/(\d+)\s+(eu|gb)\b/g, "$1$2")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function gpuMatches(selectedGpu, runGpu) {
-  const a = String(selectedGpu || "").toLowerCase().trim();
-  const b = String(runGpu || "").toLowerCase().trim();
+  const a = normGpuKey(selectedGpu);
+  const b = normGpuKey(runGpu);
   if (!a || !b) return false;
   if (a === b) return true;
-  if ((a === "nvidia gtx 1050" && b === "nvidia gtx 1050 2gb") || (a === "nvidia gtx 1050 2gb" && b === "nvidia gtx 1050")) {
+  if ((a === "gtx 1050" && b === "gtx 1050 2gb") || (a === "gtx 1050 2gb" && b === "gtx 1050")) {
     return true;
   }
-  if ((a === "nvidia gt 1030" && b === "nvidia gt 1030 gddr5") || (a === "nvidia gt 1030 gddr5" && b === "nvidia gt 1030")) {
+  if ((a === "gt 1030" && b === "gt 1030 gddr5") || (a === "gt 1030 gddr5" && b === "gt 1030")) {
     return true;
   }
   if ((a === "intel iris xe" || a === "intel iris xe graphics") && b.startsWith("intel iris xe")) {
