@@ -634,7 +634,7 @@ dialog::backdrop { background: var(--shade); }
 }
 
 .player-reports {
-  grid-column: 1 / -1;
+  margin-top: 28px;
   background: var(--surface, #211b2a);
   border: 1px solid var(--line, #44364c);
   border-radius: 12px;
@@ -642,6 +642,8 @@ dialog::backdrop { background: var(--shade); }
 }
 .player-reports-heading h2 {
   margin: 0 0 4px;
+  font-size: 21px;
+  letter-spacing: -.025em;
 }
 .player-reports-summary {
   display: flex;

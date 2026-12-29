@@ -53,11 +53,17 @@ test("game page surfaces matching hero video proof and saves player playability 
   await expect(callout).toContainText(/Video-tested on Intel UHD 620/i);
   await expect(callout).toContainText(/Lowest-end gaming/i);
 
-  // Open ProtonDB-style community playability report form and submit
+  // ProtonDB-style community playability report section sits cleanly below hero with no overlap
   const reportsSection = page.locator(".player-reports");
   await expect(reportsSection).toBeVisible();
-  await reportsSection.locator("summary", { hasText: "Share your test result" }).click();
+  const overviewBox = await page.locator(".game-overview").boundingBox();
+  const reportsBox = await reportsSection.boundingBox();
+  expect(overviewBox).not.toBeNull();
+  expect(reportsBox).not.toBeNull();
+  expect(reportsBox.y).toBeGreaterThanOrEqual(overviewBox.y + overviewBox.height - 1);
 
+  // Form is open by default so visitors see inputs immediately
+  await expect(reportsSection.locator("#report-gpu")).toBeVisible();
   await expect(reportsSection.locator("#report-gpu")).toHaveValue(/intel uhd graphics 620/i);
   await reportsSection.getByLabel(/Runs well/i).check();
   await reportsSection.locator("#report-channel").selectOption("dual");

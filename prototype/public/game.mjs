@@ -278,7 +278,7 @@ function present(game, sample) {
       create("p", game.description || "Description unavailable.", game.description ? "game-description" : "metadata-unavailable"));
     hero.append(gallery(game), description);
   }
-  hero.append(playerReportsSection(game, heroReportSlot));
+  container.append(playerReportsSection(game, heroReportSlot));
   container.hidden = false;
   status.hidden = true;
   document.getElementById("retry-game").hidden = true;
@@ -305,7 +305,7 @@ function formatReportDate(iso) {
 }
 
 function playerReportsSection(game, heroReportSlot) {
-  const section = create("section", null, "game-section player-reports");
+  const section = create("section", null, "player-reports");
   section.setAttribute("aria-labelledby", "player-reports-title");
   const heading = create("div", null, "player-reports-heading");
   const title = create("h2", "Player playability reports");
@@ -319,6 +319,7 @@ function playerReportsSection(game, heroReportSlot) {
   section.append(summaryBar, listWrap);
 
   const detailsForm = create("details", null, "player-report-disclosure");
+  detailsForm.open = true;
   const formSummary = create("summary", "Share your test result");
   detailsForm.append(formSummary);
 
