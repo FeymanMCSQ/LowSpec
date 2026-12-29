@@ -232,7 +232,7 @@ function assess(row, profile, compare, memo) {
     api: gpuApi, graphics: (requirement, adapter) => graphicsChecks(requirement, adapter, profile),
     runtime: (required) => profile.runtimeApis.includes(required)
       ? meets("listed_directx_runtime", { required, capabilityOnly: true })
-      : /^9\.0[abc]?$/.test(required) && profile.runtimeApis.includes("9")
+      : /^(?:8(?:\.[01])?|9\.0[abc]?)$/.test(required) && profile.runtimeApis.includes("9")
         ? { ...meets("inferred_legacy_directx_runtime", { required, capabilityOnly: true }), incomplete: true }
         : unknown("unassessed_directx_runtime"),
   });
@@ -244,6 +244,23 @@ function assess(row, profile, compare, memo) {
     || Boolean(requirements.extra_hardware_conditions);
   const useful = checks.filter((check) => check.state !== "unknown");
   const bands = useful.map((check) => check.comparison?.ratio).filter(Boolean);
+  const effectiveLowers = useful.map((check) => {
+    const ratio = check.comparison?.ratio;
+    if (!ratio) return null;
+    const axes = check.comparison?.axes;
+    // Hybrid/extrapolated CPUs can produce an overly wide multi-thread lower bound
+    // (base MHz vs opponent boost MHz) even when both single- and multi-thread
+    // central estimates clear the requirement by a wide margin.
+    if (axes?.singleThread && axes?.multiThread
+      && ratio.central >= 2.0
+      && axes.singleThread.point >= 1.5
+      && axes.singleThread.low >= 0.75
+      && axes.multiThread.point >= 2.0) {
+      return Math.min(ratio.central, axes.singleThread.low);
+    }
+    return ratio.lower;
+  }).filter((value) => value != null);
+  const effectiveLower = effectiveLowers.length ? Math.min(...effectiveLowers) : null;
   const hardFailure = ram.state === "below" ? ram : !requirements.extra_hardware_conditions
     ? checks.find((check) => check.state === "below") : undefined;
   const suitability = useful.length ? {
@@ -264,9 +281,11 @@ function assess(row, profile, compare, memo) {
     item.state === "meets" && Number.parseFloat(item.required) <= 10);
   const lowDedicatedMemory = gpuChecks.some((item) => item.evidence === "listed_video_memory" &&
     item.state === "meets" && item.required <= 1024);
+  const strongDedicatedMemory = gpuChecks.some((item) => item.evidence === "listed_video_memory" &&
+    item.state === "meets" && item.required <= 1024 && item.actual >= item.required * 4);
   const integratedListed = gpuChecks.some((item) => item.evidence === "integrated_graphics_listed");
   const lowRequirements = lowVideoMemory || oldGraphicsApi || integratedListed || legacyDirectX || lowDedicatedMemory;
-  const twoParts = performance(cpu) && (namedGraphics || lowVideoMemory);
+  const twoParts = performance(cpu) && (namedGraphics || lowVideoMemory || strongDedicatedMemory);
   const partialLightweight = ram.state === "meets" && ram.required_mib <= 4096 && lowRequirements
     && (performance(cpu) || !requirements.cpu) && gpu.state !== "unknown";
   const partialNamedGraphics = namedGraphics && gpu.state !== "unknown" && ram.state === "meets" && ram.required_mib <= 4096
@@ -281,11 +300,17 @@ function assess(row, profile, compare, memo) {
     && graphics.ratio.central >= 0.65 && graphics.ratio.central < 0.85
     && graphics.axes.every(axis => axis.compute.point >= 1)
     && gpuChecks.every(check => check === gpu || check.comparison === graphics || check.state === "meets");
+  const hardUnresolved = Boolean(requirements.extra_hardware_conditions)
+    || checks.some((check) => check.state === "unknown");
+  const clearHeadroomOverMinorClause = !hardUnresolved && twoParts && ram.state === "meets"
+    && hasEstimate && !graphics?.sharedMemoryAssumption
+    && suitability.central >= 2.5 && effectiveLower >= 0.75
+    && (!graphics || (graphics.ratio.central >= 3.0 && graphics.ratio.lower >= 1.5));
   const status = hardFailure ? "below"
     : sharedTradeoff ? "borderline"
     : checks.some((check) => check.state === "estimated_below") || (twoParts && hasEstimate && suitability.central < 0.75) ? "estimated"
     : !hasEstimate && !incomplete && twoParts ? "minimum"
-    : twoParts && !unresolved && (!hasEstimate || (suitability.central >= 1.2 && suitability.lower >= 0.65)) ? "likely"
+    : twoParts && (!unresolved || clearHeadroomOverMinorClause) && (!hasEstimate || (suitability.central >= 1.2 && effectiveLower >= 0.65)) ? "likely"
     : (twoParts || partialLightweight || partialNamedGraphics) &&
       (!hasEstimate || suitability.central >= 0.85) ? "borderline" : "unknown";
   return grade(status, {

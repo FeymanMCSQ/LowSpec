@@ -46,6 +46,35 @@ test("a lightweight resource-only requirement can support a qualified recommenda
   assert.equal(assessmentFor(config)({ ...game, gpu: null }).type, "unknown");
 });
 
+test("high-headroom discrete hardware clears low-VRAM thresholds, hybrid CPU bands, and minor unparsed clauses", () => {
+  const highEnd = { cpu: "intel core i9-14900", gpu: "nvidia rtx 5090", ram: 128, modernDirectX: true };
+  const assessHigh = assessmentFor(highEnd);
+
+  // 1. Stardew-style low VRAM + shader/DX requirement on a 32 GB discrete GPU
+  assert.equal(assessHigh(stardew).type, "minimum");
+
+  // 2. Modern AAA with Ryzen 3 3300X + GTX 1060 on hybrid desktop i9-14900 + RTX 5090
+  const eldenLike = {
+    source_id: "steam-full-market",
+    cpu: json(["amd ryzen 3 3300x"]),
+    gpu: json(["nvidia gtx 1060"]),
+    era: 3, ram_mib: 12288, gpu_vram_condition: 0, extra_hardware_conditions: 0,
+  };
+  assert.equal(assessHigh(eldenLike).type, "likely");
+
+  // 3. Large GPU/CPU headroom over a minor unparsed graphics footnote still yields likely,
+  //    but extra_hardware_conditions or RAM shortfall still block likely.
+  const gtaLike = {
+    source_id: "steam-full-market",
+    cpu: json({ options: [{ model: "intel core 2 quad q6600", cores: 4 }] }),
+    gpu: json({ options: [{ model: "nvidia geforce 9800 gt", vram_mib: 1024, gpu_api: "10", unparsed: true }] }),
+    era: 2, ram_mib: 4096, gpu_vram_condition: 0, extra_hardware_conditions: 0,
+  };
+  assert.equal(assessHigh(gtaLike).type, "likely");
+  assert.equal(assessHigh({ ...gtaLike, extra_hardware_conditions: 1 }).type, "borderline");
+  assert.equal(assessmentFor({ ...highEnd, ram: 2 })(gtaLike).type, "below");
+});
+
 test("full catalogue pages include unassessed games and title search returns an exact title", async (t) => {
   const db = new DatabaseSync(":memory:");
   t.after(() => db.close());
