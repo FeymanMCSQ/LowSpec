@@ -270,10 +270,16 @@ function card(game) {
   facts.append(reviewLine(game.reviews), create("span", priceText(game.priceCents),
     game.priceCents == null ? "price missing" : "price"));
   body.append(title, facts);
+  const communityHits = matchCommunityTestsForGpu(game.appid, active?.gpu);
+  const videoVerifiedPlayable = communityHits.some((h) => h.outcome === "playable");
   if (game.type) {
-    body.append(create("span", verdictLabel(game), `evidence-badge ${game.type}`));
+    if (videoVerifiedPlayable && !["below", "minimum", "tested"].includes(game.type)) {
+      body.append(create("span", "Video verified", "evidence-badge tested"));
+    } else {
+      body.append(create("span", verdictLabel(game), `evidence-badge ${game.type}`));
+    }
     const partial = unknownCardParts(game);
-    if (partial) {
+    if (partial && !videoVerifiedPlayable) {
       const checks = create("p", null, "card-checks");
       partial.passed.forEach((label, index) => {
         if (index > 0) checks.append(" · ");
@@ -284,9 +290,8 @@ function card(game) {
       body.append(checks);
     }
   }
-  const communityHits = matchCommunityTestsForGpu(game.appid, active?.gpu);
   if (communityHits.length) {
-    const anyPlayable = communityHits.some((h) => h.outcome === "playable");
+    const anyPlayable = videoVerifiedPlayable;
     const primary = communityHits.find((h) => h.outcome === "playable") || communityHits[0];
     const label = communityHits.length > 1
       ? `${communityHits.length} video tests: ${anyPlayable ? "Ran" : "Failed"} on ${primary.gpuLabel}`
@@ -364,9 +369,11 @@ $("next-feature").addEventListener("click", () => {
 function selectedCollection(view) {
   if (titleQuery) return null;
   const { budget, genre } = activeFilters;
-  if (budget === "free" && !genre && view === (active ? "best" : "all")) return "free";
-  if (genre === "Indie" && budget === "any" && view === (active ? "best" : "all")) return "indie";
-  return !genre && budget === "any" ? view : null;
+  const defaultView = active ? "actionable" : "all";
+  if (budget === "free" && !genre && (view === defaultView || view === "best")) return "free";
+  if (genre === "Indie" && budget === "any" && (view === defaultView || view === "best")) return "indie";
+  if (budget === "any") return view;
+  return null;
 }
 
 function showCollection(view) {
@@ -658,7 +665,7 @@ async function search(page = 1, scroll = false, returning = null) {
   $("result-caption").textContent = "Finding games…";
   $("pagination").hidden = true;
   $("empty").hidden = true;
-  $("game-list").replaceChildren();
+  $("game-list").classList.add("is-loading");
   $("borderline-note").hidden = true;
   $("evidence-notice").hidden = true;
   $("hardware-coverage").hidden = true;
@@ -682,10 +689,12 @@ async function search(page = 1, scroll = false, returning = null) {
     }
   } catch (error) {
     if (request.signal.aborted) return;
+    $("game-list").replaceChildren();
     $("result-caption").textContent = "Unable to load recommendations.";
     empty("Game search unavailable", error.message, true);
   } finally {
     if (pending === request) {
+      $("game-list").classList.remove("is-loading");
       document.querySelector(".results").setAttribute("aria-busy", "false");
       setExportControls();
     }
@@ -757,7 +766,7 @@ function useSample() {
   viewBeforeTitle = null;
   syncTitleReturn();
   $("title-query").value = "";
-  $("view").value = options.demo ? "actionable" : "best";
+  $("view").value = "actionable";
   $("field-error").hidden = true;
   active = { ...options.defaults };
   setRanking();
@@ -777,7 +786,11 @@ function applyQuickPreset(cpu, gpu, ram) {
   $("field-error").hidden = true;
   selector.cpu.set(cpuMatch.id);
   selector.gpu.set(gpuMatch.id);
-  setRamValue($("ram"), ram);
+  const ramSelect = $("ram");
+  if (![...ramSelect.options].some(({ value }) => value === String(ram))) {
+    option(ramSelect, String(ram), `${ram} GiB`);
+  }
+  ramSelect.value = String(ram);
   $("directx").checked = true;
   const wasConfigured = Boolean(active);
   active = { cpu: cpuMatch.id, gpu: gpuMatch.id, ram, modernDirectX: true };
@@ -786,7 +799,7 @@ function applyQuickPreset(cpu, gpu, ram) {
   isSample = false;
   saveProfile(active, isSample);
   if (titleQuery) $("view").value = "all";
-  else if (!wasConfigured) $("view").value = options.demo ? "actionable" : "best";
+  else if (!wasConfigured) $("view").value = "actionable";
   trackEvent("specs_submitted", {
     cpu: active.cpu,
     gpu: active.gpu,
@@ -833,7 +846,7 @@ $("profile-form").addEventListener("submit", (event) => {
   isSample = false;
   saveProfile(active, isSample);
   if (titleQuery) $("view").value = "all";
-  else if (!wasConfigured) $("view").value = options.demo ? "actionable" : "best";
+  else if (!wasConfigured) $("view").value = "actionable";
   trackEvent("specs_submitted", {
     cpu: active?.cpu || "unknown",
     gpu: active?.gpu || "unknown",
@@ -897,7 +910,7 @@ $("more-genres").addEventListener("keydown", (event) => {
   $("more-genres").querySelector("summary").focus();
 });
 
-function openCollection({ genre = "", budget = "any", view = active ? "best" : "all" }, fromGenre = false) {
+function openCollection({ genre = "", budget = "any", view = active ? "actionable" : "all" }, fromGenre = false) {
   $("genre").value = genre;
   $("budget").value = budget;
   activeFilters = readFilters();
@@ -916,7 +929,7 @@ for (const button of collectionButtons) {
     openCollection({
       genre: collection === "indie" ? "Indie" : "",
       budget: collection === "free" ? "free" : "any",
-      view: collection === "borderline" || collection === "all" || collection === "actionable" ? collection : undefined,
+      view: collection === "borderline" || collection === "all" || collection === "actionable" || collection === "best" ? collection : undefined,
     });
   });
 }
@@ -944,7 +957,7 @@ $("title-search").addEventListener("submit", (event) => {
     $("view").value = viewBeforeTitle;
     viewBeforeTitle = null;
   } else {
-    $("view").value = active ? (options.demo ? "actionable" : "best") : "all";
+    $("view").value = active ? "actionable" : "all";
   }
   syncTitleReturn();
   search();
@@ -1117,7 +1130,7 @@ async function initialize() {
       active = readFormHardware();
       if (active) {
         saveProfile(active, readProfile()?.dxdiag);
-        $("view").value = options.demo ? "actionable" : "best";
+        $("view").value = "actionable";
         history.replaceState(null, "", location.pathname);
         trackEvent("specs_submitted", { cpu: active.cpu, gpu: active.gpu, ram_gb: active.ram, source: presetFrom });
         search(1, false);
@@ -1129,7 +1142,7 @@ async function initialize() {
       const profile = saved?.hardware;
       if (profile && profile.ram >= 1 && profile.ram <= 1024) {
         applySavedProfile(saved);
-        $("view").value = options.demo ? "actionable" : "best";
+        $("view").value = "actionable";
         const returning = restoreBrowse();
         search(returning?.page ?? 1, false, returning);
       } else if (options.completeCatalogue) {

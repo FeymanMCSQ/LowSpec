@@ -7,7 +7,7 @@ export const ML_MODEL_VERSION = model.version;
 const ULTRA_LIGHT_MASK = 16384n | 32768n | 16777216n | 33554432n | 4194304n | 67108864n;
 const LIGHT_2D_MASK = 32n | 2048n | 4096n | 8192n | 65536n | 131072n | 2097152n | 8388608n
   | 134217728n | 17179869184n | 68719476736n | 137438953472n | 549755813888n;
-const HEAVY_3D_MASK = 1048576n | 8589934592n | 262144n | 64n | 536870912n;
+const HEAVY_3D_MASK = 1048576n | 8589934592n | 64n;
 
 // Equivalent SQLite 64-bit integer expression for zero-overhead genre-tier unpacking
 export const GENRE_TIER_SQL = `(CASE
@@ -281,6 +281,7 @@ export function predictMlPlayability(requirements, profile, era = 0, components 
 
   const gpuEntry = HARDWARE_REFERENCE.gpu[userGpuId];
   const isShared = (gpuEntry?.hostOnly || gpuEntry?.variants?.[0]?.memory === "shared") ? 1 : 0;
+  const year3d = (summary.year - 2010) * (1 - 0.75 * isLight);
 
   const logit = linearPredict([
     gpuHeadroom,
@@ -288,7 +289,7 @@ export function predictMlPlayability(requirements, profile, era = 0, components 
     ramHeadroom,
     isUltraLight,
     isLight,
-    summary.year,
+    year3d,
     isHeavy,
     isShared,
   ], model.playabilityModel);

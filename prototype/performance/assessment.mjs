@@ -323,11 +323,15 @@ function assess(row, profile, compare, memo) {
   // named-GPU and missing-GPU Steam listings.
   const genreTier = row.genreTier ?? genreTierFromMask(row.genre_mask ?? row.mask);
   const ml = !hardFailure ? predictMlPlayability(requirements, profile, row.era, components, genreTier) : null;
+  const lightweightUnparsedCpu = cpu.state === "unknown"
+    && ram.state === "meets" && ram.required_mib <= 4096
+    && gpu.state === "meets" && !namedGraphics && (lowVideoMemory || strongDedicatedMemory)
+    && ml && ml.gpuRatio >= 2.0;
   const mlEligible = Boolean(
     ml && !hardFailure && !sharedTradeoff
     && !requirements.extra_hardware_conditions
     && ram.state === "meets"
-    && cpu.state !== "unknown"
+    && (cpu.state !== "unknown" || lightweightUnparsedCpu)
     && gpu.state !== "unknown"
   );
   const legacyDxOnlyLimited = !ml?.hasParsedGpu
