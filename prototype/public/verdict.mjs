@@ -214,6 +214,19 @@ export function compatibilityReason(game) {
     return "A required hardware capability falls below the listed minimum. Open Technical evidence for the affected component.";
   }
   if (game.type === "estimated") {
+    const parts = componentStatuses(game);
+    const passed = parts.filter((part) => part.status === "meets");
+    const belowParts = parts.filter((part) => part.status === "below");
+    if (belowParts.length) {
+      const belowNames = joinProse(belowParts.map((part) => part.prose));
+      const belowVerb = belowParts.length === 1 ? "falls" : "fall";
+      if (passed.length) {
+        const passedNames = joinProse(passed.map((part) => part.prose));
+        const passVerb = passed.length === 1 ? "meets" : "meet";
+        return `Your ${passedNames} ${passVerb} the minimum, but ${belowNames} ${belowVerb} below the estimated requirement. Expect heavy compromises or 720p Low with upscaling.`;
+      }
+      return `Your ${belowNames} ${belowVerb} below the estimated minimum. Actual playability at lower settings is unknown.`;
+    }
     return "The hardware estimate falls below the listed minimum. Actual playability at lower settings is unknown.";
   }
   if (game.type === "unknown") {
@@ -253,10 +266,27 @@ export function compatibilityReason(game) {
     return "Some requirements are only partially specified. The available checks are shown in Technical evidence.";
   }
   if (game.tier?.sharedGraphicsRisk) {
-    return "Graphics compute looks sufficient, but shared memory may limit performance. Try low settings first.";
+    return "Graphics compute looks sufficient, but shared memory may limit performance. Start at 720p Low and use dual-channel RAM if possible.";
   }
   if (game.type === "borderline") {
-    return "The available checks support trying this game. An estimate range or a partially specified requirement lowers confidence.";
+    const parts = componentStatuses(game);
+    const passed = parts.filter((part) => part.status === "meets");
+    const tight = parts.filter((part) => part.status === "borderline");
+    const partial = parts.filter((part) => part.status !== "meets" && part.status !== "borderline");
+    if (passed.length && tight.length) {
+      const passedNames = joinProse(passed.map((part) => part.prose));
+      const passVerb = passed.length === 1 ? "meets" : "meet";
+      const tightNames = joinProse(tight.map((part) => part.prose));
+      const tightVerb = tight.length === 1 ? "sits" : "sit";
+      return `Your ${passedNames} ${passVerb} the minimum, while ${tightNames} ${tightVerb} right near the minimum threshold. Start at 720p Low.`;
+    }
+    if (passed.length && partial.length) {
+      const passedNames = joinProse(passed.map((part) => part.prose));
+      const passVerb = passed.length === 1 ? "meets" : "meet";
+      const partialNames = joinProse(partial.map((part) => part.prose));
+      return `Your ${passedNames} ${passVerb} the minimum, while the listed ${partialNames} spec is only partially detailed. Start at 720p Low.`;
+    }
+    return "Your hardware sits near the listed minimum threshold. Start at 720p Low and check real video tests or community reports below.";
   }
   if (game.type === "likely") {
     return "Published requirements and hardware estimates point to a good match. Performance still varies with settings and drivers.";

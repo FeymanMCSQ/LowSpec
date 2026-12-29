@@ -1,6 +1,6 @@
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { initAnalytics, trackEvent } from "./analytics.mjs";
-import { loadCommunityTests, matchCommunityTestForGpu } from "./community-tests.mjs";
+import { loadCommunityTests, matchCommunityTestsForGpu } from "./community-tests.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { collectGameCsv, collectGameJson, copyText, formatDiscordCatalogue, saveCsv, saveJson, wireHardwareExports } from "./exports.mjs";
 import {
@@ -284,15 +284,17 @@ function card(game) {
       body.append(checks);
     }
   }
-  const communityHit = matchCommunityTestForGpu(game.appid, active?.gpu);
-  if (communityHit) {
-    const isPlayable = communityHit.outcome === "playable";
+  const communityHits = matchCommunityTestsForGpu(game.appid, active?.gpu);
+  if (communityHits.length) {
+    const anyPlayable = communityHits.some((h) => h.outcome === "playable");
+    const primary = communityHits.find((h) => h.outcome === "playable") || communityHits[0];
+    const label = communityHits.length > 1
+      ? `${communityHits.length} video tests: ${anyPlayable ? "Ran" : "Failed"} on ${primary.gpuLabel}`
+      : anyPlayable
+        ? `Video proof: Ran on ${primary.gpuLabel}`
+        : `Video proof: Failed on ${primary.gpuLabel}`;
     body.append(
-      create(
-        "span",
-        isPlayable ? `Video proof: Ran on ${communityHit.gpuLabel}` : `Video proof: Failed on ${communityHit.gpuLabel}`,
-        `community-card-pill ${isPlayable ? "playable" : "failed"}`
-      )
+      create("span", label, `community-card-pill ${anyPlayable ? "playable" : "failed"}`)
     );
   }
   body.append(tagList(game, 2));

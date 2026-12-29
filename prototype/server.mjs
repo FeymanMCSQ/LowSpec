@@ -18,7 +18,7 @@ const types = new Map([
   [".svg", "image/svg+xml"], [".png", "image/png"], [".webp", "image/webp"], [".jpg", "image/jpeg"],
   [".woff2", "font/woff2"], [".exe", "application/octet-stream"],
 ]);
-const publicPath = /^\/(?:(?:assets|downloads)\/)?[A-Za-z0-9_][A-Za-z0-9_.-]*$/;
+const publicPath = /^\/(?:(?:assets|downloads|data)\/)?[A-Za-z0-9_][A-Za-z0-9_.-]*$/;
 const headers = {
   "Content-Security-Policy": "default-src 'self'; img-src 'self' https://*.steamstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
   "X-Content-Type-Options": "nosniff",

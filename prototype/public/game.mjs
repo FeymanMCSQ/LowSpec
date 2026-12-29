@@ -2,7 +2,7 @@ import { componentMessage, details } from "./evidence.mjs";
 import { artwork, compatibilityReason, componentStatuses, create, hardwareCoverageNote, number, option, priceText, readProfile, reviewLine, saveProfile, tagList, verdictLabel } from "./game-ui.mjs";
 import { makeCombobox, modelKey, findReportedModel, hostGraphics, reportedAdapters } from "./hardware-ui.mjs";
 import { initAnalytics, trackEvent } from "./analytics.mjs";
-import { getCommunityTestsSync, gpuMatches, loadCommunityTests } from "./community-tests.mjs";
+import { getCommunityTestsSync, gpuMatches, loadCommunityTests, matchCommunityTestsForGpu } from "./community-tests.mjs";
 import { parseDxDiag } from "./dxdiag.mjs";
 import { copyText, formatDiscordGame, wireHardwareExports } from "./exports.mjs";
 
@@ -23,7 +23,7 @@ let selectors;
 let pending;
 let galleryObserver;
 
-function compatibility(game, sample) {
+function compatibility(game, sample, heroReportSlot) {
   const section = create("section", null, "game-compatibility");
   section.append(create("h2", sample ? "Example PC" : "Your PC"));
   if (!game.profile) {
@@ -31,10 +31,42 @@ function compatibility(game, sample) {
     link.type = "button";
     link.addEventListener("click", openPicker);
     section.append(create("p", "Add your PC specs to check this game."), link);
+    if (heroReportSlot) section.append(heroReportSlot);
     return section;
   }
   section.append(create("p", verdictLabel(game), `evidence-badge ${game.type}`),
     create("p", `${game.profile.cpu} · ${game.profile.gpu} · ${game.profile.ram} GiB RAM`, "game-specs"));
+
+  const matchingVideos = matchCommunityTestsForGpu(game.appid, game.profile.gpu);
+  if (matchingVideos.length) {
+    const anyPlayable = matchingVideos.some((v) => v.outcome === "playable");
+    const primary = matchingVideos.find((v) => v.outcome === "playable") || matchingVideos[0];
+    const callout = create("div", null, `video-verdict-callout ${anyPlayable ? "playable" : "failed"}`);
+    const headline = matchingVideos.length > 1
+      ? `Video-tested on ${primary.gpuLabel}: ${matchingVideos.length} real gameplay tests`
+      : anyPlayable
+        ? `Video-tested on ${primary.gpuLabel}: Ran in real gameplay`
+        : `Video-tested on ${primary.gpuLabel}: Tested failing / unplayable`;
+    callout.append(create("strong", headline));
+    const sub = create("span", ` (${primary.creator}${matchingVideos.length > 1 ? ` + ${matchingVideos.length - 1} more` : ""}) `, "video-verdict-meta");
+    const watchLink = create("a", "Watch test ↗", "video-verdict-link");
+    watchLink.href = primary.videoUrl;
+    watchLink.target = "_blank";
+    watchLink.rel = "noopener noreferrer";
+    watchLink.addEventListener("click", () => {
+      trackEvent("community_video_clicked", {
+        appid: game.appid,
+        gpu: primary.gpu,
+        outcome: primary.outcome,
+        creator: primary.creatorId,
+        placement: "hero_callout",
+      });
+    });
+    callout.append(sub, watchLink);
+    section.append(callout);
+  }
+  if (heroReportSlot) section.append(heroReportSlot);
+
   section.append(create("p", compatibilityReason(game), "form-note"));
   const parts = componentStatuses(game);
   if (parts.length) {
@@ -150,7 +182,9 @@ function present(game, sample) {
     }
     sidebar.append(facts);
   }
-  sidebar.append(compatibility(game, sample));
+  const heroReportSlot = create("div", null, "player-reports-hero");
+  heroReportSlot.hidden = true;
+  sidebar.append(compatibility(game, sample, heroReportSlot));
   const communityRuns = getCommunityTestsSync(game.appid);
   if (communityRuns.length) {
     const box = create("section", null, "community-tests");
@@ -217,7 +251,7 @@ function present(game, sample) {
     box.append(
       create(
         "p",
-        "Independent creator footage — watch the video to judge FPS, resolution, and tweaks yourself. Steam's published specs are checked separately above.",
+        "Independent creator footage. Watch the video to judge FPS, resolution, and tweaks yourself. Steam's published specs are checked separately above.",
         "community-note"
       )
     );
@@ -244,9 +278,283 @@ function present(game, sample) {
       create("p", game.description || "Description unavailable.", game.description ? "game-description" : "metadata-unavailable"));
     hero.append(gallery(game), description);
   }
+  hero.append(playerReportsSection(game, heroReportSlot));
   container.hidden = false;
   status.hidden = true;
   document.getElementById("retry-game").hidden = true;
+}
+
+const REPORT_OUTCOMES = {
+  playable: { label: "Runs well (30+ FPS)", cls: "playable" },
+  tweaks: { label: "Playable with tweaks (20-30 FPS)", cls: "tweaks" },
+  unplayable: { label: "Unplayable / Crashes", cls: "unplayable" },
+};
+
+const RAM_CHANNEL_LABELS = {
+  dual: "Dual-channel",
+  single: "Single-channel",
+  unknown: "",
+};
+
+function formatReportDate(iso) {
+  try {
+    return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  } catch {
+    return "";
+  }
+}
+
+function playerReportsSection(game, heroReportSlot) {
+  const section = create("section", null, "game-section player-reports");
+  section.setAttribute("aria-labelledby", "player-reports-title");
+  const heading = create("div", null, "player-reports-heading");
+  const title = create("h2", "Player playability reports");
+  title.id = "player-reports-title";
+  heading.append(title, create("p", "Tested this game on your PC? Share your hardware, settings, and result to help other low-spec players.", "form-note"));
+  section.append(heading);
+
+  const summaryBar = create("div", null, "player-reports-summary");
+  const listWrap = create("div", null, "player-reports-list");
+  listWrap.append(create("p", "Loading player reports...", "form-note"));
+  section.append(summaryBar, listWrap);
+
+  const detailsForm = create("details", null, "player-report-disclosure");
+  const formSummary = create("summary", "Share your test result");
+  detailsForm.append(formSummary);
+
+  const form = create("form", null, "player-report-form");
+  const outcomeGroup = create("fieldset", null, "report-outcomes");
+  outcomeGroup.append(create("legend", "How did it run?"));
+  const outcomeGrid = create("div", null, "report-outcome-grid");
+  for (const [val, meta] of Object.entries(REPORT_OUTCOMES)) {
+    const label = create("label", null, `report-outcome-choice ${meta.cls}`);
+    const radio = create("input");
+    radio.type = "radio";
+    radio.name = "outcome";
+    radio.value = val;
+    radio.required = true;
+    label.append(radio, create("span", meta.label));
+    outcomeGrid.append(label);
+  }
+  outcomeGroup.append(outcomeGrid);
+
+  const rigGrid = create("div", null, "report-fields-grid");
+  const makeField = (id, labelText, el) => {
+    const wrap = create("div", null, "report-field");
+    const lbl = create("label", labelText);
+    lbl.htmlFor = id;
+    el.id = id;
+    wrap.append(lbl, el);
+    return wrap;
+  };
+
+  const cpuField = create("input");
+  cpuField.type = "text";
+  cpuField.name = "cpu";
+  cpuField.required = true;
+  cpuField.maxLength = 80;
+  cpuField.placeholder = "e.g. Intel Core i5-8265U";
+  cpuField.value = game.profile?.cpu || "";
+
+  const gpuField = create("input");
+  gpuField.type = "text";
+  gpuField.name = "gpu";
+  gpuField.required = true;
+  gpuField.maxLength = 80;
+  gpuField.placeholder = "e.g. Intel UHD Graphics 620";
+  gpuField.value = game.profile?.gpu || "";
+
+  const ramField = create("input");
+  ramField.type = "number";
+  ramField.name = "ramGb";
+  ramField.required = true;
+  ramField.min = "1";
+  ramField.max = "256";
+  ramField.step = "1";
+  ramField.value = String(game.profile?.ram || 8);
+
+  const channelField = create("select");
+  channelField.name = "ramChannel";
+  option(channelField, "unknown", "Not sure");
+  option(channelField, "dual", "Dual-channel (2 sticks)");
+  option(channelField, "single", "Single-channel (1 stick)");
+
+  const resField = create("select");
+  resField.name = "resolution";
+  option(resField, "720p", "720p");
+  option(resField, "900p", "900p");
+  option(resField, "1080p", "1080p");
+  option(resField, "other", "Other / Lower");
+
+  const presetField = create("select");
+  presetField.name = "preset";
+  option(presetField, "low", "Low settings");
+  option(presetField, "medium", "Medium settings");
+  option(presetField, "high", "High settings");
+  option(presetField, "custom", "Custom / Tweaked");
+
+  rigGrid.append(
+    makeField("report-cpu", "Processor (CPU)", cpuField),
+    makeField("report-gpu", "Graphics (GPU)", gpuField),
+    makeField("report-ram", "RAM (GB)", ramField),
+    makeField("report-channel", "RAM layout", channelField),
+    makeField("report-res", "Resolution", resField),
+    makeField("report-preset", "Settings", presetField),
+  );
+
+  const noteField = create("textarea");
+  noteField.name = "note";
+  noteField.rows = 2;
+  noteField.maxLength = 240;
+  noteField.placeholder = "Optional 1-line tip: FPS range, FSR/XeSS used, stutters, or crash fix (no links).";
+  const noteWrap = makeField("report-note", "Short note (optional)", noteField);
+
+  const honeypot = create("input");
+  honeypot.type = "text";
+  honeypot.name = "website";
+  honeypot.tabIndex = -1;
+  honeypot.autocomplete = "off";
+  honeypot.className = "visually-hidden";
+  honeypot.setAttribute("aria-hidden", "true");
+
+  const submitRow = create("div", null, "report-submit-row");
+  const submitBtn = create("button", "Submit report", "primary");
+  submitBtn.type = "submit";
+  const formStatus = create("p", "", "form-note");
+  formStatus.setAttribute("role", "status");
+  submitRow.append(submitBtn, formStatus);
+
+  form.append(outcomeGroup, rigGrid, noteWrap, honeypot, submitRow);
+  detailsForm.append(form);
+  section.append(detailsForm);
+
+  const selectedGpu = String(game.profile?.gpu || "").toLowerCase();
+
+  const renderData = (data) => {
+    summaryBar.replaceChildren();
+    listWrap.replaceChildren();
+    const total = data?.summary?.total || 0;
+    const gpuTotal = data?.gpuSummary?.total || 0;
+
+    if (heroReportSlot) {
+      heroReportSlot.replaceChildren();
+      if (gpuTotal > 0) {
+        const g = data.gpuSummary;
+        const parts = [];
+        if (g.playable) parts.push(`${g.playable} ran well`);
+        if (g.tweaks) parts.push(`${g.tweaks} with tweaks`);
+        if (g.unplayable) parts.push(`${g.unplayable} unplayable`);
+        heroReportSlot.append(
+          create("span", `Player reports (${g.gpu}): ${parts.join(" · ")}`, "player-reports-hero-pill")
+        );
+        heroReportSlot.hidden = false;
+      } else if (total > 0) {
+        const s = data.summary;
+        heroReportSlot.append(
+          create("span", `Player reports: ${s.playable + s.tweaks} playable · ${s.unplayable} unplayable`, "player-reports-hero-pill")
+        );
+        heroReportSlot.hidden = false;
+      } else {
+        heroReportSlot.hidden = true;
+      }
+    }
+
+    if (total > 0) {
+      const s = data.summary;
+      summaryBar.append(
+        create("span", `${s.playable} Runs well`, "report-stat playable"),
+        create("span", `${s.tweaks} Playable with tweaks`, "report-stat tweaks"),
+        create("span", `${s.unplayable} Unplayable`, "report-stat unplayable"),
+      );
+      for (const r of data.reports || []) {
+        const card = create("article", null, "player-report-card");
+        const meta = REPORT_OUTCOMES[r.outcome] || REPORT_OUTCOMES.tweaks;
+        const top = create("div", null, "player-report-top");
+        top.append(create("span", meta.label, `report-pill ${meta.cls}`));
+        if (selectedGpu && gpuMatches(selectedGpu, r.gpu)) {
+          top.append(create("span", "Matches your GPU", "community-match"));
+        }
+        const dateLabel = formatReportDate(r.createdAt);
+        if (dateLabel) top.append(create("span", dateLabel, "player-report-date"));
+        card.append(top);
+        const chan = RAM_CHANNEL_LABELS[r.ramChannel];
+        const rigParts = [r.cpu, r.gpu, `${r.ramGb} GB RAM${chan ? ` (${chan})` : ""}`];
+        const settingParts = [r.resolution, `${r.preset} settings`];
+        card.append(
+          create("p", rigParts.join(" · "), "player-report-rig"),
+          create("p", settingParts.join(" · "), "player-report-settings"),
+        );
+        if (r.note) card.append(create("p", r.note, "player-report-note"));
+        listWrap.append(card);
+      }
+    } else {
+      listWrap.append(create("p", "No player reports yet for this game. Be the first to share how it ran on your setup.", "form-note"));
+    }
+
+    if (data && data.writable === false) {
+      submitBtn.disabled = true;
+      formStatus.textContent = "Community report submissions are being connected and will go live shortly.";
+    }
+  };
+
+  const fetchReports = async () => {
+    try {
+      const qs = new URLSearchParams({ appid: String(game.appid) });
+      if (game.profile?.gpu) qs.set("gpu", game.profile.gpu);
+      const res = await fetch(`/api/reports?${qs}`);
+      if (!res.ok) throw new Error("fetch failed");
+      const data = await res.json();
+      renderData(data);
+    } catch {
+      listWrap.replaceChildren(create("p", "Player reports could not be loaded right now.", "form-note"));
+    }
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const chosen = form.querySelector('input[name="outcome"]:checked')?.value;
+    if (!chosen) {
+      formStatus.textContent = "Please choose how the game ran first.";
+      return;
+    }
+    submitBtn.disabled = true;
+    formStatus.textContent = "Saving your report...";
+    try {
+      const res = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          appid: game.appid,
+          cpu: cpuField.value.trim(),
+          gpu: gpuField.value.trim(),
+          ramGb: Number(ramField.value),
+          ramChannel: channelField.value,
+          outcome: chosen,
+          resolution: resField.value,
+          preset: presetField.value,
+          note: noteField.value.trim(),
+          website: honeypot.value,
+        }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        formStatus.textContent = payload.error || "Could not save report. Please check your entries.";
+        submitBtn.disabled = false;
+        return;
+      }
+      trackEvent("community_report_submitted", { appid: game.appid, outcome: chosen, gpu: gpuField.value.trim() });
+      noteField.value = "";
+      formStatus.textContent = "Thanks! Your test report is live above.";
+      await fetchReports();
+      submitBtn.disabled = false;
+    } catch {
+      formStatus.textContent = "Network error while saving your report. Please try again.";
+      submitBtn.disabled = false;
+    }
+  });
+
+  fetchReports();
+  return section;
 }
 
 async function loadGame() {

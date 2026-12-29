@@ -586,3 +586,218 @@ dialog::backdrop { background: var(--shade); }
 .community-more[open] > summary {
   margin-bottom: 9px;
 }
+
+.video-verdict-callout {
+  margin: 8px 0 6px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.video-verdict-callout.playable {
+  background: rgba(184, 229, 192, 0.1);
+  border: 1px solid rgba(184, 229, 192, 0.42);
+  color: #b8e5c0;
+}
+.video-verdict-callout.failed {
+  background: rgba(255, 176, 189, 0.1);
+  border: 1px solid rgba(255, 176, 189, 0.42);
+  color: #ffb0bd;
+}
+.video-verdict-meta {
+  color: var(--muted, #c9b9cc);
+  font-size: 12.5px;
+}
+.video-verdict-link {
+  color: var(--accent, #ff9c89);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.player-reports-hero {
+  margin: 6px 0 4px;
+}
+.player-reports-hero-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b8dffa;
+  background: rgba(184, 223, 250, 0.1);
+  border: 1px solid rgba(184, 223, 250, 0.35);
+}
+
+.player-reports {
+  grid-column: 1 / -1;
+  background: var(--surface, #211b2a);
+  border: 1px solid var(--line, #44364c);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.player-reports-heading h2 {
+  margin: 0 0 4px;
+}
+.player-reports-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.report-stat,
+.report-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.report-stat.playable,
+.report-pill.playable {
+  color: #b8e5c0;
+  background: rgba(184, 229, 192, 0.12);
+  border: 1px solid rgba(184, 229, 192, 0.4);
+}
+.report-stat.tweaks,
+.report-pill.tweaks {
+  color: #f5ca99;
+  background: rgba(245, 202, 153, 0.12);
+  border: 1px solid rgba(245, 202, 153, 0.4);
+}
+.report-stat.unplayable,
+.report-pill.unplayable {
+  color: #ffb0bd;
+  background: rgba(255, 176, 189, 0.12);
+  border: 1px solid rgba(255, 176, 189, 0.4);
+}
+.player-reports-list {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+.player-report-card {
+  background: var(--field, #1b1623);
+  border: 1px solid var(--line, #44364c);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.player-report-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.player-report-date {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted, #c9b9cc);
+}
+.player-report-rig {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text, #fbf1f1);
+}
+.player-report-settings {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted, #c9b9cc);
+}
+.player-report-note {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text, #fbf1f1);
+}
+
+.player-report-disclosure {
+  border-top: 1px solid var(--line, #44364c);
+  padding-top: 14px;
+}
+.player-report-disclosure > summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--raised, #302638);
+  border: 1px solid var(--field-line, #8b7795);
+  color: var(--text, #fbf1f1);
+  font-size: 14px;
+  font-weight: 650;
+  list-style: none;
+}
+.player-report-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.player-report-form {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+.report-outcomes {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.report-outcomes legend {
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 8px;
+  color: var(--text, #fbf1f1);
+}
+.report-outcome-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.report-outcome-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--field, #1b1623);
+  border: 1px solid var(--field-line, #8b7795);
+  font-size: 13px;
+  cursor: pointer;
+}
+.report-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.report-field label {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted, #c9b9cc);
+}
+.report-field input,
+.report-field select,
+.report-field textarea {
+  background: var(--field, #1b1623);
+  color: var(--text, #fbf1f1);
+  border: 1px solid var(--field-line, #8b7795);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+}
+.report-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}

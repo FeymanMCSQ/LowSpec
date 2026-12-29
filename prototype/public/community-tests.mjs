@@ -32,11 +32,18 @@ export function gpuMatches(selectedGpu, runGpu) {
   if ((a === "nvidia gt 1030" && b === "nvidia gt 1030 gddr5") || (a === "nvidia gt 1030 gddr5" && b === "nvidia gt 1030")) {
     return true;
   }
+  if ((a === "intel iris xe" || a === "intel iris xe graphics") && b.startsWith("intel iris xe")) {
+    return true;
+  }
   return false;
 }
 
-export function matchCommunityTestForGpu(appid, activeGpu) {
+export function matchCommunityTestsForGpu(appid, activeGpu) {
   const list = getCommunityTestsSync(appid);
-  if (!list.length || !activeGpu) return null;
-  return list.find((item) => gpuMatches(activeGpu, item.gpu)) || null;
+  if (!list.length || !activeGpu) return [];
+  return list.filter((item) => gpuMatches(activeGpu, item.gpu));
+}
+
+export function matchCommunityTestForGpu(appid, activeGpu) {
+  return matchCommunityTestsForGpu(appid, activeGpu)[0] || null;
 }

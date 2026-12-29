@@ -10,6 +10,7 @@ import { MODEL_VERSION } from "../prototype/performance/model.mjs";
 import { enrichPage, gameDetails, genreCollections, hasGameMetadata } from "./game-metadata.mjs";
 import { renderGamePageHtml } from "./game-seo.mjs";
 import { EXPORT_PAGE_SIZE, gameCsv, gameJson } from "./game-export.mjs";
+import { handleReportsRequest } from "./community-reports.mjs";
 
 const UNAVAILABLE = "Game recommendations are temporarily unavailable. Please try again shortly.";
 const OUTCOMES = new Set(["played", "performance_issues", "would_not_launch"]);
@@ -119,6 +120,7 @@ export default {
       return env.ASSETS.fetch(new Request(new URL("/game.html", url), request));
     }
     if (!isGameHtmlRoute && !pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (pathname === "/api/reports") return handleReportsRequest(request, env);
     const isWrite = pathname === "/api/analytics" || pathname === "/api/feedback";
     const isRead = isGameHtmlRoute || ["/api/options", "/api/games", "/api/game"].includes(pathname);
     if (!isRead && (!isWrite || env.READ_ONLY)) return json(request, 404, { error: "Page not found." });
