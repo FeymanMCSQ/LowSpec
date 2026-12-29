@@ -1,8 +1,9 @@
 import { checkHardware, decodeTier, withMeasurements } from "../../runtime/compatibility.mjs";
 import { discoveryProfile } from "../hardware.mjs";
+import { predictMlPlayability } from "./ml-engine.mjs";
 import { compareHardware, gpuCapabilities, HARDWARE_REFERENCE, hasGpuEstimate, modelComparator } from "./model.mjs";
 
-export const ASSESSMENT_VERSION = 3;
+export const ASSESSMENT_VERSION = 4;
 export const ASSESSED_TYPES = ["tested", "minimum", "likely", "borderline", "unknown", "estimated", "below"];
 const CLASSIFICATION = {
   minimum: "documented_minimum", likely: "strong_estimated", borderline: "worth_trying",
@@ -306,16 +307,58 @@ function assess(row, profile, compare, memo) {
     && hasEstimate && !graphics?.sharedMemoryAssumption
     && suitability.central >= 2.5 && effectiveLower >= 0.75
     && (!graphics || (graphics.ratio.central >= 3.0 && graphics.ratio.lower >= 1.5));
-  const status = hardFailure ? "below"
+  const ruleStatus = hardFailure ? "below"
     : sharedTradeoff ? "borderline"
     : checks.some((check) => check.state === "estimated_below") || (twoParts && hasEstimate && suitability.central < 0.75) ? "estimated"
     : !hasEstimate && !incomplete && twoParts ? "minimum"
     : twoParts && (!unresolved || clearHeadroomOverMinorClause) && (!hasEstimate || (suitability.central >= 1.2 && effectiveLower >= 0.65)) ? "likely"
     : (twoParts || partialLightweight || partialNamedGraphics) &&
       (!hasEstimate || suitability.central >= 0.85) ? "borderline" : "unknown";
+
+  // Hybrid ML Playability Engine v1:
+  // Preserves all deterministic hard crash gates (below), shared-memory risk,
+  // extra hardware conditions, missing specs, and unrecognised hardware while
+  // replacing conservative 1080p-minimum rejections and missing-GPU unknowns
+  // with calibrated 720p-Low / 1080p playability probabilities.
+  const ml = !hardFailure ? predictMlPlayability(requirements, profile, row.era, components) : null;
+  const mlEligible = Boolean(
+    ml && !hardFailure && !sharedTradeoff
+    && !requirements.extra_hardware_conditions
+    && ram.state === "meets"
+    && cpu.state !== "unknown"
+    && gpu.state !== "unknown"
+  );
+  let status = ruleStatus;
+  let mlUsed = false;
+  if (mlEligible && ruleStatus !== "minimum" && ruleStatus !== "likely") {
+    if (ml.hasParsedGpu) {
+      const cpuNotTight = cpu.state === "meets" || ml.cpuHeadroom >= 0.45;
+      const minBorderlineRatio = graphics?.sharedMemoryAssumption ? 0.40 : 0.28;
+      if (ml.probability >= 0.80 && ml.gpuRatio >= 0.50 && cpuNotTight) {
+        status = "likely";
+        mlUsed = true;
+      } else if (ruleStatus !== "borderline" && ml.probability >= 0.50 && ml.gpuRatio >= minBorderlineRatio) {
+        status = "borderline";
+        mlUsed = true;
+      }
+    } else if (ruleStatus === "unknown" && ml.hasDxOrVram) {
+      if (ml.probability >= 0.85) {
+        status = "likely";
+        mlUsed = true;
+      } else if (ml.probability >= 0.50) {
+        status = "borderline";
+        mlUsed = true;
+      } else {
+        status = "estimated";
+        mlUsed = true;
+      }
+    }
+  }
+  const mlEstimate = ml ? { ...ml, applied: mlUsed } : undefined;
   return grade(status, {
     status, score: null, evidence: hardFailure?.evidence ?? CLASSIFICATION[status], components, suitability,
     ...(sharedTradeoff ? { sharedGraphicsRisk: true } : {}),
+    ...(mlEstimate ? { mlEstimate } : {}),
     confidence: {
       level: !useful.length ? "unassessed" : incomplete ? "limited" : hasEstimate ? "estimated" : "documented",
       assessedComponents: useful.length, incompleteComponents: Math.min(3, incomplete),

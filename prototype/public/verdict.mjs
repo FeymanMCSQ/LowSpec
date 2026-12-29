@@ -268,6 +268,19 @@ export function compatibilityReason(game) {
   if (game.tier?.sharedGraphicsRisk) {
     return "Graphics compute looks sufficient, but shared memory may limit performance. Start at 720p Low and use dual-channel RAM if possible.";
   }
+  const ml = game.tier?.mlEstimate;
+  if (ml?.applied && Number.isFinite(ml.probability)) {
+    const pct = Math.round(ml.probability * 100);
+    if (game.type === "likely") {
+      if (ml.demandSource === "metadata_fallback") {
+        return `ML playability estimate: ${pct}% match for your setup (Steam does not name a specific graphics card for this game).`;
+      }
+      return `ML playability estimate: ${pct}% match based on your hardware headroom and real low-spec playability patterns. Performance still varies by settings.`;
+    }
+    if (game.type === "borderline") {
+      return `ML playability estimate: ${pct}% match. Graphics sits below Steam's 1080p minimum, so start at 720p Low (with upscaling if available).`;
+    }
+  }
   if (game.type === "borderline") {
     const parts = componentStatuses(game);
     const passed = parts.filter((part) => part.status === "meets");
