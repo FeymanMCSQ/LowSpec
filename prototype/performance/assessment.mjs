@@ -1,9 +1,9 @@
 import { checkHardware, decodeTier, withMeasurements } from "../../runtime/compatibility.mjs";
 import { discoveryProfile } from "../hardware.mjs";
-import { predictMlPlayability } from "./ml-engine.mjs";
+import { genreTierFromMask, predictMlPlayability } from "./ml-engine.mjs";
 import { compareHardware, gpuCapabilities, HARDWARE_REFERENCE, hasGpuEstimate, modelComparator } from "./model.mjs";
 
-export const ASSESSMENT_VERSION = 4;
+export const ASSESSMENT_VERSION = 5;
 export const ASSESSED_TYPES = ["tested", "minimum", "likely", "borderline", "unknown", "estimated", "below"];
 const CLASSIFICATION = {
   minimum: "documented_minimum", likely: "strong_estimated", borderline: "worth_trying",
@@ -315,12 +315,14 @@ function assess(row, profile, compare, memo) {
     : (twoParts || partialLightweight || partialNamedGraphics) &&
       (!hasEstimate || suitability.central >= 0.85) ? "borderline" : "unknown";
 
-  // Hybrid ML Playability Engine v1:
+  // Hybrid ML Playability Engine v2 (Arch-aware GPU/CPU + 45-tree GBDT demand +
+  // strictly monotonic multi-GPU classifier):
   // Preserves all deterministic hard crash gates (below), shared-memory risk,
   // extra hardware conditions, missing specs, and unrecognised hardware while
-  // replacing conservative 1080p-minimum rejections and missing-GPU unknowns
-  // with calibrated 720p-Low / 1080p playability probabilities.
-  const ml = !hardFailure ? predictMlPlayability(requirements, profile, row.era, components) : null;
+  // letting ML replace conservative legacy rule-engine bandaids across both
+  // named-GPU and missing-GPU Steam listings.
+  const genreTier = row.genreTier ?? genreTierFromMask(row.genre_mask ?? row.mask);
+  const ml = !hardFailure ? predictMlPlayability(requirements, profile, row.era, components, genreTier) : null;
   const mlEligible = Boolean(
     ml && !hardFailure && !sharedTradeoff
     && !requirements.extra_hardware_conditions
@@ -328,27 +330,36 @@ function assess(row, profile, compare, memo) {
     && cpu.state !== "unknown"
     && gpu.state !== "unknown"
   );
+  const legacyDxOnlyLimited = !ml?.hasParsedGpu
+    && gpuChecks.some((c) => c.evidence === "inferred_legacy_directx_runtime")
+    && !lowDedicatedMemory && !lowVideoMemory
+    && gpuChecks.every((c) => c.capabilityOnly)
+    && row.era >= 2;
+  const exactMinimumBorderlineCpu = gpu.evidence === "listed_model" && cpu.state === "borderline";
   let status = ruleStatus;
   let mlUsed = false;
-  if (mlEligible && ruleStatus !== "minimum" && ruleStatus !== "likely") {
+  if (mlEligible && ruleStatus !== "minimum" && !legacyDxOnlyLimited && !exactMinimumBorderlineCpu) {
     if (ml.hasParsedGpu) {
-      const cpuNotTight = cpu.state === "meets" || ml.cpuHeadroom >= 0.45;
-      const minBorderlineRatio = graphics?.sharedMemoryAssumption ? 0.40 : 0.28;
-      if (ml.probability >= 0.80 && ml.gpuRatio >= 0.50 && cpuNotTight) {
+      const minBorderlineRatio = graphics?.sharedMemoryAssumption ? 0.42 : 0.30;
+      if (ruleStatus !== "likely" && ml.probability >= 0.72 && ml.gpuRatio >= 0.50) {
         status = "likely";
         mlUsed = true;
-      } else if (ruleStatus !== "borderline" && ml.probability >= 0.50 && ml.gpuRatio >= minBorderlineRatio) {
+      } else if (ruleStatus !== "likely" && ruleStatus !== "borderline" && ml.probability >= 0.48 && ml.gpuRatio >= minBorderlineRatio) {
         status = "borderline";
+        mlUsed = true;
+      } else if (ruleStatus === "borderline" && ml.probability < 0.45 && ml.gpuRatio < minBorderlineRatio) {
+        // Demote over-optimistic legacy borderlines (e.g. Black Ops III / Rise of the Tomb Raider on HD 4000)
+        status = "estimated";
         mlUsed = true;
       }
-    } else if (ruleStatus === "unknown" && ml.hasDxOrVram) {
-      if (ml.probability >= 0.85) {
+    } else if (ml.hasDxOrVram || genreTier <= 1) {
+      if (ruleStatus !== "likely" && ml.probability >= 0.72) {
         status = "likely";
         mlUsed = true;
-      } else if (ml.probability >= 0.50) {
+      } else if (ruleStatus === "unknown" && ml.probability >= 0.45) {
         status = "borderline";
         mlUsed = true;
-      } else {
+      } else if (ruleStatus === "unknown") {
         status = "estimated";
         mlUsed = true;
       }

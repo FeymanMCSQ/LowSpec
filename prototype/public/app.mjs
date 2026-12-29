@@ -396,7 +396,7 @@ function showCollection(view) {
   for (const button of collectionButtons) {
     const name = button.dataset.collection;
     button.hidden = (name === "indie" && !options.genres.includes("Indie")) ||
-      (!active && (name === "best" || name === "borderline"));
+      (!active && (name === "best" || name === "actionable" || name === "borderline"));
     button.setAttribute("aria-pressed", String(name === collection));
   }
   for (const tile of $("genre-collections").querySelectorAll("button[data-genre]")) {
@@ -916,7 +916,7 @@ for (const button of collectionButtons) {
     openCollection({
       genre: collection === "indie" ? "Indie" : "",
       budget: collection === "free" ? "free" : "any",
-      view: collection === "borderline" || collection === "all" ? collection : undefined,
+      view: collection === "borderline" || collection === "all" || collection === "actionable" ? collection : undefined,
     });
   });
 }

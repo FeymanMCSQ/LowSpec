@@ -7,7 +7,7 @@ import { compatibilityReason } from "../prototype/public/verdict.mjs";
 const json = JSON.stringify;
 
 test("ML hardware scorer ranks GPUs and CPUs monotonically from low-spec iGPU to RTX 5090", () => {
-  assert.equal(ML_MODEL_VERSION, "lowspec-ml-1.0.0");
+  assert.equal(ML_MODEL_VERSION, "lowspec-ml-2.0.0");
   const gpuOrder = [
     ["intel hd graphics 4000", "intel core i5-3320m"],
     ["intel uhd graphics 620", "intel core i5-8265u"],
@@ -35,7 +35,7 @@ test("Hybrid ML engine rescues missing-GPU-model Steam games and surfaces transp
   const res = rtx5090(tf2);
   assert.equal(res.type, "likely");
   assert.equal(res.tier.mlEstimate.applied, true);
-  assert.equal(res.tier.mlEstimate.demandSource, "metadata_fallback");
+  assert.equal(res.tier.mlEstimate.demandSource, "gbdt_fallback");
   assert.ok(res.tier.mlEstimate.probability >= 0.9);
   assert.match(compatibilityReason(res), /ML playability estimate: \d+% match/);
 });

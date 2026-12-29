@@ -272,7 +272,7 @@ export function compatibilityReason(game) {
   if (ml?.applied && Number.isFinite(ml.probability)) {
     const pct = Math.round(ml.probability * 100);
     if (game.type === "likely") {
-      if (ml.demandSource === "metadata_fallback") {
+      if (ml.demandSource === "gbdt_fallback" || ml.demandSource === "metadata_fallback") {
         return `ML playability estimate: ${pct}% match for your setup (Steam does not name a specific graphics card for this game).`;
       }
       return `ML playability estimate: ${pct}% match based on your hardware headroom and real low-spec playability patterns. Performance still varies by settings.`;

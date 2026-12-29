@@ -1,7 +1,30 @@
-import model from "./ml-model.v1.json" with { type: "json" };
+import model from "./ml-model.v2.json" with { type: "json" };
 import { HARDWARE_REFERENCE } from "./model.mjs";
 
 export const ML_MODEL_VERSION = model.version;
+
+// Pre-indexed discovery_genre_members.mask bit constants (exact match with discovery_genre_cards)
+const ULTRA_LIGHT_MASK = 16384n | 32768n | 16777216n | 33554432n | 4194304n | 67108864n;
+const LIGHT_2D_MASK = 32n | 2048n | 4096n | 8192n | 65536n | 131072n | 2097152n | 8388608n
+  | 134217728n | 17179869184n | 68719476736n | 137438953472n | 549755813888n;
+const HEAVY_3D_MASK = 1048576n | 8589934592n | 262144n | 64n | 536870912n;
+
+// Equivalent SQLite 64-bit integer expression for zero-overhead genre-tier unpacking
+export const GENRE_TIER_SQL = `(CASE
+  WHEN (coalesce(gt_m.mask, 0) & ${HEAVY_3D_MASK.toString()}) <> 0 THEN 3
+  WHEN (coalesce(gt_m.mask, 0) & ${ULTRA_LIGHT_MASK.toString()}) <> 0 THEN 0
+  WHEN (coalesce(gt_m.mask, 0) & ${LIGHT_2D_MASK.toString()}) <> 0 THEN 1
+  ELSE 2
+END)`;
+
+export function genreTierFromMask(mask) {
+  if (mask == null) return 2;
+  const m = BigInt(mask);
+  if ((m & HEAVY_3D_MASK) !== 0n) return 3;
+  if ((m & ULTRA_LIGHT_MASK) !== 0n) return 0;
+  if ((m & LIGHT_2D_MASK) !== 0n) return 1;
+  return 2;
+}
 
 const gpuPowerCache = new Map();
 const cpuPowerCache = new Map();
@@ -13,6 +36,26 @@ function linearPredict(values, { w, mu, sd }) {
     if (v != null && Number.isFinite(v)) {
       sum += w[i + 1] * ((v - mu[i]) / sd[i]);
     }
+  }
+  return sum;
+}
+
+function evalGbdtRegressor(values, gbdt) {
+  const sentinel = gbdt.missingSentinel ?? -999;
+  const clean = new Array(values.length);
+  for (let i = 0; i < values.length; i++) {
+    const v = values[i];
+    clean[i] = (v != null && Number.isFinite(v)) ? v : sentinel;
+  }
+  let sum = gbdt.base;
+  const lr = gbdt.lr;
+  const trees = gbdt.trees;
+  for (let i = 0; i < trees.length; i++) {
+    let node = trees[i];
+    while (node.v === undefined) {
+      node = clean[node.f] <= node.t ? node.l : node.r;
+    }
+    sum += lr * node.v;
   }
   return sum;
 }
@@ -30,7 +73,9 @@ function extractGpuSpecVector(variant) {
   const vram = Number(variant.vramMiB ?? (variant.memory === "shared" ? 2048 : 4096));
   const shared = variant.memory === "shared" ? 1 : 0;
   const mobile = variant.mobile ? 1 : 0;
-  return [Math.log1p(fp32), Math.log1p(bw), Math.log2(Math.max(256, vram)), shared, mobile];
+  const archYear = Number(model.gpuArchYear[variant.architecture] ?? 2016);
+  const oldIgpu = (shared === 1 && archYear <= 2015) ? 1 : 0;
+  return [Math.log1p(fp32), Math.log1p(bw), Math.log2(Math.max(256, vram)), shared, mobile, archYear - 2016, oldIgpu];
 }
 
 export function gpuLogPower(gpuId, cpuId = null) {
@@ -61,15 +106,17 @@ export function cpuLogPower(cpuId) {
     cpuPowerCache.set(cpuId, null);
     return null;
   }
+  const archYear = Number(model.cpuArchYear[entry.architecture] ?? 2016);
+  const archAdj = 0.03 * (archYear - 2016);
   const st = entry.derived?.singleThread?.point;
   const mt = entry.derived?.multiThread?.point;
   let val;
   if (st > 0 && mt > 0) {
-    val = 0.55 * Math.log(st) + 0.45 * Math.log(mt);
+    val = 0.55 * Math.log(st) + 0.45 * Math.log(mt) + archAdj;
   } else {
     const cores = Number(entry.cores || 2);
     const mhz = Number(entry.maxMHz || entry.baseMHz || 2400);
-    val = Math.log(Math.max(1, (mhz / 1000) * (cores ** 0.45)));
+    val = Math.log(Math.max(1, (mhz / 1000) * (cores ** 0.45))) + archAdj;
   }
   cpuPowerCache.set(cpuId, val);
   return val;
@@ -148,6 +195,8 @@ function extractRequirementSummary(requirements, era) {
   }
 
   const ramGb = requirements.ram_mib > 0 ? requirements.ram_mib / 1024 : null;
+  const eraNum = Number(era || 0);
+  const year = eraNum === 1 ? 2010 : eraNum === 2 ? 2016 : eraNum === 3 ? 2022 : 2018;
   return {
     parsedGpuDemand,
     parsedCpuDemand,
@@ -160,7 +209,8 @@ function extractRequirementSummary(requirements, era) {
     logVram: reqVram != null ? Math.log2(Math.max(64, reqVram)) : null,
     dx: reqDx,
     shader: reqShader != null ? Math.min(6, Math.max(1, reqShader)) : null,
-    era: Number(era || 0),
+    era: eraNum,
+    year,
     logCores: reqCores != null ? Math.log2(Math.max(1, reqCores)) : null,
     logClock: reqClock != null ? Math.log(Math.max(500, reqClock)) : null,
     vramCond: requirements.gpu_vram_condition ? 1 : 0,
@@ -168,7 +218,7 @@ function extractRequirementSummary(requirements, era) {
   };
 }
 
-export function predictMlPlayability(requirements, profile, era = 0, components = null) {
+export function predictMlPlayability(requirements, profile, era = 0, components = null, genreTier = 2) {
   if (!requirements || !profile?.cpu || !profile?.gpus?.length) return null;
   const userGpuId = profile.gpus[0];
   const userCpuId = profile.cpu;
@@ -179,8 +229,8 @@ export function predictMlPlayability(requirements, profile, era = 0, components 
   const summary = extractRequirementSummary(requirements, era);
   if (!summary.hasGpuClause) return null;
 
-  // Prefer the exact winning non-failing branch selected by checkHardware() so a
-  // branch disqualified by VRAM/API constraints can never leak into the ML score.
+  // Prefer the exact non-failing branch selected by checkHardware() so a branch
+  // disqualified by VRAM or graphics API limits never leaks into the ML estimate.
   const evaluatedGpuModel = components?.gpu?.comparison?.required
     ?? (components?.gpu?.evidence === "listed_model" ? components.gpu.model : null);
   const evaluatedGpuDemand = evaluatedGpuModel ? gpuLogPower(evaluatedGpuModel, null) : null;
@@ -193,8 +243,13 @@ export function predictMlPlayability(requirements, profile, era = 0, components 
   const parsedCpuDemand = evaluatedCpuDemand ?? summary.parsedCpuDemand;
   const hasParsedCpu = parsedCpuDemand != null;
 
-  const fallbackDemand = linearPredict([
-    summary.era,
+  const gtier = Number.isFinite(genreTier) ? genreTier : 2;
+  const isUltraLight = gtier === 0 ? 1 : 0;
+  const isLight = gtier <= 1 ? 1 : 0;
+  const isHeavy = gtier >= 3 ? 1 : 0;
+
+  const fallbackDemand = hasParsedGpu ? null : evalGbdtRegressor([
+    summary.year,
     summary.logRam,
     summary.logVram,
     summary.dx,
@@ -202,34 +257,40 @@ export function predictMlPlayability(requirements, profile, era = 0, components 
     parsedCpuDemand,
     summary.logCores,
     summary.logClock,
+    gtier,
+    isUltraLight,
+    isLight,
+    isHeavy,
     summary.vramCond,
     summary.extraCond,
-  ], model.demandFallbackModel);
+  ], model.demandGbdt);
 
   const gameGpuDemand = hasParsedGpu ? parsedGpuDemand : fallbackDemand;
-  const gpuHeadroom = userGpu - gameGpuDemand;
-  const gpuRatio = Math.exp(gpuHeadroom);
+  const gpuHeadroomRaw = userGpu - gameGpuDemand;
+  const gpuHeadroom = Math.max(-3.5, Math.min(4.5, gpuHeadroomRaw));
+  const gpuRatio = Math.exp(gpuHeadroomRaw);
 
-  const eraCpuBase = summary.era <= 1 ? 1.7 : summary.era === 2 ? 2.3 : 3.0;
+  const eraCpuBase = summary.year <= 2012 ? 1.7 : summary.year <= 2018 ? 2.3 : 3.0;
   const gameCpuDemand = hasParsedCpu ? parsedCpuDemand : eraCpuBase;
-  const cpuHeadroom = Math.max(-3, Math.min(4, userCpu - gameCpuDemand));
+  const cpuHeadroom = Math.max(-3, Math.min(3, userCpu - gameCpuDemand));
 
   const userRamGb = profile.ramMiB > 0 ? profile.ramMiB / 1024 : 8;
   const userRamLog = Math.log2(Math.max(2, Math.min(256, userRamGb)));
   const reqRamLog = summary.logRam ?? 2;
-  const ramHeadroom = Math.max(-3, Math.min(4, userRamLog - reqRamLog));
+  const ramHeadroom = Math.max(-3, Math.min(3, userRamLog - reqRamLog));
 
   const gpuEntry = HARDWARE_REFERENCE.gpu[userGpuId];
   const isShared = (gpuEntry?.hostOnly || gpuEntry?.variants?.[0]?.memory === "shared") ? 1 : 0;
-  const eraNorm = summary.era > 0 ? summary.era : 2;
 
   const logit = linearPredict([
     gpuHeadroom,
     cpuHeadroom,
     ramHeadroom,
-    eraNorm,
+    isUltraLight,
+    isLight,
+    summary.year,
+    isHeavy,
     isShared,
-    hasParsedGpu ? 1 : 0,
   ], model.playabilityModel);
   const probability = sigmoid(logit);
   const thresholds = model.playabilityModel.thresholds;
@@ -243,8 +304,9 @@ export function predictMlPlayability(requirements, profile, era = 0, components 
     gpuRatio: Math.round(gpuRatio * 1000) / 1000,
     gpuHeadroom: Math.round(gpuHeadroom * 1000) / 1000,
     cpuHeadroom: Math.round(cpuHeadroom * 1000) / 1000,
+    genreTier: gtier,
     hasParsedGpu,
     hasDxOrVram: summary.hasDxOrVram,
-    demandSource: hasParsedGpu ? "parsed_specs" : "metadata_fallback",
+    demandSource: hasParsedGpu ? "parsed_specs" : "gbdt_fallback",
   };
 }

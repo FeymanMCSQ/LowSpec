@@ -1,4 +1,5 @@
 import { ASSESSED_TYPES, assessmentFor } from "../prototype/performance/assessment.mjs";
+import { GENRE_TIER_SQL } from "../prototype/performance/ml-engine.mjs";
 import { BUDGET, presentProfile } from "./catalogue.mjs";
 import preferences from "./preferences.json" with { type: "json" };
 
@@ -71,12 +72,16 @@ function ordering(config, hardware) {
   };
 }
 
-const selectPage = (genreBit, plan, { hasGenre, hasTitle, hasClassifications = false }) => `
+const selectPage = (genreBit, plan, { hasGenre, hasTitle, hasClassifications = false, hasIndexedGenres = false }) => {
+  const rankExpr = hasIndexedGenres
+    ? `((grades.packed >> (${GENRE_TIER_SQL} * 7)) & 127)`
+    : "((grades.packed >> 14) & 127)";
+  return `
 WITH input AS (
   SELECT ? AS cpu, ? AS gpu, ? AS ram_mib, ? AS genre, ? AS budget, ? AS cap,
     ? AS requested_view, ? AS requested_page, ? AS fallback, CAST(? AS INTEGER) AS page_size, ? AS title
 ), grades AS MATERIALIZED (
-  SELECT CAST(key AS INTEGER) + 1 AS group_id, CAST(value AS INTEGER) AS rank
+  SELECT CAST(key AS INTEGER) + 1 AS group_id, CAST(value AS INTEGER) AS packed
   FROM json_each(?)
 ), measured AS MATERIALIZED (
   SELECT m.appid, m.observation,
@@ -99,13 +104,14 @@ WITH input AS (
       WHEN 'unknown' THEN grade = 4 WHEN 'estimated' THEN grade = 5
       WHEN 'below' THEN grade = 6 ELSE 0 END AS matches_view
   FROM (
-    SELECT d.appid, d.position, grades.rank, m.observation, i.requested_view${plan.fields},
+    SELECT d.appid, d.position, ${rankExpr} AS rank, m.observation, i.requested_view${plan.fields},
       ${hasClassifications ? "coalesce(cc.exclude_from_recommendations, 0)" : "0"} AS excluded_non_game,
       ${hasTitle ? "CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END" : "1"} AS exact_match,
-      CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN 0 ELSE grades.rank / 10 END AS grade,
-      CASE WHEN m.observation IS NOT NULL AND grades.rank / 10 <> 6 THEN m.measured_actionable
-           ELSE grades.rank / 10 IN (1, 2) END AS actionable
+      CASE WHEN m.observation IS NOT NULL AND (${rankExpr}) / 10 <> 6 THEN 0 ELSE (${rankExpr}) / 10 END AS grade,
+      CASE WHEN m.observation IS NOT NULL AND (${rankExpr}) / 10 <> 6 THEN m.measured_actionable
+           ELSE (${rankExpr}) / 10 IN (1, 2) END AS actionable
     FROM grades JOIN discovery_titles d USING (group_id)
+    ${hasIndexedGenres ? "LEFT JOIN discovery_genre_members gt_m ON gt_m.appid = d.appid" : ""}
     ${plan.join}
     CROSS JOIN input i
     LEFT JOIN measured m ON m.appid = d.appid
@@ -140,13 +146,15 @@ WITH input AS (
   ORDER BY v.exact_match, ${plan.visibleOrder}
   LIMIT (SELECT page_size FROM nav) OFFSET (SELECT (page - 1) * page_size FROM nav)
 )
-SELECT n.*, t.*, v.observation, r.era
+SELECT n.*, t.*, v.observation, r.era${hasIndexedGenres ? ", gt_m.mask AS genre_mask" : ""}
 FROM nav n LEFT JOIN visible v ON 1=1
 LEFT JOIN titles t ON t.appid = v.appid
 LEFT JOIN discovery_titles d ON d.appid = v.appid
 LEFT JOIN requirement_groups r ON r.group_id = d.group_id
+${hasIndexedGenres ? "LEFT JOIN discovery_genre_members gt_m ON gt_m.appid = v.appid" : ""}
 ORDER BY v.exact_match, ${plan.order}
 `;
+};
 
 function rankCode({ type, tier }) {
   // Within a verdict, prefer usable evidence and a plausible central estimate.
@@ -156,6 +164,14 @@ function rankCode({ type, tier }) {
   const penalty = uncertain ? 9 : (band >= 1.25 ? 0 : band >= 1 ? 1 : 2)
     + tier.confidence.incompleteComponents * 2;
   return 10 * ASSESSED_TYPES.indexOf(type) + penalty;
+}
+
+function packedRankCode(row, assess) {
+  const r0 = rankCode(assess({ ...row, genreTier: 0 }));
+  const r1 = rankCode(assess({ ...row, genreTier: 1 }));
+  const r2 = rankCode(assess({ ...row, genreTier: 2 }));
+  const r3 = rankCode(assess({ ...row, genreTier: 3 }));
+  return r0 | (r1 << 7) | (r2 << 14) | (r3 << 21);
 }
 
 async function groupGrades(db, info, config, assess) {
@@ -169,7 +185,7 @@ async function groupGrades(db, info, config, assess) {
         WHERE instr(search_name, ?) > 0 OR CAST(appid AS TEXT) = ?
       )
     `).bind(title, title).all();
-    return JSON.stringify(Object.fromEntries(results.map((row) => [row.group_id - 1, rankCode(assess(row))])));
+    return JSON.stringify(Object.fromEntries(results.map((row) => [row.group_id - 1, packedRankCode(row, assess)])));
   }
   let cache = ranks.get(db);
   if (!cache) {
@@ -187,7 +203,7 @@ async function groupGrades(db, info, config, assess) {
   const result = Promise.resolve().then(() => db.prepare("SELECT * FROM requirement_groups ORDER BY group_id").all())
     .then(({ results }) => {
       const grades = [];
-      for (const row of results) grades[row.group_id - 1] = rankCode(assess(row));
+      for (const row of results) grades[row.group_id - 1] = packedRankCode(row, assess);
       return JSON.stringify(grades);
     });
   cache.set(key, result);
@@ -251,6 +267,7 @@ export async function searchCatalogue(db, info, config, genreBit, size = PAGE_SI
   const plan = ordering(config, true);
   const { results } = await db.prepare(selectPage(genreBit, plan, {
     hasGenre: Boolean(genre), hasTitle: Boolean(title), hasClassifications: features.classifications,
+    hasIndexedGenres: features.indexedGenres,
   })).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
     view, page, Number(browseFallback), size, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : []), ...plan.args).all();
   const summary = results[0];
