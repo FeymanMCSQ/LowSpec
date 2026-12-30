@@ -986,12 +986,12 @@ function renderTitleSuggestions(query, items) {
     li.dataset.index = String(idx);
     li.dataset.appid = String(item.appid);
     li.append(
-      create("span", "suggest-name", item.name),
-      create("span", "suggest-cta", "Check →"),
+      create("span", item.name, "suggest-name"),
+      create("span", "Check →", "suggest-cta"),
     );
     frag.append(li);
   });
-  const allLi = create("li", "suggest-all", `Search all results for “${query}”`);
+  const allLi = create("li", `Search all results for “${query}”`, "suggest-all");
   allLi.setAttribute("role", "option");
   allLi.setAttribute("aria-selected", "false");
   allLi.dataset.index = String(items.length);
