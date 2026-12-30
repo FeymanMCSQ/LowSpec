@@ -950,7 +950,84 @@ $("filters").addEventListener("keydown", (event) => {
   $("filters").open = false;
   $("filters").querySelector("summary").focus();
 });
+const suggestList = $("title-suggestions");
+let suggestTimer = null;
+let suggestController = null;
+let suggestItems = [];
+let suggestIndex = -1;
+
+function closeTitleSuggestions() {
+  clearTimeout(suggestTimer);
+  suggestController?.abort();
+  suggestItems = [];
+  suggestIndex = -1;
+  if (suggestList) {
+    suggestList.hidden = true;
+    suggestList.replaceChildren();
+  }
+  $("title-query")?.setAttribute("aria-expanded", "false");
+}
+
+function renderTitleSuggestions(query, items) {
+  if (!suggestList) return;
+  suggestItems = items;
+  suggestIndex = -1;
+  suggestList.replaceChildren();
+  if (!items.length) {
+    suggestList.hidden = true;
+    $("title-query")?.setAttribute("aria-expanded", "false");
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  items.forEach((item, idx) => {
+    const li = create("li", "", "");
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", "false");
+    li.dataset.index = String(idx);
+    li.dataset.appid = String(item.appid);
+    li.append(
+      create("span", "suggest-name", item.name),
+      create("span", "suggest-cta", "Check →"),
+    );
+    frag.append(li);
+  });
+  const allLi = create("li", "suggest-all", `Search all results for “${query}”`);
+  allLi.setAttribute("role", "option");
+  allLi.setAttribute("aria-selected", "false");
+  allLi.dataset.index = String(items.length);
+  allLi.dataset.searchAll = "1";
+  frag.append(allLi);
+  suggestList.append(frag);
+  suggestList.hidden = false;
+  $("title-query")?.setAttribute("aria-expanded", "true");
+}
+
+function highlightTitleSuggestion(nextIdx) {
+  if (!suggestList || suggestList.hidden) return;
+  const rows = [...suggestList.querySelectorAll("li")];
+  if (!rows.length) return;
+  suggestIndex = nextIdx < -1 ? rows.length - 1 : nextIdx >= rows.length ? -1 : nextIdx;
+  rows.forEach((li, i) => li.setAttribute("aria-selected", String(i === suggestIndex)));
+  if (suggestIndex >= 0) rows[suggestIndex].scrollIntoView({ block: "nearest" });
+}
+
+function pickTitleSuggestion(li) {
+  if (!li) return;
+  if (li.dataset.searchAll === "1") {
+    closeTitleSuggestions();
+    applyTitleSearch($("title-query").value.trim());
+    return;
+  }
+  const appid = li.dataset.appid;
+  closeTitleSuggestions();
+  if (appid) {
+    if (active) saveProfile(active, isSample);
+    window.location.href = `/game/${appid}`;
+  }
+}
+
 function applyTitleSearch(nextQuery) {
+  closeTitleSuggestions();
   const wasEmpty = !titleQuery;
   titleQuery = nextQuery;
   if (titleQuery) {
@@ -977,6 +1054,53 @@ $("title-search").addEventListener("submit", (event) => {
 });
 $("title-query").addEventListener("search", () => {
   if (!$("title-query").value.trim() && titleQuery) applyTitleSearch("");
+});
+$("title-query").addEventListener("input", () => {
+  const q = $("title-query").value.trim();
+  clearTimeout(suggestTimer);
+  suggestController?.abort();
+  if (!options?.completeCatalogue || q.length < 2) {
+    closeTitleSuggestions();
+    return;
+  }
+  suggestTimer = setTimeout(async () => {
+    const controller = new AbortController();
+    suggestController = controller;
+    try {
+      const res = await fetch(`/api/games?suggest=1&title=${encodeURIComponent(q)}`, { signal: controller.signal });
+      if (!res.ok || controller.signal.aborted) return;
+      const data = await res.json();
+      if (controller.signal.aborted || $("title-query").value.trim() !== q) return;
+      renderTitleSuggestions(q, Array.isArray(data.items) ? data.items : []);
+    } catch {
+      // Ignore aborted or transient autocomplete fetches.
+    }
+  }, 140);
+});
+$("title-query").addEventListener("keydown", (event) => {
+  if (!suggestList || suggestList.hidden) return;
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    highlightTitleSuggestion(suggestIndex + 1);
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    highlightTitleSuggestion(suggestIndex - 1);
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    closeTitleSuggestions();
+  } else if (event.key === "Enter" && suggestIndex >= 0) {
+    event.preventDefault();
+    pickTitleSuggestion(suggestList.querySelectorAll("li")[suggestIndex]);
+  }
+});
+suggestList?.addEventListener("mousedown", (event) => {
+  const li = event.target.closest("li");
+  if (!li) return;
+  event.preventDefault();
+  pickTitleSuggestion(li);
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#title-search")) closeTitleSuggestions();
 });
 $("sample").addEventListener("click", useSample);
 $("previous").addEventListener("click", () => search(result.page - 1, true));

@@ -232,8 +232,15 @@ select, .combobox > input, #page-number, .title-search input { appearance: none;
 .results-heading h2 { font-size: clamp(25px, 2.7vw, 37px); letter-spacing: -.02em; }
 .results-heading p { color: var(--muted); font-size: 13px; margin-block-start: 3px; }
 .discovery-tools, .title-search { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.title-search-box { position: relative; min-width: 0; flex: 1; }
 .title-search input { min-width: 0; width: clamp(180px, 21vw, 320px); padding: 6px 11px; }
 .title-search button { flex: none; width: 44px; padding: 0; }
+.title-suggestions { width: max(100%, min(340px, 85vw)); max-height: 290px; z-index: 20; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+.title-suggestions li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 6px; }
+.title-suggestions .suggest-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.title-suggestions .suggest-cta { flex: none; font-size: 11px; opacity: 0.72; }
+.title-suggestions .suggest-all { border-top: 1px solid var(--field-line); margin-top: 4px; padding-top: 9px; color: var(--muted); font-weight: 500; }
+.title-suggestions .suggest-all:hover, .title-suggestions .suggest-all[aria-selected="true"] { color: var(--on-accent); }
 .search-icon { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; }
 .search-icon::after { content: ""; position: absolute; width: 6px; height: 1.5px; background: currentColor; transform: rotate(45deg); inset-block-end: -2px; inset-inline-end: -5px; }
 .filter-menu { position: relative; }

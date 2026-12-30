@@ -28,7 +28,7 @@ const TITLE_ALIASES = new Map([
 
 export function normalizeTitleSearch(raw) {
   const lower = String(raw || "").trim().toLowerCase();
-  if (!lower) return { raw: "", compact: "", tokens: [] };
+  if (!lower) return { raw: "", spaced: "", compact: "", tokens: [] };
   const stripped = lower
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -39,36 +39,87 @@ export function normalizeTitleSearch(raw) {
     .trim();
   if (!stripped) {
     const fallback = lower.replace(/\s+/g, "");
-    return { raw: lower, compact: fallback, tokens: fallback ? [fallback] : [] };
+    return { raw: lower, spaced: fallback, compact: fallback, tokens: fallback ? [fallback] : [] };
   }
   const words = stripped.split(" ").map((w, i) => (i > 0 && ROMAN_WORDS.has(w) ? ROMAN_WORDS.get(w) : w));
-  return { raw: lower, compact: words.join(""), tokens: words };
+  return { raw: lower, spaced: words.join(" "), compact: words.join(""), tokens: words };
 }
 
 function normalizeTitleQuery(raw) {
   const base = normalizeTitleSearch(raw);
   if (!base.tokens.length) return base;
   const expanded = base.tokens.flatMap((w) => (TITLE_ALIASES.has(w) ? TITLE_ALIASES.get(w).split(" ") : [w]));
-  return { raw: base.raw, compact: expanded.join(""), tokens: expanded };
+  return { raw: base.raw, spaced: expanded.join(" "), compact: expanded.join(""), tokens: expanded };
 }
+
+// Bounded Optimal String Alignment (Damerau-Levenshtein) with fast early exit
+function boundedDamerau(a, b, maxDist) {
+  const al = a.length;
+  const bl = b.length;
+  if (Math.abs(al - bl) > maxDist) return maxDist + 1;
+  if (a === b) return 0;
+  if (al === 0) return bl;
+  if (bl === 0) return al;
+  let prev2 = new Int16Array(bl + 1);
+  let prev1 = new Int16Array(bl + 1);
+  let curr = new Int16Array(bl + 1);
+  for (let j = 0; j <= bl; j++) prev1[j] = j;
+  for (let i = 1; i <= al; i++) {
+    curr[0] = i;
+    let rowMin = i;
+    const ac = a.charCodeAt(i - 1);
+    for (let j = 1; j <= bl; j++) {
+      const cost = ac === b.charCodeAt(j - 1) ? 0 : 1;
+      let v = prev1[j] + 1;
+      const ins = curr[j - 1] + 1;
+      if (ins < v) v = ins;
+      const sub = prev1[j - 1] + cost;
+      if (sub < v) v = sub;
+      if (i > 1 && j > 1 && ac === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) {
+        const trans = prev2[j - 2] + 1;
+        if (trans < v) v = trans;
+      }
+      curr[j] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+    const tmp = prev2; prev2 = prev1; prev1 = curr; curr = tmp;
+  }
+  return prev1[bl];
+}
+
+const FUZZY_POPULAR_LIMIT = 25000;
 
 async function loadTitleIndex(db) {
   const cached = titleIndexes.get(db);
   if (cached) return cached;
   const promise = Promise.resolve()
-    .then(() => db.prepare("SELECT appid, group_id, search_name FROM discovery_titles").all())
+    .then(async () => {
+      const { indexedGenres } = await discoveryFeatures(db);
+      const sql = indexedGenres
+        ? `SELECT d.appid, d.group_id, d.search_name
+           FROM discovery_titles d
+           LEFT JOIN discovery_genre_members m ON m.appid = d.appid
+           ORDER BY coalesce(m.volume, 0) DESC, d.position`
+        : "SELECT appid, group_id, search_name FROM discovery_titles ORDER BY position";
+      return db.prepare(sql).all();
+    })
     .then(({ results }) => {
       const n = results.length;
       const appids = new Int32Array(n);
       const groupIds = new Int32Array(n);
       const keys = new Array(n);
+      const topCount = Math.min(n, FUZZY_POPULAR_LIMIT);
+      const spacedTop = new Array(topCount);
       for (let i = 0; i < n; i++) {
         const row = results[i];
         appids[i] = row.appid;
         groupIds[i] = row.group_id;
-        keys[i] = normalizeTitleSearch(row.search_name).compact;
+        const norm = normalizeTitleSearch(row.search_name);
+        keys[i] = norm.compact;
+        if (i < topCount) spacedTop[i] = norm.spaced;
       }
-      return { appids, groupIds, keys, cacheable: n >= 1000 };
+      return { appids, groupIds, keys, spacedTop, cacheable: n >= 1000 };
     });
   titleIndexes.set(db, promise);
   try {
@@ -81,14 +132,49 @@ async function loadTitleIndex(db) {
   }
 }
 
+function fuzzyMatchTokens(qTokens, qCompact, spaced, compact) {
+  if (qTokens.length === 1 && qCompact.length >= 6) {
+    const fullDist = boundedDamerau(qCompact, compact, 2);
+    if (fullDist <= 2) return fullDist;
+  }
+  const words = spaced.split(" ");
+  let totalEdits = 0;
+  for (let t = 0; t < qTokens.length; t++) {
+    const qt = qTokens[t];
+    const maxDist = qt.length <= 3 ? 0 : qt.length <= 6 ? 1 : 2;
+    let best = maxDist + 1;
+    for (let j = 0; j < words.length; j++) {
+      const w = words[j];
+      const d = boundedDamerau(qt, w, maxDist);
+      if (d < best) {
+        best = d;
+        if (best === 0) break;
+      }
+      // Also match compound single-token queries against adjacent word pairs (e.g., "spidreman" -> "spider" + "man")
+      if (j + 1 < words.length && qt.length >= 6) {
+        const pair = w + words[j + 1];
+        const dp = boundedDamerau(qt, pair, maxDist);
+        if (dp < best) {
+          best = dp;
+          if (best === 0) break;
+        }
+      }
+    }
+    if (best > maxDist) return -1;
+    totalEdits += best;
+  }
+  return totalEdits;
+}
+
 async function findTitleMatches(db, rawTitle) {
   const q = normalizeTitleQuery(rawTitle);
   const idx = await loadTitleIndex(db);
   const isId = /^\d+$/.test(q.raw);
   const targetId = isId ? Number(q.raw) : -1;
   const hits = {};
+  const ordered = [];
   const groupIds = new Set();
-  const { appids, groupIds: rowGroups, keys } = idx;
+  const { appids, groupIds: rowGroups, keys, spacedTop } = idx;
   const n = appids.length;
   const qCompact = q.compact;
   const qTokens = q.tokens;
@@ -113,10 +199,48 @@ async function findTitleMatches(db, rawTitle) {
     }
     if (rank >= 0) {
       hits[appid] = rank;
+      ordered.push({ appid, rank, pos: i });
       groupIds.add(rowGroups[i]);
     }
   }
-  return { hitsJson: JSON.stringify(hits), groupIds: [...groupIds] };
+  // Typo-tolerant fuzzy fallback over top popular games when normalized search returns 0 hits
+  if (ordered.length === 0 && !isId && qCompact.length >= 4 && qTokens.length > 0 && qTokens.length <= 6) {
+    const topN = spacedTop.length;
+    const fuzzyHits = [];
+    for (let i = 0; i < topN; i++) {
+      const spaced = spacedTop[i];
+      if (!spaced) continue;
+      const edits = fuzzyMatchTokens(qTokens, qCompact, spaced, keys[i]);
+      if (edits >= 0) {
+        fuzzyHits.push({ appid: appids[i], groupId: rowGroups[i], rank: 4 + edits, pos: i });
+        if (fuzzyHits.length >= 50) break;
+      }
+    }
+    for (const hit of fuzzyHits) {
+      hits[hit.appid] = hit.rank;
+      ordered.push({ appid: hit.appid, rank: hit.rank, pos: hit.pos });
+      groupIds.add(hit.groupId);
+    }
+  }
+  return { hitsJson: JSON.stringify(hits), groupIds: [...groupIds], ordered };
+}
+
+export async function suggestTitles(db, rawTitle, limit = 6) {
+  const query = String(rawTitle || "").trim();
+  if (query.length < 2) return [];
+  const { ordered } = await findTitleMatches(db, query);
+  if (!ordered.length) return [];
+  // Put exact matches first, then let popularity (review volume) rank prefix/substring hits
+  // so "spid" surfaces Marvel's Spider-Man Remastered above obscure 5-review titles.
+  const bucket = (r) => (r === 0 ? 0 : r <= 2 ? 1 : r === 3 ? 2 : r);
+  ordered.sort((a, b) => bucket(a.rank) - bucket(b.rank) || a.pos - b.pos);
+  const topIds = ordered.slice(0, limit).map((item) => item.appid);
+  const { results } = await db.prepare(`
+    SELECT appid, name FROM titles
+    WHERE appid IN (SELECT value FROM json_each(?))
+  `).bind(JSON.stringify(topIds)).all();
+  const byId = new Map(results.map((row) => [row.appid, row.name]));
+  return topIds.filter((id) => byId.has(id)).map((appid) => ({ appid, name: byId.get(appid) }));
 }
 
 export async function discoveryFeatures(db) {

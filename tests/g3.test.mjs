@@ -53,4 +53,19 @@ test("combined preferences and year filters preserve eligibility and stable page
     const res = await get(`title=${encodeURIComponent(q)}`);
     assert.ok(res.items.some(g => g.appid === expectedId), `Expected "${q}" to match AppID ${expectedId}`);
   }
+
+  // Typo-tolerant fuzzy fallback and live autocomplete suggestions
+  const fuzzyChecks = [
+    ["spidreman", 1817070],
+    ["batamn arkhm", 208650],
+    ["eldern ring", 1245620],
+    ["cyberpuk", 1091500],
+    ["witchre 3", 292030],
+  ];
+  for (const [q, expectedId] of fuzzyChecks) {
+    const res = await get(`title=${encodeURIComponent(q)}`);
+    assert.ok(res.items.some(g => g.appid === expectedId), `Expected fuzzy "${q}" to match AppID ${expectedId}`);
+    const sug = await worker.fetch(new Request(`https://test/api/games?suggest=1&title=${encodeURIComponent(q)}`), env).then(r => r.json());
+    assert.ok(sug.items.some(g => g.appid === expectedId), `Expected suggest "${q}" to include AppID ${expectedId}`);
+  }
 });

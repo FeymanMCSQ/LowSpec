@@ -4,7 +4,7 @@ import {
 } from "./catalogue.mjs";
 import { searchIndexed } from "./indexed-search.mjs";
 import preferences from "./preferences.json" with { type: "json" };
-import { browseCatalogue, discoveryFeatures, searchCatalogue } from "./full-discovery.mjs";
+import { browseCatalogue, discoveryFeatures, searchCatalogue, suggestTitles } from "./full-discovery.mjs";
 import { ASSESSMENT_VERSION } from "../prototype/performance/assessment.mjs";
 import { MODEL_VERSION } from "../prototype/performance/model.mjs";
 import { enrichPage, gameDetails, genreCollections, hasGameMetadata } from "./game-metadata.mjs";
@@ -180,6 +180,12 @@ export default {
         return game ? json(request, 200, game) : json(request, 404, { error: "Game not found in this catalogue." });
       }
       const { complete, indexedGenres } = await discoveryFeatures(env.DB);
+      if (url.searchParams.get("suggest") === "1") {
+        const q = (url.searchParams.get("title") || "").trim();
+        if (!complete || q.length < 2) return json(request, 200, { items: [] });
+        const items = await suggestTitles(env.DB, q, 6);
+        return json(request, 200, { items }, { "Cache-Control": "public, max-age=300" });
+      }
       if (browse && !complete) return json(request, 400, { error: "This catalogue requires a hardware setup." });
       const collections = indexedGenres ? await genreCollections(env.DB, info, indexedGenres) : [];
       info.genres.push(...collections.map(c => c.genre));

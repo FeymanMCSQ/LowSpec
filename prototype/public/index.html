@@ -121,7 +121,10 @@
           <div class="discovery-tools">
             <form id="title-search" class="title-search" role="search" hidden>
               <label for="title-query" class="visually-hidden">Check a game</label>
-              <input id="title-query" type="search" placeholder="Find a game by title" maxlength="100">
+              <div class="title-search-box">
+                <input id="title-query" type="search" placeholder="Find a game by title" maxlength="100" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="title-suggestions">
+                <ul id="title-suggestions" class="options title-suggestions" role="listbox" aria-label="Matching games" hidden></ul>
+              </div>
               <button class="secondary" type="submit" aria-label="Search"><span class="search-icon" aria-hidden="true"></span></button>
             </form>
             <details id="filters" class="filter-menu">
