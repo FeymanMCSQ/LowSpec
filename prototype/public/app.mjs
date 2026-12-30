@@ -950,13 +950,17 @@ $("filters").addEventListener("keydown", (event) => {
   $("filters").open = false;
   $("filters").querySelector("summary").focus();
 });
-$("title-search").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const nextQuery = $("title-query").value.trim();
+function applyTitleSearch(nextQuery) {
   const wasEmpty = !titleQuery;
   titleQuery = nextQuery;
   if (titleQuery) {
     if (wasEmpty && active) viewBeforeTitle = $("view").value;
+    $("genre").value = "";
+    $("budget").value = "any";
+    $("fromYear").value = "";
+    $("toYear").value = "";
+    $("ranking-error").hidden = true;
+    activeFilters = readFilters();
     $("view").value = "all";
   } else if (viewBeforeTitle && active) {
     $("view").value = viewBeforeTitle;
@@ -966,6 +970,13 @@ $("title-search").addEventListener("submit", (event) => {
   }
   syncTitleReturn();
   search();
+}
+$("title-search").addEventListener("submit", (event) => {
+  event.preventDefault();
+  applyTitleSearch($("title-query").value.trim());
+});
+$("title-query").addEventListener("search", () => {
+  if (!$("title-query").value.trim() && titleQuery) applyTitleSearch("");
 });
 $("sample").addEventListener("click", useSample);
 $("previous").addEventListener("click", () => search(result.page - 1, true));

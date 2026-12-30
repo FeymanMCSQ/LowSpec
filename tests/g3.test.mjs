@@ -35,4 +35,22 @@ test("combined preferences and year filters preserve eligibility and stable page
   const exact = await get("title=413150&sort=popular&prefer=CRPG");
   assert.equal(exact.items[0].appid, 413150);
   assert.equal((await get("title=413150&fromYear=2020")).total, 0);
+
+  // Normalized title search handles trademark symbols, curly apostrophes, hyphens, diacritics, Roman numerals, and aliases
+  const normalizedChecks = [
+    ["batman arkham", 208650],
+    ["marvel's spiderman", 1817070],
+    ["spiderman", 1817070],
+    ["god of war", 1593500],
+    ["god of war ragnarok", 2322010],
+    ["the sims 4", 1222670],
+    ["dark souls 3", 374320],
+    ["rainbow six siege", 359550],
+    ["gta 5", 271590],
+    ["rdr2", 1174180],
+  ];
+  for (const [q, expectedId] of normalizedChecks) {
+    const res = await get(`title=${encodeURIComponent(q)}`);
+    assert.ok(res.items.some(g => g.appid === expectedId), `Expected "${q}" to match AppID ${expectedId}`);
+  }
 });

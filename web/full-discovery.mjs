@@ -5,7 +5,119 @@ import preferences from "./preferences.json" with { type: "json" };
 
 const schemas = new WeakMap();
 const ranks = new WeakMap();
+const titleIndexes = new WeakMap();
 const PAGE_SIZE = 24;
+
+const ROMAN_WORDS = new Map([
+  ["ii", "2"], ["iii", "3"], ["iv", "4"], ["v", "5"],
+  ["vi", "6"], ["vii", "7"], ["viii", "8"], ["ix", "9"],
+]);
+const TITLE_ALIASES = new Map([
+  ["gta", "grand theft auto"],
+  ["rdr", "red dead redemption"],
+  ["rdr2", "red dead redemption 2"],
+  ["cs2", "counter strike 2"],
+  ["csgo", "counter strike"],
+  ["cod", "call of duty"],
+  ["gow", "god of war"],
+  ["re2", "resident evil 2"],
+  ["re4", "resident evil 4"],
+  ["bg3", "baldurs gate 3"],
+  ["civ", "civilization"],
+]);
+
+export function normalizeTitleSearch(raw) {
+  const lower = String(raw || "").trim().toLowerCase();
+  if (!lower) return { raw: "", compact: "", tokens: [] };
+  const stripped = lower
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[™®©]/g, "")
+    .replace(/([a-z]{3,})tm(?=(?:[:\s\-/]|$))/g, "$1")
+    .replace(/['’`]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  if (!stripped) {
+    const fallback = lower.replace(/\s+/g, "");
+    return { raw: lower, compact: fallback, tokens: fallback ? [fallback] : [] };
+  }
+  const words = stripped.split(" ").map((w, i) => (i > 0 && ROMAN_WORDS.has(w) ? ROMAN_WORDS.get(w) : w));
+  return { raw: lower, compact: words.join(""), tokens: words };
+}
+
+function normalizeTitleQuery(raw) {
+  const base = normalizeTitleSearch(raw);
+  if (!base.tokens.length) return base;
+  const expanded = base.tokens.flatMap((w) => (TITLE_ALIASES.has(w) ? TITLE_ALIASES.get(w).split(" ") : [w]));
+  return { raw: base.raw, compact: expanded.join(""), tokens: expanded };
+}
+
+async function loadTitleIndex(db) {
+  const cached = titleIndexes.get(db);
+  if (cached) return cached;
+  const promise = Promise.resolve()
+    .then(() => db.prepare("SELECT appid, group_id, search_name FROM discovery_titles").all())
+    .then(({ results }) => {
+      const n = results.length;
+      const appids = new Int32Array(n);
+      const groupIds = new Int32Array(n);
+      const keys = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const row = results[i];
+        appids[i] = row.appid;
+        groupIds[i] = row.group_id;
+        keys[i] = normalizeTitleSearch(row.search_name).compact;
+      }
+      return { appids, groupIds, keys, cacheable: n >= 1000 };
+    });
+  titleIndexes.set(db, promise);
+  try {
+    const built = await promise;
+    if (!built.cacheable) titleIndexes.delete(db);
+    return built;
+  } catch (error) {
+    titleIndexes.delete(db);
+    throw error;
+  }
+}
+
+async function findTitleMatches(db, rawTitle) {
+  const q = normalizeTitleQuery(rawTitle);
+  const idx = await loadTitleIndex(db);
+  const isId = /^\d+$/.test(q.raw);
+  const targetId = isId ? Number(q.raw) : -1;
+  const hits = {};
+  const groupIds = new Set();
+  const { appids, groupIds: rowGroups, keys } = idx;
+  const n = appids.length;
+  const qCompact = q.compact;
+  const qTokens = q.tokens;
+  const multiToken = qTokens.length > 1;
+  for (let i = 0; i < n; i++) {
+    const appid = appids[i];
+    let rank = -1;
+    if (isId && appid === targetId) {
+      rank = 0;
+    } else if (qCompact) {
+      const key = keys[i];
+      if (key === qCompact) rank = 0;
+      else if (key.startsWith(qCompact)) rank = 1;
+      else if (key.includes(qCompact)) rank = 2;
+      else if (multiToken) {
+        let all = true;
+        for (let t = 0; t < qTokens.length; t++) {
+          if (!key.includes(qTokens[t])) { all = false; break; }
+        }
+        if (all) rank = 3;
+      }
+    }
+    if (rank >= 0) {
+      hits[appid] = rank;
+      groupIds.add(rowGroups[i]);
+    }
+  }
+  return { hitsJson: JSON.stringify(hits), groupIds: [...groupIds] };
+}
 
 export async function discoveryFeatures(db) {
   const cached = schemas.get(db);
@@ -83,7 +195,10 @@ WITH input AS (
 ), grades AS MATERIALIZED (
   SELECT CAST(key AS INTEGER) + 1 AS group_id, CAST(value AS INTEGER) AS packed
   FROM json_each(?)
-), measured AS MATERIALIZED (
+)${hasTitle ? `, title_hits AS MATERIALIZED (
+  SELECT CAST(key AS INTEGER) AS appid, CAST(value AS INTEGER) AS match_rank
+  FROM json_each(?)
+)` : ""}, measured AS MATERIALIZED (
   SELECT m.appid, m.observation,
     coalesce(json_array_length(m.observation, '$.runs'), 0) > 0 AND NOT EXISTS (
       SELECT 1 FROM json_each(m.observation, '$.runs')
@@ -106,11 +221,11 @@ WITH input AS (
   FROM (
     SELECT d.appid, d.position, ${rankExpr} AS rank, m.observation, i.requested_view${plan.fields},
       ${hasClassifications ? "coalesce(cc.exclude_from_recommendations, 0)" : "0"} AS excluded_non_game,
-      ${hasTitle ? "CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END" : "1"} AS exact_match,
+      ${hasTitle ? "th.match_rank" : "1"} AS exact_match,
       CASE WHEN m.observation IS NOT NULL AND (${rankExpr}) / 10 <> 6 THEN 0 ELSE (${rankExpr}) / 10 END AS grade,
       CASE WHEN m.observation IS NOT NULL AND (${rankExpr}) / 10 <> 6 THEN m.measured_actionable
            ELSE (${rankExpr}) / 10 IN (1, 2) END AS actionable
-    FROM grades JOIN discovery_titles d USING (group_id)
+    FROM ${hasTitle ? "title_hits th JOIN discovery_titles d ON d.appid = th.appid JOIN grades USING (group_id)" : "grades JOIN discovery_titles d USING (group_id)"}
     ${hasIndexedGenres ? "LEFT JOIN discovery_genre_members gt_m ON gt_m.appid = d.appid" : ""}
     ${plan.join}
     CROSS JOIN input i
@@ -118,7 +233,6 @@ WITH input AS (
     ${hasClassifications ? "LEFT JOIN catalogue_classifications cc ON cc.appid = d.appid" : ""}
     WHERE ${genrePredicate(genreBit, hasGenre)} ${plan.dates}
       AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
-      ${hasTitle ? "AND (instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)" : ""}
   ) base
 ), totals AS (
   SELECT count(*) AS total, count(*) FILTER (WHERE actionable AND NOT excluded_non_game) AS actionable,
@@ -174,17 +288,14 @@ function packedRankCode(row, assess) {
   return r0 | (r1 << 7) | (r2 << 14) | (r3 << 21);
 }
 
-async function groupGrades(db, info, config, assess) {
+async function groupGrades(db, info, config, assess, matchedGroupIds = null) {
   if (config.title) {
-    const title = config.title.toLowerCase();
+    if (!matchedGroupIds?.length) return "{}";
     // Exact-title checks should not need a full-profile assessment first.
     const { results } = await db.prepare(`
       SELECT g.* FROM requirement_groups g
-      WHERE g.group_id IN (
-        SELECT DISTINCT group_id FROM discovery_titles
-        WHERE instr(search_name, ?) > 0 OR CAST(appid AS TEXT) = ?
-      )
-    `).bind(title, title).all();
+      WHERE g.group_id IN (SELECT value FROM json_each(?))
+    `).bind(JSON.stringify(matchedGroupIds)).all();
     return JSON.stringify(Object.fromEntries(results.map((row) => [row.group_id - 1, packedRankCode(row, assess)])));
   }
   let cache = ranks.get(db);
@@ -230,15 +341,19 @@ export function presentAssessment(row, info, assess) {
 export async function browseCatalogue(db, config, genreBit, size = PAGE_SIZE) {
   const { genre, budget, title, page } = config;
   const plan = ordering(config, false);
+  const titleMatch = title ? await findTitleMatches(db, title) : null;
   const { results } = await db.prepare(`
-    WITH input AS (SELECT ? AS genre, ? AS budget, ? AS cap, ? AS title, ? AS requested_page, CAST(? AS INTEGER) AS page_size),
+    WITH input AS (SELECT ? AS genre, ? AS budget, ? AS cap, ? AS title, ? AS requested_page, CAST(? AS INTEGER) AS page_size)${title ? `,
+    title_hits AS MATERIALIZED (
+      SELECT CAST(key AS INTEGER) AS appid, CAST(value AS INTEGER) AS match_rank
+      FROM json_each(?)
+    )` : ""},
     candidates AS MATERIALIZED (
       SELECT d.appid, d.position${plan.fields},
-        ${title ? "CASE WHEN d.search_name = i.title OR CAST(d.appid AS TEXT) = i.title THEN 0 ELSE 1 END" : "1"} AS exact_match
-      FROM discovery_titles d ${plan.join} CROSS JOIN input i
+        ${title ? "th.match_rank" : "1"} AS exact_match
+      FROM ${title ? "title_hits th JOIN discovery_titles d ON d.appid = th.appid" : "discovery_titles d"} ${plan.join} CROSS JOIN input i
       WHERE ${genrePredicate(genreBit, Boolean(genre))} ${plan.dates}
         AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
-        ${title ? "AND (instr(d.search_name, i.title) > 0 OR CAST(d.appid AS TEXT) = i.title)" : ""}
     ), totals AS (
       SELECT c.total, (c.total + i.page_size - 1) / i.page_size AS pages, i.requested_page, i.page_size
       FROM (SELECT count(*) AS total FROM candidates) c CROSS JOIN input i
@@ -251,7 +366,7 @@ export async function browseCatalogue(db, config, genreBit, size = PAGE_SIZE) {
     SELECT nav.*, t.appid, t.name, t.genres, t.price_cents
     FROM nav LEFT JOIN visible ON 1=1 LEFT JOIN titles t ON t.appid = visible.appid
     ORDER BY visible.exact_match, visible.priority DESC, visible.position, visible.appid
-  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, size, ...(genreBit ? [genreBit] : []), ...plan.args).all();
+  `).bind(genre, budget, BUDGET.get(budget), title.toLowerCase(), page, size, ...(title ? [titleMatch.hitsJson] : []), ...(genreBit ? [genreBit] : []), ...plan.args).all();
   const summary = results[0];
   return {
     total: summary.total, shown: summary.total, page: summary.page, pages: summary.pages, pageSize: size,
@@ -262,14 +377,19 @@ export async function browseCatalogue(db, config, genreBit, size = PAGE_SIZE) {
 
 export async function searchCatalogue(db, info, config, genreBit, size = PAGE_SIZE) {
   const assess = assessmentFor(config);
-  const [grades, features] = await Promise.all([groupGrades(db, info, config, assess), discoveryFeatures(db)]);
   const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
+  const titleMatch = title ? await findTitleMatches(db, title) : null;
+  const [grades, features] = await Promise.all([
+    groupGrades(db, info, config, assess, titleMatch?.groupIds ?? null),
+    discoveryFeatures(db),
+  ]);
   const plan = ordering(config, true);
   const { results } = await db.prepare(selectPage(genreBit, plan, {
     hasGenre: Boolean(genre), hasTitle: Boolean(title), hasClassifications: features.classifications,
     hasIndexedGenres: features.indexedGenres,
   })).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
-    view, page, Number(browseFallback), size, title.toLowerCase(), grades, ...(genreBit ? [genreBit] : []), ...plan.args).all();
+    view, page, Number(browseFallback), size, title.toLowerCase(), grades,
+    ...(title ? [titleMatch.hitsJson] : []), ...(genreBit ? [genreBit] : []), ...plan.args).all();
   const summary = results[0];
   return {
     counts: Object.fromEntries(ASSESSED_TYPES.map((type) => [type, summary[type]])),
