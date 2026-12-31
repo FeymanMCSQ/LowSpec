@@ -784,6 +784,16 @@ function setRamValue(select, ram) {
   select.value = String(ram);
 }
 
+function readFormHardware() {
+  const cpu = selector.cpu?.value() ?? $("cpu").value.trim();
+  const gpu = selector.gpu?.value()
+    ?? hostGraphics($("gpu").value, options?.cpus?.find(({ id }) => id === cpu))
+    ?? $("gpu").value.trim();
+  const ram = Number($("ram").value);
+  if (!cpu || !gpu || !Number.isInteger(ram) || ram < 1 || ram > 1024) return null;
+  return { cpu, gpu, ram, modernDirectX: $("directx").checked };
+}
+
 function applyQuickPreset(cpu, gpu, ram) {
   if (!options) return;
   const cpuMatch = findReportedModel(cpu, options.cpus);
@@ -1269,7 +1279,10 @@ async function initialize() {
       $("directx").checked = true;
       active = readFormHardware();
       if (active) {
-        saveProfile(active, readProfile()?.dxdiag);
+        isSample = false;
+        saveProfile(active, isSample);
+        setRanking();
+        activeFilters = readFilters();
         $("view").value = "actionable";
         history.replaceState(null, "", location.pathname);
         trackEvent("specs_submitted", { cpu: active.cpu, gpu: active.gpu, ram_gb: active.ram, input_method: presetFrom });

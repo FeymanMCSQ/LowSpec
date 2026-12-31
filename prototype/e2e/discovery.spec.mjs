@@ -293,3 +293,14 @@ test("non-recommended compatibility views use mode-specific headings and never s
   await expect(page.locator("#results-title")).toHaveText("Below stated minimum");
   await expect(page.locator("#results-title")).not.toHaveText("Game recommendations");
 });
+
+test("shared hardware URL preset links load specs and results without crashing", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  await page.goto("/?cpu=intel%20core%20i5-8250u&gpu=intel%20uhd%20graphics%20620&ram=16&from=qa-uhd620");
+  await expect(page.getByRole("combobox", { name: "Processor" })).toHaveValue("Intel Core i5-8250U");
+  await expect(page.getByRole("combobox", { name: "Graphics card" })).toHaveValue("Intel UHD Graphics 620");
+  await expect(page.getByLabel("System memory")).toHaveValue("16");
+  await expect(page.getByRole("heading", { name: "Paper Harbor" })).toBeVisible();
+  expect(pageErrors).toEqual([]);
+});
