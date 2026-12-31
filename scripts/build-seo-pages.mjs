@@ -94,8 +94,8 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/intel-iris-xe",
     shortLabel: "Intel Iris Xe",
-    title: "Best Steam Games for Intel Iris Xe Laptops (2026)",
-    metaDescription: "Discover Steam games that actually run on Intel Iris Xe (80 EU & 96 EU) laptops. Filter 154,000+ titles by real CPU, GPU, and RAM checks — free, no download.",
+    title: "Best Games for Intel Iris Xe (350+ Real Gameplay Tests)",
+    metaDescription: "350+ real Intel Iris Xe (80 EU & 96 EU) gameplay tests plus live compatibility filtering across 154,000+ Steam games. Check what your Iris Xe laptop runs with zero downloads.",
     h1: "Best Steam Games for Intel Iris Xe Laptops",
     tldr: "Intel Iris Xe (80 EU on Core i5, 96 EU on Core i7 11th–13th gen laptops) is roughly GT 1030 / MX350 class with dual-channel RAM. It comfortably plays thousands of Steam indies, esports games, and classic 3D hits at 720p–1080p Low.",
     summary: "Checked against a Core i5-1240P + Intel Iris Xe 80 EU + 16 GB RAM setup. If your laptop has a Core i7 (96 EU) or 8 GB RAM, open the live filter and swap your exact chip in two clicks.",
@@ -210,8 +210,8 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/amd-radeon-vega-8",
     shortLabel: "Radeon Vega 8",
-    title: "Best Steam Games for AMD Radeon Vega 8 Laptops (2026)",
-    metaDescription: "Explore playable Steam games for AMD Ryzen 5 / Ryzen 7 laptops with Radeon Vega 8 integrated graphics. Real compatibility checks across 154,000+ titles.",
+    title: "Best Games for AMD Radeon Vega 8 (Real Gameplay Tests + Filter)",
+    metaDescription: "See which Steam games run on AMD Ryzen 3, 5, and 7 Radeon Vega 8 laptops and APUs. Real gameplay video proof plus live CPU, GPU, and RAM filtering with zero downloads.",
     h1: "Best Steam Games for AMD Radeon Vega 8",
     tldr: "AMD Radeon Vega 8 (Ryzen 5 3500U / 4500U / 5500U and Ryzen 7 5800H laptops) is one of the strongest budget iGPUs, supporting DirectX 12, OpenGL 4.6, Vulkan 1.3, and AMD FSR upscaling.",
     summary: "Checked on an AMD Ryzen 7 5800H + Radeon Vega 8 + 8 GB RAM baseline. If your laptop has 16 GB RAM or a Ryzen 5 3500U / 5500U, open the live filter to customize your exact specs.",
@@ -458,8 +458,8 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/integrated-graphics",
     shortLabel: "Integrated Graphics",
-    title: "Best Steam Games for Integrated Graphics (No Graphics Card, 2026)",
-    metaDescription: "Find verified Steam games that run on laptops and desktops without a dedicated graphics card. Real shared-VRAM, OpenGL, and Vulkan checks across 154,152 titles.",
+    title: "Best PC Games for Integrated Graphics (No GPU Needed)",
+    metaDescription: "Filter 154,000+ Steam games that run smoothly without a dedicated graphics card. Real gameplay tests for Intel UHD, Iris Xe, HD 4000, and AMD Vega 8 with zero downloads.",
     h1: "Best Steam Games for Integrated Graphics (No Dedicated GPU)",
     tldr: "You do not need a dedicated graphics card to enjoy thousands of top-rated Steam games. LowSpec separates titles that strictly demand dedicated VRAM from games that run smoothly on Intel HD/UHD, Intel Iris Xe, Intel N100, and AMD Radeon Vega integrated graphics.",
     summary: "Checked against a typical no-GPU laptop baseline (Intel Core i5-8250U + Intel UHD Graphics 620 + 8 GB RAM). Pick your exact integrated chip in the table below or open the live filter to customize your CPU and RAM.",

@@ -808,7 +808,7 @@ function applyQuickPreset(cpu, gpu, ram) {
     cpu: active.cpu,
     gpu: active.gpu,
     ram_gb: active.ram,
-    source: "quick_preset",
+    input_method: "quick_preset",
   });
   search(1, true);
 }
@@ -855,7 +855,7 @@ $("profile-form").addEventListener("submit", (event) => {
     cpu: active?.cpu || "unknown",
     gpu: active?.gpu || "unknown",
     ram_gb: active?.ram || 0,
-    source: "form",
+    input_method: "form",
   });
   search(1, true);
 });
@@ -1272,7 +1272,7 @@ async function initialize() {
         saveProfile(active, readProfile()?.dxdiag);
         $("view").value = "actionable";
         history.replaceState(null, "", location.pathname);
-        trackEvent("specs_submitted", { cpu: active.cpu, gpu: active.gpu, ram_gb: active.ram, source: presetFrom });
+        trackEvent("specs_submitted", { cpu: active.cpu, gpu: active.gpu, ram_gb: active.ram, input_method: presetFrom });
         search(1, false);
       } else if (options.completeCatalogue) {
         search(1, false);
