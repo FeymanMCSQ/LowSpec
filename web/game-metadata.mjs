@@ -89,11 +89,15 @@ async function readGameMetadata(db, info, appid) {
 }
 
 export async function gameDetails(db, info, appid, config, readOnly) {
-  const { complete, publisherText, indexedGenres } = await discoveryFeatures(db);
+  const [{ complete, publisherText, indexedGenres }, gameMetadata] = await Promise.all([
+    discoveryFeatures(db),
+    hasGameMetadata(db, info),
+  ]);
   const era = complete ? ", (SELECT g.era FROM discovery_titles d JOIN requirement_groups g USING(group_id) WHERE d.appid=t.appid) AS era" : "";
   const genreMask = indexedGenres ? ", (SELECT gm.mask FROM discovery_genre_members gm WHERE gm.appid=t.appid) AS genre_mask" : "";
+  const cardTags = gameMetadata ? `, (SELECT c.tags FROM ${cardTable(info)} c WHERE c.appid=t.appid) AS card_tags` : "";
   const row = config ? await db.prepare(`
-    SELECT t.*, m.observation ${era} ${genreMask} FROM titles t
+    SELECT t.*, m.observation ${era} ${genreMask} ${cardTags} FROM titles t
     LEFT JOIN measurements m ON m.appid = t.appid AND m.cpu = ? AND m.gpu = ? AND m.ram_mib = ?
     WHERE t.appid = ?
   `).bind(config.cpu, config.gpu, config.ram * 1024, appid).first()
@@ -103,7 +107,6 @@ export async function gameDetails(db, info, appid, config, readOnly) {
     appid, name: row.name, genres: JSON.parse(row.genres), priceCents: row.price_cents,
     storeUrl: info.mode === "demo" ? null : `https://store.steampowered.com/app/${appid}/`,
   };
-  const gameMetadata = await hasGameMetadata(db, info);
   const details = gameMetadata ? await readGameMetadata(db, info, appid) : null;
   if (details && !details.description?.trim()) {
     const supplement = await descriptionSupplement(appid);

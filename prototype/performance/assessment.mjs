@@ -1,6 +1,6 @@
 import { checkHardware, decodeTier, withMeasurements } from "../../runtime/compatibility.mjs";
 import { discoveryProfile } from "../hardware.mjs";
-import { genreTierFromMask, predictMlPlayability } from "./ml-engine.mjs";
+import { genreTierFromMask, predictMlFromContext, prepareMlContext } from "./ml-engine.mjs";
 import { compareHardware, gpuCapabilities, HARDWARE_REFERENCE, hasGpuEstimate, modelComparator } from "./model.mjs";
 
 export const ASSESSMENT_VERSION = 5;
@@ -216,17 +216,51 @@ function graphicsMemory(requirement, adapter, capacity, profile, ramRequired) {
   });
 }
 
-function assess(row, profile, compare, memo) {
-  const requirements = decodeTier(row);
-  const grade = (type, tier) => ({ type, classification: CLASSIFICATION[type],
-    actionable: type === "minimum" || type === "likely", tier });
-  if (!requirements) return grade("unknown", {
-    status: "unknown", score: null, evidence: "no_requirements", components: null,
-    suitability: null, confidence: { level: "unassessed", assessedComponents: 0, incompleteComponents: 3 },
-  });
+function gradeAssessment(type, tier) {
+  return {
+    type,
+    classification: CLASSIFICATION[type],
+    actionable: type === "minimum" || type === "likely",
+    tier,
+  };
+}
+
+function parseCached(raw, cache) {
+  if (raw == null || raw === "") return null;
+  if (typeof raw !== "string") return raw;
+  if (cache.has(raw)) return cache.get(raw);
+  const parsed = JSON.parse(raw);
+  cache.set(raw, parsed);
+  return parsed;
+}
+
+function decodeTierCached(row, memo) {
+  if (row.source_id == null) return null;
+  if (row.cpu == null && row.gpu == null && row.ram_mib == null
+    && !row.gpu_vram_condition && !row.extra_hardware_conditions) return null;
+  return {
+    cpu: parseCached(row.cpu, memo.parsedCpu),
+    gpu: parseCached(row.gpu, memo.parsedGpu),
+    ram_mib: row.ram_mib ?? null,
+    gpu_vram_condition: Boolean(row.gpu_vram_condition),
+    extra_hardware_conditions: Boolean(row.extra_hardware_conditions),
+  };
+}
+
+function evaluateBase(row, profile, compare, memo, needMlEstimate = true) {
+  const requirements = decodeTierCached(row, memo);
+  if (!requirements) return {
+    early: gradeAssessment("unknown", {
+      status: "unknown", score: null, evidence: "no_requirements", components: null,
+      suitability: null, confidence: { level: "unassessed", assessedComponents: 0, incompleteComponents: 3 },
+    }),
+  };
+  const gpuKey = typeof row.gpu === "string" && row.gpu.includes("vram_mib")
+    ? `${row.gpu}|${row.ram_mib ?? ""}|${row.gpu_vram_condition ?? ""}`
+    : `${row.gpu ?? ""}|${row.gpu_vram_condition ?? ""}`;
   const components = checkHardware(requirements, profile, NO_RENDERING_BENCHMARKS, compare, {
-    cpuCache: memo.cpu, cpuKey: JSON.stringify([row.cpu, row.era]),
-    gpuCache: memo.gpu, gpuKey: JSON.stringify([row.gpu, row.ram_mib, row.gpu_vram_condition]),
+    cpuCache: memo.cpu, cpuKey: `${row.cpu ?? ""}|${row.era ?? ""}`,
+    gpuCache: memo.gpu, gpuKey,
     clock: (speed, cpu) => estimateClock(speed, cpu, row.era),
     family: (requirement, cpu) => estimateFamily(requirement, cpu, compare),
     memory: (requirement, adapter, capacity) => graphicsMemory(requirement, adapter, capacity, profile, requirements.ram_mib),
@@ -315,18 +349,54 @@ function assess(row, profile, compare, memo) {
     : (twoParts || partialLightweight || partialNamedGraphics) &&
       (!hasEstimate || suitability.central >= 0.85) ? "borderline" : "unknown";
 
-  // Hybrid ML Playability Engine v2 (Arch-aware GPU/CPU + 45-tree GBDT demand +
-  // strictly monotonic multi-GPU classifier):
-  // Preserves all deterministic hard crash gates (below), shared-memory risk,
-  // extra hardware conditions, missing specs, and unrecognised hardware while
-  // letting ML replace conservative legacy rule-engine bandaids across both
-  // named-GPU and missing-GPU Steam listings.
-  const genreTier = row.genreTier ?? genreTierFromMask(row.genre_mask ?? row.mask);
-  const ml = !hardFailure ? predictMlPlayability(requirements, profile, row.era, components, genreTier) : null;
+  const confidence = {
+    level: !useful.length ? "unassessed" : incomplete ? "limited" : hasEstimate ? "estimated" : "documented",
+    assessedComponents: useful.length, incompleteComponents: Math.min(3, incomplete),
+  };
+  const ramCouldQualify = ram.state === "meets"
+    || (ram.state === "unknown" && requirements.ram_mib == null && profile.ramMiB >= 16384);
+  const statusAlreadyFinal = Boolean(hardFailure) || sharedTradeoff
+    || Boolean(requirements.extra_hardware_conditions)
+    || ruleStatus === "minimum" || ruleStatus === "likely"
+    || !ramCouldQualify || gpu.state === "unknown";
+  const mlCtx = (!hardFailure && (needMlEstimate || !statusAlreadyFinal))
+    ? prepareMlContext(requirements, profile, row.era, components, typeof row.gpu === "string" ? row.gpu : null, typeof row.cpu === "string" ? row.cpu : null)
+    : null;
+  const legacyDxBase = gpuChecks.some((c) => c.evidence === "inferred_legacy_directx_runtime")
+    && !lowDedicatedMemory && !lowVideoMemory
+    && gpuChecks.every((c) => c.capabilityOnly)
+    && row.era >= 2;
+  const exactMinimumBorderlineCpu = gpu.evidence === "listed_model" && cpu.state === "borderline"
+    && (mlCtx?.cpuHeadroom ?? 0) < 0.25;
+  const tierInvariant = !mlCtx || statusAlreadyFinal || exactMinimumBorderlineCpu;
+
+  return {
+    requirements, components, cpu, gpu, ram, graphics, gpuChecks,
+    namedGraphics, lowVideoMemory, strongDedicatedMemory,
+    hardFailure, suitability, sharedTradeoff, ruleStatus, confidence,
+    mlCtx, legacyDxBase, tierInvariant,
+  };
+}
+
+function finalizeWithTier(base, profile, genreTier) {
+  if (base.early) return base.early;
+  const {
+    requirements, components, cpu, gpu, ram, graphics,
+    namedGraphics, lowVideoMemory, strongDedicatedMemory,
+    hardFailure, suitability, sharedTradeoff, ruleStatus, confidence,
+    mlCtx, legacyDxBase,
+  } = base;
+
+  const ml = mlCtx ? predictMlFromContext(mlCtx, genreTier) : null;
   const lightweightUnparsedCpu = cpu.state === "unknown"
     && ram.state === "meets" && ram.required_mib <= 4096
     && gpu.state === "meets" && !namedGraphics && (lowVideoMemory || strongDedicatedMemory)
     && ml && ml.gpuRatio >= 1.5;
+  const pure2dUnparsedCpu = genreTier === 0
+    && ram.state === "meets"
+    && cpu.state === "unknown"
+    && gpu.state !== "below" && gpu.state !== "estimated_below"
+    && ml && ml.probability >= 0.72;
   const missingRamHighHeadroom = ram.state === "unknown"
     && requirements.ram_mib == null
     && profile.ramMiB >= 16384
@@ -336,14 +406,10 @@ function assess(row, profile, compare, memo) {
     ml && !hardFailure && !sharedTradeoff
     && !requirements.extra_hardware_conditions
     && (ram.state === "meets" || missingRamHighHeadroom)
-    && (cpu.state !== "unknown" || lightweightUnparsedCpu)
+    && (cpu.state !== "unknown" || lightweightUnparsedCpu || pure2dUnparsedCpu)
     && gpu.state !== "unknown"
   );
-  const legacyDxOnlyLimited = !ml?.hasParsedGpu
-    && gpuChecks.some((c) => c.evidence === "inferred_legacy_directx_runtime")
-    && !lowDedicatedMemory && !lowVideoMemory
-    && gpuChecks.every((c) => c.capabilityOnly)
-    && row.era >= 2;
+  const legacyDxOnlyLimited = !ml?.hasParsedGpu && genreTier > 0 && legacyDxBase;
   const exactMinimumBorderlineCpu = gpu.evidence === "listed_model" && cpu.state === "borderline"
     && (ml?.cpuHeadroom ?? 0) < 0.25;
   let status = ruleStatus;
@@ -376,20 +442,24 @@ function assess(row, profile, compare, memo) {
     }
   }
   const mlEstimate = ml ? { ...ml, applied: mlUsed } : undefined;
-  return grade(status, {
+  return gradeAssessment(status, {
     status, score: null, evidence: hardFailure?.evidence ?? CLASSIFICATION[status], components, suitability,
     ...(sharedTradeoff ? { sharedGraphicsRisk: true } : {}),
     ...(mlEstimate ? { mlEstimate } : {}),
-    confidence: {
-      level: !useful.length ? "unassessed" : incomplete ? "limited" : hasEstimate ? "estimated" : "documented",
-      assessedComponents: useful.length, incompleteComponents: Math.min(3, incomplete),
-    },
+    confidence,
   });
 }
 
-export function assessmentFor(config) {
+function assess(row, profile, compare, memo) {
+  const base = evaluateBase(row, profile, compare, memo);
+  if (base.early) return base.early;
+  const genreTier = row.genreTier ?? genreTierFromMask(row.genre_mask ?? row.mask, row.card_tags ?? row.tags);
+  return finalizeWithTier(base, profile, genreTier);
+}
+
+function createAssessmentContext(config) {
   const profile = discoveryProfile(config, { extended: true });
-  const memo = { cpu: new Map(), gpu: new Map() };
+  const memo = { cpu: new Map(), gpu: new Map(), parsedCpu: new Map(), parsedGpu: new Map() };
   const compareKnown = modelComparator(profile, { extended: true });
   const compare = (kind, actual, required) => {
     if (kind === "cpu" && required === "intel core 2 duo e5200") {
@@ -398,9 +468,56 @@ export function assessmentFor(config) {
     }
     return compareKnown(kind, actual, required);
   };
+  return { profile, memo, compare };
+}
+
+export function assessmentFor(config) {
+  const { profile, memo, compare } = createAssessmentContext(config);
   return (row) => {
     const assessment = assess(row, profile, compare, memo);
     if (!row.observation) return assessment;
     return withMeasurements(assessment, JSON.parse(row.observation));
+  };
+}
+
+export function assessmentTiersFor(config) {
+  const { profile, memo, compare } = createAssessmentContext(config);
+  return (row) => {
+    const base = evaluateBase(row, profile, compare, memo, false);
+    if (base.early) return [base.early, base.early, base.early, base.early];
+    const ruleOnly = () => gradeAssessment(base.ruleStatus, {
+      status: base.ruleStatus, score: null,
+      evidence: base.hardFailure?.evidence ?? CLASSIFICATION[base.ruleStatus],
+      components: base.components, suitability: base.suitability,
+      ...(base.sharedTradeoff ? { sharedGraphicsRisk: true } : {}),
+      confidence: base.confidence,
+    });
+    if (base.tierInvariant) {
+      const single = ruleOnly();
+      return [single, single, single, single];
+    }
+    // When CPU is unknown and lightweightUnparsedCpu cannot hold, only tier 0 (pure2dUnparsedCpu) can ever use ML
+    const lightweightPossible = base.ram.state === "meets" && base.ram.required_mib <= 4096
+      && base.gpu.state === "meets" && !base.namedGraphics && (base.lowVideoMemory || base.strongDedicatedMemory);
+    if (base.cpu.state === "unknown" && !lightweightPossible) {
+      const rest = ruleOnly();
+      const canPure2d = base.ram.state === "meets" && base.gpu.state !== "below" && base.gpu.state !== "estimated_below";
+      const a0 = canPure2d ? finalizeWithTier(base, profile, 0) : rest;
+      return [a0, rest, rest, rest];
+    }
+    // When GPU model is parsed, playability is monotonic across tiers (0 >= 1 >= 2 >= 3):
+    // if tier 0 and tier 3 yield the same verdict type, tiers 1 and 2 are guaranteed identical.
+    if (base.mlCtx.hasParsedGpu) {
+      const a0 = finalizeWithTier(base, profile, 0);
+      const a3 = finalizeWithTier(base, profile, 3);
+      if (a0.type === a3.type) return [a0, a0, a0, a0];
+      return [a0, finalizeWithTier(base, profile, 1), finalizeWithTier(base, profile, 2), a3];
+    }
+    return [
+      finalizeWithTier(base, profile, 0),
+      finalizeWithTier(base, profile, 1),
+      finalizeWithTier(base, profile, 2),
+      finalizeWithTier(base, profile, 3),
+    ];
   };
 }

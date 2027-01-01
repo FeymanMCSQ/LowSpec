@@ -562,7 +562,7 @@ function render(data, returning) {
       : item.value === "best" ? data.actionable + data.counts.borderline
       : item.value === "actionable" ? data.actionable : data.counts[item.value] ?? 0;
     const label = complete ? ({
-      borderline: "Worth trying", minimum: "Strong match", likely: "Likely playable",
+      borderline: "Playable with tweaks", minimum: "Strong match", likely: "Likely playable",
       below: "Known incompatibility", unknown: "Uncertain or unassessed", all: "All games",
     }[item.value] ?? viewLabels.get(item.value)) : viewLabels.get(item.value);
     item.hidden = item.value === "estimated" && !complete;
@@ -587,7 +587,7 @@ function render(data, returning) {
   notice.textContent = noticeText;
   $("result-caption").textContent = !data.profile ? `${number.format(data.total)} ${data.total === 1 ? "game" : "games"}`
     : data.view === "best"
-    ? `${number.format(data.actionable)} recommended, ${number.format(data.counts.borderline)} ${complete ? "worth trying" : "near minimum"}`
+    ? `${number.format(data.actionable)} recommended, ${number.format(data.counts.borderline)} ${complete ? "playable with tweaks" : "near minimum"}`
     : data.view === "actionable"
       ? `${number.format(data.actionable)} recommended ${data.actionable === 1 ? "game" : "games"}.`
       : `${number.format(data.shown)} ${data.shown === 1 ? "game" : "games"} in this view.`;
@@ -617,7 +617,7 @@ function render(data, returning) {
     else if (filtered && !data.total) empty("No games match these filters", "Try another genre, release year, or budget.");
     else if (data.profile && data.total > 0) {
       const breakdown = [
-        data.counts.borderline && `${number.format(data.counts.borderline)} ${complete ? "worth trying" : "near minimum"}`,
+        data.counts.borderline && `${number.format(data.counts.borderline)} ${complete ? "playable with tweaks" : "near minimum"}`,
         data.counts.unknown && `${number.format(data.counts.unknown)} ${complete ? "uncertain or unassessed" : "unknown"}`,
         data.counts.estimated && `${number.format(data.counts.estimated)} below estimated requirements`,
         data.counts.below && `${number.format(data.counts.below)} ${complete ? "known incompatibilities" : "below minimum"}`,
@@ -628,7 +628,7 @@ function render(data, returning) {
         `${number.format(data.total)} ${data.total === 1 ? "game matches" : "games match"} these filters in other evidence${summary}. LowSpec keeps uncertain and incompatible titles out of recommendations unless you choose to view them.`,
       );
       if (data.view === "actionable" && data.counts.borderline > 0) {
-        $("show-borderline").textContent = `Show ${number.format(data.counts.borderline)} ${complete ? "Worth trying" : "Near minimum"}`;
+        $("show-borderline").textContent = `Show ${number.format(data.counts.borderline)} ${complete ? "Playable with tweaks" : "Near minimum"}`;
         $("show-borderline").hidden = false;
       }
       $("show-all-evidence").textContent = `Show all ${number.format(data.total)} ${data.total === 1 ? "game" : "games"} (all evidence)`;

@@ -22,7 +22,7 @@ const VIEW_HEADINGS = {
   tested: "Tested on matching hardware",
   minimum: "Strong matches",
   likely: "Likely playable",
-  borderline: "Worth trying",
+  borderline: "Playable with tweaks",
   below: "Known incompatibilities (not recommended)",
   estimated: "Below estimated requirements (not recommended)",
   unknown: "Uncertain or unassessed (not recommended)",

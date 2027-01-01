@@ -7,6 +7,7 @@ export async function openReleaseDatabase(includeDetails = false, directory = re
   const { DatabaseSync } = await import("node:sqlite");
   const db = new DatabaseSync(resolve(directory, "catalogue.sqlite"), { readOnly: true });
   try {
+    db.exec("PRAGMA temp_store = MEMORY");
     if (includeDetails && db.prepare("SELECT 1 FROM sqlite_schema WHERE name='game_cards'").get()) {
       db.prepare("ATTACH DATABASE ? AS details_0").run(resolve(directory, "game-details-0.sqlite"));
       db.prepare("ATTACH DATABASE ? AS details_1").run(resolve(directory, "game-details-1.sqlite"));

@@ -175,7 +175,7 @@ export function verdictLabel(game) {
   if (!game?.type) return "";
   if (game.type === "unknown" && game.tier?.confidence?.level === "unassessed") return "Compatibility unassessed";
   return (game.tier?.confidence && {
-    minimum: "Strong match", likely: "Likely playable", borderline: "Worth trying",
+    minimum: "Strong match", likely: "Likely playable", borderline: "Playable with tweaks",
     below: "Known incompatibility", estimated: "Below estimated requirements", unknown: "Compatibility uncertain",
   }[game.type]) || evidenceLabels[game.type] || "";
 }
@@ -278,6 +278,9 @@ export function compatibilityReason(game) {
       return `ML playability estimate: ${pct}% match based on your hardware headroom and real low-spec playability patterns. Performance still varies by settings.`;
     }
     if (game.type === "borderline") {
+      if (ml.demandSource === "gbdt_fallback" || ml.demandSource === "metadata_fallback") {
+        return `ML playability estimate: ${pct}% match based on game type and system specs (publisher GPU spec incomplete). Start at 720p Low.`;
+      }
       return `ML playability estimate: ${pct}% match. Graphics sits below Steam's 1080p minimum, so start at 720p Low (with upscaling if available).`;
     }
   }

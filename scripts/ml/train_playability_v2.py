@@ -63,6 +63,22 @@ LIGHT_2D_MASK = (
 HEAVY_3D_MASK = 1048576 | 8589934592 | 64  # Shooter | Action RPG | Racing (never 2D Survival/Stealth like Among Us!)
 INDIE_CASUAL_MASK = 512 | 1024
 
+ULTRA_LIGHT_TAGS = (
+    "2D", "2D Platformer", "Pixel Graphics", "Visual Novel", "Interactive Fiction",
+    "Point & Click", "Hand-drawn", "Card Game", "Deckbuilding", "Board Game",
+    "Tabletop", "Text-Based", "RPGMaker", "Hidden Object",
+)
+BLOCKER_3D_TAGS = (
+    "3D", "Realistic", "VR", "FPS", "Third-Person Shooter", "Third Person", "Walking Simulator",
+)
+HEAVY_3D_TAGS = (
+    "Realistic", "Open World", "First-Person", "Third-Person Shooter",
+    "FPS", "VR", "Flight", "Automobile Sim",
+)
+LIGHT_INDIE_TAGS = (
+    "Isometric", "Top-Down", "Cartoon", "Cartoony", "Stylized", "Minimalist", "2.5D",
+)
+
 OPENML_STEAM_MAP = {
     "counterStrikeGlobalOffensive": 730, "playerUnknownsBattlegrounds": 578080,
     "grandTheftAuto5": 271590, "dota2": 570, "rust": 252490,
@@ -259,18 +275,26 @@ def extract_cpu_log_power(cpu_entry):
     return math.log(max(1.0, (mhz / 1000.0) * (cores ** 0.45))) + arch_adj
 
 
-def genre_tier_from_mask(mask_val):
+def _has_any_tag(tags_raw, candidates):
+    if not tags_raw:
+        return False
+    s = str(tags_raw)
+    return any(f'"{t}"' in s for t in candidates)
+
+
+def genre_tier_from_mask(mask_val, tags_raw=None):
     m = int(mask_val or 0)
-    if m & HEAVY_3D_MASK:
-        return 3.0
-    if m & ULTRA_LIGHT_MASK:
+    has_blocker = _has_any_tag(tags_raw, BLOCKER_3D_TAGS)
+    if ((m & ULTRA_LIGHT_MASK) or _has_any_tag(tags_raw, ULTRA_LIGHT_TAGS)) and not has_blocker:
         return 0.0
-    if m & LIGHT_2D_MASK:
+    if (m & HEAVY_3D_MASK) or _has_any_tag(tags_raw, HEAVY_3D_TAGS):
+        return 3.0
+    if (m & LIGHT_2D_MASK) or _has_any_tag(tags_raw, LIGHT_INDIE_TAGS):
         return 1.0
     return 2.0
 
 
-def parse_req_features(cpu_json, gpu_json, ram_mib, era, gpu_vram_cond, extra_cond, mask_val, released, ref, gpu_power_fn):
+def parse_req_features(cpu_json, gpu_json, ram_mib, era, gpu_vram_cond, extra_cond, mask_val, released, ref, gpu_power_fn, tags_raw=None):
     req_gpu_powers = []
     req_vram = None
     req_dx = None
@@ -338,7 +362,7 @@ def parse_req_features(cpu_json, gpu_json, ram_mib, era, gpu_vram_cond, extra_co
     dx_val = min(12.0, max(7.0, req_dx)) if req_dx else float("nan")
     shader_val = min(6.0, max(1.0, req_shader)) if req_shader else float("nan")
     year_val = 2010.0 if era == 1 else 2016.0 if era == 2 else 2022.0 if era == 3 else 2018.0
-    gtier = genre_tier_from_mask(mask_val)
+    gtier = genre_tier_from_mask(mask_val, tags_raw)
     return {
         "parsed_gpu_demand": parsed_gpu_demand,
         "parsed_cpu_demand": parsed_cpu_demand,
@@ -420,10 +444,11 @@ def main():
     conn = sqlite3.connect(str(ROOT / "web" / "releases" / "catalogue.sqlite"))
     rows = conn.execute("""
         SELECT d.appid, g.source_id, g.cpu, g.gpu, g.ram_mib, g.gpu_vram_condition, g.extra_hardware_conditions, g.era,
-               m.mask, m.released
+               m.mask, m.released, c.tags
         FROM discovery_titles d
         JOIN requirement_groups g ON g.group_id = d.group_id
         LEFT JOIN discovery_genre_members m ON m.appid = d.appid
+        LEFT JOIN game_cards c ON c.appid = d.appid
         WHERE g.source_id IS NOT NULL
     """).fetchall()
     conn.close()
@@ -431,7 +456,8 @@ def main():
     wanted_sanity = {
         440, 550, 730, 230410, 236390, 413150, 105600, 271590, 292030, 1245620,
         1091500, 2358720, 1086940, 698780, 294100, 268910, 646570, 211820, 457140,
-        8930, 311210, 391220, 588650, 238320, *OPENML_STEAM_MAP.values(),
+        8930, 311210, 391220, 588650, 238320, 1102130, 1150690, 774171, 331470, 219740,
+        *OPENML_STEAM_MAP.values(),
     }
     req_by_appid = {}
     dem_records = []
@@ -439,12 +465,12 @@ def main():
         "year", "log_ram", "log_vram", "dx", "shader", "parsed_cpu_demand",
         "log_cores", "log_clock", "genre_tier", "is_ultra_light", "is_light", "is_heavy", "vram_cond", "extra_cond",
     ]
-    for appid, source_id, cpu_j, gpu_j, ram_mib, vram_c, extra_c, era, mask_val, released in rows:
+    for appid, source_id, cpu_j, gpu_j, ram_mib, vram_c, extra_c, era, mask_val, released, tags_raw in rows:
         in_hf = appid in hg.index
         in_ct = str(appid) in ct_games
         if not in_hf and not in_ct and appid not in wanted_sanity:
             continue
-        feats = parse_req_features(cpu_j, gpu_j, ram_mib, era, vram_c, extra_c, mask_val, released, ref, gpu_power_fn)
+        feats = parse_req_features(cpu_j, gpu_j, ram_mib, era, vram_c, extra_c, mask_val, released, ref, gpu_power_fn, tags_raw)
         req_by_appid[appid] = feats
         if in_hf:
             mg = hg.loc[appid, "min_gpu_g3d"]
@@ -624,6 +650,11 @@ def main():
     print("  Final monotonic weights (bias + 8 feats):", np.round(final_clf["w"], 4))
 
     check_games = [
+        (1102130,"Florence"),
+        (1150690,"OMORI"),
+        (774171, "Muse Dash"),
+        (331470, "Everlasting Summer"),
+        (219740, "Don't Starve"),
         (698780, "Doki Doki Literature Club!"),
         (294100, "RimWorld"),
         (268910, "Cuphead"),
@@ -675,7 +706,7 @@ def main():
         print(f"{label:27s} | " + " | ".join(cells))
 
     artifact = {
-        "version": "lowspec-ml-2.0.0",
+        "version": "lowspec-ml-3.0.0",
         "trainedOn": {
             "gpuSpecCalibrationCount": int(len(gdf)),
             "gpuSpecCvR2": round(gpu_r2, 4),

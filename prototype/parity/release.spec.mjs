@@ -291,7 +291,7 @@ test("matching catalogue and game pages render on desktop and mobile", async ({ 
       await page.getByLabel("System memory").selectOption("16");
       await page.getByRole("button", { name: "Find games", exact: true }).click();
       await expect(page.getByRole("heading", { name: "Best for your PC" })).toBeVisible();
-      await expect(cards.locator(".evidence-badge")).toHaveText(Array(24).fill(/^(Likely playable|Worth trying|Strong match)$/));
+      await expect(cards.locator(".evidence-badge")).toHaveText(Array(24).fill(/^(Likely playable|Playable with tweaks|Strong match)$/));
       await expect(cards.first().locator(".rating strong")).toHaveText(/\d+%/);
       const counts = await page.locator("#result-caption").textContent();
       const recommendedTitles = await cards.locator("h3").allTextContents();

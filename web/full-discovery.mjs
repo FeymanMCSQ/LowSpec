@@ -1,11 +1,13 @@
-import { ASSESSED_TYPES, assessmentFor } from "../prototype/performance/assessment.mjs";
-import { GENRE_TIER_SQL } from "../prototype/performance/ml-engine.mjs";
+import { ASSESSED_TYPES, assessmentFor, assessmentTiersFor } from "../prototype/performance/assessment.mjs";
+import { genreTierNonDefault, genreTierSql } from "../prototype/performance/ml-engine.mjs";
 import { BUDGET, presentProfile } from "./catalogue.mjs";
 import preferences from "./preferences.json" with { type: "json" };
 
 const schemas = new WeakMap();
 const ranks = new WeakMap();
 const titleIndexes = new WeakMap();
+const visualTierCaches = new WeakMap();
+const visualTierPayloads = new Map();
 const PAGE_SIZE = 24;
 
 const ROMAN_WORDS = new Map([
@@ -247,12 +249,14 @@ export async function discoveryFeatures(db) {
   const cached = schemas.get(db);
   if (cached) return cached;
   const query = Promise.resolve().then(() => db.prepare(`SELECT name FROM sqlite_master
-    WHERE type='table' AND name IN ('discovery_titles', 'publisher_minimum', 'discovery_genre_cards', 'catalogue_classifications')`).all())
+    WHERE type='table' AND name IN ('discovery_titles', 'publisher_minimum', 'discovery_genre_cards', 'catalogue_classifications', 'game_cards', 'game_metadata')`).all())
     .then(({ results }) => ({
       complete: results.some(({ name }) => name === "discovery_titles"),
       publisherText: results.some(({ name }) => name === "publisher_minimum"),
       indexedGenres: results.some(({ name }) => name === "discovery_genre_cards"),
       classifications: results.some(({ name }) => name === "catalogue_classifications"),
+      gameCards: results.some(({ name }) => name === "game_cards"),
+      gameMetadata: results.some(({ name }) => name === "game_metadata"),
     }));
   schemas.set(db, query);
   try {
@@ -308,10 +312,65 @@ function ordering(config, hardware) {
   };
 }
 
-const selectPage = (genreBit, plan, { hasGenre, hasTitle, hasClassifications = false, hasIndexedGenres = false }) => {
-  const rankExpr = hasIndexedGenres
-    ? `((grades.packed >> (${GENRE_TIER_SQL} * 7)) & 127)`
-    : "((grades.packed >> 14) & 127)";
+async function ensureVisualTierTable(db, info, features, cardTable) {
+  if (!cardTable) return false;
+  const cached = visualTierCaches.get(db);
+  if (cached) return cached;
+  const build = (async () => {
+    try {
+      await db.prepare(
+        "CREATE TEMP TABLE IF NOT EXISTS discovery_visual_tiers (appid INTEGER PRIMARY KEY, tier INTEGER NOT NULL)",
+      ).run();
+      const existing = await db.prepare("SELECT 1 AS ok FROM temp.discovery_visual_tiers LIMIT 1").first();
+      if (!existing) {
+        const revKey = info?.revision ? `${info.revision}|${cardTable}|${Number(features.indexedGenres)}` : null;
+        let json = revKey ? visualTierPayloads.get(revKey) : null;
+        if (json == null) {
+          const sql = features.indexedGenres
+            ? `SELECT gt_c.appid, gt_c.tags, gt_m.mask FROM ${cardTable} gt_c LEFT JOIN discovery_genre_members gt_m ON gt_m.appid = gt_c.appid`
+            : `SELECT gt_c.appid, gt_c.tags FROM ${cardTable} gt_c`;
+          const { results } = await db.prepare(sql).all();
+          json = JSON.stringify(genreTierNonDefault(results, features.indexedGenres));
+          if (revKey && results.length >= 1000) {
+            if (visualTierPayloads.size > 4) visualTierPayloads.clear();
+            visualTierPayloads.set(revKey, json);
+          }
+        }
+        if (json.length > 2) {
+          await db.prepare(
+            "INSERT INTO temp.discovery_visual_tiers (appid, tier) SELECT CAST(key AS INTEGER), CAST(value AS INTEGER) FROM json_each(?)",
+          ).bind(json).run();
+        }
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+  visualTierCaches.set(db, build);
+  try {
+    return await build;
+  } catch {
+    visualTierCaches.delete(db);
+    return false;
+  }
+}
+
+const selectPage = (genreBit, plan, { hasGenre, hasTitle, hasClassifications = false, hasIndexedGenres = false, cardTable = null, hasVisualTierTable = false }) => {
+  const maskTierSql = hasIndexedGenres
+    ? genreTierSql({ hasIndexedGenres: true, tagCol: null })
+    : "2";
+  const tagTierSql = cardTable
+    ? genreTierSql({ hasIndexedGenres, tagCol: "gt_c.tags" })
+    : null;
+  const sameAllTiers = "((grades.packed & 127) = ((grades.packed >> 7) & 127) AND (grades.packed & 127) = ((grades.packed >> 14) & 127) AND (grades.packed & 127) = ((grades.packed >> 21) & 127))";
+  const rankExpr = hasVisualTierTable
+    ? "((grades.packed >> (coalesce(gt_v.tier, 2) * 7)) & 127)"
+    : cardTable
+      ? `(CASE WHEN ${sameAllTiers} THEN (grades.packed & 127) ELSE coalesce((SELECT ((grades.packed >> (${tagTierSql} * 7)) & 127) FROM ${cardTable} gt_c WHERE gt_c.appid = d.appid), ((grades.packed >> (${maskTierSql} * 7)) & 127)) END)`
+      : hasIndexedGenres
+        ? `((grades.packed >> (${maskTierSql} * 7)) & 127)`
+        : "((grades.packed >> 14) & 127)";
   return `
 WITH input AS (
   SELECT ? AS cpu, ? AS gpu, ? AS ram_mib, ? AS genre, ? AS budget, ? AS cap,
@@ -343,20 +402,23 @@ WITH input AS (
       WHEN 'unknown' THEN grade = 4 WHEN 'estimated' THEN grade = 5
       WHEN 'below' THEN grade = 6 ELSE 0 END AS matches_view
   FROM (
-    SELECT d.appid, d.position, ${rankExpr} AS rank, m.observation, i.requested_view${plan.fields},
-      ${hasClassifications ? "coalesce(cc.exclude_from_recommendations, 0)" : "0"} AS excluded_non_game,
-      ${hasTitle ? "th.match_rank" : "1"} AS exact_match,
-      CASE WHEN m.observation IS NOT NULL AND (${rankExpr}) / 10 <> 6 THEN 0 ELSE (${rankExpr}) / 10 END AS grade,
-      CASE WHEN m.observation IS NOT NULL AND (${rankExpr}) / 10 <> 6 THEN m.measured_actionable
-           ELSE (${rankExpr}) / 10 IN (1, 2) END AS actionable
-    FROM ${hasTitle ? "title_hits th JOIN discovery_titles d ON d.appid = th.appid JOIN grades USING (group_id)" : "grades JOIN discovery_titles d USING (group_id)"}
-    ${hasIndexedGenres ? "LEFT JOIN discovery_genre_members gt_m ON gt_m.appid = d.appid" : ""}
-    ${plan.join}
-    CROSS JOIN input i
-    LEFT JOIN measured m ON m.appid = d.appid
-    ${hasClassifications ? "LEFT JOIN catalogue_classifications cc ON cc.appid = d.appid" : ""}
-    WHERE ${genrePredicate(genreBit, hasGenre)} ${plan.dates}
-      AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
+    SELECT raw.*,
+      CASE WHEN raw.observation IS NOT NULL AND raw.rank / 10 <> 6 THEN 0 ELSE raw.rank / 10 END AS grade,
+      CASE WHEN raw.observation IS NOT NULL AND raw.rank / 10 <> 6 THEN raw.measured_actionable
+           ELSE raw.rank / 10 IN (1, 2) END AS actionable
+    FROM (
+      SELECT d.appid, d.position, ${rankExpr} AS rank, m.observation, m.measured_actionable, i.requested_view${plan.fields},
+        ${hasClassifications ? "coalesce(cc.exclude_from_recommendations, 0)" : "0"} AS excluded_non_game,
+        ${hasTitle ? "th.match_rank" : "1"} AS exact_match
+      FROM ${hasTitle ? "title_hits th JOIN discovery_titles d ON d.appid = th.appid JOIN grades USING (group_id)" : "grades JOIN discovery_titles d USING (group_id)"}
+      ${hasVisualTierTable ? "LEFT JOIN temp.discovery_visual_tiers gt_v ON gt_v.appid = d.appid" : hasIndexedGenres ? "LEFT JOIN discovery_genre_members gt_m ON gt_m.appid = d.appid" : ""}
+      ${plan.join}
+      CROSS JOIN input i
+      LEFT JOIN measured m ON m.appid = d.appid
+      ${hasClassifications ? "LEFT JOIN catalogue_classifications cc ON cc.appid = d.appid" : ""}
+      WHERE ${genrePredicate(genreBit, hasGenre)} ${plan.dates}
+        AND CASE i.budget WHEN 'any' THEN 1 WHEN 'unknown' THEN d.price_cents IS NULL ELSE d.price_cents <= i.cap END
+    ) raw
   ) base
 ), totals AS (
   SELECT count(*) AS total, count(*) FILTER (WHERE actionable AND NOT excluded_non_game) AS actionable,
@@ -384,12 +446,13 @@ WITH input AS (
   ORDER BY v.exact_match, ${plan.visibleOrder}
   LIMIT (SELECT page_size FROM nav) OFFSET (SELECT (page - 1) * page_size FROM nav)
 )
-SELECT n.*, t.*, v.observation, r.era${hasIndexedGenres ? ", gt_m.mask AS genre_mask" : ""}
+SELECT n.*, t.*, v.observation, r.era${hasIndexedGenres ? ", gt_m.mask AS genre_mask" : ""}${cardTable ? ", gt_c.tags AS card_tags" : ""}
 FROM nav n LEFT JOIN visible v ON 1=1
 LEFT JOIN titles t ON t.appid = v.appid
 LEFT JOIN discovery_titles d ON d.appid = v.appid
 LEFT JOIN requirement_groups r ON r.group_id = d.group_id
 ${hasIndexedGenres ? "LEFT JOIN discovery_genre_members gt_m ON gt_m.appid = v.appid" : ""}
+${cardTable ? `LEFT JOIN ${cardTable} gt_c ON gt_c.appid = v.appid` : ""}
 ORDER BY v.exact_match, ${plan.order}
 `;
 };
@@ -404,15 +467,19 @@ function rankCode({ type, tier }) {
   return 10 * ASSESSED_TYPES.indexOf(type) + penalty;
 }
 
-function packedRankCode(row, assess) {
-  const r0 = rankCode(assess({ ...row, genreTier: 0 }));
-  const r1 = rankCode(assess({ ...row, genreTier: 1 }));
-  const r2 = rankCode(assess({ ...row, genreTier: 2 }));
-  const r3 = rankCode(assess({ ...row, genreTier: 3 }));
+function packedRankCode(row, assessTiers) {
+  const [a0, a1, a2, a3] = assessTiers(row);
+  const r0 = rankCode(a0);
+  if (a0 === a1 && a0 === a2 && a0 === a3) {
+    return r0 | (r0 << 7) | (r0 << 14) | (r0 << 21);
+  }
+  const r1 = rankCode(a1);
+  const r2 = rankCode(a2);
+  const r3 = rankCode(a3);
   return r0 | (r1 << 7) | (r2 << 14) | (r3 << 21);
 }
 
-async function groupGrades(db, info, config, assess, matchedGroupIds = null) {
+async function groupGrades(db, info, config, assessTiers, matchedGroupIds = null) {
   if (config.title) {
     if (!matchedGroupIds?.length) return "{}";
     // Exact-title checks should not need a full-profile assessment first.
@@ -420,7 +487,7 @@ async function groupGrades(db, info, config, assess, matchedGroupIds = null) {
       SELECT g.* FROM requirement_groups g
       WHERE g.group_id IN (SELECT value FROM json_each(?))
     `).bind(JSON.stringify(matchedGroupIds)).all();
-    return JSON.stringify(Object.fromEntries(results.map((row) => [row.group_id - 1, packedRankCode(row, assess)])));
+    return JSON.stringify(Object.fromEntries(results.map((row) => [row.group_id - 1, packedRankCode(row, assessTiers)])));
   }
   let cache = ranks.get(db);
   if (!cache) {
@@ -438,7 +505,7 @@ async function groupGrades(db, info, config, assess, matchedGroupIds = null) {
   const result = Promise.resolve().then(() => db.prepare("SELECT * FROM requirement_groups ORDER BY group_id").all())
     .then(({ results }) => {
       const grades = [];
-      for (const row of results) grades[row.group_id - 1] = packedRankCode(row, assess);
+      for (const row of results) grades[row.group_id - 1] = packedRankCode(row, assessTiers);
       return JSON.stringify(grades);
     });
   cache.set(key, result);
@@ -501,16 +568,21 @@ export async function browseCatalogue(db, config, genreBit, size = PAGE_SIZE) {
 
 export async function searchCatalogue(db, info, config, genreBit, size = PAGE_SIZE) {
   const assess = assessmentFor(config);
+  const assessTiers = assessmentTiersFor(config);
   const { cpu, gpu, ram, genre, budget, view, page, title, browseFallback } = config;
   const titleMatch = title ? await findTitleMatches(db, title) : null;
   const [grades, features] = await Promise.all([
-    groupGrades(db, info, config, assess, titleMatch?.groupIds ?? null),
+    groupGrades(db, info, config, assessTiers, titleMatch?.groupIds ?? null),
     discoveryFeatures(db),
   ]);
   const plan = ordering(config, true);
+  const tagTable = info.mode === "private"
+    ? (features.gameMetadata ? "game_metadata" : features.gameCards ? "game_cards" : null)
+    : (features.gameCards ? "game_cards" : features.gameMetadata ? "game_metadata" : null);
+  const hasVisualTierTable = !title && tagTable ? await ensureVisualTierTable(db, info, features, tagTable) : false;
   const { results } = await db.prepare(selectPage(genreBit, plan, {
     hasGenre: Boolean(genre), hasTitle: Boolean(title), hasClassifications: features.classifications,
-    hasIndexedGenres: features.indexedGenres,
+    hasIndexedGenres: features.indexedGenres, cardTable: tagTable, hasVisualTierTable,
   })).bind(cpu, gpu, ram * 1024, genre, budget, BUDGET.get(budget),
     view, page, Number(browseFallback), size, title.toLowerCase(), grades,
     ...(title ? [titleMatch.hitsJson] : []), ...(genreBit ? [genreBit] : []), ...plan.args).all();
