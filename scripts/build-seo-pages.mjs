@@ -39,7 +39,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/intel-uhd-620",
     shortLabel: "Intel UHD 620",
-    title: "Best Steam Games for Intel UHD 620 Laptops (2026)",
+    title: "Best Steam Games for Intel UHD 620 Laptops (2027)",
     metaDescription: "Browse verified playable Steam games for Intel UHD Graphics 620 laptops. Real hardware checks, honest 720p expectations, and 1-click filtering across 154,000+ games.",
     h1: "Best Steam Games for Intel UHD 620 Laptops",
     tldr: "Intel UHD 620 (8th–10th gen Intel laptops) supports DirectX 12, OpenGL 4.6, and Vulkan 1.3. It handles 2D indies, strategy classics, and pre-2016 3D games at 720p Low — especially with dual-channel RAM.",
@@ -64,7 +64,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/1222140">Detroit: Become Human</a></td><td>Failed to run on Intel UHD 620</td><td><a href="https://youtu.be/-CKkKbP5HBY" target="_blank" rel="noopener noreferrer">Watch test &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Click any of the 369 video-tested Steam games inside LowSpec to see the creator's real footage right next to Steam's official hardware checks.</p>
+      <p class="guide-note">Click any of the 369 video-tested Steam games inside LowSpec to see the creator's real footage right next to Steam's official hardware checks.</p>
     </section>`,
     strengths: [
       "Full OpenGL 4.6 and Vulkan 1.3 driver support on Windows 10/11",
@@ -125,7 +125,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/2050650">Resident Evil 4</a></td><td>i5-1235U · 16 GB DC / i5-1135G7 · 8 GB DC</td><td>Just Gaming &middot; G00DF3LLA HQ</td><td><a href="https://youtu.be/LuYA2njrx44" target="_blank" rel="noopener noreferrer">16 GB test &nearr;</a> &middot; <a href="https://youtu.be/yNXzygEybbA" target="_blank" rel="noopener noreferrer">8 GB test &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Single-channel 8 GB Iris Xe laptops fall back to slower UHD mode and run noticeably slower than the dual-channel 8 GB and 16 GB test systems above.</p>
+      <p class="guide-note">Note: Single-channel 8 GB Iris Xe laptops fall back to slower UHD mode and run noticeably slower than the dual-channel 8 GB and 16 GB test systems above.</p>
     </section>`,
     strengths: [
       "Strong compute throughput for an iGPU — roughly comparable to entry-level GT 1030 / MX350 class in many titles",
@@ -155,7 +155,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/intel-hd-4000",
     shortLabel: "Intel HD 4000",
-    title: "Best Steam Games for Intel HD 4000 PCs & Laptops (2026)",
+    title: "Best Steam Games for Intel HD 4000 PCs & Laptops (2027)",
     metaDescription: "Find Steam games that still run on Intel HD Graphics 4000 (3rd-gen Intel laptops & desktops). Enforces real OpenGL 4.0 and no-Vulkan limits so you avoid crashes.",
     h1: "Best Steam Games for Intel HD 4000",
     tldr: "Intel HD 4000 (3rd-gen Ivy Bridge) has no Windows Vulkan driver and caps at OpenGL 4.0. LowSpec enforces both limits strictly so you only see Steam classics and 2D indies that actually launch.",
@@ -180,7 +180,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/203160">Tomb Raider (2013)</a></td><td>Tested at 720p on Intel HD 4000 (8 GB dual-channel)</td><td><a href="https://youtu.be/pEccZeKFKwg?t=2850" target="_blank" rel="noopener noreferrer">Watch at 47:30 &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: This test rig used a desktop Core i7-3770 with 8 GB dual-channel RAM. Older 4 GB single-channel HD 4000 laptops will run slower than desktop dual-channel setups.</p>
+      <p class="guide-note">Note: This test rig used a desktop Core i7-3770 with 8 GB dual-channel RAM. Older 4 GB single-channel HD 4000 laptops will run slower than desktop dual-channel setups.</p>
     </section>`,
     strengths: [
       "Massive library of beloved 2D indies, visual novels, strategy games, and 2005–2013 classics",
@@ -235,7 +235,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/1659420">UNCHARTED: Legacy of Thieves Collection</a></td><td>Tested on AMD Radeon Vega 8 (16 GB dual-channel)</td><td><a href="https://youtu.be/NUp_uFy7BSE?t=1116" target="_blank" rel="noopener noreferrer">Watch at 18:36 &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was recorded on a desktop Ryzen 3 3200G with 16 GB dual-channel RAM. 8 GB single-channel Vega 8 laptops will see lower framerates and tighter memory headroom.</p>
+      <p class="guide-note">Note: Footage was recorded on a desktop Ryzen 3 3200G with 16 GB dual-channel RAM. 8 GB single-channel Vega 8 laptops will see lower framerates and tighter memory headroom.</p>
     </section>`,
     strengths: [
       "Mature AMD Adrenalin drivers with full DirectX 12, OpenGL 4.6, and Vulkan 1.3 support",
@@ -280,7 +280,7 @@ const HARDWARE_GUIDES = [
     ],
     faqs: [
       {
-        q: "Can a 4GB RAM laptop run good Steam games in 2026?",
+        q: "Can a 4GB RAM laptop run good Steam games in 2027?",
         a: "Absolutely. Classics like Stardew Valley, Terraria, Undertale, Portal, Hotline Miami, FTL, and thousands of 2D/retro games run great on 4 GB RAM.",
       },
       {
@@ -312,8 +312,8 @@ const HARDWARE_GUIDES = [
     ],
     faqs: [
       {
-        q: "Is 8GB RAM enough for Steam gaming in 2026?",
-        a: "Yes — for indies, strategy games, esports titles, and classic 3D games, 8 GB RAM runs over 20,000 Steam titles cleanly. It is mainly modern AAA releases (2022–2026) that require 16 GB RAM and a dedicated graphics card.",
+        q: "Is 8GB RAM enough for Steam gaming in 2027?",
+        a: "Yes — for indies, strategy games, esports titles, and classic 3D games, 8 GB RAM runs over 20,000 Steam titles cleanly. It is mainly modern AAA releases (2022–2027) that require 16 GB RAM and a dedicated graphics card.",
       },
       {
         q: "Can an 8GB RAM laptop with no graphics card run GTA 5 or Minecraft?",
@@ -328,7 +328,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/low-end-pc",
     shortLabel: "Low-End PC Games",
-    title: "Best Steam Games for Low-End PCs (2026) — Verified Playable Picks",
+    title: "Best Steam Games for Low-End PCs (2027) — Verified Playable Picks",
     metaDescription: "Discover the best low-end and low-spec Steam games that actually run on potato PCs and everyday laptops. Filter 154,152 titles by your real CPU, GPU, and RAM.",
     h1: "Best Steam Games for Low-End PCs (Verified for Real Hardware)",
     tldr: "Instead of a recycled 10-game blog list, LowSpec checks all 154,152 Steam games against real low-end hardware limits (shared VRAM, OpenGL/Vulkan caps, CPU and RAM minimums). Below are top-rated games verified on a modest Core i5-7200U + Intel HD 620 + 8 GB RAM laptop.",
@@ -378,7 +378,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/free-multiplayer-low-end-pc",
     shortLabel: "Free Multiplayer (Low-End)",
-    title: "Best Free Multiplayer Games on Steam for Low-End PCs (2026)",
+    title: "Best Free Multiplayer Games on Steam for Low-End PCs (2027)",
     metaDescription: "Play top free multiplayer and co-op Steam games on a low-end PC or laptop with integrated graphics. Verified $0 titles checked against real CPU, GPU, and RAM limits.",
     h1: "Best Free Multiplayer Games on Steam for Low-End PCs",
     tldr: "You don't need a gaming PC — or a credit card — to play with friends on Steam. Every game below is 100% Free to Play ($0 on Steam), tagged Multiplayer or Co-op, and verified playable on an everyday Intel UHD 620 / 8 GB RAM laptop.",
@@ -410,7 +410,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/intel-hd-graphics",
     shortLabel: "Intel HD Graphics",
-    title: "Best Steam Games for Intel HD Graphics & Intel Celeron Laptops (2026)",
+    title: "Best Steam Games for Intel HD Graphics & Intel Celeron Laptops (2027)",
     metaDescription: "Find Steam games that run on Intel HD Graphics (HD 4000, 4600, 520, 620) and Intel Celeron laptops. Real OpenGL, Vulkan, and RAM checks across 154,152 titles.",
     h1: "Best Steam Games for Intel HD Graphics (HD 4000, 520, 620 & Celeron)",
     tldr: "'Intel HD Graphics' covers over a decade of laptops — from older HD 4000/4600 and Celeron chips to much more capable HD 520 and HD 620 models. Pick your exact model below so LowSpec enforces the right OpenGL and Vulkan limits for your laptop.",
@@ -474,7 +474,7 @@ const HARDWARE_GUIDES = [
         </thead>
         <tbody>
           <tr><td><strong>Intel HD 4000 / 4600</strong></td><td>Older 3rd–4th gen Core laptops &amp; office PCs</td><td>OpenGL 4.0–4.3 · No Vulkan</td><td><a href="/games-for/intel-hd-4000/">Intel HD 4000 &rarr;</a></td></tr>
-          <tr><td><strong>Intel UHD Graphics 24EU (N100)</strong></td><td>2023–2026 budget mini PCs &amp; fanless laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3 (single-channel RAM)</td><td><a href="/games-for/intel-n100/">Intel N100 &rarr;</a></td></tr>
+          <tr><td><strong>Intel UHD Graphics 24EU (N100)</strong></td><td>2023–2027 budget mini PCs &amp; fanless laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3 (single-channel RAM)</td><td><a href="/games-for/intel-n100/">Intel N100 &rarr;</a></td></tr>
           <tr><td><strong>Intel UHD 620 / HD 620</strong></td><td>7th–10th gen student &amp; business laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3</td><td><a href="/games-for/intel-uhd-620/">Intel UHD 620 &rarr;</a></td></tr>
           <tr><td><strong>AMD Radeon Vega 8</strong></td><td>Ryzen 5 / Ryzen 7 thin-and-light laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3 + FSR</td><td><a href="/games-for/amd-radeon-vega-8/">Radeon Vega 8 &rarr;</a></td></tr>
           <tr><td><strong>Intel Iris Xe (80 / 96 EU)</strong></td><td>11th–13th gen Core i5 / i7 laptops</td><td>DX12 / OpenGL 4.6 / Vulkan 1.3 (needs dual-channel RAM)</td><td><a href="/games-for/intel-iris-xe/">Intel Iris Xe &rarr;</a></td></tr>
@@ -509,7 +509,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/intel-n100",
     shortLabel: "Intel N100",
-    title: "Best Steam Games for Intel N100 Mini PCs & Laptops (2026)",
+    title: "Best Steam Games for Intel N100 Mini PCs & Laptops (2027)",
     metaDescription: "Browse verified playable Steam games for Intel N100 mini PCs (Beelink, GMKtec) and budget laptops. Real Alder Lake-N UHD 24EU checks across 154,152 Steam titles.",
     h1: "Best Steam Games for Intel N100 Mini PCs & Budget Laptops",
     tldr: "Intel N100 (4 Alder Lake-N E-cores + 24 EU Xe-LP UHD Graphics up to 750 MHz) supports modern APIs (DirectX 12, OpenGL 4.6, Vulkan 1.3) in a tiny 6W–15W package. Its main ceiling is single-channel RAM and low GPU clock — making it awesome for 2D indies, emulation-class titles, strategy games, and classic 3D hits at 720p Low.",
@@ -534,7 +534,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/227300">Euro Truck Simulator 2</a></td><td>Tested on Intel N100 (12 GB DDR5)</td><td><a href="https://youtu.be/G3Zr4O_LWDQ?t=542" target="_blank" rel="noopener noreferrer">Watch at 9:02 &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Tested on a 12 GB DDR5 laptop. 8 GB DDR4 N100 laptops may see lower framerates in memory-heavy 3D titles.</p>
+      <p class="guide-note">Note: Tested on a 12 GB DDR5 laptop. 8 GB DDR4 N100 laptops may see lower framerates in memory-heavy 3D titles.</p>
     </section>`,
     strengths: [
       "Full modern Windows driver stack: DirectX 12, OpenGL 4.6, and Vulkan 1.3 (unlike old Celeron/HD 4000 chips)",
@@ -549,7 +549,7 @@ const HARDWARE_GUIDES = [
     faqs: [
       {
         q: "Is an Intel N100 mini PC good for Steam gaming?",
-        a: "For 2D indie hits, deckbuilders, pixel RPGs, visual novels, strategy classics, and 2005–2014 3D games at 720p Low, yes — an Intel N100 mini PC runs thousands of Steam games quietly and cheaply. It is not built for modern 2023–2026 AAA releases.",
+        a: "For 2D indie hits, deckbuilders, pixel RPGs, visual novels, strategy classics, and 2005–2014 3D games at 720p Low, yes — an Intel N100 mini PC runs thousands of Steam games quietly and cheaply. It is not built for modern 2023–2027 AAA releases.",
       },
       {
         q: "Does adding a second RAM stick give Intel N100 dual-channel memory?",
@@ -564,7 +564,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/gt-1030",
     shortLabel: "NVIDIA GT 1030",
-    title: "Best Steam Games for NVIDIA GT 1030 (GDDR5 vs DDR4, 2026)",
+    title: "Best Steam Games for NVIDIA GT 1030 (GDDR5 vs DDR4, 2027)",
     metaDescription: "Find verified playable Steam games for NVIDIA GeForce GT 1030 budget desktops (Dell OptiPlex & low-profile builds). Separate GDDR5 and DDR4 checks across 154,152 games.",
     h1: "Best Steam Games for NVIDIA GT 1030 PCs",
     tldr: "The NVIDIA GeForce GT 1030 GDDR5 (2 GB VRAM, 30W low-profile) is a huge step above old integrated graphics because it has dedicated VRAM and Pascal DirectX 12 / Vulkan support — comfortably running thousands of indies, esports titles, and 2010–2019 3D hits at 720p–1080p.",
@@ -602,7 +602,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/782330">DOOM Eternal</a></td><td>Tested at 720p on NVIDIA GT 1030 (2 GB)</td><td><a href="https://youtu.be/tWJAkQCb_ns?t=720" target="_blank" rel="noopener noreferrer">Watch at 12:00 &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was captured on a Core i5-10400 with 32 GB RAM. Older 8 GB RAM office PCs or DDR4 GT 1030 cards will run slower than this test bench.</p>
+      <p class="guide-note">Note: Footage was captured on a Core i5-10400 with 32 GB RAM. Older 8 GB RAM office PCs or DDR4 GT 1030 cards will run slower than this test bench.</p>
     </section>`,
     strengths: [
       "2 GB dedicated GDDR5 VRAM passes dedicated-GPU checks that block integrated graphics",
@@ -616,7 +616,7 @@ const HARDWARE_GUIDES = [
     ],
     faqs: [
       {
-        q: "Can a GT 1030 still run good Steam games in 2026?",
+        q: "Can a GT 1030 still run good Steam games in 2027?",
         a: "Yes — the GDDR5 version still plays thousands of Steam games, including esports classics, acclaimed indies, and older AAA hits like GTA V Legacy, Skyrim, Fallout: New Vegas, Portal 2, and Dishonored at 720p–1080p.",
       },
       {
@@ -628,7 +628,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/gtx-750-ti",
     shortLabel: "NVIDIA GTX 750 Ti",
-    title: "Best Steam Games for NVIDIA GTX 750 Ti PCs (2026)",
+    title: "Best Steam Games for NVIDIA GTX 750 Ti PCs (2027)",
     metaDescription: "Discover verified playable Steam games for the NVIDIA GeForce GTX 750 Ti (2 GB GDDR5). Real DirectX 11_0, VRAM, and CPU checks across 154,152 Steam titles.",
     h1: "Best Steam Games for NVIDIA GTX 750 Ti",
     tldr: "More than a decade on, the NVIDIA GTX 750 Ti (2 GB GDDR5, 86.4 GB/s bandwidth, 60W) still punches above modern budget integrated graphics in classic DirectX 11 games — running huge libraries of 2010–2020 Steam hits, esports titles, and indies cleanly at 720p–1080p.",
@@ -653,7 +653,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/489830">Skyrim Special Edition</a></td><td>Tested on NVIDIA GTX 750 Ti (2 GB)</td><td><a href="https://youtu.be/kw6QyUUiEfw?t=2370" target="_blank" rel="noopener noreferrer">Watch at 39:30 &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was recorded on a desktop Core i5-10400 with 32 GB dual-channel RAM. Older 4-core / 8 GB RAM rigs may see lower framerates in CPU-heavy open-world games.</p>
+      <p class="guide-note">Note: Footage was recorded on a desktop Core i5-10400 with 32 GB dual-channel RAM. Older 4-core / 8 GB RAM rigs may see lower framerates in CPU-heavy open-world games.</p>
     </section>`,
     strengths: [
       "86.4 GB/s dedicated GDDR5 memory bandwidth outperforms GT 1030 and most laptop iGPUs in older 3D titles",
@@ -671,7 +671,7 @@ const HARDWARE_GUIDES = [
         a: "In DirectX 11 3D games, yes — the GTX 750 Ti has 640 shaders and 86.4 GB/s of dedicated GDDR5 bandwidth, substantially beating Intel UHD 620 and outperforming the GT 1030 GDDR5 in most pre-2020 titles. Its main limitation is its older DX11_0 feature level and 2 GB VRAM.",
       },
       {
-        q: "Why do some 2024–2026 games refuse to launch on a GTX 750 Ti?",
+        q: "Why do some 2024–2027 games refuse to launch on a GTX 750 Ti?",
         a: "Many newer releases require DirectX 12 Feature Level 12_0/12_1, mesh shaders, or 4–8 GB of VRAM. LowSpec filters those hard requirements automatically so you only see Steam games that match your card's capabilities.",
       },
     ],
@@ -680,7 +680,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/intel-uhd-630",
     shortLabel: "Intel UHD 630",
-    title: "Best Steam Games for Intel UHD 630 PCs (2026) — 233 Video-Tested Picks",
+    title: "Best Steam Games for Intel UHD 630 PCs (2027) — 233 Video-Tested Picks",
     metaDescription: "Find verified playable Steam games for Intel UHD Graphics 630 (8th–10th gen Intel desktops & laptops), backed by 233 timestamped gameplay videos and real hardware checks.",
     h1: "Best Steam Games for Intel UHD 630 (No Graphics Card)",
     tldr: "Intel UHD Graphics 630 (8th–10th gen desktop Core i3/i5/i7 CPUs like i5-10400 and i5-8400, plus H-series laptops) supports DirectX 12, OpenGL 4.6, and Vulkan 1.3. With dual-channel RAM, it comfortably runs thousands of indies, esports titles, and classic 3D hits at 720p Low.",
@@ -705,7 +705,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/1174180">Red Dead Redemption 2</a></td><td>Tested on Intel UHD 630 (Open World 100)</td><td><a href="https://youtu.be/Ud6UqJqNjII?t=2070" target="_blank" rel="noopener noreferrer">Watch at 34:30 &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was captured on a desktop Core i5-10400 with dual-channel RAM. Single-channel 8 GB office PCs run noticeably slower on integrated graphics.</p>
+      <p class="guide-note">Note: Footage was captured on a desktop Core i5-10400 with dual-channel RAM. Single-channel 8 GB office PCs run noticeably slower on integrated graphics.</p>
     </section>`,
     strengths: [
       "Desktop 65W power budget sustains full 1.1–1.2 GHz GPU clocks without thin-laptop thermal throttling",
@@ -714,7 +714,7 @@ const HARDWARE_GUIDES = [
     ],
     limits: [
       "No dedicated VRAM — titles requiring a dedicated graphics card fail hard requirement checks",
-      "Only 24 Execution Units (Gen 9.5) — modern Unreal Engine 5 and heavy 2024–2026 AAA games struggle even at 720p Low",
+      "Only 24 Execution Units (Gen 9.5) — modern Unreal Engine 5 and heavy 2024–2027 AAA games struggle even at 720p Low",
       "Single-stick 8 GB office desktops cut memory bandwidth in half until a second stick is added",
     ],
     faqs: [
@@ -731,10 +731,10 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/gtx-1050-ti",
     shortLabel: "NVIDIA GTX 1050 Ti",
-    title: "Best Steam Games for NVIDIA GTX 1050 Ti (2026) — 85 Video-Tested Picks",
+    title: "Best Steam Games for NVIDIA GTX 1050 Ti (2027) — 85 Video-Tested Picks",
     metaDescription: "Browse verified playable Steam games for the NVIDIA GeForce GTX 1050 Ti (4 GB GDDR5), with 85 timestamped 1080p gameplay proofs and real hardware checks.",
     h1: "Best Steam Games for NVIDIA GTX 1050 Ti (4 GB)",
-    tldr: "The NVIDIA GTX 1050 Ti (4 GB GDDR5, 75W Pascal) remains one of the most popular budget desktop and laptop GPUs in 2026. Its 4 GB VRAM buffer and DirectX 12 (12_1) / Vulkan 1.3 support unlock tens of thousands of Steam games at 1080p Low to Medium.",
+    tldr: "The NVIDIA GTX 1050 Ti (4 GB GDDR5, 75W Pascal) remains one of the most popular budget desktop and laptop GPUs in 2027. Its 4 GB VRAM buffer and DirectX 12 (12_1) / Vulkan 1.3 support unlock tens of thousands of Steam games at 1080p Low to Medium.",
     summary: "Checked against a typical budget desktop build (Intel Core i5-10400 + NVIDIA GTX 1050 Ti + 8 GB RAM). Running 16 GB RAM or an older quad-core CPU? Open the live filter and swap your exact parts.",
     profile: { cpu: "intel core i5-10400", gpu: "nvidia gtx 1050 ti", ram: 8, modernDirectX: true },
     profileSummary: "Intel Core i5-10400 · NVIDIA GTX 1050 Ti (4 GB GDDR5) · 8 GB RAM",
@@ -756,7 +756,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/782330">DOOM Eternal</a></td><td>Tested at 1080p on NVIDIA GTX 1050 Ti (4 GB)</td><td><a href="https://youtu.be/Zk-VFDdybFY?t=660" target="_blank" rel="noopener noreferrer">Watch at 11:00 &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was captured on a Core i5-10400 with 32 GB RAM. Older 8 GB RAM rigs should filter strictly for 8 GB minimum titles.</p>
+      <p class="guide-note">Note: Footage was captured on a Core i5-10400 with 32 GB RAM. Older 8 GB RAM rigs should filter strictly for 8 GB minimum titles.</p>
     </section>`,
     strengths: [
       "4 GB dedicated GDDR5 VRAM passes far more modern Steam checks than 2 GB GT 1030 or GTX 750 Ti cards",
@@ -764,13 +764,13 @@ const HARDWARE_GUIDES = [
       "Handles esports, indies, and huge 2014–2022 AAA hits at 1080p Low/Medium (especially with AMD FSR)",
     ],
     limits: [
-      "No hardware ray tracing, mesh shaders (DX12_2), or DLSS — mandatory ray-traced 2025/2026 titles will not launch",
+      "No hardware ray tracing, mesh shaders (DX12_2), or DLSS — mandatory ray-traced 2025–2027 titles will not launch",
       "4 GB VRAM hits stuttering ceilings in newer 6 GB / 8 GB minimum releases",
       "112 GB/s memory bandwidth limits high-resolution texture packs and 1440p gaming",
     ],
     faqs: [
       {
-        q: "Can a GTX 1050 Ti still run modern games at 1080p in 2026?",
+        q: "Can a GTX 1050 Ti still run modern games at 1080p in 2027?",
         a: "Yes for esports, indies, and most pre-2023 AAA games at 1080p Low/Medium (often using FSR upscaling). Games that strictly require DirectX 12 Ultimate mesh shaders, hardware ray tracing, or 6–8 GB VRAM are filtered out automatically by LowSpec.",
       },
       {
@@ -782,7 +782,7 @@ const HARDWARE_GUIDES = [
   {
     slug: "games-for/rx-570",
     shortLabel: "AMD RX 570",
-    title: "Best Steam Games for AMD Radeon RX 570 (2026) — 138 Video-Tested Picks",
+    title: "Best Steam Games for AMD Radeon RX 570 (2027) — 138 Video-Tested Picks",
     metaDescription: "Discover verified playable Steam games for the AMD Radeon RX 570 (4 GB & 8 GB), backed by 138 timestamped 1080p/1440p gameplay videos and real hardware checks.",
     h1: "Best Steam Games for AMD Radeon RX 570",
     tldr: "The AMD Radeon RX 570 (2,048 Polaris shaders, 224 GB/s GDDR5 bandwidth) is still a budget 1080p powerhouse — substantially faster than the GTX 1050 Ti in raw rasterization and capable of playing huge Steam libraries at 1080p Medium to High.",
@@ -807,7 +807,7 @@ const HARDWARE_GUIDES = [
           <tr><td><a href="/game/990080">Hogwarts Legacy</a></td><td>Tested at 1080p on AMD RX 570 (4 GB)</td><td><a href="https://youtu.be/EskLDzS30mI?t=120" target="_blank" rel="noopener noreferrer">Watch at 2:00 &nearr;</a></td></tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Footage was recorded on a 4 GB RX 570. The 8 GB RX 570 model avoids VRAM texture stutters in heavier modern titles.</p>
+      <p class="guide-note">Note: Footage was recorded on a 4 GB RX 570. The 8 GB RX 570 model avoids VRAM texture stutters in heavier modern titles.</p>
     </section>`,
     strengths: [
       "224 GB/s memory bandwidth (double the GTX 1050 Ti) delivers strong 1080p Medium–High framerates",
@@ -825,8 +825,8 @@ const HARDWARE_GUIDES = [
         a: "Yes — by a wide margin. The RX 570 has roughly double the memory bandwidth (224 GB/s vs 112 GB/s) and significantly more compute throughput, making it ~35–55% faster in most 1080p games.",
       },
       {
-        q: "Does an RX 570 4 GB still hold up in 2026?",
-        a: "For 1080p gaming on indies, esports, and 2015–2023 AAA games, yes. Its main ceilings in 2026 are its 4 GB VRAM buffer and lack of DX12 Ultimate mesh-shader / ray-tracing hardware, which LowSpec filters cleanly.",
+        q: "Does an RX 570 4 GB still hold up in 2027?",
+        a: "For 1080p gaming on indies, esports, and 2015–2023 AAA games, yes. Its main ceilings in 2027 are its 4 GB VRAM buffer and lack of DX12 Ultimate mesh-shader / ray-tracing hardware, which LowSpec filters cleanly.",
       },
     ],
   },
@@ -1065,7 +1065,7 @@ ${guide.extraHtml ? `${guide.extraHtml}\n` : ""}    <section class="guide-sectio
       <div class="guide-games">
 ${cardsHtml}
       </div>
-      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+      <div class="guide-cta-row guide-cta-row-spaced">
         <a class="primary" href="${presetUrl}" data-cta="mid_preset" data-preset-gpu="${escapeHtml(guide.profile.gpu)}">Browse all ${totalPlayable.toLocaleString("en-US")} games by genre, price &amp; rating &rarr;</a>
       </div>
     </section>
@@ -1201,7 +1201,7 @@ ${renderHeader()}
         <li>Click the <strong>Display</strong> tab (and <strong>Display 2 / Render</strong> if your laptop has two GPUs) and read the <strong>Name</strong> line (e.g. <em>Intel UHD Graphics 620</em> or <em>NVIDIA GeForce GTX 1050</em>).</li>
         <li><strong>Shortcut:</strong> Click <strong>Save All Information…</strong> to save <code>DxDiag.txt</code>, open <a href="/#hardware">LowSpec</a>, click <strong>Import Windows specs</strong>, and drop the file in. Your specs stay in your browser — nothing is uploaded — and LowSpec instantly checks all 154,152 Steam games.</li>
       </ol>
-      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+      <div class="guide-cta-row guide-cta-row-spaced">
         <a class="primary" href="/#hardware" data-cta="mid_dxdiag_import">Import your DxDiag.txt into LowSpec &rarr;</a>
       </div>
     </section>
@@ -1363,7 +1363,7 @@ ${renderHeader()}
         <li><strong>Type your specs manually (10 seconds):</strong> Pick your CPU, graphics card, and RAM from the searchable picker — no file needed at all.</li>
         <li><strong>Or drop a built-in Windows <code>DxDiag.txt</code> file:</strong> Press <kbd>Windows</kbd> + <kbd>R</kbd>, run <code>dxdiag</code>, click <strong>Save All Information</strong>, and select that plain text file inside LowSpec. It is parsed 100% locally inside your browser (never uploaded) — see our <a href="/guides/how-to-check-pc-specs/">10-second PC specs guide</a>.</li>
       </ol>
-      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+      <div class="guide-cta-row guide-cta-row-spaced">
         <a class="primary" href="/#hardware" data-cta="mid_try_lowspec">Try LowSpec free in your browser &rarr;</a>
         <a class="secondary" href="/games-for/low-end-pc/" data-cta="mid_low_end_games">Browse verified low-end PC games</a>
       </div>
@@ -1491,7 +1491,7 @@ ${renderHeader()}
           </ul>
         </div>
       </div>
-      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+      <div class="guide-cta-row guide-cta-row-spaced">
         <a class="primary" href="/#hardware" data-cta="mid_try_lowspec">Enter your CPU, GPU &amp; RAM now &rarr;</a>
       </div>
     </section>
@@ -1603,7 +1603,7 @@ ${renderHeader()}
           </tr>
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Laptop thermals, power limits (15W vs 25W), and single- vs dual-channel RAM cause real variance between laptops with the exact same UHD 620 chip.</p>
+      <p class="guide-note">Note: Laptop thermals, power limits (15W vs 25W), and single- vs dual-channel RAM cause real variance between laptops with the exact same UHD 620 chip.</p>
     </section>
 
     <section class="guide-section">
@@ -1644,7 +1644,7 @@ ${renderHeader()}
           </ul>
         </div>
       </div>
-      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+      <div class="guide-cta-row guide-cta-row-spaced">
         <a class="primary" href="/game/271590" data-cta="mid_gta_check">Check GTA V Legacy against your exact PC &rarr;</a>
         <a class="secondary" href="/guides/how-to-check-pc-specs/" data-cta="mid_check_specs">Not sure what GPU you have? Check in 10s</a>
       </div>
@@ -2120,7 +2120,7 @@ ${renderHeader()}
 ${proofRowsHtml}
         </tbody>
       </table>
-      <p style="font-size: 0.9rem; opacity: 0.85;">Note: Real-world framerates depend on laptop power limits, cooling, drivers, and whether your system runs single-channel or dual-channel RAM.</p>
+      <p class="guide-note">Note: Real-world framerates depend on laptop power limits, cooling, drivers, and whether your system runs single-channel or dual-channel RAM.</p>
     </section>
 
     <section class="guide-section">
@@ -2137,7 +2137,7 @@ ${proofRowsHtml}
           <tr><td><strong>RAM Assessment</strong></td><td>${escapeHtml(ramCheckText)} (Steam minimum: ${escapeHtml(minRamGb)})</td></tr>
         </tbody>
       </table>
-      <div class="guide-cta-row" style="margin-top: 1.25rem;">
+      <div class="guide-cta-row guide-cta-row-spaced">
         <a class="primary" href="/game/${game.appid}" data-cta="mid_game_check">Inspect full requirement evidence for ${escapeHtml(spec.shortGame)} &rarr;</a>
         <a class="secondary" href="${presetUrl}" data-cta="mid_gpu_filter">Filter all 154,152 Steam games for ${escapeHtml(meta.gpuName)}</a>
       </div>

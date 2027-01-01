@@ -341,3 +341,12 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.guide-note {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.guide-cta-row-spaced {
+  margin-top: 1.25rem;
+}
