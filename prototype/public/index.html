@@ -7,6 +7,7 @@
   <title>LowSpec: Check What Games Your Low-Spec PC or Laptop Can Run</title>
   <meta name="description" content="Enter your CPU, integrated GPU, and RAM to filter 154,000+ Steam games your low-spec PC can actually run, backed by 1,840 real gameplay tests. Free, no downloads.">
   <link rel="canonical" href="https://lowspecgames.com/">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LowSpec AI directory">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LowSpec">
   <meta property="og:title" content="LowSpec: Check What Games Your Low-Spec PC or Laptop Can Run">
@@ -25,7 +26,15 @@
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Free Steam game compatibility finder for low-spec PCs and laptops."
+    "description": "Free browser-based Steam game compatibility finder for low-spec PCs and laptops. Checks 154,152 Steam games against real CPU, GPU, RAM, DirectX, OpenGL, and Vulkan limits alongside 1,840 real YouTube gameplay tests with zero downloads and zero ads.",
+    "featureList": [
+      "Filter 154,152 Steam games by CPU, integrated or budget GPU, and RAM",
+      "Local browser-only Windows DxDiag.txt import with no .exe download",
+      "Real DirectX, OpenGL, Vulkan, and dedicated vs shared VRAM checks",
+      "1,840 real timestamped YouTube gameplay tests across 649 Steam games",
+      "Live player playability reports and CSV, JSON, and Discord export"
+    ],
+    "sameAs": ["https://github.com/FeymanMCSQ/LowSpec"]
   }
   </script>
   <link rel="icon" href="/assets/icon.png" type="image/png">
@@ -45,7 +54,7 @@
       <section class="shop-intro" aria-labelledby="intro-title">
         <div class="shop-copy">
           <h1 id="intro-title">Find Steam games <span>for your PC</span></h1>
-          <p class="intro-copy">Explore by genre or add your PC specs to check compatibility.</p>
+          <p class="intro-copy">Enter your CPU, GPU, and RAM (or drop a local DxDiag.txt file) to filter 154,152 Steam games with real hardware checks and gameplay tests.</p>
           <div class="intro-actions">
             <a class="primary browse-link" href="#results-title">Browse games <span class="down-arrow" aria-hidden="true"></span></a>
             <a id="hero-hardware" class="secondary" href="#hardware">Add your specs</a>
@@ -257,10 +266,15 @@
         <a href="/games-for/amd-radeon-vega-8/">Radeon Vega 8</a> ·
         <a href="/games-for/gt-1030/">GT 1030</a> ·
         <a href="/games-for/gtx-750-ti/">GTX 750 Ti</a> ·
+        <a href="/games-for/intel-uhd-630/">Intel UHD 630</a> ·
+        <a href="/games-for/gtx-1050-ti/">GTX 1050 Ti</a> ·
+        <a href="/games-for/rx-570/">RX 570</a> ·
         <a href="/guides/can-intel-uhd-620-run-gta-5/">GTA V on UHD 620</a> ·
         <a href="/guides/how-to-check-pc-specs/">Check PC Specs</a> ·
         <a href="/guides/is-can-you-run-it-safe/">Is Can You Run It Safe?</a> ·
-        <a href="/alternatives/can-you-run-it/">CYRI Alternative</a>
+        <a href="/alternatives/can-you-run-it/">CYRI Alternative</a> ·
+        <a href="/alternatives/pcgamebenchmark/">PCGameBenchmark Alternative</a> ·
+        <a href="/alternatives/technical-city/">Technical City Alternative</a>
       </nav>
       <a href="https://github.com/FeymanMCSQ/LowSpec/blob/main/docs/data-sources.md">Data sources</a>
       <span class="footer-contributors">Contributors: <a href="https://www.youtube.com/@Lowestendgaming" target="_blank" rel="noopener noreferrer">Lowest-end gaming</a> · <a href="https://www.youtube.com/@gamingbenchmarks7309" target="_blank" rel="noopener noreferrer">GPU Benchmark Library</a> · <a href="https://www.youtube.com/@G00DF3LLA-HQ" target="_blank" rel="noopener noreferrer">G00DF3LLA HQ</a> · <a href="https://www.youtube.com/@JustGaming995" target="_blank" rel="noopener noreferrer">Just Gaming</a> · <a href="https://www.youtube.com/@Azz_Channel" target="_blank" rel="noopener noreferrer">Azz Channel</a> · <a href="https://www.youtube.com/@Beisepimp" target="_blank" rel="noopener noreferrer">Beisepimp</a></span>
